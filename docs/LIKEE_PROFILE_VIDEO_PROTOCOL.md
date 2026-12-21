@@ -803,3 +803,16 @@ The concern about the last 16 bytes of the custom-IV helper output is resolved b
 This reveals that the custom-IV helper is more accurately a SHA-512-width compression/hash mode with one of two custom 512-bit initial states, while the descriptor selected by sign2 is the SHA-384 mode of the same SHA-512-family implementation. It is not simply a 48-byte SHA-384 digest padded or extended to 64 bytes.
 
 The long-input segment path therefore performs a 64-byte custom-IV hash, then tags and feeds all 64 bytes into the outer SHA-384 context. The two fixed 64-byte constants are the custom 512-bit initial chaining states (IVs), not message prefixes, secret keys, or HMAC pads.
+
+
+### More precise view of the in-place transform in 0x26fa4
+
+The local data preparation immediately before the call at `0x274a6–0x274b0` is now clearer:
+
+- The routine zero-fills a 64-byte scratch block.
+- It obtains a source pointer from the input object at `r4+8`; when a one-byte mode flag at `r7-113` is nonzero, it instead uses the inline address `r4+1`.
+- It copies exactly 64 bytes from that selected source into the scratch block.
+- It calls `0x31948(scratch, 64, scratch, 0)`, i.e. custom-IV variant 0 in place.
+- Later branches in the same flattened routine also copy 64-byte blocks between object-backed storage and the scratch area.
+
+This confirms the custom-IV operation is applied to a 64-byte block obtained from a structured input object, with a pointer-vs-inline-data representation selected by a flag. The type and origin of that object are not yet identified, so this does not establish that the block is a secret, a key, or any particular signing field.
