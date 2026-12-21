@@ -133,8 +133,8 @@ public class Api {
                 String html = out.toString("UTF-8");
                 String media = parseVideoUrl(html);
                 if (media == null) {
-                    Matcher m = Pattern.compile("https?:\\\\?/\\\\?/[^\\\\s\\\\"'<>]+?\\\\.mp4[^\\\\s\\\\"'<>]*", Pattern.CASE_INSENSITIVE).matcher(html);
-                    if (m.find()) media = m.group().replace("\\\\/", "/").replace("&amp;", "&");
+                    Matcher m = Pattern.compile("https?://[^\\s\"'<>]+?\\.mp4[^\\s\"'<>]*", Pattern.CASE_INSENSITIVE).matcher(html);
+                    if (m.find()) media = m.group().replace("\\/", "/").replace("&amp;", "&");
                 }
                 if (media != null) return https(media);
                 throw new IOException("В ответе Share-ссылки не найдена ссылка MP4");
@@ -148,7 +148,7 @@ public class Api {
     /** Разрешает как прямой MP4, так и короткую Share-ссылку. */
     public static String resolveInputUrl(String value) throws IOException {
         String url = https(value == null ? "" : value.trim());
-        if (url.matches("(?i)^https://[^\\\\s]+\\\\.mp4(?:\\\\?[^\\\\s]*)?$")) return url;
+        if (url.matches("(?i)^https://[^\\s]+\\.mp4(?:\\?[^\\s]*)?$")) return url;
         return resolveShareUrl(url);
     }
 
