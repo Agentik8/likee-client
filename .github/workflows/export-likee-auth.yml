@@ -24,7 +24,8 @@ jobs:
           wget -q https://github.com/skylot/jadx/releases/download/v1.5.2/jadx-1.5.2.zip -O /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
-          /tmp/jadx/bin/jadx --show-bad-code --deobf -d /tmp/jadx-out "${DEX_FILES[@]}"
+          /tmp/jadx/bin/jadx --show-bad-code --deobf -d /tmp/jadx-out "${DEX_FILES[@]}" || echo "JADX reported recoverable decompilation errors; continuing with partial output."
+test -d /tmp/jadx-out/sources
       - name: Export authentication-related classes
         run: |
           python3 - <<'PY'
