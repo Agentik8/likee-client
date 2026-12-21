@@ -440,3 +440,38 @@ The second routine has a similar obfuscated entry/state-check pattern, but it is
 The next useful step is a control-flow and data-flow reconstruction of `0x234b0`: resolve its branch graph, recover the actual helper boundaries, and trace the input buffer and candidate output through those helpers. If the primitive remains inlined or table-driven, compare its constants and memory access patterns against the embedded `.rodata` tables. A live original-app request with the exact input and output, while secrets are redacted, would provide a valuable validation vector.
 
 No signing code has been added to Likee Viewer. The profile RPC remains unimplemented until the native transform and runtime prerequisites can be reproduced and validated.
+
+
+## 17. Refined sign2 data flow and helper identification
+
+A closer instruction-level pass over the archived Thumb listing (artifact from run [50897061187](https://github.com/Agentik8/likee-client/actions/runs/50897061187)) refines the earlier description of the native core.
+
+### Input/output contract at the JNI boundary
+
+The `sign2` JNI wrapper calls the native core with the Java byte-array length in `r0`, the acquired input pointer in `r1`, and stack addresses for output-length and output-pointer values. On return, the wrapper reads those output values, creates a Java byte array, copies the native output into it, and releases the input array with JNI mode 2. Thus the core's apparent 64-byte output allocation is internal behavior observed in this build, while the Java wrapper's output length is taken from the core's returned length slot.
+
+### `0x234b0` and the 64-byte working buffer
+
+The core at `0x234b0` contains a heavily flattened/obfuscated control flow. The observed path:
+
+1. Saves the input length, input pointer and output slots in local stack storage.
+2. Performs state/guard checks and reserves multiple stack regions.
+3. Runs one-time initialization paths guarded by `__call_once`.
+4. Allocates `0x40` bytes, initializes a 64-byte working area using NEON vector stores, and copies that area into the allocation.
+5. Calls `0x24d98` with a state/context pointer, a pointer loaded from a PC-relative global, and a small object containing the working buffer.
+6. Performs further state checks and cleanup; later paths prepare a variable-length temporary input and invoke a provider-style interface.
+
+The NEON stores show initialization of a 64-byte working state, but the bytes are not yet attributed to a known cryptographic constant or key. `0x24d98` is a large flattened dispatcher with many opaque state comparisons and branches. Its nearest demangled C++ label is not a meaningful function name.
+
+### Reclassification of helper calls
+
+Two calls previously listed as generic internal helpers can now be characterized more narrowly:
+
+- `0x2be9c` is a small table-dispatch accessor. With index `4` in `r0`, it loads and returns the corresponding function pointer from a PC-relative table. It is not itself a digest or signature primitive.
+- `0x2c0f4` is a provider/interface adapter. It reads a function pointer from an object vtable, invokes it to obtain a provider object, allocates a small auxiliary structure, then invokes another vtable method. Its implementation is generic dispatch/adapter logic; the cryptographic meaning depends on the concrete runtime object and its vtable, which are not yet resolved.
+
+This corrects the earlier wording: these call targets should not be described as crypto helpers. They are dispatch and provider plumbing unless/until the concrete provider implementation is identified.
+
+### Current evidence boundary
+
+The most useful lead is now the object/provider passed into `0x2c0f4` and the concrete function pointer selected through table index 4. Resolving those runtime objects and the `0x24d98` state machine is necessary to connect the 64-byte working state to a named primitive. No direct attribution to BLAKE2b, Ed25519, SHA, HMAC or a white-box signing primitive has been established. No standalone signer or Likee Viewer code change has been made.
