@@ -33,7 +33,7 @@ This closes the previously missing producer boundary at the call-graph level: th
 
 ## Remaining work
 
-- Resolve the exact asset name and identify the asset payload in the APK.
+- Extract and inspect the bytes of `assets/libwbtable` from the exact reference APK (SHA-256 `ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7`). An automated GitHub Actions export has been added; its artifact is pending.
 - Decode the parser state machine sufficiently to recover the exact tagged representation and selected 64-byte source block.
 - Trace the resulting transformed block into the provider's 128-byte second-pass block and the final 20-byte truncation.
 - Validate against original native `sign2` test vectors; static disassembly alone cannot establish runtime branch selection or output correctness.
