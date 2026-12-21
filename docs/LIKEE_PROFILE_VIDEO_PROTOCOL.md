@@ -734,3 +734,20 @@ The direct callers clarify the roles of the helper routines more precisely:
 This establishes a tagged, segmented digest pipeline with a special long-input normalization path and a separate zero-block-derived 64-byte working value. It is materially more specific than merely observing SHA-384 calls. However, the available excerpt still does not establish the semantic identity of the tag bytes, the full source of the segment callback data, whether the 64-byte working value is a key/pad, or the complete final signature construction. It would be premature to label the construction HMAC-SHA-384 or implement it as such.
 
 The next useful static target is the code that creates the 0x14-byte segment records and supplies their callbacks and input objects, plus the caller that provides the target buffer to `0x2bd3c`.
+
+
+## Correction: exact role of helper 0x31948 and tagged update (2026-12-22)
+
+A re-read of the Thumb instructions corrected the earlier shorthand description of `0x31948`. It is not merely an opaque “normalizer” call:
+
+- It creates a temporary SHA-384 context, initializes it, updates it with one of two fixed 64-byte constant blocks selected by its fourth argument, updates it with the caller's input, and finalizes into the caller-provided output buffer.
+- The two constant blocks are embedded in the executable image at virtual addresses `0x319f0` and `0x31a30`. They are static binary constants, not runtime device secrets. Their presence does not establish how the higher-level signer combines them with any exchange key.
+- In `0x2bbd8`, inputs of at least 65 bytes take this helper path with selector argument zero; the returned working buffer is then fed to the main SHA-384 context. Shorter inputs are fed directly.
+- The main tagged update in `0x2bbd8` prefixes each segment with two bytes: the one-byte segment tag followed by the effective input length (or 64 on the long-input branch). It then updates the active SHA-384 context with that prefix and the selected data buffer.
+- `0x2bc7c` obtains each segment from a callback into a 128-byte scratch area, then submits the produced bytes to `0x2bbd8`. The tag is the low byte of the segment index. The record's offset is advanced by the callback's produced byte count.
+
+### What this narrows down
+
+The pipeline now has a concrete per-segment framing rule and a two-variant, fixed-prefix SHA-384 helper. This is not sufficient to call the construction HMAC: the fixed prefixes are embedded constants and the observed data flow does not show the standard HMAC key normalization and ipad/opad XOR sequence. Also, the helper's output-buffer contract and the higher-level source of segment callbacks still need confirmation before reproducing it byte-for-byte.
+
+The earlier phrase “64-byte zero-block-derived working value” should be read narrowly: `0x2bd3c` hashes a 64-byte zero block through the same fixed-prefix helper; it does not demonstrate a secret key or an HMAC pad.
