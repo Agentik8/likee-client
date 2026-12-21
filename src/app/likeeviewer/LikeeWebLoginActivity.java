@@ -51,7 +51,7 @@ public class LikeeWebLoginActivity extends Activity {
         root.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         Button done = new Button(this);
         done.setText("Закрыть");
-        done.setOnClickListener(v -> finish());
+        done.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { finish(); } });
         root.addView(done);
         setContentView(root);
 
