@@ -1339,47 +1339,47 @@ Files with auth/email/birthday matches: 143
 ### `p018s/p019b/p020p/page/BaseProfilePageView.java`
 
 ...
-1108:         }
-1109:     }
-1110: 
-1111:     /* renamed from: g0 */
-1112:     public final void m8015g0(@NotNull String str) {
-1113:         Intrinsics.checkNotNullParameter(MakeCommonException.ERROR_CODE_OTHER, VEEditor.MVConsts.TYPE_TEXT);
-1114:         w4b w4bVar = this.f9037g;
-1115:         if (w4bVar != null) {
-1116:             ((ProfilePanelHeaderViewComponent) w4bVar).m7845Y0(MakeCommonException.ERROR_CODE_OTHER);
-1117:         }
-1118:     }
-1119: 
+1107:         }
+1108:     }
+1109: 
+1110:     /* renamed from: g0 */
+1111:     public final void m8015g0(@NotNull String str) {
+1112:         Intrinsics.checkNotNullParameter(MakeCommonException.ERROR_CODE_OTHER, VEEditor.MVConsts.TYPE_TEXT);
+1113:         w4b w4bVar = this.f9037g;
+1114:         if (w4bVar != null) {
+1115:             ((ProfilePanelHeaderViewComponent) w4bVar).m7845Y0(MakeCommonException.ERROR_CODE_OTHER);
+1116:         }
+1117:     }
+1118: 
 ...
-1125:         }
-1126:     }
-1127: 
-1128:     /* renamed from: h0 */
-1129:     public final void m8017h0(@NotNull String str) {
-1130:         Intrinsics.checkNotNullParameter(MakeCommonException.ERROR_CODE_OTHER, VEEditor.MVConsts.TYPE_TEXT);
-1131:         w4b w4bVar = this.f9037g;
-1132:         if (w4bVar != null) {
-1133:             ((ProfilePanelHeaderViewComponent) w4bVar).m7846Z0(MakeCommonException.ERROR_CODE_OTHER);
-1134:         }
-1135:     }
-1136: 
+1124:         }
+1125:     }
+1126: 
+1127:     /* renamed from: h0 */
+1128:     public final void m8017h0(@NotNull String str) {
+1129:         Intrinsics.checkNotNullParameter(MakeCommonException.ERROR_CODE_OTHER, VEEditor.MVConsts.TYPE_TEXT);
+1130:         w4b w4bVar = this.f9037g;
+1131:         if (w4bVar != null) {
+1132:             ((ProfilePanelHeaderViewComponent) w4bVar).m7846Z0(MakeCommonException.ERROR_CODE_OTHER);
+1133:         }
+1134:     }
+1135: 
 
 ### `p018s/p019b/p020p/page/UserProfilePage.java`
 
 ...
-312:                 try {
-313:                     yk3.O(userInfoStruct.getName());
-314:                     yk3.N(userInfoStruct.middleHeadUrl);
-315:                     yk3.H(userInfoStruct.bigHeadUrl);
-316:                     yk3.I(userInfoStruct.bigoId);
-317:                     int i2 = userInfoStruct.interestBirthYear;
-318:                     dhb dhbVarG = vbs.G();
-319:                     if (dhbVarG != null) {
-320:                         try {
-321:                             dhbVarG.p9(i2);
-322:                         } catch (RemoteException unused) {
-323:                         }
+311:                 try {
+312:                     yk3.O(userInfoStruct.getName());
+313:                     yk3.N(userInfoStruct.middleHeadUrl);
+314:                     yk3.H(userInfoStruct.bigHeadUrl);
+315:                     yk3.I(userInfoStruct.bigoId);
+316:                     int i2 = userInfoStruct.interestBirthYear;
+317:                     dhb dhbVarG = vbs.G();
+318:                     if (dhbVarG != null) {
+319:                         try {
+320:                             dhbVarG.p9(i2);
+321:                         } catch (RemoteException unused) {
+322:                         }
 
 ### `p018s/p021f/p022s/subscribe/SubscribeRepository.java`
 
