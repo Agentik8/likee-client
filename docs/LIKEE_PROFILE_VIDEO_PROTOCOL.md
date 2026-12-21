@@ -332,3 +332,35 @@ The JNI setter `setUseOldSign(boolean)` normalizes its argument to 0/1 and store
 ### Status after these findings
 
 The following properties are now directly observed in the inspected APK build: signing version getter = 2, reported signature length = 64 bytes, and old-sign mode is a mutable native global flag. The cryptographic transformation performed by `sign2` remains unresolved. No request-signing implementation has been added to Likee Viewer.
+
+
+## 15. ELF section and embedded-crypto inventory
+
+Workflow run [50896891569](https://github.com/Agentik8/likee-client/actions/runs/50896891569) completed successfully and exported the original `libexchangekey.so` plus its section dump, full string table, relocations, symbols and ARM/Thumb disassembly.
+
+### Confirmed binary layout
+
+The inspected library is an ARM32 little-endian ELF shared object. Relevant sections include:
+
+- `.text`: executable native code.
+- `.rodata`: read-only constants and embedded strings.
+- `.data.rel.ro`: relocation-backed read-only data.
+- `.data` and `.bss`: writable state.
+
+The new artifact includes the complete ELF, so these observations can be independently checked against the exact APK library.
+
+### Embedded crypto components: evidence, not attribution
+
+The library's string table contains recognizable implementation/source identifiers and algorithm names associated with:
+
+- libsodium components: `crypto_generichash_blake2b`, `blake2b`, `randombytes`, `ed25519`, and `x25519blake2b`;
+- digest/certificate support strings for SHA-1, SHA-2, MD5, RSA and ECDH;
+- mbedTLS-related state, including a `mbedtls_ctr_drbg_context` type name;
+- exchange-key classes such as `RsaKeyExchanger`, `ECDHEKeyExchanger`, and protocol-v2 exchange structures;
+- the string `libwbtable`, suggesting a white-box table resource or component is present in the library's broader implementation.
+
+This inventory establishes that the shared library bundles or references a broader cryptographic and exchange-key stack. It does **not** establish that the HTTP `sign2` path uses any particular one of these algorithms. The relevant strings may belong to other entry points such as TCP key exchange, encryption/decryption, certificate parsing, or web signing. The `sign2` internal routine still needs a reliable call/data-flow connection to a specific primitive before naming its algorithm.
+
+### Updated conclusion
+
+The native library is no longer represented only by disassembly excerpts: the exact ELF and its read-only data are now archived in the workflow artifact. The binary inventory narrows the likely implementation ecosystem (including libsodium-style BLAKE2b/Ed25519/X25519 code and mbedTLS-related components), but there is not yet a defensible attribution of the profile HTTP signature to BLAKE2b, Ed25519, HMAC, SHA-512, or a white-box routine. Treat those as library-wide clues, not a recovered `sign2` formula.
