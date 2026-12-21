@@ -15,7 +15,7 @@ public class ApiTest {
             seen[0] = new String(x.getRequestBody().readAllBytes(), "UTF-8");
             videoPageAgent[0] = x.getRequestHeaders().getFirst("User-Agent");
             byte[] r = x.getRequestURI().getPath().contains("/video/") && videoPageAgent[0] != null && videoPageAgent[0].contains("iPhone")
-                ? "window.data = {\\"originVideoInfo\\":{\\"video_url\\":\\"https:\\/\\/v.x/integration.mp4\\"}};".getBytes("UTF-8")
+                ? "window.data = {\"originVideoInfo\":{\"video_url\":\"https:\\/\\/v.x/integration.mp4\"}};".getBytes("UTF-8")
                 : x.getRequestURI().getPath().contains("/loginBy") ? "{\"code\":0,\"data\":{\"uid\":\"42\",\"cookie\":\"SECRET-TOKEN\"}}".getBytes("UTF-8")
                 : x.getRequestURI().getPath().endsWith("getProducerList") ? "{\"code\":0,\"data\":{\"items\":[{\"uid\":\"30007\"},{\"uid\":55}]}}".getBytes("UTF-8")
                 : seen[0].contains("\"country\":\"XX\"") ? "{\"code\":52010,\"message\":\"system busy\"}".getBytes("UTF-8")
