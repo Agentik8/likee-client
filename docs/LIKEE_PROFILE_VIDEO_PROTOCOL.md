@@ -364,3 +364,42 @@ This inventory establishes that the shared library bundles or references a broad
 ### Updated conclusion
 
 The native library is no longer represented only by disassembly excerpts: the exact ELF and its read-only data are now archived in the workflow artifact. The binary inventory narrows the likely implementation ecosystem (including libsodium-style BLAKE2b/Ed25519/X25519 code and mbedTLS-related components), but there is not yet a defensible attribution of the profile HTTP signature to BLAKE2b, Ed25519, HMAC, SHA-512, or a white-box routine. Treat those as library-wide clues, not a recovered `sign2` formula.
+
+
+## 15. Full ELF export: crypto inventory and exact native constants
+
+Workflow run [50897061187](https://github.com/Agentik8/likee-client/actions/runs/50897061187) completed successfully. Artifact `likee-signature-native-trace` now includes the original ARM32 `libexchangekey.so`, section table, raw `.rodata` / `.data` dumps, complete string-offset list, symbol table, relocations and both disassembly outputs.
+
+### Confirmed native constants
+
+The Thumb disassembly resolves the two getters exactly:
+
+- `getSignVersion()`: address `0x21dd0`, instructions `movs r0, #2; bx lr` — returns **2**.
+- `getSignLen()`: address `0x21dd4`, instructions `movs r0, #0x40; bx lr` — returns **64 bytes**.
+
+The JNI wrapper for `sign2` calls the internal routine at `0x234b0`; `sign3` calls `0x23bc8`. Both wrappers copy the native output into a Java byte array. The HTTP envelope path hex-encodes the resulting byte array, so if `sign2` returns the reported 64-byte length, the resulting `sign` field is 128 hex characters. This length relationship is a format consequence, not identification of the algorithm.
+
+### Cryptographic components visible in the ELF
+
+The full `.rodata` string inventory contains concrete implementation identifiers including:
+
+- libsodium BLAKE2b generic-hash routines (`crypto_generichash_blake2b_*`);
+- libsodium random-byte support (`randombytes`, `sysrandom`, `/dev/urandom`);
+- `ed25519`, `curve25519`, `x25519blake2b`;
+- mbedTLS-related context/type strings;
+- ASN.1 / X.509 / PKCS-style identifiers and digest names including SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, and MD5;
+- exchange-key class identifiers including `ECDHEKeyExchanger`, `PExchangeKeyV2`, and `PExchangeKeyECDHEV2`.
+
+This establishes that the shared library contains crypto and exchange-key machinery. It does **not** establish that the HTTP `sign2` path uses BLAKE2b, Ed25519, X25519, any SHA digest, or any particular certificate/key routine. The library bundles multiple subsystems; string presence alone cannot map a primitive to a call site.
+
+### Native mode state and one-time initialization
+
+- `setUseOldSign(boolean)` stores a normalized byte in a native global; `isUseOldSignPri()` reads that same byte.
+- `setContext(Context)` enters a native `std::__ndk1::__call_once` guarded initialization routine.
+- The one-time initializer is not yet semantically decoded, and the two internal sign routines remain stripped/obfuscated.
+
+### Artifact and current conclusion
+
+Artifact: [likee-signature-native-trace.zip](https://github.com/Agentik8/likee-client/actions/runs/50897061187)
+
+The ELF export materially expands the evidence base, but it does not yet yield a defensible standalone signing formula. In particular, do not implement a guessed BLAKE2b/SHA/Ed25519 construction based solely on bundled strings. A runtime-generated signature sample paired with the exact input and mode state, or a more complete call-graph/decompilation of the native core, is still needed. The Android client remains unchanged by this analysis.
