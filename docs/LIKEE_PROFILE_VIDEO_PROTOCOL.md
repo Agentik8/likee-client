@@ -475,3 +475,20 @@ This corrects the earlier wording: these call targets should not be described as
 ### Current evidence boundary
 
 The most useful lead is now the object/provider passed into `0x2c0f4` and the concrete function pointer selected through table index 4. Resolving those runtime objects and the `0x24d98` state machine is necessary to connect the 64-byte working state to a named primitive. No direct attribution to BLAKE2b, Ed25519, SHA, HMAC or a white-box signing primitive has been established. No standalone signer or Likee Viewer code change has been made.
+
+
+## 18. Identification of an MD5 implementation elsewhere in the ELF (not yet linked to sign2)
+
+A byte-level review of the Thumb listing identified a conventional MD5 implementation in the same `libexchangekey.so`:
+
+- At `0x2c1d8`, the code loads/stores the standard MD5 initial chaining words `0x67452301`, `0xefcdab89`, `0x98badcfe`, and `0x10325476`.
+- The following routine beginning around `0x2c214` performs the characteristic 32-bit add/rotate/Boolean-round operations and uses constants matching the MD5 compression schedule (for example `0xd76aa478`, `0xe8c7b756`, `0x242070db`, `0xc1bdceee`).
+- The helper is reached from a separate utility path around `0x2cad0` / `0x2cb50`; the static call references found so far do not establish a call from the `sign2` core at `0x234b0` or its main dispatcher `0x24d98` into this MD5 path.
+
+### Important attribution boundary
+
+This is strong evidence that the ELF contains an MD5 implementation. It is **not** evidence that `SignUtil.sign2()` computes MD5, nor that MD5 is part of the `PCS_KKBatchGetVideoPost` HTTP signature. The identified MD5 path currently appears to be a separate library utility. No direct call-graph edge from `0x234b0` / `0x24d98` to the MD5 transform has been established.
+
+### Consequence for the sign2 investigation
+
+The presence of a recognizable MD5 routine narrows the binary inventory, but does not resolve the signing algorithm. The next step remains resolving the runtime provider object and virtual dispatch used by `0x2c0f4`, then determining whether that provider reaches a digest/MAC/white-box implementation. Until that is done, do not implement MD5 or any other guessed primitive in the client.
