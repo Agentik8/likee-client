@@ -612,3 +612,19 @@ The helper `0x24754` begins with an obfuscated state machine and manipulates a d
 ### Updated conclusion
 
 The `call_once` initializer is now narrowed to a C++ stream/range-processing path followed by an obfuscated helper. Its semantic purpose and relation to `y.37` are unresolved. Static xrefs in the available disassembly show the GOT reference to `y.37` in `sign2`, but do not by themselves prove the initializer writes that global. The next reliable step is dynamic observation of the original app at `SignUtil.sign2` / native `0x234b0`: capture the `y.37` pointer and descriptor bytes after `setContext`, plus the arguments passed into the provider adapter. Do not infer the key source or implement a guessed signer from the static trace alone.
+
+
+## 25. Runtime capture harness added; static initializer semantics remain open
+
+The static export is insufficient to identify the origin/meaning of the `y.37` descriptor. A local Frida probe has therefore been added:
+
+- `tools/frida/trace-sign2-metadata.js`
+- `tools/frida/README.md`
+
+The probe targets only the inspected ARM32 5.52.1 build. It observes `setContext`, the Thumb `std::call_once` callback pointer (`0x24635`), the `y.37` global (`0x559d4`), and the native `sign2` core (`0x234b0`). It records pointer/mode/length metadata and the native input/output lengths; it intentionally does not dump request bodies, tokens, configured bytes, keys, or signature contents.
+
+This provides the next concrete experiment: run the original app on a locally controlled test device, trigger a `sign2` call, and compare the descriptor state before/after initialization with the core's input/output contract. No runtime capture has been performed in this environment because no Android device/process is attached. The probe is committed but not executed or validated against a live process.
+
+### Addressing note
+
+The callback pointer is Thumb-tagged (`0x24635`); its code entry is `0x24634`, which immediately branches into the body at `0x24640`. Treating `0x24640` as the callback's literal entry omitted those initial instructions. The probe hooks the Thumb-tagged callback pointer.
