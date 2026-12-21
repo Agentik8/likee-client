@@ -1,0 +1,73 @@
+package app.likeeviewer;
+
+import android.content.*;
+import android.security.keystore.*;
+import android.util.Base64;
+import java.security.*;
+import javax.crypto.*;
+import javax.crypto.spec.GCMParameterSpec;
+
+/** Ключ сессии на диске только в зашифрованном виде, ключ шифрования лежит в Android Keystore. */
+class Session {
+    private static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences("session", Context.MODE_PRIVATE);
+    }
+
+    private static SecretKey key() throws Exception {
+        KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null);
+        SecretKey k = (SecretKey) ks.getKey("session", null);
+        if (k != null) return k;
+        KeyGenerator g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+        g.init(new KeyGenParameterSpec.Builder("session", KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
+        return g.generateKey();
+    }
+
+    /** Случайный идентификатор установки, не связан с телефоном. */
+    static String device(Context c) {
+        String d = prefs(c).getString("device", null);
+        if (d == null) {
+            byte[] b = new byte[8];
+            new SecureRandom().nextBytes(b);
+            StringBuilder s = new StringBuilder();
+            for (byte x : b) s.append(String.format("%02x", x & 255));
+            d = s.toString();
+            prefs(c).edit().putString("device", d).apply();
+        }
+        return d;
+    }
+
+    static void save(Context c, String uid, String token) throws Exception {
+        Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
+        x.init(Cipher.ENCRYPT_MODE, key());
+        byte[] data = x.doFinal(token.getBytes("UTF-8"));
+        prefs(c).edit().putString("uid", uid)
+                .putString("iv", Base64.encodeToString(x.getIV(), Base64.NO_WRAP))
+                .putString("token", Base64.encodeToString(data, Base64.NO_WRAP)).apply();
+        Api.session(uid, token, device(c));
+    }
+
+    static String uid(Context c) {
+        return prefs(c).getString("uid", null);
+    }
+
+    static void restore(Context c) {
+        String uid = uid(c);
+        if (uid == null) return;
+        try {
+            Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
+            x.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, Base64.decode(prefs(c).getString("iv", ""), 0)));
+            Api.session(uid, new String(x.doFinal(Base64.decode(prefs(c).getString("token", ""), 0)), "UTF-8"), device(c));
+        } catch (Exception e) {
+            Diag.add("Не удалось расшифровать сессию, нужен повторный вход");
+            clear(c);
+        }
+    }
+
+    static void clear(Context c) {
+        prefs(c).edit().remove("uid").remove("iv").remove("token").apply();
+        Api.session(null, null, null);
+    }
+}
