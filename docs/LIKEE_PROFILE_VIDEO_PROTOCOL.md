@@ -314,3 +314,21 @@ These addresses are offsets in this specific ARM32 `libexchangekey.so`; they are
 ### Updated conclusion
 
 The native boundary is now mapped down to two concrete internal entry addresses and the JNI byte-array conversion contract. However, the stripped/obfuscated native code does not yet support a defensible identification of the digest, MAC, key schedule or exchange-key mode used by `sign2`. No signing formula, key material or standalone signature generator has been established. The profile RPC remains unimplemented in Likee Viewer; this trace changed analysis/documentation only, not app behavior.
+
+
+## 14. Native getter values and global mode flag
+
+The Thumb disassembly also resolves two small but useful JNI getters in this exact ARM32 build:
+
+- `SignUtil.getSignVersion()` branches to a two-instruction function that returns integer `2`.
+- `SignUtil.getSignLen()` branches to a function that returns integer `64`.
+
+These are build-specific observations, not constants guaranteed across Likee versions or ABIs. The 64-byte value is the native API's reported signature length; it is consistent with the returned byte-array interface, but should not be treated as proof of the cryptographic primitive or output encoding. The HTTP wrapper subsequently hex-encodes the returned byte array, so a 64-byte result would become 128 hexadecimal characters.
+
+The JNI setter `setUseOldSign(boolean)` normalizes its argument to 0/1 and stores it in a native global byte. The paired `isUseOldSignPri()` reads that state. This confirms that the Java preference decision changes a process-global native mode flag. It does **not** by itself identify the old/new signing algorithms or prove which branch is taken for a particular request.
+
+`setContext(Context)` delegates to a native initialization path guarded by `std::__ndk1::__call_once`; the inspected code establishes one-time initialization semantics, but the complete initializer's cryptographic effects are not yet decoded.
+
+### Status after these findings
+
+The following properties are now directly observed in the inspected APK build: signing version getter = 2, reported signature length = 64 bytes, and old-sign mode is a mutable native global flag. The cryptographic transformation performed by `sign2` remains unresolved. No request-signing implementation has been added to Likee Viewer.
