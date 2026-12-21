@@ -40,6 +40,8 @@ jobs:
             re.compile(r'(?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail'),
             re.compile(r'(?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth'),
             re.compile(r'(?i)api\.like-video\.com|likee-activity-flow-micro|accountApi/'),
+            re.compile(r'(?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType'),
+            re.compile(r'(?i)class ktd\\b|class bmk\\b|interface mba\\b'),
           ]
           hits = []
           for p in root.rglob('*.java'):
