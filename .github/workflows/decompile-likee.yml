@@ -89,16 +89,21 @@ jobs:
               strings "$f" 2>/dev/null | grep -Ei 'sign|exchange|token|key|md5|sha|welog' | head -n 250 || true
             done
           } > out/profile-native-signature-inventory.txt
-      - name: Disassemble native signature entry points
+      - name: Disassemble and export native signing data
         shell: bash
         run: |
           set -euo pipefail
           so=out/native/libexchangekey.so
           test -s "$so"
+          cp "$so" out/profile-libexchangekey.so
           llvm-objdump --disassemble --demangle "$so" > out/profile-exchangekey-disassembly.txt 2>&1 || true
           llvm-objdump --triple=thumbv7a-linux-androideabi --disassemble --demangle "$so" > out/profile-exchangekey-disassembly-thumb.txt 2>&1 || true
           llvm-readelf --dyn-syms --symbols "$so" > out/profile-exchangekey-symbols.txt 2>&1 || true
           llvm-readelf --relocations "$so" > out/profile-exchangekey-relocations.txt 2>&1 || true
+          llvm-readelf --sections "$so" > out/profile-exchangekey-sections.txt 2>&1 || true
+          llvm-objdump -s -j .rodata "$so" > out/profile-exchangekey-rodata.txt 2>&1 || true
+          llvm-objdump -s -j .data "$so" > out/profile-exchangekey-data.txt 2>&1 || true
+          strings -a -t x "$so" > out/profile-exchangekey-all-strings.txt
           python3 - <<'PY'
           from pathlib import Path
           names=[
@@ -133,10 +138,15 @@ jobs:
             out/profile-signature-smali.txt
             out/profile-signature-smali-crossrefs.txt
             out/profile-native-signature-inventory.txt
+            out/profile-libexchangekey.so
             out/profile-exchangekey-disassembly.txt
             out/profile-exchangekey-disassembly-thumb.txt
             out/profile-exchangekey-symbols.txt
             out/profile-exchangekey-relocations.txt
+            out/profile-exchangekey-sections.txt
+            out/profile-exchangekey-rodata.txt
+            out/profile-exchangekey-data.txt
+            out/profile-exchangekey-all-strings.txt
             out/profile-exchangekey-signature-functions.txt
             out/profile-exchangekey-signature-functions-thumb.txt
           retention-days: 14
