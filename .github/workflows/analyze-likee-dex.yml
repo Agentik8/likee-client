@@ -17,6 +17,7 @@ jobs:
         run: |
           mkdir -p /tmp/likee-dex /tmp/jadx-out
           unzip -o dex1.zip -d /tmp/likee-dex
+          unzip -o dex2.zip -d /tmp/likee-dex
           find /tmp/likee-dex -type f -name '*.dex' -print | sort > /tmp/dex-files.txt
           test -s /tmp/dex-files.txt
           cat /tmp/dex-files.txt
