@@ -641,3 +641,47 @@ The metadata-only Frida probe in `tools/frida/trace-sign2-metadata.js` was harde
 - The probe still requires a real Likee 5.52.1 ARM32 process and has not been runtime-validated in this environment.
 
 The offsets are build-specific. A successful hook installation is not proof that the observed descriptor interpretation is correct; that requires comparing the runtime metadata and call sequence with the static analysis. No native signing algorithm or Android client implementation is claimed by this tooling change.
+
+
+## Static ELF re-check: SHA-384 provider table and correction to y.37 (2026-12-22)
+
+A fresh inspection of artifact `likee-signature-native-trace` (workflow run 50899274220, original ARM32 `libexchangekey.so`) resolves the algorithm table selected by `sign2` and narrows an earlier claim about global `y.37`.
+
+### Provider table selected by sign2
+
+At `0x2be9c`, the helper bounds-checks an index against 5, loads the table base using a PC-relative literal, and returns `table[index]`. The literal resolves to table address `0x54234`. The six relocated pointers are:
+
+| Index | Descriptor address |
+|---:|---:|
+| 0 | `0x5424c` |
+| 1 | `0x5427c` |
+| 2 | `0x542ac` |
+| 3 | `0x542dc` |
+| 4 | `0x5430c` |
+| 5 | `0x5433c` |
+
+The `sign2` path sets index 4 at `0x238ca` and calls the accessor at `0x238cc`. Descriptor `0x5430c` contains:
+- algorithm-name pointer `0x6623`, whose string is `SHA384`;
+- digest output length `0x30` (48 bytes);
+- block size `0x80` (128 bytes);
+- function pointers beginning at `0x2cc2b`.
+
+This directly confirms that the selected provider descriptor is SHA-384. It does **not** establish that the overall `sign2` construction is plain SHA-384 or HMAC-SHA-384; keying/framing and provider invocation semantics remain unresolved.
+
+### Correction: do not treat y.37 as a proven key/config descriptor
+
+The ELF relocation at GOT slot `0x54688` names global symbol `y.37` at `0x559d4`. That establishes the symbol and relocation only. It does not establish that the target is a three-field configuration descriptor, nor that it contains secret/key bytes. The earlier documentation's interpretation of `y.37` as a mode/length/data descriptor was stronger than the static evidence supports and is withdrawn.
+
+Likewise, `0x24640` is a stream-based initialization/parser path: it constructs a C++ input stream object, obtains a begin/end range, and passes the range to the obfuscated routine at `0x24754`. The exact source and semantic meaning of those bytes have not been established. No direct write from that path to `y.37` has been proven.
+
+The Frida probe was corrected accordingly: it now logs only the GOT slot and pointer value for `y.37`; it no longer dereferences that pointer as if it were a known descriptor. The speculative hook at `0x24635` was removed.
+
+### Current evidence boundary
+
+- Confirmed: `sign2` selects descriptor index 4, which is SHA-384 (48-byte digest, 128-byte block).
+- Confirmed: `sign2` calls through an obfuscated dispatcher and provider adapter.
+- Not confirmed: the exact key source, HMAC construction, pre/post-processing, or output encoding.
+- Not confirmed: any semantic relationship between `y.37` and the SHA-384 key/configuration.
+- Not implemented: a replacement signer or the authenticated profile RPC in Likee Viewer.
+
+This correction supersedes the earlier speculative description of `y.37` as a configuration descriptor.
