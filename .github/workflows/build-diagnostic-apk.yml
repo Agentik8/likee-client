@@ -1,0 +1,42 @@
+name: Build Likee Diagnostic Collector
+on:
+  push:
+    branches: [main]
+    paths: ['diag/**', '.github/workflows/build-diagnostic-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+        with: {packages: platform-tools}
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compile APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="$ANDROID_HOME/platforms/android-35/android.jar"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p out/dclasses out/ddex
+          javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/dclasses diag/src/app/likeediag/MainActivity.java
+          jar cf out/diag.jar -C out/dclasses .
+          "$BT/d8" --min-api 24 --lib "$SDK" --output out/ddex out/diag.jar
+          "$BT/aapt" package -f -M diag/AndroidManifest.xml -I "$SDK" --min-sdk-version 24 --target-sdk-version 35 -F out/unsigned.apk
+          cp out/ddex/classes.dex out/classes.dex
+          (cd out && "$BT/aapt" add unsigned.apk classes.dex)
+          "$BT/zipalign" -f 4 out/unsigned.apk out/aligned.apk
+          keytool -genkeypair -keystore out/key.jks -storepass android -keypass android -alias diag -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Diagnostic Collector"
+          "$BT/apksigner" sign --ks out/key.jks --ks-pass pass:android --out out/Likee-Diagnostic-Collector-1.0.0.apk out/aligned.apk
+          "$BT/apksigner" verify --verbose out/Likee-Diagnostic-Collector-1.0.0.apk
+          sha256sum out/Likee-Diagnostic-Collector-1.0.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Likee-Diagnostic-Collector-1.0.0
+          path: out/Likee-Diagnostic-Collector-1.0.0.apk
+          retention-days: 30
