@@ -9,10 +9,14 @@ public class ApiTest {
         final byte[] good = Files.readAllBytes(Paths.get(args[0]));
         final byte[] bad = Files.readAllBytes(Paths.get(args[1]));
         final String[] seen = new String[1];
+        final String[] videoPageAgent = new String[1];
         HttpServer s = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         s.createContext("/", x -> {
             seen[0] = new String(x.getRequestBody().readAllBytes(), "UTF-8");
-            byte[] r = x.getRequestURI().getPath().contains("/loginBy") ? "{\"code\":0,\"data\":{\"uid\":\"42\",\"cookie\":\"SECRET-TOKEN\"}}".getBytes("UTF-8")
+            videoPageAgent[0] = x.getRequestHeaders().getFirst("User-Agent");
+            byte[] r = x.getRequestURI().getPath().contains("/video/") && videoPageAgent[0] != null && videoPageAgent[0].contains("iPhone")
+                ? "window.data = {\"originVideoInfo\":{\"video_url\":\"https:\\/\\/v.x/integration.mp4\"}};".getBytes("UTF-8")
+                : x.getRequestURI().getPath().contains("/loginBy") ? "{\"code\":0,\"data\":{\"uid\":\"42\",\"cookie\":\"SECRET-TOKEN\"}}".getBytes("UTF-8")
                 : x.getRequestURI().getPath().endsWith("getProducerList") ? "{\"code\":0,\"data\":{\"items\":[{\"uid\":\"30007\"},{\"uid\":55}]}}".getBytes("UTF-8")
                 : seen[0].contains("\"country\":\"XX\"") ? "{\"code\":52010,\"message\":\"system busy\"}".getBytes("UTF-8")
                 : seen[0].contains("\"uid\":\"404\"") ? bad : good;
@@ -36,6 +40,15 @@ public class ApiTest {
         java.util.List<Api.Video> mix = src.next("XX", "ru", "");
         check(!mix.isEmpty() && app.likeeviewer.Diag.text().contains("52010, повтор 2"), "52010: повторы и переход на ленту авторов");
         check("http://v.x/a_4.mp4?a=1&b=2".equals(Api.parseVideoUrl("window.data = {\"video_url\":\"http:\\/\\/v.x\\/a_4.mp4?a=1\\u0026b=2\"};")), "ссылка на файл со страницы видео");
+        check("https://v.x/nested.mp4?a=1&b=2".equals(Api.parseVideoUrl("window.data = {\"originVideoInfo\":{\"video_url\":\"https:\\/\\/v.x/nested.mp4?a=1\\u0026b=2\"}};")), "ссылка из originVideoInfo");
+        check("https://v.x/root.mp4".equals(Api.parseVideoUrl("window.data = {\"video_url\":\"https://v.x/root.mp4\"};")), "корневая ссылка на файл");
+        Api.siteBase = Api.apiBase;
+        Api.Video resolved = new Api.Video();
+        resolved.likeeId = "creator";
+        resolved.postId = "123";
+        check("https://v.x/integration.mp4".equals(Api.resolve(resolved)), "получение URL с iOS User-Agent");
+        check(videoPageAgent[0] != null && videoPageAgent[0].contains("iPhone"), "iOS User-Agent для страницы видео");
+        Api.siteBase = "https://likee.video";
         String[] k = Api.login("me@example.com", "hunter2pass", "RU", "ru", "dev1");
         check(k[0].equals("42") && seen[0].contains("2ab96390c7dbe3439de74d0c9b0b1767") == false && !seen[0].contains("hunter2pass"), "вход: пароль не уходит открытым текстом");
         Api.session(k[0], k[1], "dev1");
