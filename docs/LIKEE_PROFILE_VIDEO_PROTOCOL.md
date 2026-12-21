@@ -816,3 +816,32 @@ The local data preparation immediately before the call at `0x274a6–0x274b0` is
 - Later branches in the same flattened routine also copy 64-byte blocks between object-backed storage and the scratch area.
 
 This confirms the custom-IV operation is applied to a 64-byte block obtained from a structured input object, with a pointer-vs-inline-data representation selected by a flag. The type and origin of that object are not yet identified, so this does not establish that the block is a secret, a key, or any particular signing field.
+
+
+## Segment accumulator: record construction and callback contract
+
+The native record layout is now supported by both the registration helper and the iterator:
+
+- `0x2bb88` initializes the accumulator: clears the count at object offset `+0xe0`, clears the record area `+0xe4` for `0x190` bytes (20 records × 0x14 bytes), resets the digest context at `+8`, and initializes the status word at offset 0.
+- The same helper appends one 20-byte record when the count is below 20. It increments `+0xe0` and writes:
+  - `+0x00`: callback function pointer;
+  - `+0x04`: callback context pointer (zero in this registration path);
+  - `+0x08`: running consumed-byte offset (initially zero);
+  - `+0x0c`: literal `0x20` (32) in this registration path;
+  - `+0x10`: literal `1` (record flag).
+- `0x2bc7c` walks the records at `+0xe4`, stride `0x14`. It invokes each callback with a 128-byte scratch capacity and an output-length pointer. When the callback succeeds and emits bytes, it calls `0x2bbd8` with the record index truncated to one byte as the tag, then advances the record's running offset by the emitted length.
+- `0x2bbd8` feeds `tag || effective_length_byte || data` into the outer digest context. For inputs of 65 bytes or more, it first computes the 64-byte custom-IV transform with `0x31948` and frames that 64-byte result instead.
+
+The value `0x20` is confirmed as the field written at record offset `+0x0c`; its precise semantic role is not yet established. Likewise, the callback's higher-level meaning and the source of its output are still unresolved. The flag at `+0x10` is read by the iterator, but its full semantics are not named.
+
+## Finalization order in 0x2bd3c
+
+The previous uncertainty about call order is resolved by the instruction sequence:
+
+1. It validates the requested output length (maximum 64).
+2. It repeatedly invokes `0x2bc7c` to process registered callback records, with a loop bound of `0x101` iterations and record-offset checks.
+3. It finalizes the accumulated digest context at object offset `+8` into a 64-byte stack buffer using `0x316d6`.
+4. It cleans up and reinitializes that digest context, updates it with a 64-byte zero block, and applies `0x31948` custom-IV variant 0 in place to that zero block.
+5. It resets each record's running offset and copies the resulting stack buffer to the caller's output.
+
+This is an observed operation order, not a complete semantic explanation of the output construction. In particular, the static trace does not yet establish why the zero-block transform is combined with the finalized accumulator output, or which caller-level field consumes the resulting bytes.
