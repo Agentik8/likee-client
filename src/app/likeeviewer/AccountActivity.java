@@ -3,7 +3,6 @@ package app.likeeviewer;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.*;
 import android.widget.*;
 
@@ -44,14 +43,14 @@ public class AccountActivity extends Activity {
         root.removeAllViews();
         final String uid = Session.uid(this);
         if (uid != null) {
-            text("Вы вошли. Ваш uid: " + uid);
+            text("В приложении сохранена API-сессия. uid: " + uid);
             final TextView status = text(message);
             button("Мои видео", new View.OnClickListener() {
                 public void onClick(View v) {
                     startActivity(new Intent(AccountActivity.this, MainActivity.class).putExtra("uid", uid));
                 }
             });
-            button("Проверить вход", new View.OnClickListener() {
+            button("Проверить API-сессию", new View.OnClickListener() {
                 public void onClick(View v) {
                     status.setText("Проверяю…");
                     new Thread() {
@@ -66,55 +65,21 @@ public class AccountActivity extends Activity {
                     }.start();
                 }
             });
-            button("Выйти (удалить ключ с телефона)", new View.OnClickListener() {
+            button("Выйти из API-сессии", new View.OnClickListener() {
                 public void onClick(View v) {
                     Session.clear(AccountActivity.this);
-                    render("Вы вышли.");
+                    render("Локальная API-сессия удалена.");
                 }
             });
-            return;
-        }
-
-        text("Вход только по электронной почте. Укажите адрес, затем код из письма. Пароль вводится только если его отдельно запросит Likee.");
-        final EditText email = new EditText(this);
-        email.setHint("Электронная почта");
-        email.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        root.addView(email);
-        final TextView status = text(message);
-        final LinearLayout[] secondStep = new LinearLayout[1];
-
-        button("Продолжить", new View.OnClickListener() {
-            public void onClick(View v) {
-                final String address = email.getText().toString().trim();
-                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(address).matches()) {
-                    status.setText("Введите корректный адрес электронной почты.");
-                    return;
+        } else {
+            text("Войти через официальный сайт Likee");
+            text("Откроется веб-страница Likee. Вводите почту, код подтверждения и пароль (если сайт его запросит) только на домене Likee. Приложение не перехватывает эти данные.");
+            button("Открыть Likee и войти", new View.OnClickListener() {
+                public void onClick(View v) {
+                    startActivity(new Intent(AccountActivity.this, LikeeWebLoginActivity.class));
                 }
-                if (secondStep[0] != null) root.removeView(secondStep[0]);
-                LinearLayout panel = new LinearLayout(AccountActivity.this);
-                panel.setOrientation(LinearLayout.VERTICAL);
-                TextView label = new TextView(AccountActivity.this);
-                label.setText("Адрес: " + address + "\nВведите код подтверждения из письма.");
-                panel.addView(label);
-                EditText code = new EditText(AccountActivity.this);
-                code.setHint("Код из письма");
-                code.setInputType(InputType.TYPE_CLASS_NUMBER);
-                panel.addView(code);
-                EditText password = new EditText(AccountActivity.this);
-                password.setHint("Пароль (если Likee его запросил)");
-                password.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-                panel.addView(password);
-                TextView limitation = new TextView(AccountActivity.this);
-                limitation.setText("Отправка и проверка кода пока недоступны: подтверждённый метод Likee для email-кода не установлен. Введённые данные не отправляются и не сохраняются.");
-                panel.addView(limitation);
-                Button confirm = new Button(AccountActivity.this);
-                confirm.setText("Подтвердить код");
-                confirm.setEnabled(false);
-                panel.addView(confirm);
-                root.addView(panel);
-                secondStep[0] = panel;
-                status.setText("Форма подготовлена. Серверная авторизация по коду ещё не подключена.");
-            }
-        });
+            });
+            text("Примечание: вход на сайте сохраняется в WebView как веб-сессия. Он не превращается автоматически в API-токен приложения; получение API-сессии поддерживается только после реализации официального обмена токенами.");
+        }
     }
 }
