@@ -107,54 +107,43 @@ jobs:
           } > out/all-rpc-methods.txt
           echo "puller source lines: $(wc -l < out/profile-puller-full.txt)"
           echo "crossref lines: $(wc -l < out/profile-rpc-crossrefs.txt)"
-      - name: Resolve profile request model and BRPC dispatcher
+      - name: Resolve request, response and protocol transport
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import os,re
           root='out/jadx/sources'
+          wanted={'t9j','i5b','u9j','k5b','qqa','v8b','a35','enh','h1l','u4m','t4m','guj','s1l','n1l','m1l','x'}
           selected={}
           for base,_,names in os.walk(root):
             for name in names:
-              if not name.endswith('.java'):
-                continue
-              p=os.path.join(base,name)
-              rel=os.path.relpath(p,root)
-              try:
-                source=open(p,encoding='utf-8',errors='replace').read()
-              except OSError:
-                continue
-              if rel in ('sg/bigo/live/manager/video/x.java','sg/bigo/live/community/mediashare/puller/i0.java'):
+              if not name.endswith('.java'): continue
+              p=os.path.join(base,name); rel=os.path.relpath(p,root)
+              stem=name[:-5]
+              if stem in wanted and (rel.startswith('video/like/') or rel=='sg/bigo/live/manager/video/x.java'):
                 selected[rel]=p
-              elif re.search(r'class\s+t9j\b',source) or re.search(r'class\s+enh\b',source):
-                selected[rel]=p
-              elif 'enh.x().w(0, t9jVar' in source:
-                selected[rel]=p
-          with open('out/profile-request-dispatch.txt','w') as out:
+          with open('out/profile-protocol-java.txt','w') as out:
             for rel,p in sorted(selected.items()):
-              lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
-              out.write('\n===== '+rel+' =====\n')
-              for i,line in enumerate(lines,1):
-                if rel.endswith('/x.java') or 't9j' in line or 'enh' in line or 'ensureSendProtoBuf' in line or 'sendProtoBuf' in line or 'VideoPost' in line:
-                  out.write('%d: %s\n'%(i,line))
+              out.write('\\n===== '+rel+' =====\\n')
+              try: out.write(open(p,encoding='utf-8',errors='replace').read())
+              except OSError: pass
+          print('Exported protocol Java:',len(selected))
           PY
           python3 - <<'PY'
           import os
-          roots=['out/apktool/smali']
-          roots += ['out/apktool/'+x for x in os.listdir('out/apktool') if x.startswith('smali_')]
-          with open('out/profile-request-smali.txt','w') as out:
+          wanted={'t9j.smali','i5b.smali','u9j.smali','k5b.smali','qqa.smali','v8b.smali','a35.smali','enh.smali','h1l.smali','u4m.smali','t4m.smali','guj.smali','s1l.smali','n1l.smali','m1l.smali'}
+          roots=['out/apktool/'+x for x in os.listdir('out/apktool') if x=='smali' or x.startswith('smali_')]
+          with open('out/profile-protocol-smali.txt','w') as out:
             for root in roots:
-              if not os.path.isdir(root):
-                continue
+              if not os.path.isdir(root): continue
               for base,_,names in os.walk(root):
                 for name in names:
-                  if name in ('t9j.smali','enh.smali') or base.endswith('/sg/bigo/live/manager/video') and name=='x.smali':
+                  if name in wanted and base.endswith('/video/like'):
                     p=os.path.join(base,name)
-                    out.write('\n===== '+p+' =====\n')
+                    out.write('\\n===== '+p+' =====\\n')
                     out.write(open(p,encoding='utf-8',errors='replace').read())
-          print('Java report:',os.path.getsize('out/profile-request-dispatch.txt'))
-          print('Smali report:',os.path.getsize('out/profile-request-smali.txt'))
+          print('Exported protocol smali')
           PY
       - name: Upload exact trace
         uses: actions/upload-artifact@v4
@@ -167,4 +156,6 @@ jobs:
             out/all-rpc-methods.txt
             out/profile-request-dispatch.txt
             out/profile-request-smali.txt
+            out/profile-protocol-java.txt
+            out/profile-protocol-smali.txt
           retention-days: 14
