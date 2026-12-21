@@ -65,6 +65,13 @@ public class MainActivity extends Activity {
         });
         root.addView(account);
 
+        Button cache = new Button(this);
+        cache.setText("Видео из кэша Likee");
+        cache.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { startActivity(new Intent(MainActivity.this, CacheActivity.class)); }
+        });
+        root.addView(cache);
+
         Button diag = new Button(this);
         diag.setText("Диагностика");
         diag.setOnClickListener(new View.OnClickListener() {
