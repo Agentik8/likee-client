@@ -1,4 +1,4 @@
-name: Decompile Likee reference APK
+name: Trace Likee profile video RPC
 
 on:
   push:
@@ -10,222 +10,80 @@ permissions:
   contents: read
 
 jobs:
-  decompile:
+  trace:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Confirm workflow revision
-        run: echo "Running resilient JADX extraction"
-      - name: Download reference APK
-        shell: bash
+      - uses: actions/checkout@v4
+      - name: Download and verify Likee reference APK
         run: |
           set -euo pipefail
-          URL="https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk"
-          curl -fL --retry 3 --connect-timeout 30 "$URL" -o /tmp/likee.apk
+          curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
           echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
-          ls -lh /tmp/likee.apk
-      - name: Install reverse-engineering tools
+      - name: Install tools and decode
         run: |
           sudo apt-get update
           sudo apt-get install -y apktool unzip
           curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip -o /tmp/jadx.zip
-          mkdir -p /opt/jadx
           unzip -q /tmp/jadx.zip -d /opt/jadx
           chmod +x /opt/jadx/bin/jadx
-          echo "/opt/jadx/bin" >> "$GITHUB_PATH"
-      - name: Decode APK and DEX
-        run: |
-          set -euo pipefail
           mkdir -p out
           apktool d -f /tmp/likee.apk -o out/apktool
-          set +e
-          jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk
-          JADX_STATUS=$?
-          set -e
-          echo "JADX exit code: ${JADX_STATUS} (partial output will still be analyzed)"
-          test -d out/jadx/sources || { echo "JADX did not create sources directory"; find out/jadx -maxdepth 3 -type f | head -50; }
-          unzip -l /tmp/likee.apk > out/apk-contents.txt
-          find out/apktool/lib -type f 2>/dev/null | sort > out/native-libraries.txt || true
-      - name: Extract video and cache implementation leads
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import os,re
-          root='out/jadx/sources'
-          patterns=[
-            r'nerv.?cache',r'abrinitspeed',r'maxavaillevel',r'maxspeedlevel',
-            r'video.?cache',r'cache.?video',r'VideoCache',r'CacheManager',
-            r'video_url',r'videoUrl',r'playUrl',r'originVideoInfo',
-            r'like\.video',r'\.mp4',r'OkHttp',r'Range'
-          ]
-          rx=re.compile('|'.join('(?:%s)'%p for p in patterns),re.I)
-          files=[]
-          for base,_,names in os.walk(root):
-            for name in names:
-              if name.endswith(('.java','.kt')):
-                path=os.path.join(base,name)
-                try:
-                  data=open(path,encoding='utf-8',errors='replace').read()
-                except OSError: continue
-                hits=list(rx.finditer(data))
-                if hits:
-                  score=len(hits)
-                  files.append((score,path,data,hits))
-          files.sort(key=lambda x:(-x[0],x[1]))
-          with open('out/video-cache-index.txt','w') as f:
-            for score,path,data,hits in files:
-              f.write(f'\n===== {path} (matches={score}) =====\n')
-              lines=data.splitlines()
-              selected=set()
-              for h in hits[:35]:
-                line=data.count('\n',0,h.start())
-                for n in range(max(0,line-3),min(len(lines),line+5)): selected.add(n)
-              last=-2
-              for n in sorted(selected):
-                if n>last+1:f.write('...\n')
-                f.write(f'{n+1}: {lines[n]}\n');last=n
-          print('Java/Kotlin files with video/cache indicators:',len(files))
-          for score,path,_,_ in files[:80]:
-            print(f'{score:4d}  {path}')
-          print('\n--- High-signal source excerpts ---')
-          with open('out/video-cache-index.txt') as f:
-            print(f.read()[:42000])
-          PY
-      - name: Scan smali and native cache markers
-        shell: bash
-        run: |
-          set -euo pipefail
-          {
-            echo "## Smali references"
-            grep -RInE -m 8 'nerv.?cache|abrinitspeed|maxavaillevel|maxspeedlevel|video.?cache|CacheManager|cache.?video|videoUrl|playUrl|originVideoInfo|video\\.like|video\\.like\\.video' out/apktool/smali* 2>/dev/null | head -n 1200 || true
-            echo "## Native library strings"
-            find out/apktool/lib -type f -name '*.so' -print0 | while IFS= read -r -d '' lib; do
-              matches=$(strings -a "$lib" | grep -Ei 'nerv.?cache|abrinitspeed|maxavaillevel|maxspeedlevel|video.?cache|cache.?video|videoUrl|playUrl|\.mp4|like\.video|range|cache.?path' | head -n 80 || true)
-              if [ -n "$matches" ]; then
-                echo "### $lib"
-                printf '%s\\n' "$matches"
-              fi
-            done
-          } > out/smali-native-index.txt
-          echo "Smali/native scan lines: $(wc -l < out/smali-native-index.txt)"
-          head -n 1000 out/smali-native-index.txt
-      - name: Inspect nerv cache call sites
-        shell: bash
-        run: |
-          set -euo pipefail
-          {
-            echo "## zxf around nerv-cache"
-            sed -n '1940,2100p' out/apktool/smali_classes3/video/like/zxf.smali 2>/dev/null || true
-            echo "## wzc around nerv-cache"
-            sed -n '90,190p' out/apktool/smali_classes6/video/like/wzc.smali 2>/dev/null || true
-            echo "## cache path and API references across Likee package"
-            grep -RInE 'nerv-cache|/cache/|getCacheDir|getExternalCacheDir|cacheDir|setCache|CacheConfig|cachePath' out/apktool/smali*/video/like 2>/dev/null | head -n 500 || true
-            echo "## nerv native library strings"
-            for lib in out/apktool/lib/*/libnerv_android.so; do
-              [ -f "$lib" ] || continue
-              strings -a "$lib" | grep -Ei 'cache|path|file|download|http|url|range|abr|level|speed|buffer|disk|read|write|nerv' | head -n 500 || true
-            done
-          } | tee out/nerv-cache-call-sites.txt
-      - name: Trace original video feed RPC
-        shell: bash
-        run: |
-          set -euo pipefail
-          {
-            echo '## RPC and protobuf names in smali'
-            grep -RInE 'GetFavoriteVideoList|SimpleVideoPost|welog_event_brpc|video_front|VideoPost|videoUrl|video_url' out/apktool/smali* 2>/dev/null | head -n 5000 || true
-            echo '## Decompiled service and request classes'
-            grep -RIlE 'GetFavoriteVideoList|SimpleVideoPost|welog_event_brpc|video_front' out/jadx/sources 2>/dev/null | while read -r f; do
-              echo "### $f"
-              sed -n '1,260p' "$f"
-            done
-            echo '## BRPC transport and service descriptors'
-            grep -RInE 'brpc|BRPC|welog_event|video_front|GetFavoriteVideoList' out/jadx/sources 2>/dev/null | head -n 5000 || true
-          } > out/video-feed-rpc.txt
-          head -n 1600 out/video-feed-rpc.txt
-      - name: Trace profile video feed call chain
+          /opt/jadx/bin/jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk || test -d out/jadx/sources
+      - name: Trace profile feed models and RPC callers
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import os,re
           root='out/jadx/sources'
-          patterns=[
-            r'VideoPost',r'video_url',r'videoUrl',r'GetFavoriteVideoList',
-            r'getUserVideo',r'getUserPost',r'GetUser.*Video',r'User.*Video.*List',
-            r'video_front',r'video_feed',r'brpc',r'BRPC'
-          ]
-          rx=re.compile('|'.join('(?:%s)'%p for p in patterns),re.I)
-          files=[]
+          rx=re.compile(r'(?i)VideoPost|video_url|videoUrl|GetFavoriteVideoList|SimpleVideoPost|GetUser.*Video|User.*Video.*List|profile.*video|video.*profile|video_front|brpc')
+          candidates=[]
           for base,_,names in os.walk(root):
             for name in names:
               if not name.endswith(('.java','.kt')): continue
-              path=os.path.join(base,name)
-              try: lines=open(path,encoding='utf-8',errors='replace').read().splitlines()
+              p=os.path.join(base,name)
+              try: lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
               except OSError: continue
-              if '/welog/' in path and any(x in path for x in ('GetFavoriteVideoList        run: |
-          {
-            echo "## APK metadata"
-            aapt dump badging /tmp/likee.apk | head -n 8 || true
-            echo "## Native libraries"
-            cat out/native-libraries.txt
-            echo "## DEX files"
-            unzip -l /tmp/likee.apk | grep -E 'classes[0-9]*\.dex$' || true
-          } | tee out/summary.txt
-      - name: Upload decompilation report
-        uses: actions/upload-artifact@v4
-        with:
-          name: likee-5.52.1-decompilation
-          path: |
-            out/video-cache-index.txt
-            out/smali-native-index.txt
-            out/nerv-cache-call-sites.txt
-            out/video-feed-rpc.txt
-            out/summary.txt
-            out/native-libraries.txt
-            out/apk-contents.txt
-          retention-days: 14
-,'SimpleVideoPost')): continue
               hits=[i for i,line in enumerate(lines) if rx.search(line)]
-              if hits: files.append((len(hits),path,lines,hits))
-          files.sort(key=lambda x:(-x[0],x[1]))
-          with open('out/profile-video-callchain.txt','w') as out:
-            for score,path,lines,hits in files:
-              out.write(f'\\n===== {path} (hits={score}) =====\\n')
+              if hits:
+                score=len(hits)
+                # Prioritize non-generated callers with request construction and dispatch.
+                text='\\n'.join(lines)
+                score += 30*bool(re.search(r'(?i)sendSuspend|ensureSend|\.send\(|\.request\(|BRPC|brpc',text))
+                score += 20*bool(re.search(r'(?i)profile|user.*video|video.*user',p))
+                candidates.append((score,p,lines,hits))
+          candidates.sort(key=lambda x:(-x[0],x[1]))
+          with open('out/profile-video-callchain.txt','w') as f:
+            f.write(f'Candidate source files: {len(candidates)}\\n')
+            for score,p,lines,hits in candidates[:350]:
+              f.write(f'\\n===== {p} (score={score}, hits={len(hits)}) =====\\n')
               selected=set()
-              for i in hits[:80]:
-                selected.update(range(max(0,i-5),min(len(lines),i+8)))
+              for i in hits[:100]:
+                selected.update(range(max(0,i-8),min(len(lines),i+12)))
               last=-2
               for i in sorted(selected):
-                if i>last+1: out.write('...\\n')
-                out.write(f'{i+1}: {lines[i]}\\n'); last=i
-          print('Candidate non-protobuf source files:',len(files))
-          for score,path,_,_ in files[:160]: print(f'{score:4d} {path}')
+                if i>last+1: f.write('...\\n')
+                f.write(f'{i+1}: {lines[i]}\\n'); last=i
+          print('Candidate files:',len(candidates))
+          for score,p,_,_ in candidates[:120]: print(score,p)
           PY
-          echo '## Request/procedure symbols in smali'
-          grep -RInE -m 12 'GetUser.*Video|User.*Video.*List|video_front|video_feed|GetFavoriteVideoList|VideoPost' out/apktool/smali* 2>/dev/null | head -n 9000 > out/profile-video-smali.txt || true
-          echo '## Candidate call chain excerpts'
-          head -n 2400 out/profile-video-callchain.txt
-          cat out/profile-video-smali.txt
-      - name: APK structure summary
-        run: |
           {
-            echo "## APK metadata"
-            aapt dump badging /tmp/likee.apk | head -n 8 || true
-            echo "## Native libraries"
-            cat out/native-libraries.txt
-            echo "## DEX files"
-            unzip -l /tmp/likee.apk | grep -E 'classes[0-9]*\.dex$' || true
-          } | tee out/summary.txt
-      - name: Upload decompilation report
+            echo '## Profile/feed-related smali symbols'
+            grep -RInE -m 15 'GetUser.*Video|User.*Video.*List|GetFavoriteVideoList|SimpleVideoPost|video_front|VideoPost|videoUrl|video_url' out/apktool/smali* 2>/dev/null | head -n 12000 || true
+          } > out/profile-video-smali.txt
+          {
+            echo '## Protobuf and BRPC descriptors'
+            grep -RInE 'GetFavoriteVideoList|SimpleVideoPost|welog_event_brpc|video_front|BRPC|brpc' out/jadx/sources 2>/dev/null | head -n 10000 || true
+          } > out/video-feed-rpc.txt
+          echo "callchain lines: $(wc -l < out/profile-video-callchain.txt)"
+          echo "smali lines: $(wc -l < out/profile-video-smali.txt)"
+      - name: Upload focused reports
         uses: actions/upload-artifact@v4
         with:
-          name: likee-5.52.1-decompilation
+          name: likee-profile-video-rpc-trace
           path: |
-            out/video-cache-index.txt
-            out/smali-native-index.txt
-            out/nerv-cache-call-sites.txt
+            out/profile-video-callchain.txt
+            out/profile-video-smali.txt
             out/video-feed-rpc.txt
-            out/summary.txt
-            out/native-libraries.txt
-            out/apk-contents.txt
           retention-days: 14
