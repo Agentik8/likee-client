@@ -751,3 +751,15 @@ A re-read of the Thumb instructions corrected the earlier shorthand description 
 The pipeline now has a concrete per-segment framing rule and a two-variant, fixed-prefix SHA-384 helper. This is not sufficient to call the construction HMAC: the fixed prefixes are embedded constants and the observed data flow does not show the standard HMAC key normalization and ipad/opad XOR sequence. Also, the helper's output-buffer contract and the higher-level source of segment callbacks still need confirmation before reproducing it byte-for-byte.
 
 The earlier phrase “64-byte zero-block-derived working value” should be read narrowly: `0x2bd3c` hashes a 64-byte zero block through the same fixed-prefix helper; it does not demonstrate a secret key or an HMAC pad.
+
+
+### Embedded fixed-prefix constants (raw bytes)
+
+The two 64-byte blocks consumed by `0x31948` are:
+
+- Variant 0 (selected by the long-segment path in `0x2bbd8`):
+  `6bbd41fbabd9831f79217e1319cde05bd182e6ad7f520e511f6c3e2b8c68059b2bf894fe72f36e3cf1361d5f3af54fa508c9bcf367e6096a3ba7ca8485ae67bb`
+- Variant 1:
+  `a78ff9640d2e0cdba44ffabe1d48b547310bc0ff6726336711155868874ab48e17dd70305a01599139590ef7d8ec2f15d89e05c15d9dbbcb07d57c362a299a62`
+
+These bytes are read directly from the ELF image at `0x319f0` and `0x31a30`, respectively. They are 64-byte fixed constants. They should not be described as a secret key, an HMAC pad, or a digest result. The selected provider is SHA-384 (48-byte digest size), while the surrounding helper reserves 64-byte working buffers; the exact treatment of the remaining 16 bytes at each call boundary is not yet established and must be traced before reproducing the operation.
