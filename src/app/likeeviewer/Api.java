@@ -432,12 +432,20 @@ public class Api {
             String fromApi = resolveByPostId(v);
             if (fromApi != null) { v.videoUrl = fromApi; return fromApi; }
         }
-        String page = http(profileUrl(v.likeeId) + "/video/" + v.postId, null, false, VIDEO_PAGE_UA);
+        String pageUrl = profileUrl(v.likeeId) + "/video/" + v.postId;
+        String page = http(pageUrl, null, false, VIDEO_PAGE_UA);
         String url = parseVideoUrl(page);
         if (url == null) {
-            diagnoseVideoPage(page, v);
-            Diag.add("  Итог: API детализации и HTML не содержат извлекаемого MP4");
-            throw new IOException("Likee не выдал MP4; подробности HTML — в диагностике");
+            Diag.add("  iPhone-представление страницы не содержит MP4; пробую Android Chrome");
+            String androidPage = http(pageUrl, null, false, UA);
+            url = parseVideoUrl(androidPage);
+            if (url == null) {
+                diagnoseVideoPage(page, v);
+                diagnoseVideoPage(androidPage, v);
+                Diag.add("  Итог: getVideoInfo и два варианта HTML не содержат извлекаемого MP4");
+                throw new IOException("Likee не выдал MP4; диагностика двух вариантов HTML сохранена");
+            }
+            Diag.add("  MP4 извлечён из HTML в Android-представлении страницы");
         }
         Diag.add("  MP4 извлечён из HTML страницы ролика");
         v.videoUrl = https(url);
