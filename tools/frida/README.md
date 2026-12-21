@@ -27,8 +27,7 @@ configured bytes, key material, or signature contents.
 ## What it records
 
 - Entry/exit of native `setContext`.
-- Entry/exit of the `std::call_once` initializer at ELF offset `0x24635`.
-- The pointer, mode, configured-data length and data pointer of global `y.37` at ELF offset `0x559d4`.
+- The GOT slot and pointer value for global `y.37` (GOT slot `0x54688`, symbol address `0x559d4`). Its semantic role is not established; the probe does not dereference it.
 - Input length and output length/pointer for native `sign2` core at ELF offset `0x234b0`.
 
 ## Limits
