@@ -36,6 +36,8 @@ public class ApiTest {
         java.util.List<Api.Video> mix = src.next("XX", "ru", "");
         check(!mix.isEmpty() && app.likeeviewer.Diag.text().contains("52010, повтор 2"), "52010: повторы и переход на ленту авторов");
         check("http://v.x/a_4.mp4?a=1&b=2".equals(Api.parseVideoUrl("window.data = {\"video_url\":\"http:\\/\\/v.x\\/a_4.mp4?a=1\\u0026b=2\"};")), "ссылка на файл со страницы видео");
+        check("https://v.x/nested.mp4?a=1&b=2".equals(Api.parseVideoUrl("window.data = {\"originVideoInfo\":{\"video_url\":\"https:\\/\\/v.x/nested.mp4?a=1\\u0026b=2\"}};")), "ссылка из originVideoInfo");
+        check("https://v.x/root.mp4".equals(Api.parseVideoUrl("window.data = {\"video_url\":\"https://v.x/root.mp4\"};")), "корневая ссылка на файл");
         String[] k = Api.login("me@example.com", "hunter2pass", "RU", "ru", "dev1");
         check(k[0].equals("42") && seen[0].contains("2ab96390c7dbe3439de74d0c9b0b1767") == false && !seen[0].contains("hunter2pass"), "вход: пароль не уходит открытым текстом");
         Api.session(k[0], k[1], "dev1");
