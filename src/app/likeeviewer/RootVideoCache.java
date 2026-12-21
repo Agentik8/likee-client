@@ -21,9 +21,9 @@ public final class RootVideoCache {
    "printf '%s\\t%s\\t%s\\t%s\\n' \"$mt\" \"$sz\" \"$f\" \"$u\"; fi; done";
   Process p=new ProcessBuilder("su","-c",command).redirectErrorStream(true).start();
   ByteArrayOutputStream out=new ByteArrayOutputStream(); InputStream in=p.getInputStream(); byte[] buf=new byte[4096];
-  for(int n;(n=in.read(buf))>0;){if(out.size()+n>2*1024*1024)break;out.write(buf,0,n);}
-  try{if(!p.waitFor(20,java.util.concurrent.TimeUnit.SECONDS)){p.destroy();throw new IOException("Истекло время чтения кэша");}}
-  catch(InterruptedException e){Thread.currentThread().interrupt();throw new IOException("Чтение кэша прервано");}
+  for(int n;(n=in.read(buf))>0;){int keep=Math.min(n,Math.max(0,2*1024*1024-out.size()));if(keep>0)out.write(buf,0,keep);}
+  try{p.waitFor();}
+  catch(InterruptedException e){p.destroy();Thread.currentThread().interrupt();throw new IOException("Чтение кэша прервано");}
   String text=out.toString("UTF-8");
   if(text.contains("CACHE_NOT_FOUND"))throw new IOException("Каталог кэша Likee не найден: "+ROOT);
   Map<String,Entry> unique=new LinkedHashMap<String,Entry>();
