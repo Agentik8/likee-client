@@ -96,11 +96,11 @@ jobs:
           so=out/native/libexchangekey.so
           test -s "$so"
           llvm-objdump --disassemble --demangle "$so" > out/profile-exchangekey-disassembly.txt 2>&1 || true
+          llvm-objdump --triple=thumbv7a-linux-androideabi --disassemble --demangle "$so" > out/profile-exchangekey-disassembly-thumb.txt 2>&1 || true
           llvm-readelf --dyn-syms --symbols "$so" > out/profile-exchangekey-symbols.txt 2>&1 || true
           llvm-readelf --relocations "$so" > out/profile-exchangekey-relocations.txt 2>&1 || true
           python3 - <<'PY'
           from pathlib import Path
-          s=Path('out/profile-exchangekey-disassembly.txt').read_text(errors='replace')
           names=[
             'Java_sg_bigo_sdk_exchangekey_SignUtil_sign2',
             'Java_sg_bigo_sdk_exchangekey_SignUtil_sign3',
@@ -108,16 +108,21 @@ jobs:
             'Java_sg_bigo_sdk_exchangekey_SignUtil_setContext',
             'Java_sg_bigo_sdk_exchangekey_SignUtil_setUseOldSign',
           ]
-          lines=s.splitlines()
-          with open('out/profile-exchangekey-signature-functions.txt','w') as f:
-            for name in names:
-              f.write('\\n===== '+name+' =====\\n')
-              start=next((i for i,line in enumerate(lines) if '<'+name+'>' in line),None)
-              if start is None:
-                f.write('Function label not found in disassembly.\\n')
-                continue
-              end=next((i for i in range(start+1,len(lines)) if lines[i].strip().endswith('>:') and '<' in lines[i]),len(lines))
-              f.write('\\n'.join(lines[start:end])+'\\n')
+          for source,target in [
+            ('out/profile-exchangekey-disassembly.txt','out/profile-exchangekey-signature-functions.txt'),
+            ('out/profile-exchangekey-disassembly-thumb.txt','out/profile-exchangekey-signature-functions-thumb.txt'),
+          ]:
+            s=Path(source).read_text(errors='replace')
+            lines=s.splitlines()
+            with open(target,'w') as f:
+              for name in names:
+                f.write('\\n===== '+name+' =====\\n')
+                start=next((i for i,line in enumerate(lines) if '<'+name+'>' in line),None)
+                if start is None:
+                  f.write('Function label not found in disassembly.\\n')
+                  continue
+                end=next((i for i in range(start+1,len(lines)) if lines[i].strip().endswith('>:') and '<' in lines[i]),len(lines))
+                f.write('\\n'.join(lines[start:end])+'\\n')
           PY
       - name: Upload signature trace
         uses: actions/upload-artifact@v4
@@ -129,7 +134,9 @@ jobs:
             out/profile-signature-smali-crossrefs.txt
             out/profile-native-signature-inventory.txt
             out/profile-exchangekey-disassembly.txt
+            out/profile-exchangekey-disassembly-thumb.txt
             out/profile-exchangekey-symbols.txt
             out/profile-exchangekey-relocations.txt
             out/profile-exchangekey-signature-functions.txt
+            out/profile-exchangekey-signature-functions-thumb.txt
           retention-days: 14
