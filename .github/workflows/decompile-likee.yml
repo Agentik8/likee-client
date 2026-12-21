@@ -35,10 +35,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import os,re
+          import os
           roots=['out/jadx/sources']
-          wanted_exact={'huj','RunUtil','SignUtil','TcpNativeExchangeKeyImpl','mnq','guj','yk3','vbs','dhb','z'}
-          terms=re.compile(r'(?i)(class\\s+huj|new\\s+huj\\s*\\(|safelyRun|SignUtil\\.(sign|sign2|sign3|signWeb|getSignVersion)|native\\s+.*sign|exchangekey|Cf\\(\\)|fromUid|token_ext)')
+          wanted_exact={'huj','RunUtil','SignUtil','TcpNativeExchangeKeyImpl','mnq','guj','yk3','vbs','dhb'}
+          needles=['safelyRun','SignUtil.sign','getSignVersion','exchangekey','fromUid','token_ext','nativeSign','nativeSign2','nativeSign3']
           selected={}
           with open('out/profile-signature-java.txt','w') as out:
             for root in roots:
@@ -48,16 +48,16 @@ jobs:
                   p=os.path.join(base,name); stem=name[:-5]
                   try: src=open(p,encoding='utf-8',errors='replace').read()
                   except OSError: continue
-                  if stem in wanted_exact or terms.search(src):
-                    rel=os.path.relpath(p,root)
-                    selected[rel]=src
+                  low=src.lower()
+                  if stem in wanted_exact or any(n.lower() in low for n in needles):
+                    selected[os.path.relpath(p,root)]=src
             for rel,src in sorted(selected.items()):
               out.write('\\n===== '+rel+' =====\\n'+src+'\\n')
           print('Java classes exported:',len(selected))
           PY
           {
             echo '## Signature task / native method references'
-            grep -RInE 'huj;|safelyRun|SignUtil;->(sign|sign2|sign3|signWeb|getSignVersion)|exchangekey|mnq;->' out/apktool/smali* 2>/dev/null | head -n 50000 || true
+            grep -RInE 'huj;|safelyRun|SignUtil;->|exchangekey|mnq;->' out/apktool/smali* 2>/dev/null | head -n 50000 || true
           } > out/profile-signature-smali-crossrefs.txt
           python3 - <<'PY'
           import os
