@@ -576,3 +576,20 @@ Those configured bytes are copied to a temporary stack buffer (`r8`). The subseq
 This is consistent with a keyed or configured SHA-384 operation: the core supplies a global configured byte sequence separately from the Java input. It does **not** yet prove that the configured sequence is a secret key, nor establish whether the adapter implements HMAC, a keyed digest, a white-box transform, or a protocol-specific composition. The global descriptor's initialization site and the implementation behind the provider's virtual calls remain the next targets.
 
 The output path at `0x2399e–0x239b4` also confirms that the adapter's text result is measured with `strlen`, its length is written through the output-length pointer, and the bytes are copied to the Java output buffer. This is the native core's immediate Java-facing result contract.
+
+
+## 23. Provenance of the sign2 configuration pointer: global `y.37`
+
+The global-descriptor provenance can now be stated more precisely from the GOT relocation and stack data flow:
+
+- At `0x234cc–0x234d4`, the core forms GOT address `0x54688` and loads the pointer stored there.
+- `.rel.dyn` identifies the GOT slot `0x54688` as `R_ARM_GLOB_DAT` for global object `y.37` at BSS address `0x559d4`.
+- The loaded `y.37` pointer is saved in the local at `[r7-0x2c]` at `0x23500`; the later path reloads that pointer into `r4` at `0x23782`.
+- Therefore the descriptor read at `0x23876` is reached through the global pointer `y.37`. The field reads `[r4]`, `[r4+4]`, and `[r4+8]` are real, but the object is not the Java byte array and is not constructed from the Java argument at that point.
+- The `std::call_once` path at `0x236ec–0x236fe` passes a Thumb function pointer resolving to `0x24635` as its initializer, and a once flag near `0x55cd2`. This is consistent with lazy one-time initialization of state associated with the provider/configuration path. The initializer's flattened code has not yet been decoded sufficiently to say whether it populates `y.37`, allocates the descriptor, or obtains bytes from an external key/configuration source.
+
+### Evidence boundary
+
+The symbol `y.37` is a compiler-generated local/global symbol name, not a semantic name. The fact that it is a pointer reached via GOT and accessed as a mode/length/data descriptor does not establish that its contents are a secret, an ExchangeKey, or a server-issued key. No source of the descriptor bytes has yet been proven. The next static target is the initializer at `0x24634` (Thumb entry `0x24635`) and its stores/allocations, followed by any constructor or registration path that installs the descriptor pointer.
+
+This section supersedes any stronger reading of section 22: the global pointer identity is now resolved to `y.37`; the semantic meaning and origin of the pointed-to bytes remain unknown.
