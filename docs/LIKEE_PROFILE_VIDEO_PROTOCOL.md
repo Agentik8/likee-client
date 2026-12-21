@@ -857,3 +857,15 @@ A GOT/relocation cross-check resolves the callback pointer written by `0x2bb88`:
 - The callback ignores its context argument in this implementation. The path and open mode are loaded through literal-pool references; their string values have not yet been resolved.
 
 This is stronger than the earlier generic callback description: at least this registered segment source is a fixed-path file read, not an arbitrary application callback. It is a native signing-input path; this finding is unrelated to Likee video playback or the app's video cache. The exact file identity and why its contents are included in the accumulator remain undetermined.
+
+
+## Fixed-path callback strings resolved: it reads the OS random source
+
+The literal-pool addresses in `0x2be48` resolve exactly:
+
+- First argument to `fopen`: `0x685c` -> `/dev/urandom`.
+- Second argument to `fopen`: `0x645b` -> `rb`.
+
+Therefore the registered callback is not reading an app data file, credential file, or persistent signing-input file. It reads the operating-system random byte stream from `/dev/urandom`, with `fread(dst, 1, requested_count, fp)`, and succeeds only when the requested number of bytes is returned.
+
+This changes the interpretation of the segment accumulator materially: at least one registered segment contributes fresh random bytes to the cryptographic construction. The native trace establishes the random-source path and exact read behavior, but it does not yet establish whether these bytes are a nonce, blinding material, salt, or another internal random input. The prior phrase “fixed-path file-backed signing input” should be read as an OS entropy source, not a stored file.
