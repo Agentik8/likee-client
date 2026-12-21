@@ -151,6 +151,12 @@ public class MainActivity extends Activity {
     private void search() {
         final String q = input.getText().toString().trim();
         if (q.length() == 0) return;
+        if (q.matches("(?i)^https?://.*")) {
+            Intent play = new Intent(MainActivity.this, PlayerActivity.class);
+            play.putExtra("shareUrl", q);
+            startActivity(play);
+            return;
+        }
         ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(input.getWindowToken(), 0);
         final int gen = ++generation;
         dropWeb();
