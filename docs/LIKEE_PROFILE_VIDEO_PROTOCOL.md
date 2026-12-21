@@ -718,3 +718,19 @@ A fresh pass over the disassembly found additional non-obfuscated routines that 
 The native library contains a SHA-384 implementation and several concrete helpers that construct/update/finalize SHA-384 contexts. Some helpers process framed or segmented input. However, the available static evidence still does not establish the exact key bytes, the full byte sequence passed through the digest, or whether the overall scheme is HMAC-SHA-384, a nested hash, or a proprietary construction. In particular, the presence of a 64-byte zero-initialized buffer is insufficient to identify HMAC without proving the corresponding key XOR/pad operations and data flow.
 
 No signer implementation has been added to the Android client. The next static target is the caller/data-flow feeding `0x2bbd8` and `0x2bd3c`, especially the construction of the segment records and the arguments that populate the two-byte prefix.
+
+
+## Refined SHA-384 helper data flow (2026-12-22, static disassembly)
+
+The direct callers clarify the roles of the helper routines more precisely:
+
+- `0x2bbd8` accepts a digest-context/object pointer, a one-byte tag, a data pointer, and a length. It stores a two-byte prefix in stack locals in the order `tag`, `effective_length`; then it updates the selected digest context with exactly those 2 bytes followed by the data bytes. For input lengths below 65, the original pointer and length are used directly.
+- For input lengths of 65 bytes or more, `0x2bbd8` first calls `0x31948` on the input and substitutes a 64-byte stack buffer as the data source. It then hashes the two-byte prefix and that 64-byte result. This is a confirmed long-input normalization branch. The output buffer is treated as 64 bytes by the caller; this alone does not establish that all 64 bytes are meaningful digest output.
+- `0x2bc7c` walks 0x14-byte segment records. Each record supplies a callback, an associated object/argument, a byte count/state field, and a running offset. The callback is invoked with a 128-byte scratch area; any produced bytes are passed through `0x2bbd8`, using the record index (truncated to one byte) as the tag. The record's running offset is advanced by the callback's produced length.
+- `0x2bd3c` accepts a target output buffer and length, rejects lengths above 64, validates the segment records, and runs the segment-processing pass. It then initializes a fresh digest context, updates it with a 64-byte zero-filled block, finalizes it through `0x31948`, clears the segment record offsets, and copies the resulting 64-byte working buffer to the caller's output.
+
+### Interpretation boundary
+
+This establishes a tagged, segmented digest pipeline with a special long-input normalization path and a separate zero-block-derived 64-byte working value. It is materially more specific than merely observing SHA-384 calls. However, the available excerpt still does not establish the semantic identity of the tag bytes, the full source of the segment callback data, whether the 64-byte working value is a key/pad, or the complete final signature construction. It would be premature to label the construction HMAC-SHA-384 or implement it as such.
+
+The next useful static target is the code that creates the 0x14-byte segment records and supplies their callbacks and input objects, plus the caller that provides the target buffer to `0x2bd3c`.
