@@ -4,7 +4,7 @@ public class MainActivity extends Activity {
  EditText pkg; TextView status; Button start,stop,export; volatile boolean running=false; File dir;
  public void onCreate(Bundle b){super.onCreate(b); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(24,24,24,24);
  TextView h=new TextView(this);h.setText("Likee Diagnostic Collector");h.setTextSize(22);l.addView(h);
- TextView n=new TextView(this);n.setText("Video URL Trace: PID/UID, socket→remote endpoint, DNS/TLS metadata из системных таблиц и релевантные Logcat-события Likee. Секреты маскируются. Без чтения TLS payload, PCAP или изменения Likee.");l.addView(n);
+ TextView n=new TextView(this);n.setText("Video URL Trace: PID/UID, socket→remote endpoint, TCP/UDP endpoints и состояние сокетов из системных таблиц и релевантные Logcat-события Likee. Секреты маскируются. Без чтения TLS payload, PCAP или изменения Likee.");l.addView(n);
  pkg=new EditText(this);pkg.setSingleLine(true);pkg.setText("video.like");pkg.setHint("Package name");l.addView(pkg);
  status=new TextView(this);status.setText("Проверка root…");l.addView(status);
  start=new Button(this);start.setText("Начать сбор");l.addView(start);stop=new Button(this);stop.setText("Остановить");stop.setEnabled(false);l.addView(stop);export=new Button(this);export.setText("Экспорт ZIP");export.setEnabled(false);l.addView(export);setContentView(l);
