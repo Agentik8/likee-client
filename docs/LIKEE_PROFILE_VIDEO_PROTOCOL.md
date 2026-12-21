@@ -845,3 +845,15 @@ The previous uncertainty about call order is resolved by the instruction sequenc
 5. It resets each record's running offset and copies the resulting stack buffer to the caller's output.
 
 This is an observed operation order, not a complete semantic explanation of the output construction. In particular, the static trace does not yet establish why the zero-block transform is combined with the finalized accumulator output, or which caller-level field consumes the resulting bytes.
+
+
+## The registered callback is file-backed
+
+A GOT/relocation cross-check resolves the callback pointer written by `0x2bb88`:
+
+- The helper loads the callback address through the relative-relocation slot at `0x546a8`.
+- The relocated value is `0x2be49` (Thumb entry `0x2be48`).
+- `0x2be48` is a small file-reading routine. It receives destination buffer, requested byte count, and output-length pointer; opens a fixed path using `fopen`, reads with `fread`, closes the file, and reports success only when the requested number of bytes was read.
+- The callback ignores its context argument in this implementation. The path and open mode are loaded through literal-pool references; their string values have not yet been resolved.
+
+This is stronger than the earlier generic callback description: at least this registered segment source is a fixed-path file read, not an arbitrary application callback. It is a native signing-input path; this finding is unrelated to Likee video playback or the app's video cache. The exact file identity and why its contents are included in the accumulator remain undetermined.
