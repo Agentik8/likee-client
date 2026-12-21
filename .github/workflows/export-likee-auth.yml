@@ -43,7 +43,7 @@ jobs:
             re.compile(r'(?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth'),
             re.compile(r'(?i)api\.like-video\.com|likee-activity-flow-micro|accountApi/'),
             re.compile(r'(?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType'),
-            re.compile(r'(?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear'),
+            re.compile(r'(?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear'),
           ]
           hits = []
           for p in root.rglob('*.java'):
@@ -64,6 +64,37 @@ jobs:
           Path('analysis').mkdir(exist_ok=True)
           Path('analysis/auth-sources.md').write_text('\n'.join(out)[:4000000])
           print(f'Exported {min(len(hits),220)} of {len(hits)} matching classes')
+          PY
+      - name: Trace OTP RPC transport and call sites
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('/tmp/jadx-out/sources')
+          terms = [
+            'ktd.x(', 'ktd.z(', 's23.c(', 's23.d(',
+            'PCS_64GetEmailPinCodeReq', 'PCS_64CheckEmailPinCodeReq',
+            'PCS_64EmailRegisterReq', 'PCS_64EmailLoginReq',
+            'YYServiceUnboundException', 'IProtocolCompat32',
+            'getEmailPinCode', 'sendRequest', 'sendPacket',
+          ]
+          out = ['# Email OTP RPC transport trace', '']
+          files = list(root.rglob('*.java'))
+          for term in terms:
+            matches = []
+            for p in files:
+              try: lines = p.read_text(errors='ignore').splitlines()
+              except Exception: continue
+              for n,line in enumerate(lines):
+                if term in line:
+                  lo=max(0,n-12); hi=min(len(lines),n+28)
+                  matches.append((p,lo,hi,lines[lo:hi]))
+            out += [f'## {term}', f'Matches: {len(matches)}', '']
+            for p,lo,hi,lines in matches[:35]:
+              out += [f'### {p.relative_to(root)} lines {lo+1}-{hi}', '~~~java', *lines, '~~~', '']
+          Path('analysis').mkdir(exist_ok=True)
+          Path('analysis/otp-transport-trace.md').write_text('\n'.join(out)[:5000000])
+          print('Wrote OTP transport call-site trace')
           PY
       - name: Commit extracted sources
         run: |
