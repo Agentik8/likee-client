@@ -10,12 +10,13 @@ public final class RootVideoCache {
  public static final class Entry {
   public final String url,path; public final long modified,bytes;
   Entry(String u,String p,long m,long b){url=u;path=p;modified=m;bytes=b;}
-  public String label(){return path.substring(path.lastIndexOf('/')+1)+"  ·  "+new Date(modified*1000L)+"\n"+url;}
+  public String label(){return path.substring(path.lastIndexOf('/')+1)+"  ·  "+humanSize(bytes)+"\n"+new Date(modified*1000L)+"\n"+path+"\n"+url;}
  }
  private RootVideoCache(){}
+ private static String humanSize(long n){if(n<1024)return n+" B";if(n<1024L*1024)return String.format(Locale.US,"%.1f KB",n/1024.0);if(n<1024L*1024*1024)return String.format(Locale.US,"%.1f MB",n/(1024.0*1024));return String.format(Locale.US,"%.2f GB",n/(1024.0*1024*1024));}
  public static List<Entry> scan() throws IOException {
   String command="D='"+ROOT+"'; [ -d \"$D\" ] || { echo CACHE_NOT_FOUND; exit 0; }; "+
-   "find \"$D\" -type f 2>/dev/null | head -n 400 | while IFS= read -r f; do "+
+   "find \"$D\" -type f 2>/dev/null | head -n 1200 | while IFS= read -r f; do "+
    "u=$(grep -aEo 'https?://[^[:space:][:cntrl:]\\\"<>]+' \"$f\" 2>/dev/null | head -n 4 | tr '\\n' ' '); "+
    "if [ -n \"$u\" ]; then mt=$(stat -c %Y \"$f\" 2>/dev/null); sz=$(wc -c < \"$f\" 2>/dev/null); "+
    "printf '%s\\t%s\\t%s\\t%s\\n' \"$mt\" \"$sz\" \"$f\" \"$u\"; fi; done";
