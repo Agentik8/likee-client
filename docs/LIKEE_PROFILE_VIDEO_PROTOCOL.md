@@ -593,3 +593,22 @@ The global-descriptor provenance can now be stated more precisely from the GOT r
 The symbol `y.37` is a compiler-generated local/global symbol name, not a semantic name. The fact that it is a pointer reached via GOT and accessed as a mode/length/data descriptor does not establish that its contents are a secret, an ExchangeKey, or a server-issued key. No source of the descriptor bytes has yet been proven. The next static target is the initializer at `0x24634` (Thumb entry `0x24635`) and its stores/allocations, followed by any constructor or registration path that installs the descriptor pointer.
 
 This section supersedes any stronger reading of section 22: the global pointer identity is now resolved to `y.37`; the semantic meaning and origin of the pointed-to bytes remain unknown.
+
+
+## 24. Reassessment of the `std::call_once` initializer target
+
+The Thumb entry passed from the `sign2` `call_once` site is `0x24635` (function-pointer low bit set). The instruction stream at `0x24634–0x2463c` is not a normal prologue; it immediately branches to `0x24640`. The actual reachable body therefore begins at `0x24640`, not at a clean function boundary at `0x24635`.
+
+At `0x24640`, the reachable code:
+
+- establishes a stack-canary guard;
+- constructs a C++ `basic_ifstream`-related object on the stack via a call to `0x1487c`;
+- obtains two pointer/iterator values from that object;
+- computes their difference and passes a global destination address plus the range to the heavily flattened helper at `0x24754`;
+- performs cleanup and checks the stack canary.
+
+The helper `0x24754` begins with an obfuscated state machine and manipulates a destination object around global address `0x54004` / `0x5400c`. The currently exported linear disassembly does not establish a clear assignment to `y.37` (`0x559d4`) or identify a filename, environment variable, network response, or ExchangeKey callback as the source of the bytes. Thus the previous section's wording that this initializer may populate `y.37` must remain a hypothesis, not a finding.
+
+### Updated conclusion
+
+The `call_once` initializer is now narrowed to a C++ stream/range-processing path followed by an obfuscated helper. Its semantic purpose and relation to `y.37` are unresolved. Static xrefs in the available disassembly show the GOT reference to `y.37` in `sign2`, but do not by themselves prove the initializer writes that global. The next reliable step is dynamic observation of the original app at `SignUtil.sign2` / native `0x234b0`: capture the `y.37` pointer and descriptor bytes after `setContext`, plus the arguments passed into the provider adapter. Do not infer the key source or implement a guessed signer from the static trace alone.
