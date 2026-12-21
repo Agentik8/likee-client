@@ -685,3 +685,20 @@ The Frida probe was corrected accordingly: it now logs only the GOT slot and poi
 - Not implemented: a replacement signer or the authenticated profile RPC in Likee Viewer.
 
 This correction supersedes the earlier speculative description of `y.37` as a configuration descriptor.
+
+
+### SHA-384 descriptor method map
+
+The function-pointer slots in descriptor `0x5430c` were followed into the Thumb code:
+
+| Descriptor slot | Thumb thunk / target | Static behavior |
+|---|---|---|
+| `+0x10` | `0x2cc2a → 0x30b98` | Initializes the digest context with mode argument 1 |
+| `+0x14` | `0x2cc30 → 0x31638` | Updates the digest with input bytes |
+| `+0x18` | `0x2cc34 → 0x316d6` | Finalizes the digest |
+| `+0x1c` | `0x2cc38 → 0x31948` | Auxiliary operation; exact caller-level semantics not yet established |
+| `+0x20` | `0x2cc3e` | Allocates a zeroed `0xd8`-byte context and calls `0x30b70` |
+| `+0x24` | `0x2cc58 → 0x30b7c` | Context cleanup |
+| `+0x2c` | `0x2cc70 → 0x30c70` | SHA-512-family compression routine used by SHA-384 |
+
+This links the selected descriptor to concrete context allocation, update, finalization and compression code. It still does not identify the higher-level construction that consumes the digest provider (for example HMAC versus a custom keyed wrapper), because the caller's key setup and framing are not yet resolved.
