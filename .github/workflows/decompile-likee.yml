@@ -91,6 +91,24 @@ jobs:
           with open('out/video-cache-index.txt') as f:
             print(f.read()[:42000])
           PY
+      - name: Scan smali and native cache markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "## Smali references"
+            grep -RInE -m 8 'nerv.?cache|abrinitspeed|maxavaillevel|maxspeedlevel|video.?cache|CacheManager|cache.?video|videoUrl|playUrl|originVideoInfo|video\\.like|video\\.like\\.video' out/apktool/smali* 2>/dev/null | head -n 1200 || true
+            echo "## Native library strings"
+            find out/apktool/lib -type f -name '*.so' -print0 | while IFS= read -r -d '' lib; do
+              matches=$(strings -a "$lib" | grep -Ei 'nerv.?cache|abrinitspeed|maxavaillevel|maxspeedlevel|video.?cache|cache.?video|videoUrl|playUrl|\.mp4|like\.video|range|cache.?path' | head -n 80 || true)
+              if [ -n "$matches" ]; then
+                echo "### $lib"
+                printf '%s\\n' "$matches"
+              fi
+            done
+          } > out/smali-native-index.txt
+          echo "Smali/native scan lines: $(wc -l < out/smali-native-index.txt)"
+          head -n 1000 out/smali-native-index.txt
       - name: APK structure summary
         run: |
           {
@@ -107,6 +125,7 @@ jobs:
           name: likee-5.52.1-decompilation
           path: |
             out/video-cache-index.txt
+            out/smali-native-index.txt
             out/summary.txt
             out/native-libraries.txt
             out/apk-contents.txt
