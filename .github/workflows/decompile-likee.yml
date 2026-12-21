@@ -109,6 +109,23 @@ jobs:
           } > out/smali-native-index.txt
           echo "Smali/native scan lines: $(wc -l < out/smali-native-index.txt)"
           head -n 1000 out/smali-native-index.txt
+      - name: Inspect nerv cache call sites
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "## zxf around nerv-cache"
+            sed -n '1940,2100p' out/apktool/smali_classes3/video/like/zxf.smali 2>/dev/null || true
+            echo "## wzc around nerv-cache"
+            sed -n '90,190p' out/apktool/smali_classes6/video/like/wzc.smali 2>/dev/null || true
+            echo "## cache path and API references across Likee package"
+            grep -RInE 'nerv-cache|/cache/|getCacheDir|getExternalCacheDir|cacheDir|setCache|CacheConfig|cachePath' out/apktool/smali*/video/like 2>/dev/null | head -n 500 || true
+            echo "## nerv native library strings"
+            for lib in out/apktool/lib/*/libnerv_android.so; do
+              [ -f "$lib" ] || continue
+              strings -a "$lib" | grep -Ei 'cache|path|file|download|http|url|range|abr|level|speed|buffer|disk|read|write|nerv' | head -n 500 || true
+            done
+          } | tee out/nerv-cache-call-sites.txt
       - name: APK structure summary
         run: |
           {
@@ -126,6 +143,7 @@ jobs:
           path: |
             out/video-cache-index.txt
             out/smali-native-index.txt
+            out/nerv-cache-call-sites.txt
             out/summary.txt
             out/native-libraries.txt
             out/apk-contents.txt
