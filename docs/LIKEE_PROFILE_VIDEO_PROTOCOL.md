@@ -781,3 +781,10 @@ The two embedded 64-byte values listed above are thus custom initial state value
 ### Updated model
 
 The supported model is now: standard SHA-384 provider primitives are reused to implement a custom-IV SHA-384 subroutine; the outer digest pipeline frames segments with `tag || effective_length`, and long segments are first reduced to 64 bytes using the custom-IV subroutine. This still does not recover the complete signing construction or the segment callback sources.
+
+
+### Additional caller-side confirmation
+
+The obfuscated routine beginning at `0x26fa4` contains a call site at `0x274a6–0x274b0` that passes the same 64-byte scratch pointer as both the input and output to `0x31948`, with selector `r3=0`. Thus the custom-IV SHA-384 helper is also used in-place on a prepared 64-byte block in a higher-level transform, not only in the segment normalizer and zero-block path. The surrounding routine is control-flow flattened; the present static trace does not yet prove how that scratch block is assembled or whether this in-place operation is part of final signing or key setup.
+
+This is another reason not to interpret the 64-byte buffer as a standard SHA-384 digest or HMAC pad: it is an intermediate block transformed by a custom-initial-state hash helper, and its higher-level role remains unresolved.
