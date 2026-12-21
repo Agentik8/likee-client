@@ -47,7 +47,7 @@ final class FlashCallVerifyViewModelImpl$checkPinCodeForLogin$1 extends Continua
 
 ## sg/bigo/maillogin/bind/AbstractC5283z.java
 
-Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package sg.bigo.maillogin.bind;
@@ -4706,7 +4706,7 @@ public final class MailLoginHelper {
 
 ## sg/bigo/maillogin/verifycode/MailPinCodeVerifyActivity.java
 
-Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth
+Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package sg.bigo.maillogin.verifycode;
@@ -5685,7 +5685,7 @@ public final class MailPinCodeVerifyActivity extends BaseLoginActivity implement
 
 ## p018s/p019b/p020p/page/UserProfilePage.java
 
-Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth
+Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package p018s.p019b.p020p.page;
@@ -7741,7 +7741,7 @@ public final class C3860g implements zua {
 
 ## sg/bigo/flashcall/C3865w.java
 
-Matched patterns: (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY
+Matched patterns: (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package sg.bigo.flashcall;
@@ -8837,7 +8837,7 @@ final class FlashCallVerifyViewModelImpl$doRegCheckPinCode$1 extends Continuatio
 
 ## sg/bigo/flashcall/FlashCallVerifyViewModelImpl.java
 
-Matched patterns: (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package sg.bigo.flashcall;
@@ -10952,7 +10952,7 @@ public final class UplinkSmsSendDialog extends LiveBaseDialog implements LoginSt
 
 ## sg/bigo/uplinksms/UplinkSmsVerifyDialog.java
 
-Matched patterns: (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package sg.bigo.uplinksms;
@@ -12574,7 +12574,7 @@ public final class dhi implements k5b {
 
 ## video/like/dtd.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package video.like;
@@ -13876,7 +13876,7 @@ public final class jhi implements k5b {
 
 ## video/like/k3m.java
 
-Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY
+Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package video.like;
@@ -15057,7 +15057,7 @@ public final class s29 {
 
 ## video/like/s4q.java
 
-Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)OPERATION_VERIFY_(LOGIN|SIGN_UP)_PIN_CODE|OPERATION_VERIFY_PIN_CODE_ONLY, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package video.like;
@@ -15338,7 +15338,7 @@ public final class sw2 {
 
 ## video/like/t19.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package video.like;
@@ -15598,7 +15598,7 @@ public final class u29 {
 
 ## video/like/usd.java
 
-Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)EMailVerifyCodeEntrance|EmailBusinessType|LbsCheckMailPinCode|pincode_cookie, (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
 
 ~~~java
 package video.like;
