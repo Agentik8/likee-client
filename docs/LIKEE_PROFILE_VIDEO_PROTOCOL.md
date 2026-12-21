@@ -788,3 +788,18 @@ The supported model is now: standard SHA-384 provider primitives are reused to i
 The obfuscated routine beginning at `0x26fa4` contains a call site at `0x274a6–0x274b0` that passes the same 64-byte scratch pointer as both the input and output to `0x31948`, with selector `r3=0`. Thus the custom-IV SHA-384 helper is also used in-place on a prepared 64-byte block in a higher-level transform, not only in the segment normalizer and zero-block path. The surrounding routine is control-flow flattened; the present static trace does not yet prove how that scratch block is assembled or whether this in-place operation is part of final signing or key setup.
 
 This is another reason not to interpret the 64-byte buffer as a standard SHA-384 digest or HMAC pad: it is an intermediate block transformed by a custom-initial-state hash helper, and its higher-level role remains unresolved.
+
+
+## Important output-size resolution: custom-IV helper produces 64 bytes, not 48
+
+The concern about the last 16 bytes of the custom-IV helper output is resolved by tracing the SHA-384-family finalizer at `0x316d6`:
+
+- The finalizer always writes the first 48 digest bytes to the supplied output buffer.
+- It then checks the context mode word at offset `+0xd0`. When this word is zero, it writes a further 16 bytes (total 64); when nonzero, it stops at 48.
+- The SHA-384 descriptor initializer sets this mode word to 1, so ordinary selected SHA-384 descriptor operations produce a 48-byte digest.
+- `0x31948` clears the full context, copies its 64-byte custom initial state to `context+0x10`, and does not set the mode word. It therefore takes the 64-byte finalization branch.
+- Consequently, the 64-byte output consumed by `0x2bbd8` is fully written by `0x31948`; the final 16 bytes are not uninitialized stack residue. The same applies to the in-place 64-byte transform call in `0x26fa4`.
+
+This reveals that the custom-IV helper is more accurately a SHA-512-width compression/hash mode with one of two custom 512-bit initial states, while the descriptor selected by sign2 is the SHA-384 mode of the same SHA-512-family implementation. It is not simply a 48-byte SHA-384 digest padded or extended to 64 bytes.
+
+The long-input segment path therefore performs a 64-byte custom-IV hash, then tags and feeds all 64 bytes into the outer SHA-384 context. The two fixed 64-byte constants are the custom 512-bit initial chaining states (IVs), not message prefixes, secret keys, or HMAC pads.
