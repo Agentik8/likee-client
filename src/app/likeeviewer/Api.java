@@ -235,7 +235,25 @@ public class Api {
             v.comments = j.optLong("commentCount");
             list.add(v);
         }
-        Diag.add("  видео в ответе: " + list.size() + (list.isEmpty() ? "" : ", у первого ссылка на файл " + (list.get(0).videoUrl.length() > 0 ? "есть" : "ОТСУТСТВУЕТ")));
+        if (list.isEmpty()) {
+            Diag.add("  видео в ответе: 0; data.videoList отсутствует или пуст");
+        } else {
+            Diag.add("  видео в ответе: " + list.size() + ", у первого videoUrl="
+                    + (list.get(0).videoUrl.length() > 0 ? "есть" : "пуст"));
+            JSONObject first = a.optJSONObject(0);
+            if (first != null) {
+                StringBuilder fields = new StringBuilder();
+                java.util.Iterator<String> it = first.keys();
+                while (it.hasNext()) {
+                    if (fields.length() > 0) fields.append(", ");
+                    fields.append(it.next());
+                }
+                Object rawUrl = first.opt("videoUrl");
+                Diag.add("  поля первого ролика: " + fields);
+                Diag.add("  тип videoUrl: " + (rawUrl == null ? "отсутствует" :
+                        rawUrl == JSONObject.NULL ? "JSON null" : rawUrl.getClass().getSimpleName()));
+            }
+        }
         return list;
     }
 
@@ -379,6 +397,34 @@ public class Api {
         return null;
     }
 
+    /** Краткая диагностика HTML без записи всей страницы в журнал. */
+    private static void diagnoseVideoPage(String html, Video v) {
+        String title = "";
+        Matcher t = Pattern.compile("(?is)<title[^>]*>(.*?)</title>").matcher(html);
+        if (t.find()) title = t.group(1).replaceAll("\\s+", " ").trim();
+        if (title.length() > 120) title = title.substring(0, 120);
+        String[] markers = new String[] {"window.data", "originVideoInfo", "video_url",
+                "videoUrl", "play_url", "playUrl", ".mp4", "og:video", "__NEXT_DATA__",
+                "captcha", "cloudflare", "login"};
+        StringBuilder found = new StringBuilder();
+        for (String marker : markers) {
+            if (html.toLowerCase(Locale.US).contains(marker.toLowerCase(Locale.US))) {
+                if (found.length() > 0) found.append(", ");
+                found.append(marker);
+            }
+        }
+        Matcher scripts = Pattern.compile("(?is)<script\\b").matcher(html);
+        int scriptCount = 0;
+        while (scripts.find()) scriptCount++;
+        String excerpt = html.replaceAll("(?is)<(script|style)\\b.*?</\\1>", " ")
+                .replaceAll("(?s)<[^>]+>", " ").replaceAll("\\s+", " ").trim();
+        if (excerpt.length() > 260) excerpt = excerpt.substring(0, 260);
+        Diag.add("  HTML диагностика postId=" + v.postId + ": длина=" + html.length()
+                + ", title=«" + title + "», script=" + scriptCount
+                + ", маркеры=[" + found + "]");
+        if (excerpt.length() > 0) Diag.add("  HTML текст: " + excerpt);
+    }
+
     /** Если список не содержит MP4, пробуем API детализации поста, затем HTML-страницу. */
     public static String resolve(Video v) throws IOException {
         if (v.videoUrl.length() > 0) return v.videoUrl;
@@ -386,11 +432,14 @@ public class Api {
             String fromApi = resolveByPostId(v);
             if (fromApi != null) { v.videoUrl = fromApi; return fromApi; }
         }
-        String url = parseVideoUrl(http(profileUrl(v.likeeId) + "/video/" + v.postId, null, false, VIDEO_PAGE_UA));
+        String page = http(profileUrl(v.likeeId) + "/video/" + v.postId, null, false, VIDEO_PAGE_UA);
+        String url = parseVideoUrl(page);
         if (url == null) {
-            Diag.add("  getVideoInfo и HTML-страница не вернули ссылку на файл");
-            throw new IOException("Likee не выдал MP4 через getVideoInfo или страницу видео");
+            diagnoseVideoPage(page, v);
+            Diag.add("  Итог: API детализации и HTML не содержат извлекаемого MP4");
+            throw new IOException("Likee не выдал MP4; подробности HTML — в диагностике");
         }
+        Diag.add("  MP4 извлечён из HTML страницы ролика");
         v.videoUrl = https(url);
         return v.videoUrl;
     }
