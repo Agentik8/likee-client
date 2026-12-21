@@ -492,3 +492,28 @@ This is strong evidence that the ELF contains an MD5 implementation. It is **not
 ### Consequence for the sign2 investigation
 
 The presence of a recognizable MD5 routine narrows the binary inventory, but does not resolve the signing algorithm. The next step remains resolving the runtime provider object and virtual dispatch used by `0x2c0f4`, then determining whether that provider reaches a digest/MAC/white-box implementation. Until that is done, do not implement MD5 or any other guessed primitive in the client.
+
+
+## 19. Resolving the provider table: sign2 selects SHA-384
+
+The table lookup at `0x2be9c` is now resolved from the ELF relocation table and `.data.rel.ro` contents.
+
+1. The Thumb literal at `0x2beb0` is `0x00028388`. The `add r1, pc` at `0x2bea8` forms table base `0x54234`.
+2. The lookup is `ldr.w r0, [r1, r0, lsl #2]`. `sign2` passes index `4` at `0x238cc`, so it loads the fifth table entry at `0x54244`.
+3. The relocation-backed pointer at `0x54244` resolves to descriptor `0x5430c`.
+4. Descriptor `0x5430c` contains:
+   - algorithm/provider ID `7`;
+   - name pointer `0x6623`, which resolves to the literal string `SHA384` in `.rodata`;
+   - digest length `0x30` (48 bytes);
+   - block/work size `0x80` (128 bytes);
+   - a set of implementation callback entry points beginning at `0x2cc2b`.
+
+The neighboring table records corroborate the descriptor layout: their names resolve to `MD5`, `SHA1`, `SHA224`, `SHA256`, and `SHA512`, with the expected digest lengths and block sizes. The table therefore enumerates hash providers, not arbitrary vtables. In this build, the provider selected by index 4 is unambiguously SHA-384.
+
+### What this establishes—and what it does not
+
+- **Established:** the `sign2` core's observed index-4 lookup selects the SHA-384 provider descriptor. This is a much stronger attribution than the earlier mere presence of MD5 in the same ELF.
+- **Not yet established:** whether the final signature is plain `SHA384(input)`, HMAC-SHA384, or a keyed/white-box construction that uses SHA-384 as its underlying digest. The provider adapter (`0x2c0f4`) and state dispatcher (`0x24d98`) still need to be followed far enough to identify key setup, input framing, and finalization.
+- Do not implement plain SHA-384 or HMAC-SHA384 in the client until the remaining key and message construction are recovered and the result is validated against a known Likee request/signature pair.
+
+The previous section's MD5 observation remains valid as a separate provider entry; MD5 is not the algorithm selected by the `sign2` index-4 path.
