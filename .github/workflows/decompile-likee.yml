@@ -54,7 +54,7 @@ jobs:
                 if rel in wanted:
                   files[rel]=p
           # Include every Java caller that constructs or configures the profile puller.
-          caller_rx=re.compile(r'(?i)(new\\s+i0\\s*\\(|puller\\.i0|Lsg/bigo/live/community/mediashare/puller/i0;|\.L0\\(|\.K0\\()')
+          caller_rx=re.compile(r'(?i)(new\s+i0\s*\(|puller\.i0|Lsg/bigo/live/community/mediashare/puller/i0;|\.L0\(|\.K0\()')
           for base,_,names in os.walk(root):
             for name in names:
               if not name.endswith('.java'): continue
@@ -63,14 +63,14 @@ jobs:
               except OSError: continue
               if caller_rx.search(s): files[os.path.relpath(p,root)]=p
           with open('out/profile-puller-full.txt','w') as out:
-            out.write('Selected source files: %d\\n' % len(files))
+            out.write('Selected source files: %d\n' % len(files))
             for rel,p in sorted(files.items()):
               try: lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
               except OSError: continue
-              out.write('\\n\\n===== %s =====\\n' % rel)
-              for i,line in enumerate(lines,1): out.write('%d: %s\\n' % (i,line))
+              out.write('\n\n===== %s =====\n' % rel)
+              for i,line in enumerate(lines,1): out.write('%d: %s\n' % (i,line))
           # Find protobuf RPC strings and request builders in classes linked to profile video loading.
-          rx=re.compile(r'(?i)(VideoPost|video_url|videoUrl|next_postid|nextPostId|sendProtoBuf|ensureSendProtoBuf|PBRequestCallback|welog\\.[A-Za-z0-9_]+/[A-Za-z0-9_]+/[A-Za-z0-9_]+|newBuilder\\(\\))')
+          rx=re.compile(r'(?i)(VideoPost|video_url|videoUrl|next_postid|nextPostId|sendProtoBuf|ensureSendProtoBuf|PBRequestCallback|welog\.[A-Za-z0-9_]+/[A-Za-z0-9_]+/[A-Za-z0-9_]+|newBuilder\(\))')
           with open('out/profile-rpc-crossrefs.txt','w') as out:
             count=0
             for base,_,names in os.walk(root):
@@ -82,19 +82,19 @@ jobs:
                 hits=[i for i,x in enumerate(lines) if rx.search(x)]
                 if not hits: continue
                 score=len(hits)
-                text='\\n'.join(lines)
+                text='\n'.join(lines)
                 score += 100*bool(re.search(r'(?i)sendProtoBuf|ensureSendProtoBuf|PBRequestCallback',text))
                 score += 80*bool(re.search(r'(?i)profile|puller|user.*video|video.*user',p))
                 if score<80: continue
                 count+=1
-                out.write('\\n===== %s score=%d hits=%d =====\\n' % (os.path.relpath(p,root),score,len(hits)))
+                out.write('\n===== %s score=%d hits=%d =====\n' % (os.path.relpath(p,root),score,len(hits)))
                 selected=set()
                 for i in hits[:80]: selected.update(range(max(0,i-12),min(len(lines),i+20)))
                 last=-2
                 for i in sorted(selected):
-                  if i>last+1: out.write('...\\n')
-                  out.write('%d: %s\\n' % (i+1,lines[i])); last=i
-            out.write('\\nFiles matched: %d\\n' % count)
+                  if i>last+1: out.write('...\n')
+                  out.write('%d: %s\n' % (i+1,lines[i])); last=i
+            out.write('\nFiles matched: %d\n' % count)
           print('Exported exact puller sources:',len(files))
           PY
           {
@@ -103,7 +103,7 @@ jobs:
           } > out/profile-puller-smali.txt
           {
             echo '## RPC strings in all decompiled Java'
-            grep -RInE 'welog\\.[A-Za-z0-9_]+/[A-Za-z0-9_]+/[A-Za-z0-9_]+' out/jadx/sources 2>/dev/null | head -n 20000 || true
+            grep -RInE 'welog\.[A-Za-z0-9_]+/[A-Za-z0-9_]+/[A-Za-z0-9_]+' out/jadx/sources 2>/dev/null | head -n 20000 || true
           } > out/all-rpc-methods.txt
           echo "puller source lines: $(wc -l < out/profile-puller-full.txt)"
           echo "crossref lines: $(wc -l < out/profile-rpc-crossrefs.txt)"
