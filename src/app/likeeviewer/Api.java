@@ -228,7 +228,7 @@ public class Api {
             v.likeeId = text(j, "likeeId");
             v.caption = text(j, "msgText");
             v.coverUrl = https(text(j, "coverUrl"));
-            v.videoUrl = https(text(j, "videoUrl"));
+            v.videoUrl = https(firstText(j, "videoUrl", "video_url", "videoWaterUrl", "video_water_url", "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url"));
             v.nickname = text(j, "nickname");
             v.views = j.optLong("playCount");
             v.likes = j.optLong("likeCount");
@@ -259,6 +259,16 @@ public class Api {
 
     private static String text(JSONObject j, String key) {
         return j.isNull(key) ? "" : j.optString(key);
+    }
+
+    /** Разные версии Likee используют разные имена поля прямого MP4. */
+    private static String firstText(JSONObject j, String... keys) {
+        for (String key : keys) {
+            String value = decodeMediaUrl(text(j, key));
+            if (value != null && value.startsWith("http") && value.toLowerCase(Locale.US).contains(".mp4"))
+                return value;
+        }
+        return "";
     }
 
     /** uid популярных авторов страны. */
@@ -359,9 +369,9 @@ public class Api {
         if (node instanceof JSONObject) {
             JSONObject obj = (JSONObject) node;
             String id = text(obj, "postId");
-            String url = decodeMediaUrl(text(obj, "videoUrl"));
-            if (url == null || url.length() == 0) url = decodeMediaUrl(text(obj, "video_url"));
-            if (url != null && url.startsWith("http") && (id.length() == 0 || id.equals(postId))) return url;
+            String url = firstText(obj, "videoUrl", "video_url", "videoWaterUrl", "video_water_url",
+                    "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url");
+            if (url.length() > 0 && (id.length() == 0 || id.equals(postId))) return url;
             java.util.Iterator<String> keys = obj.keys();
             while (keys.hasNext()) {
                 String found = findVideoInfoUrl(obj.opt(keys.next()), postId, depth + 1);
