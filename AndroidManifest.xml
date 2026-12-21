@@ -9,5 +9,6 @@
     <activity android:name=".FeedActivity" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"/>
     <activity android:name=".DiagActivity"/>
     <activity android:name=".AccountActivity"/>
+    <activity android:name=".LikeeWebLoginActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
   </application>
 </manifest>
