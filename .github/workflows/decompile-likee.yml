@@ -127,17 +127,17 @@ jobs:
                 continue
               if rel in ('sg/bigo/live/manager/video/x.java','sg/bigo/live/community/mediashare/puller/i0.java'):
                 selected[rel]=p
-              elif re.search(r'class\\s+t9j\\b',source) or re.search(r'class\\s+enh\\b',source):
+              elif re.search(r'class\s+t9j\b',source) or re.search(r'class\s+enh\b',source):
                 selected[rel]=p
               elif 'enh.x().w(0, t9jVar' in source:
                 selected[rel]=p
           with open('out/profile-request-dispatch.txt','w') as out:
             for rel,p in sorted(selected.items()):
               lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
-              out.write('\\n===== '+rel+' =====\\n')
+              out.write('\n===== '+rel+' =====\n')
               for i,line in enumerate(lines,1):
                 if rel.endswith('/x.java') or 't9j' in line or 'enh' in line or 'ensureSendProtoBuf' in line or 'sendProtoBuf' in line or 'VideoPost' in line:
-                  out.write('%d: %s\\n'%(i,line))
+                  out.write('%d: %s\n'%(i,line))
           PY
           python3 - <<'PY'
           import os
@@ -151,7 +151,7 @@ jobs:
                 for name in names:
                   if name in ('t9j.smali','enh.smali') or base.endswith('/sg/bigo/live/manager/video') and name=='x.smali':
                     p=os.path.join(base,name)
-                    out.write('\\n===== '+p+' =====\\n')
+                    out.write('\n===== '+p+' =====\n')
                     out.write(open(p,encoding='utf-8',errors='replace').read())
           print('Java report:',os.path.getsize('out/profile-request-dispatch.txt'))
           print('Smali report:',os.path.getsize('out/profile-request-smali.txt'))
