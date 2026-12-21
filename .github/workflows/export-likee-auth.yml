@@ -77,6 +77,9 @@ jobs:
             'PCS_64EmailRegisterReq', 'PCS_64EmailLoginReq',
             'YYServiceUnboundException', 'IProtocolCompat32',
             'getEmailPinCode', 'sendRequest', 'sendPacket',
+            'bindService', 'YYService', 'ProtocolCompat', 'IProtocol',
+            'connectService', 'sendMessage', 'requestId', 'serviceId',
+            'PCS_64', 'LBS_', 'PCS_', 'RpcClient', 'RpcRequest',
           ]
           out = ['# Email OTP RPC transport trace', '']
           files = list(root.rglob('*.java'))
@@ -100,8 +103,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/auth-sources.md
-          git commit -m "Export Likee email authentication source classes" || exit 0
+          git add analysis/auth-sources.md analysis/otp-transport-trace.md
+          git commit -m "Export Likee email authentication and RPC transport traces" || exit 0
           git pull --rebase origin main
           git push
 
