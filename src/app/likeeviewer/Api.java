@@ -11,6 +11,8 @@ public class Api {
     public static String apiBase = "https://api.like-video.com";
     public static String siteBase = "https://likee.video";
     static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36";
+    // Likee отдаёт данные отдельного ролика в window.data при iOS-представлении страницы.
+    static final String VIDEO_PAGE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148";
 
     public static class Video {
         public String postId, caption, coverUrl, videoUrl, nickname, likeeId;
@@ -30,11 +32,15 @@ public class Api {
     }
 
     static String http(String url, String body) throws IOException {
-        return http(url, body, false);
+        return http(url, body, false, UA);
     }
 
     /** secret: запрос с паролем, в журнал не попадает ничего, кроме адреса и кода ответа. */
     private static String http(String url, String body, boolean secret) throws IOException {
+        return http(url, body, secret, UA);
+    }
+
+    private static String http(String url, String body, boolean secret, String userAgent) throws IOException {
         url = https(url);
         if (!url.startsWith("https://") && !allowHttpForTests) throw new IOException("Разрешён только HTTPS");
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
@@ -51,7 +57,7 @@ public class Api {
             c.setRequestProperty("X-Uid", uid);
         }
         boolean quiet = secret || token != null;
-        c.setRequestProperty("User-Agent", UA);
+        c.setRequestProperty("User-Agent", userAgent);
         c.setRequestProperty("Origin", "https://likee.video");
         c.setRequestProperty("Referer", "https://likee.video/");
         try {
@@ -197,18 +203,56 @@ public class Api {
         return v.likeeId.length() > 0 && v.postId.length() > 0;
     }
 
-    /** Ссылка на файл из window.data страницы видео или null. */
+    /** Возвращает позицию закрывающей скобки объекта, учитывая строки и экранирование. */
+    private static int objectEnd(String source, int open) {
+        int depth = 0;
+        char quote = 0;
+        boolean escaped = false;
+        for (int i = open; i < source.length(); i++) {
+            char c = source.charAt(i);
+            if (quote != 0) {
+                if (escaped) escaped = false;
+                else if (c == '\\') escaped = true;
+                else if (c == quote) quote = 0;
+            } else if (c == '"' || c == '\'') {
+                quote = c;
+            } else if (c == '{') {
+                depth++;
+            } else if (c == '}' && --depth == 0) {
+                return i;
+            }
+        }
+        return source.length() - 1;
+    }
+
+    private static String videoUrlField(String source, int start, int end) {
+        Matcher u = Pattern.compile("[\"']?\\bvideo_url[\"']?\\s*:\\s*[\"']((?:\\\\.|[^\"'\\\\])*)[\"']").matcher(source);
+        u.region(start, Math.max(start, end));
+        if (!u.find()) return null;
+        String value = u.group(1).replace("\\/", "/").replace("\\u0026", "&");
+        return value.startsWith("http://") || value.startsWith("https://") ? value : null;
+    }
+
+    /** Ссылка может лежать как в window.data.video_url, так и в originVideoInfo.video_url. */
     public static String parseVideoUrl(String html) {
         Matcher m = Pattern.compile("window\\.data\\s*=\\s*\\{").matcher(html);
         if (!m.find()) return null;
-        Matcher u = Pattern.compile("[\"']?\\bvideo_url[\"']?\\s*:\\s*[\"'](http[^\"']+)[\"']").matcher(html);
-        return u.find(m.end()) ? u.group(1).replace("\\/", "/").replace("\\u0026", "&") : null;
+        int open = html.indexOf('{', m.start());
+        int end = objectEnd(html, open);
+        Matcher nested = Pattern.compile("[\"']?originVideoInfo[\"']?\\s*:\\s*\\{").matcher(html);
+        nested.region(open + 1, end);
+        if (nested.find()) {
+            int nestedOpen = html.indexOf('{', nested.start());
+            String value = videoUrlField(html, nestedOpen, objectEnd(html, nestedOpen));
+            if (value != null) return value;
+        }
+        return videoUrlField(html, open + 1, end);
     }
 
     /** Если в списке не было ссылки на файл, берём её со страницы видео. */
     public static String resolve(Video v) throws IOException {
         if (v.videoUrl.length() > 0) return v.videoUrl;
-        String url = parseVideoUrl(http(profileUrl(v.likeeId) + "/video/" + v.postId, null));
+        String url = parseVideoUrl(http(profileUrl(v.likeeId) + "/video/" + v.postId, null, false, VIDEO_PAGE_UA));
         if (url == null) {
             Diag.add("  на странице видео нет ссылки на файл");
             throw new IOException("Likee не отдал ссылку на видеофайл");
