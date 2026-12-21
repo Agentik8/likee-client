@@ -25,7 +25,7 @@ jobs:
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
           /tmp/jadx/bin/jadx --show-bad-code --deobf -d /tmp/jadx-out "${DEX_FILES[@]}" || echo "JADX reported recoverable decompilation errors; continuing with partial output."
-test -d /tmp/jadx-out/sources
+          test -d /tmp/jadx-out/sources
       - name: Export authentication-related classes
         run: |
           python3 - <<'PY'
