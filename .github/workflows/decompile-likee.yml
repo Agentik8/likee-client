@@ -36,7 +36,12 @@ jobs:
           set -euo pipefail
           mkdir -p out
           apktool d -f /tmp/likee.apk -o out/apktool
+          set +e
           jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk
+          JADX_STATUS=$?
+          set -e
+          echo "JADX exit code: ${JADX_STATUS} (partial output will still be analyzed)"
+          test -d out/jadx/sources || { echo "JADX did not create sources directory"; find out/jadx -maxdepth 3 -type f | head -50; }
           unzip -l /tmp/likee.apk > out/apk-contents.txt
           find out/apktool/lib -type f 2>/dev/null | sort > out/native-libraries.txt || true
       - name: Extract video and cache implementation leads
