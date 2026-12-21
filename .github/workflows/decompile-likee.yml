@@ -24,14 +24,14 @@ jobs:
       - name: Install tools and decode
         run: |
           sudo apt-get update
-          sudo apt-get install -y apktool unzip binutils
+          sudo apt-get install -y apktool unzip binutils llvm
           curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip -o /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /opt/jadx
           chmod +x /opt/jadx/bin/jadx
           mkdir -p out
           apktool d -f /tmp/likee.apk -o out/apktool
           /opt/jadx/bin/jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk || test -d out/jadx/sources
-      - name: Export signature task, native bridge and library metadata
+      - name: Export Java and smali signing call chain
         shell: bash
         run: |
           set -euo pipefail
@@ -93,51 +93,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y llvm
-          mkdir -p out/native-disasm
-          cp out/native/libexchangekey.so out/native-disasm/
-          llvm-objdump --arch=arm --disassemble --demangle --symbolize-operands out/native/libexchangekey.so > out/profile-exchangekey-disassembly.txt 2>&1 || true
-          llvm-readelf --dyn-syms --symbols out/native/libexchangekey.so > out/profile-exchangekey-symbols.txt 2>&1 || true
-          llvm-readelf --relocations out/native/libexchangekey.so > out/profile-exchangekey-relocations.txt 2>&1 || true
+          so=out/native/libexchangekey.so
+          test -s "$so"
+          llvm-objdump --disassemble --demangle "$so" > out/profile-exchangekey-disassembly.txt 2>&1 || true
+          llvm-readelf --dyn-syms --symbols "$so" > out/profile-exchangekey-symbols.txt 2>&1 || true
+          llvm-readelf --relocations "$so" > out/profile-exchangekey-relocations.txt 2>&1 || true
           python3 - <<'PY'
-          import re
-          p='out/profile-exchangekey-disassembly.txt'
-          s=open(p,encoding='utf-8',errors='replace').read()
-          names=('Java_sg_bigo_sdk_exchangekey_SignUtil_sign2',
-                 'Java_sg_bigo_sdk_exchangekey_SignUtil_sign3',
-                 'Java_sg_bigo_sdk_exchangekey_SignUtil_getSignVersion',
-                 'Java_sg_bigo_sdk_exchangekey_SignUtil_setContext',
-                 'Java_sg_bigo_sdk_exchangekey_SignUtil_setUseOldSign')
+          from pathlib import Path
+          s=Path('out/profile-exchangekey-disassembly.txt').read_text(errors='replace')
+          names=[
+            'Java_sg_bigo_sdk_exchangekey_SignUtil_sign2',
+            'Java_sg_bigo_sdk_exchangekey_SignUtil_sign3',
+            'Java_sg_bigo_sdk_exchangekey_SignUtil_getSignVersion',
+            'Java_sg_bigo_sdk_exchangekey_SignUtil_setContext',
+            'Java_sg_bigo_sdk_exchangekey_SignUtil_setUseOldSign',
+          ]
+          lines=s.splitlines()
           with open('out/profile-exchangekey-signature-functions.txt','w') as f:
             for name in names:
               f.write('\\n===== '+name+' =====\\n')
-              matches=list(re.finditer(r'^.*<'+re.escape(name)+r'>:        uses: actions/upload-artifact@v4
-        with:
-          name: likee-signature-native-trace
-          path: |
-            out/profile-signature-java.txt
-            out/profile-signature-smali.txt
-            out/profile-signature-smali-crossrefs.txt
-            out/profile-native-signature-inventory.txt
-          retention-days: 14
-,s,re.M))
-              if not matches:
+              start=next((i for i,line in enumerate(lines) if '<'+name+'>' in line),None)
+              if start is None:
                 f.write('Function label not found in disassembly.\\n')
                 continue
-              start=matches[0].start()
-              nxt=re.search(r'^.*<[^>]+>:        uses: actions/upload-artifact@v4
-        with:
-          name: likee-signature-native-trace
-          path: |
-            out/profile-signature-java.txt
-            out/profile-signature-smali.txt
-            out/profile-signature-smali-crossrefs.txt
-            out/profile-native-signature-inventory.txt
-          retention-days: 14
-,s[matches[0].end():],re.M)
-              end=matches[0].end()+nxt.start() if nxt else len(s)
-              f.write(s[start:end])
+              end=next((i for i in range(start+1,len(lines)) if lines[i].strip().endswith('>:') and '<' in lines[i]),len(lines))
+              f.write('\\n'.join(lines[start:end])+'\\n')
           PY
       - name: Upload signature trace
         uses: actions/upload-artifact@v4
@@ -148,4 +128,8 @@ jobs:
             out/profile-signature-smali.txt
             out/profile-signature-smali-crossrefs.txt
             out/profile-native-signature-inventory.txt
+            out/profile-exchangekey-disassembly.txt
+            out/profile-exchangekey-symbols.txt
+            out/profile-exchangekey-relocations.txt
+            out/profile-exchangekey-signature-functions.txt
           retention-days: 14
