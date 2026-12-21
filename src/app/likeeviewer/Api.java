@@ -91,6 +91,67 @@ public class Api {
         }
     }
 
+    /** Разрешает короткую Share-ссылку Likee до конечного MP4 URL. */
+    public static String resolveShareUrl(String shareUrl) throws IOException {
+        if (shareUrl == null) throw new IOException("Пустая ссылка");
+        String current = https(shareUrl.trim());
+        URL first = new URL(current);
+        String host = first.getHost().toLowerCase(Locale.US);
+        if (!host.equals("l.likee.video") && !host.equals("likee.video")
+                && !host.equals("www.likee.video") && !host.equals("video.like.video"))
+            throw new IOException("Это не поддерживаемая ссылка Likee");
+        for (int hop = 0; hop < 8; hop++) {
+            URL u = new URL(current);
+            if (!"https".equalsIgnoreCase(u.getProtocol())) throw new IOException("Разрешены только HTTPS-ссылки");
+            HttpURLConnection c = (HttpURLConnection) u.openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(15000);
+            c.setRequestProperty("User-Agent", VIDEO_PAGE_UA);
+            c.setRequestProperty("Accept", "text/html,video/*,*/*");
+            c.setRequestProperty("Referer", "https://likee.video/");
+            try {
+                int code = c.getResponseCode();
+                String location = c.getHeaderField("Location");
+                if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                    if (location == null || location.length() == 0) throw new IOException("Likee вернул пустое перенаправление");
+                    current = https(new URL(u, location).toString());
+                    continue;
+                }
+                if (code != 200) throw new IOException("Ссылка Likee ответила HTTP " + code);
+                String type = c.getContentType();
+                if ((type != null && type.toLowerCase(Locale.US).contains("video"))
+                        || u.getPath().toLowerCase(Locale.US).endsWith(".mp4")) return current;
+                InputStream in = c.getInputStream();
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                for (int n; (n = in.read(buf)) > 0;) {
+                    out.write(buf, 0, n);
+                    if (out.size() > 3000000) throw new IOException("Страница Share слишком большая");
+                }
+                in.close();
+                String html = out.toString("UTF-8");
+                String media = parseVideoUrl(html);
+                if (media == null) {
+                    Matcher m = Pattern.compile("https?:\\\\?/\\\\?/[^\\\\s\\\\"'<>]+?\\\\.mp4[^\\\\s\\\\"'<>]*", Pattern.CASE_INSENSITIVE).matcher(html);
+                    if (m.find()) media = m.group().replace("\\\\/", "/").replace("&amp;", "&");
+                }
+                if (media != null) return https(media);
+                throw new IOException("В ответе Share-ссылки не найдена ссылка MP4");
+            } finally {
+                c.disconnect();
+            }
+        }
+        throw new IOException("Слишком много перенаправлений Likee");
+    }
+
+    /** Разрешает как прямой MP4, так и короткую Share-ссылку. */
+    public static String resolveInputUrl(String value) throws IOException {
+        String url = https(value == null ? "" : value.trim());
+        if (url.matches("(?i)^https://[^\\\\s]+\\\\.mp4(?:\\\\?[^\\\\s]*)?$")) return url;
+        return resolveShareUrl(url);
+    }
+
     /** uid из HTML страницы профиля или null. */
     public static String parseUid(String html) {
         Matcher m = Pattern.compile("window\\.data\\s*=\\s*\\{").matcher(html);
