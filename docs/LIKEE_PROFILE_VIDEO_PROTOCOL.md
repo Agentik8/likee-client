@@ -763,3 +763,21 @@ The two 64-byte blocks consumed by `0x31948` are:
   `a78ff9640d2e0cdba44ffabe1d48b547310bc0ff6726336711155868874ab48e17dd70305a01599139590ef7d8ec2f15d89e05c15d9dbbcb07d57c362a299a62`
 
 These bytes are read directly from the ELF image at `0x319f0` and `0x31a30`, respectively. They are 64-byte fixed constants. They should not be described as a secret key, an HMAC pad, or a digest result. The selected provider is SHA-384 (48-byte digest size), while the surrounding helper reserves 64-byte working buffers; the exact treatment of the remaining 16 bytes at each call boundary is not yet established and must be traced before reproducing the operation.
+
+
+## Critical correction: 0x31948 seeds a custom SHA-384 IV; it does not hash the constants as a prefix
+
+A fresh instruction-by-instruction read of `0x31948` corrects the interpretation in the preceding section:
+
+- The function zeroes a 0xD8-byte SHA-384 context on the stack.
+- It copies one of two 64-byte constant blocks into the context's internal state area at offset `+0x10`. The branch is selected by argument `r3`.
+- It then calls the SHA-384 update routine `0x31638` on the caller's input pointer and length, and finalizes through `0x316d6` into the caller's output pointer.
+- Therefore, the constants are custom initial-state material (a non-standard SHA-384 IV/state seed), not a 64-byte message prefix. The helper is a custom-IV SHA-384 operation over the supplied data.
+- In the long-segment branch of `0x2bbd8`, `0x31948(data, length, temp64, 0)` computes this custom-IV digest, and the outer tagged update then uses a 64-byte effective length.
+- In `0x2bd3c`, the 64-byte zero buffer is processed through the same custom-IV helper; it is not simply fed as a block into a freshly initialized standard SHA-384 context.
+
+The two embedded 64-byte values listed above are thus custom initial state values. The previous description of them as fixed-prefix blocks consumed as message data is withdrawn. The exact semantic naming of the two IV variants is unknown; do not call either one a secret key or an HMAC pad.
+
+### Updated model
+
+The supported model is now: standard SHA-384 provider primitives are reused to implement a custom-IV SHA-384 subroutine; the outer digest pipeline frames segments with `tag || effective_length`, and long segments are first reduced to 64 bytes using the custom-IV subroutine. This still does not recover the complete signing construction or the segment callback sources.
