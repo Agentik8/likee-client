@@ -15,6 +15,7 @@ public class PlayerActivity extends Activity {
         video.videoUrl = String.valueOf(getIntent().getStringExtra("url"));
         video.likeeId = String.valueOf(getIntent().getStringExtra("likeeId"));
         video.postId = String.valueOf(getIntent().getStringExtra("postId"));
+        final String shareUrl = getIntent().getStringExtra("shareUrl");
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
         final VideoView v = new VideoView(this);
@@ -35,7 +36,7 @@ public class PlayerActivity extends Activity {
         new Thread() {
             public void run() {
                 try {
-                    final String url = Api.resolve(video);
+                    final String url = shareUrl != null ? Api.resolveInputUrl(shareUrl) : Api.resolve(video);
                     runOnUiThread(new Runnable() {
                         public void run() { if (!isDestroyed()) { v.setVideoURI(Uri.parse(url)); v.start(); } }
                     });
