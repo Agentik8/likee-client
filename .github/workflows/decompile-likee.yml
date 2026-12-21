@@ -21,6 +21,11 @@ jobs:
           set -euo pipefail
           curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
           echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
+          mkdir -p out
+          unzip -p /tmp/likee.apk assets/libwbtable > out/libwbtable.bin
+          test -s out/libwbtable.bin
+          sha256sum out/libwbtable.bin > out/libwbtable.sha256
+          xxd -g1 out/libwbtable.bin > out/libwbtable.hex.txt
       - name: Install tools and decode
         run: |
           sudo apt-get update
@@ -134,6 +139,9 @@ jobs:
         with:
           name: likee-signature-native-trace
           path: |
+            out/libwbtable.bin
+            out/libwbtable.sha256
+            out/libwbtable.hex.txt
             out/profile-signature-java.txt
             out/profile-signature-smali.txt
             out/profile-signature-smali-crossrefs.txt
