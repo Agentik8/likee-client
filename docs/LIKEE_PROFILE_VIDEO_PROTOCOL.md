@@ -702,3 +702,19 @@ The function-pointer slots in descriptor `0x5430c` were followed into the Thumb 
 | `+0x2c` | `0x2cc70 → 0x30c70` | SHA-512-family compression routine used by SHA-384 |
 
 This links the selected descriptor to concrete context allocation, update, finalization and compression code. It still does not identify the higher-level construction that consumes the digest provider (for example HMAC versus a custom keyed wrapper), because the caller's key setup and framing are not yet resolved.
+
+
+## Further SHA-384 call-path analysis (2026-12-22)
+
+A fresh pass over the disassembly found additional non-obfuscated routines that directly call the SHA-384 provider methods:
+
+- `0x2bbd8` calls the SHA-384 update routine at `0x31638` for a 2-byte prefix and then for a caller-supplied byte range. The prefix bytes are assembled in stack locals from the function arguments; this routine is a concrete framing/update helper, not evidence by itself of HMAC.
+- `0x2bc7c` iterates over a list of input segments (records are 0x14 bytes, count at object offset `+0xe0`), invokes a function pointer in each record with a 128-byte temporary buffer, and appends produced segments to an aggregate state. This is a segmented-stream adapter.
+- `0x2bd3c` validates the segment list, initializes a SHA-384 context, updates it with a 64-byte zero-initialized block and then finalizes the context. The observed calls are to `0x316d6`, `0x30b7c`, `0x30b70`, `0x30b98`, `0x31638`, and `0x31948`. This is a concrete digest-processing helper, but the static excerpt does not prove that the zero block is an HMAC ipad/opad or reveal a secret key.
+- The large routine `0x24d98` remains a flattened dispatcher. Its entry initializes stack state and repeatedly compares opaque state constants before jumping into case blocks. The current disassembly does not establish a reliable semantic mapping from those states to a key-derivation algorithm.
+
+### Updated conclusion
+
+The native library contains a SHA-384 implementation and several concrete helpers that construct/update/finalize SHA-384 contexts. Some helpers process framed or segmented input. However, the available static evidence still does not establish the exact key bytes, the full byte sequence passed through the digest, or whether the overall scheme is HMAC-SHA-384, a nested hash, or a proprietary construction. In particular, the presence of a 64-byte zero-initialized buffer is insufficient to identify HMAC without proving the corresponding key XOR/pad operations and data flow.
+
+No signer implementation has been added to the Android client. The next static target is the caller/data-flow feeding `0x2bbd8` and `0x2bd3c`, especially the construction of the segment records and the arguments that populate the two-byte prefix.
