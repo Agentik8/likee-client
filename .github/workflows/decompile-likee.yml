@@ -126,6 +126,22 @@ jobs:
               strings -a "$lib" | grep -Ei 'cache|path|file|download|http|url|range|abr|level|speed|buffer|disk|read|write|nerv' | head -n 500 || true
             done
           } | tee out/nerv-cache-call-sites.txt
+      - name: Trace original video feed RPC
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo '## RPC and protobuf names in smali'
+            grep -RInE 'GetFavoriteVideoList|SimpleVideoPost|welog_event_brpc|video_front|VideoPost|videoUrl|video_url' out/apktool/smali* 2>/dev/null | head -n 5000 || true
+            echo '## Decompiled service and request classes'
+            grep -RIlE 'GetFavoriteVideoList|SimpleVideoPost|welog_event_brpc|video_front' out/jadx/sources 2>/dev/null | while read -r f; do
+              echo "### $f"
+              sed -n '1,260p' "$f"
+            done
+            echo '## BRPC transport and service descriptors'
+            grep -RInE 'brpc|BRPC|welog_event|video_front|GetFavoriteVideoList' out/jadx/sources 2>/dev/null | head -n 5000 || true
+          } > out/video-feed-rpc.txt
+          head -n 1600 out/video-feed-rpc.txt
       - name: APK structure summary
         run: |
           {
@@ -144,6 +160,7 @@ jobs:
             out/video-cache-index.txt
             out/smali-native-index.txt
             out/nerv-cache-call-sites.txt
+            out/video-feed-rpc.txt
             out/summary.txt
             out/native-libraries.txt
             out/apk-contents.txt
