@@ -1,0 +1,261 @@
+package app.likeeviewer;
+
+import java.io.*;
+import java.net.*;
+import java.util.*;
+import java.util.regex.*;
+import org.json.*;
+
+/** Запросы к серверу Likee. Без зависимостей от Android, чтобы проверять на обычной Java. */
+public class Api {
+    public static String apiBase = "https://api.like-video.com";
+    public static String siteBase = "https://likee.video";
+    static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36";
+
+    public static class Video {
+        public String postId, caption, coverUrl, videoUrl, nickname, likeeId;
+        public long views, likes, comments;
+    }
+
+    /** Только для тестов на локальной имитации сервера. */
+    public static boolean allowHttpForTests;
+    private static volatile String token, uid, device;
+
+    public static void session(String newUid, String newToken, String deviceId) {
+        uid = newUid; token = newToken; device = deviceId;
+    }
+
+    public static String https(String url) {
+        return url.startsWith("http://") && !allowHttpForTests ? "https://" + url.substring(7) : url;
+    }
+
+    static String http(String url, String body) throws IOException {
+        return http(url, body, false);
+    }
+
+    /** secret: запрос с паролем, в журнал не попадает ничего, кроме адреса и кода ответа. */
+    private static String http(String url, String body, boolean secret) throws IOException {
+        url = https(url);
+        if (!url.startsWith("https://") && !allowHttpForTests) throw new IOException("Разрешён только HTTPS");
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(10000);
+        c.setReadTimeout(15000);
+        // Ключ сессии уходит только на сервер API, при входе и с ключом переадресации запрещены.
+        String t = token;
+        boolean signed = !secret && t != null && url.startsWith(apiBase + "/");
+        if (secret || signed) c.setInstanceFollowRedirects(false);
+        if (signed) {
+            c.setRequestProperty("X-Auth-Token", t);
+            c.setRequestProperty("X-Channel", "normal");
+            c.setRequestProperty("X-Client-Deviceid", device);
+            c.setRequestProperty("X-Uid", uid);
+        }
+        boolean quiet = secret || token != null;
+        c.setRequestProperty("User-Agent", UA);
+        c.setRequestProperty("Origin", "https://likee.video");
+        c.setRequestProperty("Referer", "https://likee.video/");
+        try {
+            if (body != null) {
+                c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", "application/json");
+                c.setRequestProperty("Accept", "application/json");
+                OutputStream o = c.getOutputStream();
+                o.write(body.getBytes("UTF-8"));
+                o.close();
+            }
+            int code = c.getResponseCode();
+            Diag.add((body == null ? "GET " : "POST ") + url + (body == null || quiet ? "" : "\n  запрос: " + body) + "\n  HTTP " + code);
+            if (code != 200) throw new IOException("Сервер ответил кодом " + code);
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) > 0; ) {
+                out.write(buf, 0, n);
+                if (out.size() > 8000000) throw new IOException("Слишком большой ответ");
+            }
+            in.close();
+            String text = out.toString("UTF-8");
+            Diag.add("  ответ (" + text.length() + " симв.): " + (quiet ? "скрыт, вы вошли в аккаунт" : url.startsWith(apiBase) ? Diag.cut(text, 700) : "страница получена"));
+            return text;
+        } catch (IOException e) {
+            Diag.add("СБОЙ " + url + ": " + e);
+            throw e;
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    /** uid из HTML страницы профиля или null. */
+    public static String parseUid(String html) {
+        Matcher m = Pattern.compile("window\\.data\\s*=\\s*\\{").matcher(html);
+        if (!m.find()) return null;
+        int u = html.indexOf("userinfo", m.end());
+        if (u < 0) return null;
+        Matcher id = Pattern.compile("[\"']?\\buid[\"']?\\s*:\\s*[\"']?(\\d+)").matcher(html);
+        return id.find(u) ? id.group(1) : null;
+    }
+
+    public static String profileUrl(String name) throws IOException {
+        if (name.startsWith("@")) name = name.substring(1);
+        return siteBase + "/@" + URLEncoder.encode(name, "UTF-8").replace("+", "%20");
+    }
+
+    public static String findUid(String name) throws IOException {
+        return parseUid(http(profileUrl(name), null));
+    }
+
+    public static List<Video> videos(String uid, String lastPostId) throws IOException, JSONException {
+        JSONObject req = new JSONObject();
+        req.put("uid", uid);
+        req.put("count", 30);
+        req.put("lastPostId", lastPostId);
+        req.put("tabType", 0);
+        return videoList("getUserVideo", req);
+    }
+
+    /** Лента рекомендаций для гостя. */
+    public static List<Video> recommended(String country, String language, String lastPostId) throws IOException, JSONException {
+        JSONObject req = new JSONObject();
+        req.put("language", language);
+        req.put("country", country);
+        req.put("startNum", 200);
+        req.put("fetchNum", 10);
+        req.put("lastPostId", lastPostId);
+        req.put("uid", "1");
+        req.put("deviceId", "1");
+        req.put("scene", "WELOG_POPULAR");
+        return videoList("getSquareVideos", req);
+    }
+
+    public static long retryDelay = 1500;
+
+    public static class LikeeException extends IOException {
+        public final int code;
+        LikeeException(int code, String method, String message) {
+            super("Ошибка Likee " + code + " в " + method + ": " + message);
+            this.code = code;
+        }
+    }
+
+    /** Запрос к API. При 52010 (system busy) повторяем ещё два раза с паузой. body == null означает GET. */
+    static JSONObject call(String method, String path, String body) throws IOException, JSONException {
+        for (int attempt = 1; ; attempt++) {
+            JSONObject r = new JSONObject(http(apiBase + "/likee-activity-flow-micro/" + path, body));
+            int code = r.optInt("code", -1);
+            if (code == 0) return r;
+            if (code != 52010 || attempt == 3) throw new LikeeException(code, method, r.optString("message"));
+            Diag.add("  52010, повтор " + attempt);
+            try { Thread.sleep(retryDelay * attempt); }
+            catch (InterruptedException e) { throw new InterruptedIOException(); }
+        }
+    }
+
+    private static List<Video> videoList(String method, JSONObject req) throws IOException, JSONException {
+        JSONObject data = call(method, "videoApi/" + method, req.toString()).optJSONObject("data");
+        List<Video> list = new ArrayList<Video>();
+        JSONArray a = data == null ? null : data.optJSONArray("videoList");
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject j = a.getJSONObject(i);
+            Video v = new Video();
+            v.postId = text(j, "postId");
+            v.likeeId = text(j, "likeeId");
+            v.caption = text(j, "msgText");
+            v.coverUrl = https(text(j, "coverUrl"));
+            v.videoUrl = https(text(j, "videoUrl"));
+            v.nickname = text(j, "nickname");
+            v.views = j.optLong("playCount");
+            v.likes = j.optLong("likeCount");
+            v.comments = j.optLong("commentCount");
+            list.add(v);
+        }
+        Diag.add("  видео в ответе: " + list.size() + (list.isEmpty() ? "" : ", у первого ссылка на файл " + (list.get(0).videoUrl.length() > 0 ? "есть" : "ОТСУТСТВУЕТ")));
+        return list;
+    }
+
+    private static String text(JSONObject j, String key) {
+        return j.isNull(key) ? "" : j.optString(key);
+    }
+
+    /** uid популярных авторов страны. */
+    public static List<String> producers(String country) throws IOException, JSONException {
+        JSONObject data = call("getProducerList", "RecommendApi/getProducerList?type=0&country=" + URLEncoder.encode(country, "UTF-8"), null).optJSONObject("data");
+        JSONArray a = data == null ? null : data.optJSONArray("items");
+        List<String> uids = new ArrayList<String>();
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject j = a.getJSONObject(i);
+            for (String key : new String[] {"uid", "posterUid", "userUid", "userId"}) {
+                String id = text(j, key);
+                if (id.matches("\\d+")) { uids.add(id); break; }
+            }
+        }
+        if (uids.isEmpty() && a != null && a.length() > 0) Diag.add("  не нашёл uid; поля автора: " + a.getJSONObject(0).names());
+        return uids;
+    }
+
+    public static boolean playable(Video v) {
+        if (v.videoUrl.length() > 0) return v.videoUrl.contains(".mp4");
+        return v.likeeId.length() > 0 && v.postId.length() > 0;
+    }
+
+    /** Ссылка на файл из window.data страницы видео или null. */
+    public static String parseVideoUrl(String html) {
+        Matcher m = Pattern.compile("window\\.data\\s*=\\s*\\{").matcher(html);
+        if (!m.find()) return null;
+        Matcher u = Pattern.compile("[\"']?\\bvideo_url[\"']?\\s*:\\s*[\"'](http[^\"']+)[\"']").matcher(html);
+        return u.find(m.end()) ? u.group(1).replace("\\/", "/").replace("\\u0026", "&") : null;
+    }
+
+    /** Если в списке не было ссылки на файл, берём её со страницы видео. */
+    public static String resolve(Video v) throws IOException {
+        if (v.videoUrl.length() > 0) return v.videoUrl;
+        String url = parseVideoUrl(http(profileUrl(v.likeeId) + "/video/" + v.postId, null));
+        if (url == null) {
+            Diag.add("  на странице видео нет ссылки на файл");
+            throw new IOException("Likee не отдал ссылку на видеофайл");
+        }
+        v.videoUrl = https(url);
+        return v.videoUrl;
+    }
+
+    /** Вход по почте или телефону. Возвращает {uid, ключ сессии}. */
+    public static String[] login(String account, String password, String country, String language, String deviceId)
+            throws IOException, JSONException {
+        JSONObject req = new JSONObject();
+        req.put("deviceId", deviceId);
+        req.put("countryCode", country);
+        req.put("account", account);
+        req.put("lang", language);
+        req.put("password", md5(password));
+        String method = account.contains("@") ? "loginByEmailAndPwd" : "loginByTelAndPwd";
+        JSONObject r;
+        try {
+            r = new JSONObject(http(apiBase + "/likee-activity-flow-micro/accountApi/" + method, req.toString(), true));
+        } catch (JSONException e) {
+            // Текст ошибки разбора может содержать часть ответа, поэтому не передаём его дальше.
+            throw new IOException("Непонятный ответ сервера");
+        }
+        int code = r.optInt("code", -1);
+        Diag.add("  вход: код " + code);
+        if (code != 0) throw new LikeeException(code, method, code == 52010 ? "system busy" : "вход отклонён");
+        JSONObject data = r.optJSONObject("data");
+        String id = data == null ? "" : text(data, "uid");
+        String key = data == null ? "" : text(data, "cookie");
+        if (!id.matches("\\d+") || key.length() == 0) throw new IOException("Сервер не выдал ключ сессии");
+        return new String[] {id, key};
+    }
+
+    public static void checkSession() throws IOException, JSONException {
+        call("checkCookie", "accountApi/checkCookie", new JSONObject().put("uid", uid).toString());
+    }
+
+    private static String md5(String s) throws IOException {
+        try {
+            StringBuilder b = new StringBuilder();
+            for (byte x : java.security.MessageDigest.getInstance("MD5").digest(s.getBytes("UTF-8")))
+                b.append(String.format(Locale.US, "%02x", x & 255));
+            return b.toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IOException("MD5 недоступен");
+        }
+    }
+}
