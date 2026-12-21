@@ -830,7 +830,694 @@ public final class MailBindActivity extends BaseLoginActivity implements View.On
     /* renamed from: pj */
     public static void m14557pj(MailBindActivity mailBindActivity) {
         Intrinsics.checkNotNullParameter(mailBindActivity, "this$0");
-        if (mailBindActivity.
+        if (mailBindActivity.m1()) {
+            return;
+        }
+        ixf ixfVar = mailBindActivity.f14151g0;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        ixfVar.f18469c.requestFocus();
+        InputMethodManager inputMethodManager = mailBindActivity.f14158n0;
+        if (inputMethodManager != null) {
+            inputMethodManager.toggleSoftInput(1, 0);
+        }
+    }
+
+    /* renamed from: qj */
+    public static void m14558qj(MailBindActivity mailBindActivity, boolean z) {
+        Intrinsics.checkNotNullParameter(mailBindActivity, "this$0");
+        ixf ixfVar = null;
+        if (!z) {
+            ixf ixfVar2 = mailBindActivity.f14151g0;
+            if (ixfVar2 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar = ixfVar2;
+            }
+            ixfVar.f18471f.setVisibility(8);
+            return;
+        }
+        ixf ixfVar3 = mailBindActivity.f14151g0;
+        if (ixfVar3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar3 = null;
+        }
+        Editable text = ixfVar3.f18469c.getText();
+        Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
+        if (StringsKt.u0(text).length() > 0) {
+            ixf ixfVar4 = mailBindActivity.f14151g0;
+            if (ixfVar4 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar = ixfVar4;
+            }
+            ixfVar.f18471f.setVisibility(0);
+            return;
+        }
+        ixf ixfVar5 = mailBindActivity.f14151g0;
+        if (ixfVar5 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+        } else {
+            ixfVar = ixfVar5;
+        }
+        ixfVar.f18471f.setVisibility(8);
+    }
+
+    /* renamed from: rj */
+    public static void m14559rj(MailBindActivity mailBindActivity, View view) {
+        Intrinsics.checkNotNullParameter(mailBindActivity, "this$0");
+        if (mailBindActivity.m14567zj()) {
+            mailBindActivity.Oi(0, 2131887371, 2131893504, 2131893237, new lvf(mailBindActivity));
+            return;
+        }
+        mailBindActivity.hideKeyboard(view);
+        mailBindActivity.finish();
+        sg.bigo.live.login.b.K();
+    }
+
+    /* renamed from: vj */
+    public static final void m14563vj(MailBindActivity mailBindActivity) throws NumberFormatException {
+        mailBindActivity.m14553Cj(false);
+        ixf ixfVar = mailBindActivity.f14151g0;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        ixfVar.f18469c.setEnabled(true);
+        mailBindActivity.m14565xj(false);
+    }
+
+    /* renamed from: wj */
+    private final void m14564wj() throws NumberFormatException {
+        int i;
+        if (m14566yj()) {
+            ixf ixfVar = this.f14151g0;
+            Enum r1 = null;
+            if (ixfVar == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                ixfVar = null;
+            }
+            String string = ixfVar.f18469c.getText().toString();
+            int length = string.length() - 1;
+            boolean z = false;
+            int i2 = 0;
+            boolean z2 = false;
+            while (i2 <= length) {
+                boolean z3 = Intrinsics.compare(string.charAt(!z2 ? i2 : length), 32) <= 0;
+                if (z2) {
+                    if (!z3) {
+                        break;
+                    } else {
+                        length--;
+                    }
+                } else if (z3) {
+                    i2++;
+                } else {
+                    z2 = true;
+                }
+            }
+            String string2 = string.subSequence(i2, length + 1).toString();
+            if (TextUtils.isEmpty(string2)) {
+                pkp.z(2131891373, 1);
+            } else {
+                try {
+                    i = Integer.parseInt(string2);
+                } catch (Exception unused) {
+                    i = 0;
+                }
+                if (i < 100000) {
+                    pkp.z(2131888373, 1);
+                } else {
+                    z = true;
+                }
+            }
+            if (z) {
+                ixf ixfVar2 = this.f14151g0;
+                if (ixfVar2 == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                    ixfVar2 = null;
+                }
+                Editable text = ixfVar2.f18468b.getText();
+                Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
+                String string3 = StringsKt.u0(text).toString();
+                ixf ixfVar3 = this.f14151g0;
+                if (ixfVar3 == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                    ixfVar3 = null;
+                }
+                Editable text2 = ixfVar3.f18469c.getText();
+                Intrinsics.checkNotNullExpressionValue(text2, "getText(...)");
+                String string4 = StringsKt.u0(text2).toString();
+                mf(2131890618);
+                xmn xmnVar = this.f14160p0;
+                if (xmnVar == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("viewModel");
+                    xmnVar = null;
+                }
+                Enum r3 = this.f14154j0;
+                if (r3 == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+                } else {
+                    r1 = r3;
+                }
+                xmnVar.e9(new AbstractC5283z.z(C5274y.f14164z[r1.ordinal()] == 1 ? EmailBusinessType.TYPE_BIND_MAIL : EmailBusinessType.TYPE_REBIND_MAIL, string3, string4, this.f14152h0, this.f14153i0));
+                o6k.m(131, this.f14155k0);
+            }
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: xj */
+    public final void m14565xj(boolean z) throws NumberFormatException {
+        ixf ixfVar = this.f14151g0;
+        ixf ixfVar2 = null;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        if (StringsKt.u0(ixfVar.f18469c.getText().toString()).toString().length() != 6) {
+            ixf ixfVar3 = this.f14151g0;
+            if (ixfVar3 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar2 = ixfVar3;
+            }
+            ixfVar2.f18478x.setEnabled(false);
+            return;
+        }
+        ixf ixfVar4 = this.f14151g0;
+        if (ixfVar4 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar4 = null;
+        }
+        if (ixfVar4.f18468b.getText().toString().length() <= 0) {
+            ixf ixfVar5 = this.f14151g0;
+            if (ixfVar5 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar2 = ixfVar5;
+            }
+            ixfVar2.f18478x.setEnabled(false);
+            return;
+        }
+        ixf ixfVar6 = this.f14151g0;
+        if (ixfVar6 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+        } else {
+            ixfVar2 = ixfVar6;
+        }
+        ixfVar2.f18478x.setEnabled(true);
+        if (z) {
+            m14552Bj(false);
+            m14564wj();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* renamed from: yj */
+    private final boolean m14566yj() {
+        ixf ixfVar = this.f14151g0;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        Editable text = ixfVar.f18468b.getText();
+        Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
+        String string = StringsKt.u0(text).toString();
+        if (TextUtils.isEmpty(string)) {
+            pkp.w(c8m.d(2131887367), 0);
+            return false;
+        }
+        Pattern patternCompile = Pattern.compile("^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$");
+        Intrinsics.checkNotNullExpressionValue(patternCompile, "compile(...)");
+        if (!patternCompile.matcher(string).find()) {
+            m14552Bj(true);
+            Ui(2131888363, getString(2131887368, string), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+            return false;
+        }
+        this.f14156l0 = string;
+        EMailBindEntrance eMailBindEntrance = this.f14154j0;
+        if (eMailBindEntrance == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailBindEntrance = null;
+        }
+        if (eMailBindEntrance == EMailBindEntrance.REBIND) {
+            try {
+                Result.z zVar = Result.Companion;
+                String strA = yk3.a();
+                if (!TextUtils.isEmpty(this.f14156l0) && StringsKt.E(this.f14156l0, strA, false)) {
+                    Ui(2131888363, getString(2131892144), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                    return false;
+                }
+                Result.constructor-impl(Unit.z);
+            } catch (Throwable th) {
+                Result.z zVar2 = Result.Companion;
+                Result.constructor-impl(kotlin.u.z(th));
+            }
+        }
+        return Nh();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* renamed from: zj */
+    private final boolean m14567zj() {
+        ixf ixfVar = this.f14151g0;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        return !Intrinsics.areEqual(ixfVar.f18477w.getText().toString(), getString(2131890662));
+    }
+
+    /* renamed from: mi */
+    protected final boolean m14568mi() {
+        return true;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public void onClick(@Nullable View view) throws NumberFormatException {
+        if (view == null) {
+            return;
+        }
+        int id = view.getId();
+        ixf ixfVar = null;
+        if (id == 1996554260) {
+            ixf ixfVar2 = this.f14151g0;
+            if (ixfVar2 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar = ixfVar2;
+            }
+            ixfVar.f18468b.setText("");
+            return;
+        }
+        if (id == 1996554261) {
+            ixf ixfVar3 = this.f14151g0;
+            if (ixfVar3 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar = ixfVar3;
+            }
+            ixfVar.f18469c.setText("");
+            return;
+        }
+        if (id != 1996554245) {
+            if (id == 1996554241) {
+                o6k.m(TECameraResult.Info.TET_CAMERA_SUPPORT_HDR, this.f14155k0);
+                m14552Bj(false);
+                m14564wj();
+                return;
+            }
+            return;
+        }
+        o6k.m(TECameraResult.Info.TET_CAMERA_STARTING_PREVIEW, this.f14155k0);
+        m14552Bj(false);
+        if (m14566yj()) {
+            ixf ixfVar4 = this.f14151g0;
+            if (ixfVar4 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                ixfVar4 = null;
+            }
+            Editable text = ixfVar4.f18468b.getText();
+            Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
+            String string = StringsKt.u0(text).toString();
+            LinkedHashMap linkedHashMap = this.f14159o0;
+            Object h9kVar = linkedHashMap.get(string);
+            if (h9kVar == null) {
+                h9kVar = new h9k(string);
+                linkedHashMap.put(string, h9kVar);
+            }
+            h9k h9kVar2 = (h9k) h9kVar;
+            h9kVar2.d(this.f14161q0);
+            if (h9kVar2.e(PinCodeType.UNKNOWN)) {
+                return;
+            }
+            mf(2131890583);
+            xmn xmnVar = this.f14160p0;
+            if (xmnVar == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewModel");
+                xmnVar = null;
+            }
+            Enum r4 = this.f14154j0;
+            if (r4 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+                r4 = null;
+            }
+            EmailBusinessType emailBusinessType = C5274y.f14164z[r4.ordinal()] == 1 ? EmailBusinessType.TYPE_BIND_MAIL : EmailBusinessType.TYPE_REBIND_MAIL;
+            ixf ixfVar5 = this.f14151g0;
+            if (ixfVar5 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar = ixfVar5;
+            }
+            Editable text2 = ixfVar.f18468b.getText();
+            Intrinsics.checkNotNullExpressionValue(text2, "getText(...)");
+            xmnVar.e9(new AbstractC5283z.y(emailBusinessType, StringsKt.u0(text2).toString()));
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    protected final void onCreate(@Nullable Bundle bundle) {
+        super.onCreate(bundle);
+        C5279v c5279v = null;
+        this.f14160p0 = r.y(this, (q.y) null).z(C5279v.class);
+        Intent intent = getIntent();
+        EMailBindEntrance eMailBindEntrance = EMailBindEntrance.BIND;
+        int intExtra = intent.getIntExtra("entrance", eMailBindEntrance.getEntrance());
+        this.f14155k0 = getIntent().getIntExtra(ChatHistoryFragment.SOURCE_FROM, 0);
+        this.f14152h0 = getIntent().getStringExtra("mail");
+        this.f14153i0 = getIntent().getStringExtra("pincode_cookie");
+        EMailBindEntrance.Companion.getClass();
+        EMailBindEntrance eMailBindEntrance2 = (EMailBindEntrance) EMailBindEntrance.access$getValueMap$cp().get(Integer.valueOf(intExtra));
+        if (eMailBindEntrance2 == null) {
+            eMailBindEntrance2 = EMailBindEntrance.UNKNOWN;
+        }
+        this.f14154j0 = eMailBindEntrance2;
+        ixf ixfVarInflate = ixf.inflate(getLayoutInflater());
+        Intrinsics.checkNotNullExpressionValue(ixfVarInflate, "inflate(...)");
+        this.f14151g0 = ixfVarInflate;
+        if (ixfVarInflate == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVarInflate = null;
+        }
+        setContentView(ixfVarInflate.m17616w());
+        ixf ixfVar = this.f14151g0;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        Hi(ixfVar.f18473h);
+        Object systemService = getSystemService("input_method");
+        Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.view.inputmethod.InputMethodManager");
+        this.f14158n0 = (InputMethodManager) systemService;
+        ixf ixfVar2 = this.f14151g0;
+        if (ixfVar2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar2 = null;
+        }
+        ixfVar2.f18473h.setNavigationOnClickListener(new View.OnClickListener() { // from class: video.like.mvf
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                MailBindActivity.m14559rj(this.f20149z, view);
+            }
+        });
+        this.f14157m0 = new Runnable() { // from class: video.like.qvf
+            @Override // java.lang.Runnable
+            public final void run() {
+                MailBindActivity.m14556oj(this.f22028z);
+            }
+        };
+        ixf ixfVar3 = this.f14151g0;
+        if (ixfVar3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar3 = null;
+        }
+        EditText editText = ixfVar3.f18468b;
+        Runnable runnable = this.f14157m0;
+        if (runnable == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("mRunnable");
+            runnable = null;
+        }
+        editText.postDelayed(runnable, 200L);
+        final ixf ixfVar4 = this.f14151g0;
+        if (ixfVar4 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar4 = null;
+        }
+        ixfVar4.f18474i.setEditTextFocused(new Function0<Boolean>() { // from class: sg.bigo.maillogin.bind.MailBindActivity$initEtEmail$2$1
+            {
+                super(0);
+            }
+
+            @NotNull
+            /* renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final Boolean m24744invoke() {
+                return Boolean.valueOf(ixfVar4.f18468b.isFocused());
+            }
+        });
+        List listN0 = kotlin.collections.v.n0(CloudSettingsConsumer.a());
+        Intrinsics.checkNotNull(listN0, "null cannot be cast to non-null type java.util.ArrayList<kotlin.String>");
+        EmailSuffixView.y yVar = new EmailSuffixView.y((ArrayList) listN0);
+        yVar.Z(new Function1<String, Unit>() { // from class: sg.bigo.maillogin.bind.MailBindActivity$initEtEmail$2$2$1
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((String) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull String str) {
+                String string;
+                Intrinsics.checkNotNullParameter(str, "suffix");
+                Editable text = ixfVar4.f18468b.getText();
+                if (text == null || (string = text.toString()) == null) {
+                    string = "";
+                }
+                int iJ = StringsKt.J(string, "@", 0, false, 6);
+                if (iJ == -1) {
+                    ixfVar4.f18468b.append(str);
+                    Selection.setSelection(ixfVar4.f18468b.getText(), string.length());
+                    return;
+                }
+                ixfVar4.f18468b.setText(((Object) string.subSequence(0, iJ)) + str);
+                Selection.setSelection(ixfVar4.f18468b.getText(), iJ);
+            }
+        });
+        EmailSuffixView emailSuffixView = ixfVar4.f18474i;
+        emailSuffixView.getRecyclerView().setAdapter(yVar);
+        Intrinsics.checkNotNullExpressionValue(emailSuffixView, "viewEmailSuffix");
+        emailSuffixView.v(this, this, false);
+        ixfVar4.f18468b.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: video.like.rvf
+            @Override // android.view.View.OnFocusChangeListener
+            public final void onFocusChange(View view, boolean z) {
+                int i = MailBindActivity.f14150s0;
+                ixf ixfVar5 = ixfVar4;
+                Intrinsics.checkNotNullParameter(ixfVar5, "$this_apply");
+                if (z) {
+                    Editable text = ixfVar5.f18468b.getText();
+                    Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
+                    int length = StringsKt.u0(text).length();
+                    ImageView imageView = ixfVar5.f18470d;
+                    if (length > 0) {
+                        imageView.setVisibility(0);
+                    } else {
+                        imageView.setVisibility(8);
+                    }
+                } else {
+                    ixfVar5.f18470d.setVisibility(8);
+                }
+                ixfVar5.f18474i.u(z);
+            }
+        });
+        EMailBindEntrance eMailBindEntrance3 = this.f14154j0;
+        if (eMailBindEntrance3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailBindEntrance3 = null;
+        }
+        if (eMailBindEntrance3 == eMailBindEntrance) {
+            String strV = sg.bigo.live.pref.z.x().g.v();
+            if (!TextUtils.isEmpty(strV)) {
+                ixf ixfVar5 = this.f14151g0;
+                if (ixfVar5 == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                    ixfVar5 = null;
+                }
+                ixfVar5.f18468b.setText(strV);
+            }
+        }
+        ixf ixfVar6 = this.f14151g0;
+        if (ixfVar6 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar6 = null;
+        }
+        ixfVar6.f18479y.setOnTouchListener(this);
+        ixf ixfVar7 = this.f14151g0;
+        if (ixfVar7 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar7 = null;
+        }
+        ixfVar7.f18468b.addTextChangedListener(new C5282y(this));
+        ixf ixfVar8 = this.f14151g0;
+        if (ixfVar8 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar8 = null;
+        }
+        ixfVar8.f18470d.setOnClickListener(this);
+        ixf ixfVar9 = this.f14151g0;
+        if (ixfVar9 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar9 = null;
+        }
+        ixfVar9.f18469c.addTextChangedListener(new C5281x(this));
+        ixf ixfVar10 = this.f14151g0;
+        if (ixfVar10 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar10 = null;
+        }
+        ixfVar10.f18471f.setOnClickListener(this);
+        ixf ixfVar11 = this.f14151g0;
+        if (ixfVar11 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar11 = null;
+        }
+        ixfVar11.f18476v.setOnClickListener(this);
+        ixf ixfVar12 = this.f14151g0;
+        if (ixfVar12 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar12 = null;
+        }
+        SmsVerifyButton smsVerifyButton = ixfVar12.f18477w;
+        ixf ixfVar13 = this.f14151g0;
+        if (ixfVar13 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar13 = null;
+        }
+        smsVerifyButton.setPView(ixfVar13.f18476v);
+        ixf ixfVar14 = this.f14151g0;
+        if (ixfVar14 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar14 = null;
+        }
+        ixfVar14.f18478x.setOnClickListener(this);
+        ixf ixfVar15 = this.f14151g0;
+        if (ixfVar15 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar15 = null;
+        }
+        ixfVar15.f18472g.setVisibility(8);
+        ixf ixfVar16 = this.f14151g0;
+        if (ixfVar16 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar16 = null;
+        }
+        ixfVar16.f18469c.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: video.like.nvf
+            @Override // android.view.View.OnFocusChangeListener
+            public final void onFocusChange(View view, boolean z) {
+                MailBindActivity.m14558qj(this.f20536z, z);
+            }
+        });
+        C5279v c5279v2 = this.f14160p0;
+        if (c5279v2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewModel");
+            c5279v2 = null;
+        }
+        c5279v2.m14578ck().v(this, new g1i() { // from class: video.like.ovf
+            public final void onChanged(Object obj) {
+                MailBindActivity.m14554mj(this.f20995z, (v5m) obj);
+            }
+        });
+        C5279v c5279v3 = this.f14160p0;
+        if (c5279v3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewModel");
+        } else {
+            c5279v = c5279v3;
+        }
+        c5279v.m14577bk().v(this, new g1i() { // from class: video.like.pvf
+            public final void onChanged(Object obj) {
+                MailBindActivity.m14555nj(this.f21516z, (v5m) obj);
+            }
+        });
+        o6k.m(TECameraResult.Info.TET_DUAL_CAMERA_SWITCH_DONE, this.f14155k0);
+    }
+
+    protected final void onDestroy() {
+        super.onDestroy();
+        ixf ixfVar = this.f14151g0;
+        Runnable runnable = null;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        g3d keyboardSizeWatcher = ixfVar.f18474i.getKeyboardSizeWatcher();
+        if (keyboardSizeWatcher != null) {
+            keyboardSizeWatcher.a();
+        }
+        LinkedHashMap linkedHashMap = this.f14159o0;
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            ((h9k) entry.getValue()).d((h9k.y) null);
+            ((h9k) entry.getValue()).w();
+        }
+        linkedHashMap.clear();
+        ixf ixfVar2 = this.f14151g0;
+        if (ixfVar2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar2 = null;
+        }
+        EditText editText = ixfVar2.f18468b;
+        Runnable runnable2 = this.f14157m0;
+        if (runnable2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("mRunnable");
+        } else {
+            runnable = runnable2;
+        }
+        editText.removeCallbacks(runnable);
+        qdp.x(this.f14162r0);
+    }
+
+    public final boolean onKeyDown(int i, @Nullable KeyEvent keyEvent) {
+        if (i == 4) {
+            sg.bigo.live.login.b.K();
+            if (m14567zj()) {
+                Oi(0, 2131887371, 2131893504, 2131893237, new lvf(this));
+                return true;
+            }
+        }
+        return super/*com.yy.iheima.CompatBaseActivity*/.onKeyDown(i, keyEvent);
+    }
+
+    protected final void onResume() {
+        super/*com.yy.iheima.CompatBaseActivity*/.onResume();
+        ixf ixfVar = this.f14151g0;
+        EMailBindEntrance eMailBindEntrance = null;
+        if (ixfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            ixfVar = null;
+        }
+        Toolbar toolbar = ixfVar.f18473h;
+        EMailBindEntrance eMailBindEntrance2 = this.f14154j0;
+        if (eMailBindEntrance2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+        } else {
+            eMailBindEntrance = eMailBindEntrance2;
+        }
+        toolbar.setTitle(eMailBindEntrance == EMailBindEntrance.REBIND ? 2131892129 : 2131892145);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View.OnTouchListener
+    @SuppressLint({"ClickableViewAccessibility"})
+    public final boolean onTouch(@Nullable View view, @Nullable MotionEvent motionEvent) {
+        if (view != null && view.getId() == 1996554240) {
+            ixf ixfVar = this.f14151g0;
+            ixf ixfVar2 = null;
+            if (ixfVar == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                ixfVar = null;
+            }
+            ixfVar.f18479y.setFocusable(true);
+            ixf ixfVar3 = this.f14151g0;
+            if (ixfVar3 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+                ixfVar3 = null;
+            }
+            ixfVar3.f18479y.setFocusableInTouchMode(true);
+            ixf ixfVar4 = this.f14151g0;
+            if (ixfVar4 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("viewBinding");
+            } else {
+                ixfVar2 = ixfVar4;
+            }
+            ixfVar2.f18479y.requestFocus();
+            hideKeyboard(getCurrentFocus());
+        }
+        return false;
+    }
+}
+
 ~~~
 
 ## sg/bigo/maillogin/pwdLogin/AbstractC5312w.java
@@ -1849,7 +2536,535 @@ public final class MailForgetPasswordFragment extends CompatBaseFragment<oj1> im
         if (compatBaseActivity != null) {
             compatBaseActivity.Oi(0, 2131887371, 2131893504, 2131893237, new MaterialDialog.a() { // from class: video.like.wvf
                 /* renamed from: x */
-                public final void m21542x(MaterialDialog materialDialog, DialogAction dial
+                public final void m21542x(MaterialDialog materialDialog, DialogAction dialogAction) {
+                    MailForgetPasswordFragment.checkFinish$lambda$13(this.f24616z, materialDialog, dialogAction);
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void checkFinish$lambda$13(MailForgetPasswordFragment mailForgetPasswordFragment, MaterialDialog materialDialog, DialogAction dialogAction) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        Intrinsics.checkNotNullParameter(materialDialog, "dialog");
+        Intrinsics.checkNotNullParameter(dialogAction, "which");
+        if (dialogAction == DialogAction.NEGATIVE) {
+            enf.y().w(35);
+            FragmentManager fragmentManager = mailForgetPasswordFragment.getFragmentManager();
+            if (fragmentManager != null) {
+                fragmentManager.H0();
+            }
+            sg.bigo.live.login.b.K();
+            return;
+        }
+        enf.y().w(36);
+        CompatBaseActivity activity = mailForgetPasswordFragment.getActivity();
+        CompatBaseActivity compatBaseActivity = activity instanceof CompatBaseActivity ? activity : null;
+        if (compatBaseActivity != null) {
+            compatBaseActivity.fi();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void checkInputFormatAndHint() {
+        lxf lxfVar = this.binding;
+        if (lxfVar != null) {
+            CharSequence text = lxfVar.f19830v.getText();
+            CharSequence charSequence = "";
+            if (text == null) {
+                text = "";
+            } else {
+                Intrinsics.checkNotNull(text);
+            }
+            CharSequence text2 = lxfVar.f19829u.getText();
+            if (text2 != null) {
+                Intrinsics.checkNotNull(text2);
+                charSequence = text2;
+            }
+            lxfVar.f19827d.setEnabled(text.length() >= 6 && charSequence.length() == 6);
+        }
+    }
+
+    private final void checkVideoCommunityEntrance(int i) {
+        d6n.x(rrp.w(), i, new C5293y());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void doLoginForward() {
+        CompatBaseActivity activity = getActivity();
+        if (activity == null || activity.isFinishing()) {
+            return;
+        }
+        new LoginForwardInterseptor(100, 2, false, activity, (String) null, 1).execute();
+    }
+
+    private final void ensureHideKeyboard() {
+        InputMethodManager inputMethodManager = (InputMethodManager) gn0.u("input_method");
+        FragmentActivity activity = getActivity();
+        View currentFocus = activity != null ? activity.getCurrentFocus() : null;
+        if (inputMethodManager == null || currentFocus == null) {
+            return;
+        }
+        inputMethodManager.hideSoftInputFromWindow(currentFocus.getWindowToken(), 2);
+    }
+
+    private final void initObserve() {
+        j0k j0kVar = this.viewModel;
+        if (j0kVar != null) {
+            PublishData<Boolean> publishDataMo14628Rc = j0kVar.mo14628Rc();
+            bxd viewLifecycleOwner = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner, "getViewLifecycleOwner(...)");
+            publishDataMo14628Rc.v(viewLifecycleOwner, new g1i() { // from class: video.like.svf
+                public final void onChanged(Object obj) {
+                    MailForgetPasswordFragment.initObserve$lambda$12$lambda$8(this.f22892z, ((Boolean) obj).booleanValue());
+                }
+            });
+            PublishData<t19> publishDataMo14630Vg = j0kVar.mo14630Vg();
+            bxd viewLifecycleOwner2 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner2, "getViewLifecycleOwner(...)");
+            publishDataMo14630Vg.v(viewLifecycleOwner2, new g1i() { // from class: video.like.tvf
+                public final void onChanged(Object obj) {
+                    MailForgetPasswordFragment.initObserve$lambda$12$lambda$9(this.f23341z, (t19) obj);
+                }
+            });
+            PublishData<iwf> publishDataMo14644wa = j0kVar.mo14644wa();
+            bxd viewLifecycleOwner3 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner3, "getViewLifecycleOwner(...)");
+            publishDataMo14644wa.v(viewLifecycleOwner3, new g1i() { // from class: video.like.uvf
+                public final void onChanged(Object obj) {
+                    MailForgetPasswordFragment.initObserve$lambda$12$lambda$10(this.f23728z, (iwf) obj);
+                }
+            });
+            PublishData<Integer> publishDataMo14646xe = j0kVar.mo14646xe();
+            bxd viewLifecycleOwner4 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner4, "getViewLifecycleOwner(...)");
+            publishDataMo14646xe.v(viewLifecycleOwner4, new g1i() { // from class: video.like.vvf
+                public final void onChanged(Object obj) {
+                    MailForgetPasswordFragment.initObserve$lambda$12$lambda$11(this.f24240z, ((Integer) obj).intValue());
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$12$lambda$10(MailForgetPasswordFragment mailForgetPasswordFragment, iwf iwfVar) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        Intrinsics.checkNotNullParameter(iwfVar, "params");
+        CompatBaseActivity activity = mailForgetPasswordFragment.getActivity();
+        if (activity == null || activity.m1()) {
+            return;
+        }
+        activity.S0();
+        int i = AccountSwitcher.w;
+        AccountSwitcher.c(iwfVar.m17605b(), 100, activity, iwfVar.m17607v()).f(new C5292x(activity, mailForgetPasswordFragment, iwfVar));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$12$lambda$11(MailForgetPasswordFragment mailForgetPasswordFragment, int i) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        mailForgetPasswordFragment.checkVideoCommunityEntrance(i);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$12$lambda$8(MailForgetPasswordFragment mailForgetPasswordFragment, boolean z) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        mailForgetPasswordFragment.checkFinish();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$12$lambda$9(MailForgetPasswordFragment mailForgetPasswordFragment, t19 t19Var) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        Intrinsics.checkNotNullParameter(t19Var, "params");
+        CompatBaseActivity activity = mailForgetPasswordFragment.getActivity();
+        if (activity == null || activity.m1()) {
+            return;
+        }
+        if (t19Var.m20491y() == 522) {
+            pkp.w(c8m.e(2131891370, new Object[]{t19Var.m20492z()}), 1);
+        } else {
+            mailForgetPasswordFragment.showToast(p6m.z(t19Var.m20491y(), mailForgetPasswordFragment.getActivity()), 1);
+            mailForgetPasswordFragment.resetCountDown();
+        }
+    }
+
+    private final void initView() {
+        h9k h9kVar;
+        final lxf lxfVar = this.binding;
+        if (lxfVar != null) {
+            TextView textView = lxfVar.f19828f;
+            Intrinsics.checkNotNullExpressionValue(textView, "tvTitle");
+            omr.x(textView);
+            lxfVar.f19825b.setOnClickListener(new View.OnClickListener() { // from class: video.like.xvf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailForgetPasswordFragment.initView$lambda$7$lambda$2(this.f25114z, view);
+                }
+            });
+            lxfVar.f19826c.setOnClickListener(new View.OnClickListener() { // from class: video.like.yvf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailForgetPasswordFragment.initView$lambda$7$lambda$3(this.f25535z, view);
+                }
+            });
+            View.OnFocusChangeListener onFocusChangeListener = new View.OnFocusChangeListener() { // from class: video.like.zvf
+                @Override // android.view.View.OnFocusChangeListener
+                public final void onFocusChange(View view, boolean z) {
+                    MailForgetPasswordFragment.initView$lambda$7$lambda$4(lxfVar, view, z);
+                }
+            };
+            EditText editText = lxfVar.f19829u;
+            editText.setOnFocusChangeListener(onFocusChangeListener);
+            editText.addTextChangedListener(new C5291w());
+            View.OnFocusChangeListener onFocusChangeListener2 = new View.OnFocusChangeListener() { // from class: video.like.awf
+                @Override // android.view.View.OnFocusChangeListener
+                public final void onFocusChange(View view, boolean z) {
+                    MailForgetPasswordFragment.initView$lambda$7$lambda$5(lxfVar, view, z);
+                }
+            };
+            EditText editText2 = lxfVar.f19830v;
+            editText2.setOnFocusChangeListener(onFocusChangeListener2);
+            editText2.addTextChangedListener(new C5290v());
+            lxfVar.f19833y.setOnClickListener(new C5289u(lxfVar, this));
+            h9k.z zVar = h9k.b;
+            String str = this.emailAddress;
+            if (str == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("emailAddress");
+                str = null;
+            }
+            PinCodeType pinCodeType = PinCodeType.UNKNOWN;
+            zVar.getClass();
+            if (h9k.z.x(str, pinCodeType) && (h9kVar = this.pinCodeTimer) != null) {
+                h9kVar.e(pinCodeType);
+            }
+            lxfVar.f19827d.setOnClickListener(new View.OnClickListener() { // from class: video.like.bwf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailForgetPasswordFragment.initView$lambda$7$lambda$6(lxfVar, this, view);
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$7$lambda$2(MailForgetPasswordFragment mailForgetPasswordFragment, View view) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        j0k j0kVar = mailForgetPasswordFragment.viewModel;
+        if (j0kVar != null) {
+            j0kVar.e9(new AbstractC5312w.w());
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$7$lambda$3(MailForgetPasswordFragment mailForgetPasswordFragment, View view) {
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        mailForgetPasswordFragment.change();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$7$lambda$4(lxf lxfVar, View view, boolean z) {
+        Intrinsics.checkNotNullParameter(lxfVar, "$this_apply");
+        if (z) {
+            lxfVar.f19831w.setBackgroundResource(2131101404);
+        } else {
+            lxfVar.f19831w.setBackgroundResource(2131100564);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$7$lambda$5(lxf lxfVar, View view, boolean z) {
+        Intrinsics.checkNotNullParameter(lxfVar, "$this_apply");
+        if (z) {
+            lxfVar.f19832x.setBackgroundResource(2131101404);
+        } else {
+            lxfVar.f19832x.setBackgroundResource(2131100564);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$7$lambda$6(lxf lxfVar, MailForgetPasswordFragment mailForgetPasswordFragment, View view) {
+        Intrinsics.checkNotNullParameter(lxfVar, "$this_apply");
+        Intrinsics.checkNotNullParameter(mailForgetPasswordFragment, "this$0");
+        enf.y().w(337);
+        CharSequence text = lxfVar.f19829u.getText();
+        if (text == null) {
+            text = "";
+        }
+        CharSequence text2 = lxfVar.f19830v.getText();
+        CharSequence charSequence = text2 != null ? text2 : "";
+        if (TextUtils.isEmpty(text)) {
+            mailForgetPasswordFragment.showToast(2131891373, 0);
+            return;
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            mailForgetPasswordFragment.showToast(2131892190, 0);
+            return;
+        }
+        CompatBaseActivity activity = mailForgetPasswordFragment.getActivity();
+        if (activity != null) {
+            activity.mf(2131890675);
+        }
+        j0k j0kVar = mailForgetPasswordFragment.viewModel;
+        if (j0kVar != null) {
+            String str = mailForgetPasswordFragment.emailAddress;
+            if (str == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("emailAddress");
+                str = null;
+            }
+            String string = text.toString();
+            String strY = Utils.Y(charSequence.toString());
+            Intrinsics.checkNotNullExpressionValue(strY, "md5(...)");
+            j0kVar.e9(new AbstractC5312w.z(new t6m(str, string, strY, (short) 0)));
+        }
+    }
+
+    @NotNull
+    public static final MailForgetPasswordFragment newInstance(@Nullable String str) {
+        Companion.getClass();
+        MailForgetPasswordFragment mailForgetPasswordFragment = new MailForgetPasswordFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("extra_email_address", str);
+        mailForgetPasswordFragment.setArguments(bundle);
+        return mailForgetPasswordFragment;
+    }
+
+    private final void resetCountDown() {
+        h9k h9kVar = this.pinCodeTimer;
+        if (h9kVar != null) {
+            h9kVar.w();
+        }
+        h9k h9kVar2 = this.pinCodeTimer;
+        if (h9kVar2 != null) {
+            h9kVar2.c(PinCodeType.UNKNOWN);
+        }
+        resetSendBtn();
+    }
+
+    private final void resetSendBtn() {
+        lxf lxfVar = this.binding;
+        SmsVerifyButton smsVerifyButton = lxfVar != null ? lxfVar.f19833y : null;
+        if (smsVerifyButton != null) {
+            smsVerifyButton.setEnabled(true);
+        }
+        lxf lxfVar2 = this.binding;
+        SmsVerifyButton smsVerifyButton2 = lxfVar2 != null ? lxfVar2.f19833y : null;
+        if (smsVerifyButton2 != null) {
+            smsVerifyButton2.setText(getString(2131894264));
+        }
+        FragmentActivity activity = getActivity();
+        lxf lxfVar3 = this.binding;
+        sg.bigo.live.login.b.L(lxfVar3 != null ? lxfVar3.f19827d : null, activity);
+    }
+
+    public void onCreate(@Nullable Bundle bundle) {
+        C5310u c5310u;
+        super.onCreate(bundle);
+        FragmentActivity activity = getActivity();
+        String str = null;
+        if (activity != null) {
+            Intrinsics.checkNotNullParameter(activity, "activity");
+            c5310u = (C5310u) r.y(activity, new C5311v()).z(C5310u.class);
+        } else {
+            c5310u = null;
+        }
+        this.viewModel = c5310u;
+        Bundle arguments = getArguments();
+        String string = arguments != null ? arguments.getString("extra_email_address") : null;
+        if (string == null) {
+            string = "";
+        }
+        this.emailAddress = string;
+        if (string.length() == 0) {
+            j0k j0kVar = this.viewModel;
+            if (j0kVar != null) {
+                j0kVar.e9(new AbstractC5312w.w());
+                return;
+            }
+            return;
+        }
+        String str2 = this.emailAddress;
+        if (str2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("emailAddress");
+        } else {
+            str = str2;
+        }
+        h9k h9kVar = new h9k(str);
+        this.pinCodeTimer = h9kVar;
+        h9kVar.d(this);
+        enf enfVarY = enf.y();
+        enfVarY.o("setting_password_src", "2");
+        enfVarY.w(335);
+    }
+
+    @Nullable
+    public View onCreateView(@NotNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
+        Intrinsics.checkNotNullParameter(layoutInflater, "inflater");
+        this.binding = lxf.inflate(layoutInflater, viewGroup, false);
+        initView();
+        initObserve();
+        lxf lxfVar = this.binding;
+        if (lxfVar != null) {
+            return lxfVar.m18490w();
+        }
+        return null;
+    }
+
+    public void onDestroy() {
+        h9k h9kVar = this.pinCodeTimer;
+        if (h9kVar != null) {
+            h9kVar.d((h9k.y) null);
+        }
+        h9k h9kVar2 = this.pinCodeTimer;
+        if (h9kVar2 != null) {
+            h9kVar2.w();
+        }
+        super.onDestroy();
+        if (this.inputClickFlag) {
+            enf.y().w(379);
+        }
+    }
+
+    public void onFinish() {
+        resetSendBtn();
+    }
+
+    public boolean onKeyDown(int i, @Nullable KeyEvent keyEvent) {
+        if (i != 4) {
+            super.onKeyDown(i, keyEvent);
+            return false;
+        }
+        j0k j0kVar = this.viewModel;
+        if (j0kVar == null) {
+            return true;
+        }
+        j0kVar.e9(new AbstractC5312w.w());
+        return true;
+    }
+
+    public final void onOpFailed(@NotNull iwf iwfVar) {
+        String str;
+        Intrinsics.checkNotNullParameter(iwfVar, "params");
+        CompatBaseActivity activity = getActivity();
+        if (activity == null || activity.m1()) {
+            return;
+        }
+        activity.S0();
+        tjf.x(TAG, "login with pin code failed " + iwfVar.m17605b());
+        int iM17605b = iwfVar.m17605b();
+        str = "";
+        if (iM17605b == 25) {
+            try {
+                sf3 sf3Var = new sf3();
+                String strM17611z = iwfVar.m17611z();
+                if (strM17611z != null) {
+                    str = strM17611z;
+                }
+                sf3Var.f(str);
+                if (sf3Var.v() != null) {
+                    h0.i0(sf3Var, activity);
+                } else if (sf3Var.z()) {
+                    slf slfVar = new slf();
+                    slfVar.d(activity);
+                    slfVar.c();
+                    slfVar.f(sf3Var.b());
+                    slfVar.e(yk3.u());
+                    slfVar.i(String.valueOf(sf3Var.e()));
+                    slfVar.h(sf3Var.w());
+                    slfVar.g(new C5284a(activity));
+                    slfVar.z().show(activity);
+                } else {
+                    hrp.x("USER_COMPLAIN", "doLogin :parseJson success : " + sf3Var);
+                    showToast(p6m.z(iwfVar.m17605b(), activity), 1);
+                }
+            } catch (Exception unused) {
+                tjf.x("USER_COMPLAIN", "doLogin:no complain :parse fail");
+                showToast(p6m.z(iwfVar.m17605b(), activity), 1);
+            }
+        } else if (iM17605b == 401) {
+            showToast(2131892119, 0);
+        } else if (iM17605b == 421) {
+            NonormalDeviceVerifyChannelActivity.z zVar = NonormalDeviceVerifyChannelActivity.l0;
+            String strM17611z2 = iwfVar.m17611z();
+            Map<String, String> mapM17609x = iwfVar.m17609x();
+            zVar.getClass();
+            NonormalDeviceVerifyChannelActivity.z.z(activity, strM17611z2, mapM17609x);
+        } else if (iM17605b == 426) {
+            AccountDeletingDialog.z zVar2 = AccountDeletingDialog.Companion;
+            FragmentManager supportFragmentManager = activity.getSupportFragmentManager();
+            Intrinsics.checkNotNullExpressionValue(supportFragmentManager, "getSupportFragmentManager(...)");
+            String strM17611z3 = iwfVar.m17611z();
+            str = strM17611z3 != null ? strM17611z3 : "";
+            C5285b c5285b = new C5285b(iwfVar);
+            zVar2.getClass();
+            AccountDeletingDialog.z.z(supportFragmentManager, str, "2", c5285b);
+        } else if (iM17605b == 463) {
+            CommonDialog commonDialogY = sg.bigo.uicomponent.dialog.z.y(activity, (CharSequence) null, iwfVar.m17611z(), (View) null, (_ConstraintLayout) null, CollectionsKt.S(new Pair(ButtonType.MATERIAL_STRONG_RED, c8m.d(2131892349))), (cg5) null, ui9.c(new Function1<dzd, Unit>() { // from class: sg.bigo.maillogin.pwdLogin.MailForgetPasswordFragment.onOpFailed.3
+                public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                    invoke((dzd) obj);
+                    return Unit.z;
+                }
+
+                public final void invoke(@NotNull dzd dzdVar) {
+                    Intrinsics.checkNotNullParameter(dzdVar, "$this$likeeDialogStyle");
+                    dzdVar.d();
+                }
+            }), new Function0<Unit>() { // from class: sg.bigo.maillogin.pwdLogin.MailForgetPasswordFragment.onOpFailed.4
+                public /* bridge */ /* synthetic */ Object invoke() {
+                    m24745invoke();
+                    return Unit.z;
+                }
+
+                /* renamed from: invoke, reason: collision with other method in class */
+                public final void m24745invoke() {
+                }
+            }, new Function2<Integer, Pair<? extends ButtonType, ? extends CharSequence>, Boolean>() { // from class: sg.bigo.maillogin.pwdLogin.MailForgetPasswordFragment.onOpFailed.5
+                @NotNull
+                public final Boolean invoke(int i, @NotNull Pair<? extends ButtonType, ? extends CharSequence> pair) {
+                    Intrinsics.checkNotNullParameter(pair, "<anonymous parameter 1>");
+                    return Boolean.TRUE;
+                }
+
+                public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
+                    return invoke(((Number) obj).intValue(), (Pair<? extends ButtonType, ? extends CharSequence>) obj2);
+                }
+            }, 90);
+            FragmentManager supportFragmentManager2 = activity.getSupportFragmentManager();
+            Intrinsics.checkNotNullExpressionValue(supportFragmentManager2, "getSupportFragmentManager(...)");
+            commonDialogY.show(supportFragmentManager2);
+        } else if (iM17605b == 465) {
+            LoginCommonErrorDialogKt.z(activity, c8m.d(2131890654));
+        } else if (iM17605b != 466) {
+            showToast(p6m.z(iwfVar.m17605b(), activity), 1);
+        } else {
+            LoginCommonErrorDialogKt.z(activity, c8m.d(2131890653));
+        }
+        if (iwfVar.m17605b() == 13 && Utils.L(activity)) {
+            Bundle bundle = new Bundle();
+            bundle.putString("EXTRA", "loginWithPinCodeAndResetPasswd");
+            sg.bigo.core.eventbus.z.y().w(bundle, "video.like.action.REPORT_NETWORK_STATISTIC");
+        }
+        sg.bigo.live.login.b.A(iwfVar.m17605b(), "3");
+    }
+
+    public void onRemainTime(int i) {
+        lxf lxfVar = this.binding;
+        SmsVerifyButton smsVerifyButton = lxfVar != null ? lxfVar.f19833y : null;
+        if (smsVerifyButton != null) {
+            smsVerifyButton.setEnabled(false);
+        }
+        StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
+        String string = getString(2131891371);
+        Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
+        String str = String.format(string, Arrays.copyOf(new Object[]{String.valueOf(i)}, 1));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        lxf lxfVar2 = this.binding;
+        SmsVerifyButton smsVerifyButton2 = lxfVar2 != null ? lxfVar2.f19833y : null;
+        if (smsVerifyButton2 == null) {
+            return;
+        }
+        smsVerifyButton2.setText(str);
+    }
+}
+
 ~~~
 
 ## sg/bigo/maillogin/pwdLogin/MailPasswordLoginFragment.java
@@ -2241,7 +3456,673 @@ public final class MailPasswordLoginFragment extends CompatBaseFragment<oj1> {
     /* JADX INFO: Access modifiers changed from: private */
     public static final void fillMailAddress$lambda$20$lambda$19(mxf mxfVar) {
         Intrinsics.checkNotNullParameter(mxfVar, "$this_apply");
-        Editable text = mxfVar.
+        Editable text = mxfVar.f20177u.getText();
+        if (text == null || text.length() <= 0) {
+            mxfVar.f20177u.requestFocus();
+        } else {
+            mxfVar.f20171b.requestFocus();
+        }
+        InputMethodManager inputMethodManager = (InputMethodManager) gn0.u("input_method");
+        if (inputMethodManager != null) {
+            inputMethodManager.toggleSoftInput(1, 0);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void goToForgetPwdClick() {
+        Editable text;
+        mxf mxfVar = this.binding;
+        String strValueOf = String.valueOf((mxfVar == null || (text = mxfVar.f20177u.getText()) == null) ? null : StringsKt.u0(text));
+        if (checkMailBeforeNextStop(strValueOf)) {
+            sg.bigo.live.pref.z.x().g.a(strValueOf);
+            j0k j0kVar = this.viewModel;
+            if (j0kVar != null) {
+                j0kVar.e9(new AbstractC5312w.a(new r29(strValueOf, 0, false, 6, null)));
+            }
+        }
+    }
+
+    private final void goToVerifyPage(r29 r29Var) {
+        Intent intent = new Intent((Context) getActivity(), (Class<?>) MailPinCodeVerifyActivity.class);
+        intent.putExtra("entrance", (r29Var.m19958x() ? EMailVerifyCodeEntrance.OPERATION_LOGIN_PIN_CODE : EMailVerifyCodeEntrance.OPERATION_VERIFY_SIGN_UP_PIN_CODE).getEntrance());
+        intent.putExtra("mail", r29Var.m19960z());
+        intent.putExtra(ChatHistoryFragment.SOURCE_FROM, 0);
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            activity.startActivity(intent);
+        }
+    }
+
+    @SuppressLint({"SetTextI18n"})
+    private final void initEtEMail() {
+        final mxf mxfVar = this.binding;
+        if (mxfVar != null) {
+            Function0<Boolean> function0 = new Function0<Boolean>() { // from class: sg.bigo.maillogin.pwdLogin.MailPasswordLoginFragment$initEtEMail$1$1
+                {
+                    super(0);
+                }
+
+                @NotNull
+                /* renamed from: invoke, reason: merged with bridge method [inline-methods] */
+                public final Boolean m24746invoke() {
+                    return Boolean.valueOf(mxfVar.f20177u.isFocused());
+                }
+            };
+            EmailSuffixView emailSuffixView = mxfVar.f20176h;
+            emailSuffixView.setEditTextFocused(function0);
+            ArrayList arrayListQ0 = kotlin.collections.v.q0(CloudSettingsConsumer.a());
+            Intrinsics.checkNotNull(arrayListQ0, "null cannot be cast to non-null type java.util.ArrayList<kotlin.String>{ kotlin.collections.TypeAliasesKt.ArrayList<kotlin.String> }");
+            EmailSuffixView.y yVar = new EmailSuffixView.y(arrayListQ0);
+            yVar.Z(new Function1<String, Unit>() { // from class: sg.bigo.maillogin.pwdLogin.MailPasswordLoginFragment$initEtEMail$1$2$1
+                {
+                    super(1);
+                }
+
+                public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                    invoke((String) obj);
+                    return Unit.z;
+                }
+
+                public final void invoke(@NotNull String str) {
+                    String string;
+                    Intrinsics.checkNotNullParameter(str, "suffix");
+                    Editable text = mxfVar.f20177u.getText();
+                    if (text == null || (string = text.toString()) == null) {
+                        string = "";
+                    }
+                    int iJ = StringsKt.J(string, "@", 0, false, 6);
+                    if (iJ == -1) {
+                        mxfVar.f20177u.append(str);
+                        Selection.setSelection(mxfVar.f20177u.getText(), string.length());
+                        return;
+                    }
+                    mxfVar.f20177u.setText(((Object) string.subSequence(0, iJ)) + str);
+                    Selection.setSelection(mxfVar.f20177u.getText(), iJ);
+                }
+            });
+            emailSuffixView.getRecyclerView().setAdapter(yVar);
+            Intrinsics.checkNotNullExpressionValue(emailSuffixView, "viewEmailSuffix");
+            emailSuffixView.v(getContext(), getActivity(), false);
+            C5305x c5305x = new C5305x(mxfVar);
+            EditText editText = mxfVar.f20177u;
+            editText.addTextChangedListener(c5305x);
+            editText.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: video.like.rwf
+                @Override // android.view.View.OnFocusChangeListener
+                public final void onFocusChange(View view, boolean z) {
+                    MailPasswordLoginFragment.initEtEMail$lambda$18$lambda$17(mxfVar, view, z);
+                }
+            });
+            fillMailAddress();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initEtEMail$lambda$18$lambda$17(mxf mxfVar, View view, boolean z) {
+        Intrinsics.checkNotNullParameter(mxfVar, "$this_apply");
+        mxfVar.f20176h.u(z);
+        View view2 = mxfVar.f20179w;
+        if (z) {
+            view2.setBackgroundResource(2131101404);
+        } else {
+            view2.setBackgroundResource(2131100564);
+        }
+    }
+
+    private final void initObserve() {
+        j0k j0kVar = this.viewModel;
+        if (j0kVar != null) {
+            sg.bigo.arch.mvvm.w wVarMo14643kj = j0kVar.mo14643kj();
+            bxd viewLifecycleOwner = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner, "getViewLifecycleOwner(...)");
+            wVarMo14643kj.v(viewLifecycleOwner, new g1i() { // from class: video.like.twf
+                public final void onChanged(Object obj) {
+                    MailPasswordLoginFragment.initObserve$lambda$15$lambda$9(this.f23348z, (h0k) obj);
+                }
+            });
+            sg.bigo.arch.mvvm.w wVarMo14627K6 = j0kVar.mo14627K6();
+            bxd viewLifecycleOwner2 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner2, "getViewLifecycleOwner(...)");
+            wVarMo14627K6.v(viewLifecycleOwner2, new g1i() { // from class: video.like.uwf
+                public final void onChanged(Object obj) {
+                    MailPasswordLoginFragment.initObserve$lambda$15$lambda$10(this.f23745z, ((Integer) obj).intValue());
+                }
+            });
+            sg.bigo.arch.mvvm.w wVarMo14648z2 = j0kVar.mo14648z2();
+            bxd viewLifecycleOwner3 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner3, "getViewLifecycleOwner(...)");
+            wVarMo14648z2.v(viewLifecycleOwner3, new g1i() { // from class: video.like.vwf
+                public final void onChanged(Object obj) {
+                    MailPasswordLoginFragment.initObserve$lambda$15$lambda$11(this.f24256z, (r29) obj);
+                }
+            });
+            sg.bigo.arch.mvvm.w wVarMo14647xj = j0kVar.mo14647xj();
+            bxd viewLifecycleOwner4 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner4, "getViewLifecycleOwner(...)");
+            wVarMo14647xj.v(viewLifecycleOwner4, new g1i() { // from class: video.like.wwf
+                public final void onChanged(Object obj) {
+                    MailPasswordLoginFragment.initObserve$lambda$15$lambda$12(this.f24624z, (r29) obj);
+                }
+            });
+            sg.bigo.arch.mvvm.w wVarMo14629Sc = j0kVar.mo14629Sc();
+            bxd viewLifecycleOwner5 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner5, "getViewLifecycleOwner(...)");
+            wVarMo14629Sc.v(viewLifecycleOwner5, new g1i() { // from class: video.like.xwf
+                public final void onChanged(Object obj) {
+                    MailPasswordLoginFragment.initObserve$lambda$15$lambda$13(this.f25133z, (d9n) obj);
+                }
+            });
+            sg.bigo.arch.mvvm.w wVarMo14645x1 = j0kVar.mo14645x1();
+            bxd viewLifecycleOwner6 = getViewLifecycleOwner();
+            Intrinsics.checkNotNullExpressionValue(viewLifecycleOwner6, "getViewLifecycleOwner(...)");
+            wVarMo14645x1.v(viewLifecycleOwner6, new g1i() { // from class: video.like.ywf
+                public final void onChanged(Object obj) {
+                    MailPasswordLoginFragment.initObserve$lambda$15$lambda$14(this.f25545z, ((Integer) obj).intValue());
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$15$lambda$10(MailPasswordLoginFragment mailPasswordLoginFragment, int i) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        mailPasswordLoginFragment.checkVideoCommunityEntrance(i);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$15$lambda$11(MailPasswordLoginFragment mailPasswordLoginFragment, r29 r29Var) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(r29Var, "it");
+        mailPasswordLoginFragment.showUnregisterDialog(r29Var);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$15$lambda$12(MailPasswordLoginFragment mailPasswordLoginFragment, r29 r29Var) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(r29Var, "params");
+        mailPasswordLoginFragment.goToVerifyPage(r29Var);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$15$lambda$13(MailPasswordLoginFragment mailPasswordLoginFragment, d9n d9nVar) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(d9nVar, "it");
+        if (!d9nVar.m16078z() || d9nVar.m16077y() == null) {
+            CompatBaseActivity activity = mailPasswordLoginFragment.getActivity();
+            if (activity != null) {
+                activity.S0();
+                return;
+            }
+            return;
+        }
+        CompatBaseActivity activity2 = mailPasswordLoginFragment.getActivity();
+        if (activity2 != null) {
+            activity2.mf(d9nVar.m16077y().intValue());
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$15$lambda$14(MailPasswordLoginFragment mailPasswordLoginFragment, int i) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        CompatBaseActivity activity = mailPasswordLoginFragment.getActivity();
+        if (activity != null) {
+            activity.Ui(0, p6m.z(i, mailPasswordLoginFragment.getActivity()), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initObserve$lambda$15$lambda$9(MailPasswordLoginFragment mailPasswordLoginFragment, h0k h0kVar) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(h0kVar, "params");
+        CompatBaseActivity activity = mailPasswordLoginFragment.getActivity();
+        if (activity == null || activity.m1()) {
+            return;
+        }
+        int i = AccountSwitcher.w;
+        AccountSwitcher.c(h0kVar.m17053u(), 100, activity, h0kVar.m17055w()).f(new C5304w(activity, mailPasswordLoginFragment, h0kVar));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$8$lambda$2(mxf mxfVar, View view) {
+        Intrinsics.checkNotNullParameter(mxfVar, "$this_apply");
+        mxfVar.f20177u.setText("");
+        mxfVar.f20177u.requestFocus();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$8$lambda$3(mxf mxfVar, View view, boolean z) {
+        Intrinsics.checkNotNullParameter(mxfVar, "$this_apply");
+        if (z) {
+            mxfVar.f20178v.setBackgroundResource(2131101404);
+        } else {
+            mxfVar.f20178v.setBackgroundResource(2131100564);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$8$lambda$5(MailPasswordLoginFragment mailPasswordLoginFragment, mxf mxfVar, View view) {
+        j0k j0kVar;
+        Editable text;
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(mxfVar, "$this_apply");
+        enf.y().w(375);
+        mxf mxfVar2 = mailPasswordLoginFragment.binding;
+        String strValueOf = String.valueOf((mxfVar2 == null || (text = mxfVar2.f20177u.getText()) == null) ? null : StringsKt.u0(text));
+        mxf mxfVar3 = mailPasswordLoginFragment.binding;
+        if (!TextUtils.isEmpty(mxfVar3 != null ? mxfVar3.f20171b.getText() : null) && mailPasswordLoginFragment.isEmailValid()) {
+            mailPasswordLoginFragment.emailAddress = strValueOf;
+            sg.bigo.live.pref.z.x().g.a(mailPasswordLoginFragment.emailAddress);
+            sg.bigo.live.pref.z.x().v.a(mailPasswordLoginFragment.countryCode);
+            CompatBaseActivity activity = mailPasswordLoginFragment.getActivity();
+            if (activity != null) {
+                activity.mf(2131890675);
+            }
+            Object text2 = mxfVar.f20171b.getText();
+            if (text2 == null) {
+                text2 = "";
+            }
+            String str = mailPasswordLoginFragment.emailAddress;
+            if (str == null || (j0kVar = mailPasswordLoginFragment.viewModel) == null) {
+                return;
+            }
+            String strY = Utils.Y(text2.toString());
+            Intrinsics.checkNotNullExpressionValue(strY, "md5(...)");
+            j0kVar.e9(new AbstractC5312w.b(new i0k(str, strY, (short) 0)));
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$8$lambda$6(MailPasswordLoginFragment mailPasswordLoginFragment, View view) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        enf.y().w(378);
+        mailPasswordLoginFragment.goToForgetPwdClick();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void initView$lambda$8$lambda$7(MailPasswordLoginFragment mailPasswordLoginFragment, View view) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        mailPasswordLoginFragment.pageBack();
+        j0k j0kVar = mailPasswordLoginFragment.viewModel;
+        if (j0kVar != null) {
+            j0kVar.e9(new AbstractC5312w.v());
+        }
+    }
+
+    private final boolean isEmailValid() {
+        EditText editText;
+        Editable text;
+        mxf mxfVar = this.binding;
+        String strValueOf = String.valueOf((mxfVar == null || (editText = mxfVar.f20177u) == null || (text = editText.getText()) == null) ? null : StringsKt.u0(text));
+        if (TextUtils.isEmpty(strValueOf)) {
+            pkp.w(c8m.d(2131887367), 0);
+            return false;
+        }
+        Pattern patternCompile = Pattern.compile("^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$");
+        Intrinsics.checkNotNullExpressionValue(patternCompile, "compile(...)");
+        if (patternCompile.matcher(strValueOf).find()) {
+            return true;
+        }
+        pkp.w(c8m.e(2131887368, new Object[]{strValueOf}), 0);
+        return false;
+    }
+
+    @NotNull
+    public static final MailPasswordLoginFragment newInstance(@Nullable String str, @Nullable String str2) {
+        Companion.getClass();
+        MailPasswordLoginFragment mailPasswordLoginFragment = new MailPasswordLoginFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("extra_email_address", str);
+        bundle.putString("extra_country_code", str2);
+        mailPasswordLoginFragment.setArguments(bundle);
+        return mailPasswordLoginFragment;
+    }
+
+    private final void pageBack() {
+        enf.y().w(377);
+    }
+
+    private final void showAccountDeletingDialog(h0k h0kVar) {
+        FragmentActivity activity = getActivity();
+        FragmentManager supportFragmentManager = activity != null ? activity.getSupportFragmentManager() : null;
+        String strM17058z = h0kVar.m17058z();
+        if (supportFragmentManager == null || strM17058z == null) {
+            return;
+        }
+        AccountDeletingDialog.z zVar = AccountDeletingDialog.Companion;
+        C5298c c5298c = new C5298c(h0kVar);
+        zVar.getClass();
+        AccountDeletingDialog.z.z(supportFragmentManager, strM17058z, "1", c5298c);
+    }
+
+    private final void showIncorrectPasswordAlert() {
+        CompatBaseActivity activity = getActivity();
+        if (activity != null) {
+            activity.fg(2131892920, c8m.d(2131892919), 2131893235, 2131893062, new MaterialDialog.a() { // from class: video.like.lwf
+                /* renamed from: x */
+                public final void m18476x(MaterialDialog materialDialog, DialogAction dialogAction) {
+                    MailPasswordLoginFragment.showIncorrectPasswordAlert$lambda$24(this.f19811z, materialDialog, dialogAction);
+                }
+            });
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void showIncorrectPasswordAlert$lambda$24(MailPasswordLoginFragment mailPasswordLoginFragment, MaterialDialog materialDialog, DialogAction dialogAction) {
+        TextView textView;
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(materialDialog, "dialog");
+        Intrinsics.checkNotNullParameter(dialogAction, "which");
+        if (dialogAction == DialogAction.POSITIVE) {
+            mxf mxfVar = mailPasswordLoginFragment.binding;
+            if (mxfVar != null && (textView = mxfVar.f20174f) != null) {
+                textView.performClick();
+            }
+            enf.y().w(30);
+        } else {
+            enf.y().w(29);
+        }
+        CompatBaseActivity activity = mailPasswordLoginFragment.getActivity();
+        if (activity != null) {
+            activity.fi();
+        }
+    }
+
+    private final void showUnregisterDialog(final r29 r29Var) {
+        MaterialDialog.y yVar;
+        Context context = getContext();
+        if (context != null) {
+            yVar = new MaterialDialog.y(context);
+            yVar.a(c8m.e(2131887365, new Object[]{r29Var.m19960z()}));
+            yVar.H(2131892268);
+            yVar.A(2131892443);
+            yVar.v(false);
+            yVar.z(false);
+            yVar.D(new MaterialDialog.a() { // from class: video.like.swf
+                /* renamed from: x */
+                public final void m20469x(MaterialDialog materialDialog, DialogAction dialogAction) {
+                    MailPasswordLoginFragment.showUnregisterDialog$lambda$28$lambda$27(this.f22906z, r29Var, materialDialog, dialogAction);
+                }
+            });
+        } else {
+            yVar = null;
+        }
+        if (yVar != null) {
+            yVar.K();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void showUnregisterDialog$lambda$28$lambda$27(MailPasswordLoginFragment mailPasswordLoginFragment, r29 r29Var, MaterialDialog materialDialog, DialogAction dialogAction) {
+        Intrinsics.checkNotNullParameter(mailPasswordLoginFragment, "this$0");
+        Intrinsics.checkNotNullParameter(r29Var, "$params");
+        Intrinsics.checkNotNullParameter(materialDialog, "dialog");
+        Intrinsics.checkNotNullParameter(dialogAction, "which");
+        if (dialogAction != DialogAction.POSITIVE) {
+            if (dialogAction == DialogAction.NEGATIVE) {
+                materialDialog.dismiss();
+            }
+        } else {
+            materialDialog.dismiss();
+            j0k j0kVar = mailPasswordLoginFragment.viewModel;
+            if (j0kVar != null) {
+                j0kVar.e9(new AbstractC5312w.x(r29Var));
+            }
+        }
+    }
+
+    @SuppressLint({"ClickableViewAccessibility"})
+    public final void initView() {
+        final mxf mxfVar = this.binding;
+        if (mxfVar != null) {
+            TextView textView = mxfVar.f20175g;
+            Intrinsics.checkNotNullExpressionValue(textView, "tvTitle");
+            omr.x(textView);
+            initEtEMail();
+            mxfVar.f20172c.setOnClickListener(new View.OnClickListener() { // from class: video.like.zwf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailPasswordLoginFragment.initView$lambda$8$lambda$2(mxfVar, view);
+                }
+            });
+            View.OnFocusChangeListener onFocusChangeListener = new View.OnFocusChangeListener() { // from class: video.like.mwf
+                @Override // android.view.View.OnFocusChangeListener
+                public final void onFocusChange(View view, boolean z) {
+                    MailPasswordLoginFragment.initView$lambda$8$lambda$3(mxfVar, view, z);
+                }
+            };
+            EditText editText = mxfVar.f20171b;
+            editText.setOnFocusChangeListener(onFocusChangeListener);
+            editText.addTextChangedListener(new C5303v());
+            enf.y().w(373);
+            mxfVar.f20181y.setOnClickListener(new View.OnClickListener() { // from class: video.like.nwf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailPasswordLoginFragment.initView$lambda$8$lambda$5(this.f20548z, mxfVar, view);
+                }
+            });
+            mxfVar.f20174f.setOnClickListener(new View.OnClickListener() { // from class: video.like.owf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailPasswordLoginFragment.initView$lambda$8$lambda$6(this.f21008z, view);
+                }
+            });
+            mxfVar.f20173d.setOnClickListener(new View.OnClickListener() { // from class: video.like.pwf
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    MailPasswordLoginFragment.initView$lambda$8$lambda$7(this.f21528z, view);
+                }
+            });
+            mxfVar.f20180x.setOnClickListener(new C5302u());
+        }
+    }
+
+    public void onCreate(@Nullable Bundle bundle) {
+        C5310u c5310u;
+        super.onCreate(bundle);
+        Bundle arguments = getArguments();
+        if (arguments != null) {
+            this.emailAddress = arguments.getString("extra_email_address");
+            this.countryCode = arguments.getString("extra_country_code");
+        }
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            Intrinsics.checkNotNullParameter(activity, "activity");
+            c5310u = (C5310u) r.y(activity, new C5311v()).z(C5310u.class);
+        } else {
+            c5310u = null;
+        }
+        this.viewModel = c5310u;
+    }
+
+    @Nullable
+    public View onCreateView(@NotNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
+        Intrinsics.checkNotNullParameter(layoutInflater, "inflater");
+        this.binding = mxf.inflate(layoutInflater, viewGroup, false);
+        initView();
+        initObserve();
+        mxf mxfVar = this.binding;
+        if (mxfVar != null) {
+            return mxfVar.m18735w();
+        }
+        return null;
+    }
+
+    public void onDestroy() {
+        EmailSuffixView emailSuffixView;
+        g3d keyboardSizeWatcher;
+        super.onDestroy();
+        if (this.inputClickFlag) {
+            enf.y().w(374);
+        }
+        mxf mxfVar = this.binding;
+        if (mxfVar == null || (emailSuffixView = mxfVar.f20176h) == null || (keyboardSizeWatcher = emailSuffixView.getKeyboardSizeWatcher()) == null) {
+            return;
+        }
+        keyboardSizeWatcher.a();
+    }
+
+    public boolean onKeyDown(int i, @Nullable KeyEvent keyEvent) {
+        if (i == 4 && keyEvent != null && keyEvent.getRepeatCount() == 0) {
+            pageBack();
+            return false;
+        }
+        super.onKeyDown(i, keyEvent);
+        return false;
+    }
+
+    public final void onOpFailed(@NotNull h0k h0kVar) {
+        String str;
+        RelativeLayout relativeLayoutM18735w;
+        Intrinsics.checkNotNullParameter(h0kVar, "params");
+        CompatBaseActivity activity = getActivity();
+        if (activity == null || activity.m1()) {
+            return;
+        }
+        CompatBaseActivity activity2 = getActivity();
+        Intrinsics.checkNotNull(activity2, "null cannot be cast to non-null type com.yy.iheima.CompatBaseActivity<*>");
+        CompatBaseActivity compatBaseActivity = activity2;
+        sg.bigo.live.login.b.A(h0kVar.m17053u(), "1");
+        compatBaseActivity.S0();
+        if (h0kVar.m17053u() == 33) {
+            compatBaseActivity.Ui(0, p6m.z(h0kVar.m17053u(), compatBaseActivity), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+        } else if (h0kVar.m17053u() == 23 || h0kVar.m17053u() == 401) {
+            Map<Object, Object> mapM17057y = h0kVar.m17057y();
+            if (!TypeIntrinsics.isMutableMap(mapM17057y)) {
+                mapM17057y = null;
+            }
+            if (mapM17057y != null && (str = (String) mapM17057y.get("pwd_ck_limit")) != null) {
+                intOrNull = StringsKt.toIntOrNull(str);
+            }
+            if (intOrNull == null || intOrNull.intValue() < 0) {
+                int iIntValue = ((Integer) mgn.z("PREF_LOGIN", "KEY_MAIL_LOGIN_FAIL_TIPS_COUNT", 0, 0)).intValue();
+                if (iIntValue >= 3) {
+                    enf.y().w(28);
+                    showIncorrectPasswordAlert();
+                } else {
+                    mgn.w("PREF_LOGIN", "KEY_MAIL_LOGIN_FAIL_TIPS_COUNT", Integer.valueOf(iIntValue + 1), 0);
+                    pkp.z(2131894240, 0);
+                }
+            } else if (intOrNull.intValue() > 0) {
+                Toast toastY = o04.y();
+                if (toastY != null) {
+                    toastY.cancel();
+                }
+                o04.a(0, 0, 0, TECameraResult.Info.TET_CAMERA_SUPPORT_HDR, c8m.c().getQuantityString(2131755059, intOrNull.intValue(), intOrNull));
+                enf.y().w(478);
+            } else {
+                Toast toastY2 = o04.y();
+                if (toastY2 != null) {
+                    toastY2.cancel();
+                }
+                o04.a(0, 0, 0, TECameraResult.Info.TET_CAMERA_SUPPORT_HDR, c8m.d(2131892303));
+            }
+        } else if (h0kVar.m17053u() == 25) {
+            try {
+                String strM17058z = h0kVar.m17058z();
+                if (strM17058z != null && strM17058z.length() != 0) {
+                    String strM17058z2 = h0kVar.m17058z();
+                    sf3 sf3Var = new sf3();
+                    sf3Var.f(strM17058z2);
+                    hrp.x("USER_COMPLAIN", "MOBILE_SDK_VERSION_CODE : 4631");
+                    if (sf3Var.v() != null) {
+                        h0.i0(sf3Var, compatBaseActivity);
+                    } else if (sf3Var.z()) {
+                        slf slfVar = new slf();
+                        slfVar.d(compatBaseActivity);
+                        slfVar.c();
+                        slfVar.f(sf3Var.b());
+                        slfVar.e(yk3.u());
+                        slfVar.i(String.valueOf(sf3Var.e()));
+                        slfVar.h(sf3Var.w());
+                        slfVar.g(new C5296a(compatBaseActivity));
+                        slfVar.z().show(compatBaseActivity);
+                    } else {
+                        tjf.x("USER_COMPLAIN", "parseJson success : " + sf3Var);
+                        if (!TextUtils.isEmpty(sf3Var.u())) {
+                            strM17058z2 = sf3Var.u();
+                        }
+                        hrp.x("USER_COMPLAIN", "no complain :desc == empty -> " + TextUtils.isEmpty(strM17058z2));
+                        compatBaseActivity.dj(0, strM17058z2, (s73) null, (DialogInterface.OnDismissListener) null);
+                    }
+                }
+                compatBaseActivity.dj(0, c8m.d(2131891716), (s73) null, (DialogInterface.OnDismissListener) null);
+                return;
+            } catch (Exception unused) {
+                tjf.x("USER_COMPLAIN", "no complain :parse fail");
+                compatBaseActivity.dj(0, c8m.d(2131891716), (s73) null, (DialogInterface.OnDismissListener) null);
+            }
+        } else if (h0kVar.m17053u() == 426) {
+            showAccountDeletingDialog(h0kVar);
+        } else if (h0kVar.m17053u() == 454) {
+            LoginByPwdOverRiskLimitDialog loginByPwdOverRiskLimitDialog = new LoginByPwdOverRiskLimitDialog();
+            loginByPwdOverRiskLimitDialog.setCallBack(new C5297b(loginByPwdOverRiskLimitDialog));
+            mxf mxfVar = this.binding;
+            Context context = (mxfVar == null || (relativeLayoutM18735w = mxfVar.m18735w()) == null) ? null : relativeLayoutM18735w.getContext();
+            intOrNull = context instanceof CompatBaseActivity ? (CompatBaseActivity) context : null;
+            if (intOrNull != null) {
+                loginByPwdOverRiskLimitDialog.show(intOrNull);
+            }
+            enf.y().w(479);
+        } else if (h0kVar.m17053u() == 421) {
+            NonormalDeviceVerifyChannelActivity.z zVar = NonormalDeviceVerifyChannelActivity.l0;
+            String strM17058z3 = h0kVar.m17058z();
+            CompatBaseActivity compatBaseActivityM17057y = h0kVar.m17057y();
+            intOrNull = TypeIntrinsics.isMutableMap(compatBaseActivityM17057y) ? compatBaseActivityM17057y : null;
+            zVar.getClass();
+            NonormalDeviceVerifyChannelActivity.z.z(compatBaseActivity, strM17058z3, intOrNull);
+        } else if (h0kVar.m17053u() == 463) {
+            CommonDialog commonDialogY = sg.bigo.uicomponent.dialog.z.y(compatBaseActivity, (CharSequence) null, h0kVar.m17058z(), (View) null, (_ConstraintLayout) null, CollectionsKt.S(new Pair(ButtonType.MATERIAL_STRONG_RED, c8m.d(2131892349))), (cg5) null, ui9.c(new Function1<dzd, Unit>() { // from class: sg.bigo.maillogin.pwdLogin.MailPasswordLoginFragment.onOpFailed.3
+                public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                    invoke((dzd) obj);
+                    return Unit.z;
+                }
+
+                public final void invoke(@NotNull dzd dzdVar) {
+                    Intrinsics.checkNotNullParameter(dzdVar, "$this$likeeDialogStyle");
+                    dzdVar.d();
+                }
+            }), new Function0<Unit>() { // from class: sg.bigo.maillogin.pwdLogin.MailPasswordLoginFragment.onOpFailed.4
+                public /* bridge */ /* synthetic */ Object invoke() {
+                    m24747invoke();
+                    return Unit.z;
+                }
+
+                /* renamed from: invoke, reason: collision with other method in class */
+                public final void m24747invoke() {
+                }
+            }, new Function2<Integer, Pair<? extends ButtonType, ? extends CharSequence>, Boolean>() { // from class: sg.bigo.maillogin.pwdLogin.MailPasswordLoginFragment.onOpFailed.5
+                @NotNull
+                public final Boolean invoke(int i, @NotNull Pair<? extends ButtonType, ? extends CharSequence> pair) {
+                    Intrinsics.checkNotNullParameter(pair, "<anonymous parameter 1>");
+                    return Boolean.TRUE;
+                }
+
+                public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
+                    return invoke(((Number) obj).intValue(), (Pair<? extends ButtonType, ? extends CharSequence>) obj2);
+                }
+            }, 90);
+            FragmentManager supportFragmentManager = compatBaseActivity.getSupportFragmentManager();
+            Intrinsics.checkNotNullExpressionValue(supportFragmentManager, "getSupportFragmentManager(...)");
+            commonDialogY.show(supportFragmentManager);
+        } else if (h0kVar.m17053u() == 465) {
+            LoginCommonErrorDialogKt.z(compatBaseActivity, c8m.d(2131890654));
+        } else if (h0kVar.m17053u() == 466) {
+            LoginCommonErrorDialogKt.z(compatBaseActivity, c8m.d(2131890653));
+        } else {
+            compatBaseActivity.Ui(0, p6m.z(h0kVar.m17053u(), compatBaseActivity), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+        }
+        if (h0kVar.m17053u() == 13 && Utils.L(compatBaseActivity)) {
+            Bundle bundle = new Bundle();
+            bundle.putString("EXTRA", sStrMailLoginWithPassword);
+            sg.bigo.core.eventbus.z.y().w(bundle, "video.like.action.REPORT_NETWORK_STATISTIC");
+        }
+    }
+
+    public void onStop() {
+        super.onStop();
+        mgn.w("PREF_LOGIN", "KEY_MAIL_LOGIN_FAIL_TIPS_COUNT", 0, 0);
+    }
+}
+
 ~~~
 
 ## sg/bigo/maillogin/verifycode/C5325u.java
@@ -3228,7 +5109,578 @@ public final class MailPinCodeVerifyActivity extends BaseLoginActivity implement
         }
         int i = this.f14255k0;
         EMailVerifyCodeEntrance eMailVerifyCodeEntrance2 = this.f14252h0;
-  
+        if (eMailVerifyCodeEntrance2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailVerifyCodeEntrance2 = null;
+        }
+        boolean z = this.f14264t0;
+        Intrinsics.checkNotNullParameter(eMailVerifyCodeEntrance2, "eEntrance");
+        enf enfVarY = enf.y();
+        enfVarY.o("verify_page_source", eMailVerifyCodeEntrance2 != null ? Integer.valueOf(eMailVerifyCodeEntrance2.getEntrance()).toString() : null);
+        Intrinsics.checkNotNullExpressionValue(enfVarY, "setParam(...)");
+        enfVarY.o("code_fillin_type", z ? "2" : "1");
+        enfVarY.w(371);
+        if (i == 1) {
+            LikeBaseReporter.getInstance(9, uxd.class).with("source", (byte) 1).report();
+        } else if (i == 2) {
+            LikeBaseReporter.getInstance(9, uxd.class).with("source", (byte) 2).report();
+        } else {
+            if (i != 4) {
+                return;
+            }
+            LikeBaseReporter.getInstance(9, uxd.class).with("source", (byte) 4).report();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: Lj */
+    public final void m14693Lj() {
+        kxf kxfVar = this.f14251g0;
+        kxf kxfVar2 = null;
+        if (kxfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar = null;
+        }
+        if (kxfVar.f19329b.getVisibility() == 0) {
+            kxf kxfVar3 = this.f14251g0;
+            if (kxfVar3 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("binding");
+                kxfVar3 = null;
+            }
+            kxfVar3.f19329b.setEnabled(true);
+            kxf kxfVar4 = this.f14251g0;
+            if (kxfVar4 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("binding");
+            } else {
+                kxfVar2 = kxfVar4;
+            }
+            kxfVar2.f19329b.setText(2131894264);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* renamed from: mj */
+    public static boolean m14694mj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity, EditText editText, int i, KeyEvent keyEvent) throws NumberFormatException {
+        Intrinsics.checkNotNullParameter(mailPinCodeVerifyActivity, "this$0");
+        Intrinsics.checkNotNullParameter(editText, "$pinCodeEt");
+        Intrinsics.checkNotNullParameter(keyEvent, "event");
+        if (66 != i || keyEvent.getAction() != 0) {
+            return false;
+        }
+        mailPinCodeVerifyActivity.getClass();
+        if (editText.getText().length() == 6) {
+            mailPinCodeVerifyActivity.m14692Kj();
+        } else {
+            pkp.w(mailPinCodeVerifyActivity.getString(2131891374), 0);
+        }
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* renamed from: nj */
+    public static boolean m14695nj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity, EditText editText, int i) throws NumberFormatException {
+        Intrinsics.checkNotNullParameter(mailPinCodeVerifyActivity, "this$0");
+        Intrinsics.checkNotNullParameter(editText, "$pinCodeEt");
+        if (i != 6) {
+            return false;
+        }
+        mailPinCodeVerifyActivity.getClass();
+        if (editText.getText().length() == 6) {
+            mailPinCodeVerifyActivity.m14692Kj();
+        } else {
+            pkp.w(mailPinCodeVerifyActivity.getString(2131891374), 0);
+        }
+        return true;
+    }
+
+    /* renamed from: oj */
+    public static void m14696oj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity) {
+        Intrinsics.checkNotNullParameter(mailPinCodeVerifyActivity, "this$0");
+        wcp wcpVar = mailPinCodeVerifyActivity.f14259o0;
+        if (wcpVar != null) {
+            wcpVar.m21401c();
+        }
+    }
+
+    /* renamed from: pj */
+    public static void m14697pj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity) {
+        Intrinsics.checkNotNullParameter(mailPinCodeVerifyActivity, "this$0");
+        mailPinCodeVerifyActivity.m14691Jj();
+    }
+
+    /* renamed from: qj */
+    public static void m14698qj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity) {
+        Intrinsics.checkNotNullParameter(mailPinCodeVerifyActivity, "this$0");
+        mailPinCodeVerifyActivity.m14691Jj();
+    }
+
+    /* renamed from: rj */
+    public static void m14699rj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity, MaterialDialog materialDialog, DialogAction dialogAction) {
+        Intrinsics.checkNotNullParameter(mailPinCodeVerifyActivity, "this$0");
+        Intrinsics.checkNotNullParameter(materialDialog, "dialog");
+        Intrinsics.checkNotNullParameter(dialogAction, "which");
+        if (dialogAction != DialogAction.NEGATIVE) {
+            mailPinCodeVerifyActivity.fi();
+            EMailVerifyCodeEntrance eMailVerifyCodeEntrance = mailPinCodeVerifyActivity.f14252h0;
+            if (eMailVerifyCodeEntrance == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+                eMailVerifyCodeEntrance = null;
+            }
+            enf enfVarY = enf.y();
+            enfVarY.o("verify_page_source", eMailVerifyCodeEntrance != null ? Integer.valueOf(eMailVerifyCodeEntrance.getEntrance()).toString() : null);
+            Intrinsics.checkNotNullExpressionValue(enfVarY, "setParam(...)");
+            enfVarY.w(384);
+            return;
+        }
+        mailPinCodeVerifyActivity.finish();
+        b.K();
+        EMailVerifyCodeEntrance eMailVerifyCodeEntrance2 = mailPinCodeVerifyActivity.f14252h0;
+        if (eMailVerifyCodeEntrance2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailVerifyCodeEntrance2 = null;
+        }
+        enf enfVarY2 = enf.y();
+        enfVarY2.o("verify_page_source", eMailVerifyCodeEntrance2 != null ? Integer.valueOf(eMailVerifyCodeEntrance2.getEntrance()).toString() : null);
+        Intrinsics.checkNotNullExpressionValue(enfVarY2, "setParam(...)");
+        enfVarY2.w(383);
+    }
+
+    /* renamed from: xj */
+    public static final String m14705xj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity) {
+        kxf kxfVar = mailPinCodeVerifyActivity.f14251g0;
+        if (kxfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar = null;
+        }
+        Object text = kxfVar.f19337y.getText();
+        if (text == null) {
+            text = "";
+        }
+        return text.toString();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* renamed from: zj */
+    public static final void m14707zj(MailPinCodeVerifyActivity mailPinCodeVerifyActivity) {
+        byte value;
+        if (TextUtils.isEmpty(mailPinCodeVerifyActivity.f14256l0)) {
+            String string = mailPinCodeVerifyActivity.getString(2131887368, mailPinCodeVerifyActivity.f14256l0);
+            Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
+            pkp.w(string, 1);
+            return;
+        }
+        h9k h9kVar = mailPinCodeVerifyActivity.f14253i0;
+        if (h9kVar == null) {
+            return;
+        }
+        if (h9kVar.e(PinCodeType.UNKNOWN)) {
+            pkp.w(mailPinCodeVerifyActivity.getString(2131887373, mailPinCodeVerifyActivity.f14256l0), 1);
+            return;
+        }
+        Enum r0 = mailPinCodeVerifyActivity.f14252h0;
+        if (r0 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            r0 = null;
+        }
+        switch (C5323y.f14272z[r0.ordinal()]) {
+            case 1:
+                value = EmailBusinessType.TYPE_REGISTER.getValue();
+                break;
+            case 2:
+            case 3:
+                value = EmailBusinessType.TYPE_LOGIN.getValue();
+                break;
+            case 4:
+                value = EmailBusinessType.TYPE_REBIND_MAIL.getValue();
+                break;
+            case 5:
+                value = EmailBusinessType.TYPE_VERIFY_MAIL.getValue();
+                break;
+            case 6:
+                value = EmailBusinessType.TYPE_UPDATE_PASSWORD.getValue();
+                break;
+            default:
+                value = EmailBusinessType.TYPE_DEFAULT.getValue();
+                break;
+        }
+        try {
+            ktd.x(mailPinCodeVerifyActivity.f14256l0, value, new C5328x(mailPinCodeVerifyActivity));
+        } catch (YYServiceUnboundException unused) {
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean dispatchTouchEvent(@NotNull MotionEvent motionEvent) {
+        Intrinsics.checkNotNullParameter(motionEvent, "ev");
+        if (motionEvent.getAction() != 0) {
+            if (getWindow().superDispatchTouchEvent(motionEvent)) {
+                return true;
+            }
+            return onTouchEvent(motionEvent);
+        }
+        View currentFocus = getCurrentFocus();
+        boolean zDispatchTouchEvent = super/*com.yy.iheima.CompatBaseActivity*/.dispatchTouchEvent(motionEvent);
+        vmf vmfVar = this.f14258n0;
+        if (vmfVar != null) {
+            kxf kxfVar = this.f14251g0;
+            if (kxfVar == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("binding");
+                kxfVar = null;
+            }
+            View view = kxfVar.f19332f;
+            Intrinsics.checkNotNullExpressionValue(view, "vNewUiCodeTouchHotArea");
+            vmfVar.b(view, motionEvent, currentFocus);
+        }
+        return zDispatchTouchEvent;
+    }
+
+    public final void finish() {
+        wcp wcpVar = this.f14259o0;
+        if (wcpVar != null) {
+            wcpVar.m21404w();
+        }
+        super/*com.yy.iheima.CompatBaseActivity*/.finish();
+    }
+
+    public final void onActivityResult(int i, int i2, @Nullable Intent intent) {
+        super/*com.yy.iheima.CompatBaseActivity*/.onActivityResult(i, i2, intent);
+        wcp wcpVar = this.f14259o0;
+        if (wcpVar != null) {
+            wcpVar.m21402u(i, i2, intent);
+        }
+    }
+
+    @Override // android.view.View.OnClickListener
+    public void onClick(@Nullable View view) {
+        if (view != null && view.getId() == 1996554259) {
+            if (qkn.x()) {
+                qkn.a(this, new DialogInterface.OnClickListener() { // from class: video.like.dxf
+                    @Override // android.content.DialogInterface.OnClickListener
+                    public final void onClick(DialogInterface dialogInterface, int i) {
+                        MailPinCodeVerifyActivity.m14698qj(this.f16160z);
+                    }
+                });
+            } else {
+                m14691Jj();
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    protected final void onCreate(@Nullable Bundle bundle) {
+        boolean z;
+        h9k h9kVar;
+        super.onCreate(bundle);
+        kxf kxfVarInflate = kxf.inflate(getLayoutInflater());
+        Intrinsics.checkNotNullExpressionValue(kxfVarInflate, "inflate(...)");
+        this.f14251g0 = kxfVarInflate;
+        if (kxfVarInflate == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVarInflate = null;
+        }
+        setContentView(kxfVarInflate.m18173w());
+        if (getIntent() != null) {
+            this.f14255k0 = getIntent().getIntExtra(ChatHistoryFragment.SOURCE_FROM, 0);
+            Intent intent = getIntent();
+            EMailVerifyCodeEntrance eMailVerifyCodeEntrance = EMailVerifyCodeEntrance.UNKNOWN;
+            int intExtra = intent.getIntExtra("entrance", eMailVerifyCodeEntrance.getEntrance());
+            EMailVerifyCodeEntrance.Companion.getClass();
+            EMailVerifyCodeEntrance eMailVerifyCodeEntrance2 = (EMailVerifyCodeEntrance) EMailVerifyCodeEntrance.access$getValueMap$cp().get(Integer.valueOf(intExtra));
+            if (eMailVerifyCodeEntrance2 != null) {
+                eMailVerifyCodeEntrance = eMailVerifyCodeEntrance2;
+            }
+            this.f14252h0 = eMailVerifyCodeEntrance;
+            this.f14256l0 = getIntent().getStringExtra("mail");
+            this.f14257m0 = getIntent().getStringExtra("country_code");
+            this.f14254j0 = System.currentTimeMillis();
+            SystemClock.elapsedRealtime();
+            if (TextUtils.isEmpty(this.f14256l0)) {
+                finish();
+            }
+        }
+        kxf kxfVar = this.f14251g0;
+        if (kxfVar == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar = null;
+        }
+        kxfVar.f19333u.setText(c8m.d(2131887389));
+        kxf kxfVar2 = this.f14251g0;
+        if (kxfVar2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar2 = null;
+        }
+        TextView textView = kxfVar2.f19333u;
+        Intrinsics.checkNotNullExpressionValue(textView, "tvNewUiPinCodeSmsSentHint");
+        omr.z(textView);
+        kxf kxfVar3 = this.f14251g0;
+        if (kxfVar3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar3 = null;
+        }
+        kxfVar3.f19333u.setTextSize(24.0f);
+        kxf kxfVar4 = this.f14251g0;
+        if (kxfVar4 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar4 = null;
+        }
+        kxfVar4.f19333u.setLineSpacing(0.0f, 1.05f);
+        kxf kxfVar5 = this.f14251g0;
+        if (kxfVar5 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar5 = null;
+        }
+        kxfVar5.f19330c.setText(c8m.e(2131887388, new Object[]{this.f14256l0}));
+        kxf kxfVar6 = this.f14251g0;
+        if (kxfVar6 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar6 = null;
+        }
+        kxfVar6.f19330c.setLineSpacing(0.0f, 1.2f);
+        kxf kxfVar7 = this.f14251g0;
+        if (kxfVar7 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar7 = null;
+        }
+        kxfVar7.f19330c.setVisibility(0);
+        kxf kxfVar8 = this.f14251g0;
+        if (kxfVar8 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar8 = null;
+        }
+        kxfVar8.f19334v.setOnClickListener(new C5326v(this));
+        kxf kxfVar9 = this.f14251g0;
+        if (kxfVar9 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar9 = null;
+        }
+        kxfVar9.f19337y.setOnPasteCallback(new Function0<Unit>() { // from class: sg.bigo.maillogin.verifycode.MailPinCodeVerifyActivity$initViews$2
+            {
+                super(0);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke() {
+                m24749invoke();
+                return Unit.z;
+            }
+
+            /* renamed from: invoke, reason: collision with other method in class */
+            public final void m24749invoke() {
+                this.this$0.f14264t0 = true;
+            }
+        });
+        kxf kxfVar10 = this.f14251g0;
+        if (kxfVar10 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar10 = null;
+        }
+        kxfVar10.f19336x.setOnClickListener(this);
+        kxf kxfVar11 = this.f14251g0;
+        if (kxfVar11 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar11 = null;
+        }
+        kxfVar11.f19329b.setOnClickListener(new C5325u(this));
+        kxf kxfVar12 = this.f14251g0;
+        if (kxfVar12 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar12 = null;
+        }
+        final AppCompatEditText appCompatEditText = kxfVar12.f19337y;
+        Intrinsics.checkNotNullExpressionValue(appCompatEditText, "etNewUiPinCode");
+        appCompatEditText.setOnClickListener(this);
+        appCompatEditText.addTextChangedListener(new C5327w(this));
+        InputFilter[] filters = appCompatEditText.getFilters();
+        InputFilter[] inputFilterArr = new InputFilter[filters.length + 1];
+        System.arraycopy(filters, 0, inputFilterArr, 0, filters.length);
+        inputFilterArr[filters.length] = new InputFilter.LengthFilter(6);
+        appCompatEditText.setFilters(inputFilterArr);
+        appCompatEditText.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: video.like.bxf
+            @Override // android.widget.TextView.OnEditorActionListener
+            public final boolean onEditorAction(TextView textView2, int i, KeyEvent keyEvent) {
+                return MailPinCodeVerifyActivity.m14695nj(this.f15335z, appCompatEditText, i);
+            }
+        });
+        appCompatEditText.setOnKeyListener(new View.OnKeyListener() { // from class: video.like.cxf
+            @Override // android.view.View.OnKeyListener
+            public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+                return MailPinCodeVerifyActivity.m14694mj(this.f15718z, appCompatEditText, i, keyEvent);
+            }
+        });
+        Window window = getWindow();
+        Intrinsics.checkNotNullExpressionValue(window, "getWindow(...)");
+        kxf kxfVar13 = this.f14251g0;
+        if (kxfVar13 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar13 = null;
+        }
+        AppCompatEditText appCompatEditText2 = kxfVar13.f19337y;
+        Intrinsics.checkNotNullExpressionValue(appCompatEditText2, "etNewUiPinCode");
+        this.f14258n0 = new vmf(this, window, appCompatEditText2);
+        kxf kxfVar14 = this.f14251g0;
+        if (kxfVar14 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("binding");
+            kxfVar14 = null;
+        }
+        ThirdLoginViewContainer thirdLoginViewContainer = kxfVar14.f19335w;
+        Intrinsics.checkNotNullExpressionValue(thirdLoginViewContainer, "rlLoginThirdParty");
+        EMailVerifyCodeEntrance eMailVerifyCodeEntrance3 = this.f14252h0;
+        if (eMailVerifyCodeEntrance3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailVerifyCodeEntrance3 = null;
+        }
+        this.f14259o0 = new wcp(this, thirdLoginViewContainer, eMailVerifyCodeEntrance3);
+        C5321w c5321w = new C5321w();
+        this.f14260p0 = new nxl(c5321w);
+        this.f14261q0 = new s4q(c5321w);
+        this.f14262r0 = new MailLoginHelper(c5321w);
+        vmf vmfVar = this.f14258n0;
+        if (vmfVar != null) {
+            vmfVar.w();
+        }
+        vmf vmfVar2 = this.f14258n0;
+        if (vmfVar2 != null) {
+            vmfVar2.u();
+        }
+        wcp wcpVar = this.f14259o0;
+        if (wcpVar != null) {
+            wcpVar.m21403v(bundle);
+        }
+        h9k h9kVar2 = new h9k(this.f14256l0);
+        this.f14253i0 = h9kVar2;
+        h9kVar2.d(this.f14268x0);
+        if (bundle == null) {
+            z = false;
+        } else {
+            z = bundle.getBoolean("key_state_third_login_dialog_show", false);
+            if (z) {
+                qdp.v(new Runnable() { // from class: video.like.exf
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        MailPinCodeVerifyActivity.m14696oj(this.f16590z);
+                    }
+                }, 200L);
+            }
+            int i = bundle.getInt("key_state_op_type");
+            EMailVerifyCodeEntrance.Companion.getClass();
+            EMailVerifyCodeEntrance eMailVerifyCodeEntrance4 = (EMailVerifyCodeEntrance) EMailVerifyCodeEntrance.access$getValueMap$cp().get(Integer.valueOf(i));
+            if (eMailVerifyCodeEntrance4 == null) {
+                eMailVerifyCodeEntrance4 = EMailVerifyCodeEntrance.UNKNOWN;
+            }
+            this.f14252h0 = eMailVerifyCodeEntrance4;
+            kxf kxfVar15 = this.f14251g0;
+            if (kxfVar15 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("binding");
+                kxfVar15 = null;
+            }
+            if (kxfVar15.f19329b.isEnabled()) {
+                kxf kxfVar16 = this.f14251g0;
+                if (kxfVar16 == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("binding");
+                    kxfVar16 = null;
+                }
+                kxfVar16.f19329b.setText(2131894264);
+            }
+        }
+        if (!z && (h9kVar = this.f14253i0) != null) {
+            h9kVar.e(PinCodeType.UNKNOWN);
+            pkp.w(getString(2131891370, this.f14256l0), 1);
+        }
+        EMailVerifyCodeEntrance eMailVerifyCodeEntrance5 = this.f14252h0;
+        if (eMailVerifyCodeEntrance5 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailVerifyCodeEntrance5 = null;
+        }
+        enf enfVarY = enf.y();
+        enfVarY.o("verify_page_source", eMailVerifyCodeEntrance5 != null ? Integer.valueOf(eMailVerifyCodeEntrance5.getEntrance()).toString() : null);
+        Intrinsics.checkNotNullExpressionValue(enfVarY, "setParam(...)");
+        enfVarY.w(368);
+        this.f14267w0.start();
+    }
+
+    protected final void onDestroy() {
+        super.onDestroy();
+        wcp wcpVar = this.f14259o0;
+        if (wcpVar != null) {
+            wcpVar.m21399a();
+        }
+        vmf vmfVar = this.f14258n0;
+        if (vmfVar != null) {
+            vmfVar.x();
+        }
+        h9k h9kVar = this.f14253i0;
+        if (h9kVar != null) {
+            h9kVar.d((h9k.y) null);
+        }
+        h9k h9kVar2 = this.f14253i0;
+        if (h9kVar2 != null) {
+            h9kVar2.w();
+        }
+        this.f14267w0.cancel();
+        if (this.f14263s0) {
+            EMailVerifyCodeEntrance eMailVerifyCodeEntrance = this.f14252h0;
+            if (eMailVerifyCodeEntrance == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+                eMailVerifyCodeEntrance = null;
+            }
+            enf enfVarY = enf.y();
+            enfVarY.o("verify_page_source", eMailVerifyCodeEntrance != null ? Integer.valueOf(eMailVerifyCodeEntrance.getEntrance()).toString() : null);
+            Intrinsics.checkNotNullExpressionValue(enfVarY, "setParam(...)");
+            enfVarY.o("code_fillin_type", this.f14264t0 ? "2" : "1");
+            enfVarY.w(369);
+        }
+    }
+
+    public final boolean onKeyDown(int i, @NotNull KeyEvent keyEvent) {
+        Intrinsics.checkNotNullParameter(keyEvent, "event");
+        if (i != 4 || keyEvent.getRepeatCount() != 0) {
+            super/*com.yy.iheima.CompatBaseActivity*/.onKeyDown(i, keyEvent);
+            return false;
+        }
+        if (qkn.x()) {
+            qkn.a(this, new DialogInterface.OnClickListener() { // from class: video.like.fxf
+                @Override // android.content.DialogInterface.OnClickListener
+                public final void onClick(DialogInterface dialogInterface, int i2) {
+                    MailPinCodeVerifyActivity.m14697pj(this.f17064z);
+                }
+            });
+            return false;
+        }
+        m14691Jj();
+        return false;
+    }
+
+    protected final void onPause() {
+        super/*com.yy.iheima.CompatBaseActivity*/.onPause();
+        vmf vmfVar = this.f14258n0;
+        if (vmfVar != null) {
+            vmfVar.a(false);
+        }
+    }
+
+    protected final void onResume() {
+        super/*com.yy.iheima.CompatBaseActivity*/.onResume();
+        vmf vmfVar = this.f14258n0;
+        if (vmfVar != null) {
+            vmfVar.v();
+        }
+    }
+
+    protected final void onSaveInstanceState(@NotNull Bundle bundle) {
+        Intrinsics.checkNotNullParameter(bundle, "outState");
+        super/*androidx.activity.ComponentActivity*/.onSaveInstanceState(bundle);
+        wcp wcpVar = this.f14259o0;
+        if (wcpVar != null) {
+            wcpVar.m21400b(bundle);
+        }
+        EMailVerifyCodeEntrance eMailVerifyCodeEntrance = this.f14252h0;
+        if (eMailVerifyCodeEntrance == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("eEntrance");
+            eMailVerifyCodeEntrance = null;
+        }
+        bundle.putInt("key_state_op_type", eMailVerifyCodeEntrance.getEntrance());
+    }
+}
+
 ~~~
 
 ## p018s/p019b/p020p/page/UserProfilePage.java
@@ -3239,6 +5691,7 @@ Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthY
 package p018s.p019b.p020p.page;
 
 import android.content.Intent;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.text.TextUtils;
@@ -3512,7 +5965,7 @@ public abstract class UserProfilePage extends BaseProfilePage implements vnn.y, 
         }
 
         /* renamed from: v */
-        public final void m8210v(HashMap<Integer, UserInfoStruct> map) {
+        public final void m8210v(HashMap<Integer, UserInfoStruct> map) throws Resources.NotFoundException {
             UserProfilePage userProfilePage = UserProfilePage.this;
             userProfilePage.b().reportRequestSuccess(518685);
             if (userProfilePage.c()) {
@@ -3608,7 +6061,1081 @@ public abstract class UserProfilePage extends BaseProfilePage implements vnn.y, 
             if (!userProfilePage.m8165B0().isMyself()) {
                 bor.v(Uid.from(userProfilePage.m8165B0().uintValue()).longValue());
             }
-            ((BaseProfilePage) 
+            ((BaseProfilePage) userProfilePage).c.e9(new z.p());
+            userProfilePage.f9122s.set(false);
+        }
+
+        /* renamed from: x */
+        public final void m8211x(KKUserInfo kKUserInfo) {
+            UserProfilePage userProfilePage = UserProfilePage.this;
+            if (userProfilePage.c()) {
+                return;
+            }
+            khq.w().j(userProfilePage.m8165B0(), kKUserInfo);
+            if (userProfilePage.m8119F0() || userProfilePage.m8126K0()) {
+                userProfilePage.f9108d.m8023k0(0);
+            } else {
+                userProfilePage.f9108d.m8023k0(kKUserInfo.getUserAllLikeCount());
+            }
+            if (userProfilePage.m8123I0() || userProfilePage.m8119F0() || userProfilePage.m8126K0()) {
+                userProfilePage.m8148a1();
+                return;
+            }
+            userProfilePage.f9115l = kKUserInfo;
+            sg.bigo.live.pref.z.A().o1.a(kKUserInfo.getMomentNum());
+            userProfilePage.f9111h = -1;
+            ((BaseProfilePage) userProfilePage).c.e9(new z.l(new h9n(userProfilePage.f9111h, kKUserInfo.getVideosNum(), kKUserInfo.getLikesNum(), kKUserInfo.getTopicsNum(), kKUserInfo.getSuperFollowVideosNum(), kKUserInfo.getFavoritesVideoAndMusicNum(), kKUserInfo.getUserFansGroupCount(), kKUserInfo.getRepostPostNum())));
+        }
+
+        /* renamed from: y */
+        public final void m8212y(int i) {
+            UserProfilePage userProfilePage = UserProfilePage.this;
+            userProfilePage.b().reportRequestFail(847389, i);
+            if (userProfilePage.c()) {
+                return;
+            }
+            userProfilePage.m8140V0(-1, "relation");
+            CompatBaseActivity unused = ((BaseProfilePage) userProfilePage).y;
+            n();
+        }
+
+        /* renamed from: z */
+        public final void m8213z() {
+            UserProfilePage userProfilePage = UserProfilePage.this;
+            UserInfoStruct userInfoStructM8185g0 = userProfilePage.m8185g0();
+            if (userInfoStructM8185g0 != null) {
+                bz7.x(userInfoStructM8185g0.getName(), ((BaseProfilePage) userProfilePage).y, 2, Uid.from(userInfoStructM8185g0.uid), 0, 0L);
+            }
+        }
+    }
+
+    /* renamed from: s.b.p.page.UserProfilePage$y */
+    final class RunnableC3593y implements Runnable {
+        RunnableC3593y() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            UserProfilePage.this.mo8202x0();
+        }
+    }
+
+    /* renamed from: s.b.p.page.UserProfilePage$z */
+    final class RunnableC3594z implements Runnable {
+        RunnableC3594z() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            PartialBanLet.z.w(new liq(), new WeakReference(((BaseProfilePage) UserProfilePage.this).y));
+        }
+    }
+
+    public UserProfilePage() {
+        awk awkVar = new awk();
+        this.f9116m = awkVar;
+        this.f9117n = new ProfileGuideManagerProxy(awkVar, this);
+        this.f9118o = new RunnableC3593y();
+        this.f9119p = new ISubscribeResult() { // from class: s.b.p.page.UserProfilePage.2
+            public void subscribeSuccess() {
+                hrp.u("UserProfilePage", "subscribeSuccess");
+                UserProfilePage.this.f9112i = true;
+            }
+        };
+        this.f9120q = null;
+        this.f9121r = new C3592x();
+        this.f9122s = new AtomicBoolean(false);
+        this.f9105A = new RunnableC3594z();
+        this.f9106B = false;
+        this.f9107C = new HashMap();
+    }
+
+    @Nullable
+    /* renamed from: C0 */
+    private qiq m8115C0() {
+        C3616v c3616vM8018i;
+        BaseProfilePageView baseProfilePageView = this.f9108d;
+        if (baseProfilePageView == null || (c3616vM8018i = baseProfilePageView.m8018i()) == null) {
+            return null;
+        }
+        for (int i = 0; i < c3616vM8018i.m8261n(); i++) {
+            ProfileVideosTabFragment profileVideosTabFragmentS = c3616vM8018i.S(i);
+            if (profileVideosTabFragmentS instanceof ProfileVideosTabFragment) {
+                return profileVideosTabFragmentS.getMPagerAdapter();
+            }
+        }
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: F0 */
+    public boolean m8119F0() {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        return userInfoStructM8185g0 != null && userInfoStructM8185g0.isAccountDeleted();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: I0 */
+    public boolean m8123I0() {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        return (m8165B0().isMyself() || userInfoStructM8185g0 == null || !userInfoStructM8185g0.isBlocked()) ? false : true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: K0 */
+    public boolean m8126K0() {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        return userInfoStructM8185g0 != null && userInfoStructM8185g0.isVisitProfileLimit();
+    }
+
+    /* renamed from: P0 */
+    private void m8132P0() throws Resources.NotFoundException {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        UserStructLocalInfo userStructLocalInfoC = khq.w().c(m8165B0().uintValue());
+        UserInfoStruct userInfoStruct = userStructLocalInfoC != null ? userStructLocalInfoC.mUserInfo : null;
+        if (userInfoStruct != null && userInfoStructM8185g0 != null && !userInfoStructM8185g0.isMicStatusSame(userInfoStruct)) {
+            userInfoStruct.micOwnerUid = userInfoStructM8185g0.micOwnerUid;
+            userInfoStruct.micRoomId = userInfoStructM8185g0.micRoomId;
+        }
+        byte bF = l68.d().f(m8165B0().uintValue());
+        ((BaseProfilePage) this).c.e9(new z.i(bF));
+        if (userInfoStruct != null) {
+            userInfoStruct.relation = bF;
+        }
+        if (userInfoStruct != null) {
+            mo8195q0(userInfoStruct);
+        }
+        KKUserInfo kKUserInfoV = khq.w().v(m8165B0());
+        if (kKUserInfoV != null) {
+            if (!m8123I0() && !m8119F0() && !m8126K0()) {
+                ((BaseProfilePage) this).c.e9(new z.l(new h9n(this.f9111h, kKUserInfoV.getVideosNum(), kKUserInfoV.getLikesNum(), kKUserInfoV.getTopicsNum(), kKUserInfoV.getSuperFollowVideosNum(), kKUserInfoV.getFavoritesVideoAndMusicNum(), kKUserInfoV.getUserFansGroupCount(), kKUserInfoV.getRepostPostNum())));
+            }
+            if (!m8119F0() && !m8126K0()) {
+                this.f9108d.m8023k0(kKUserInfoV.getUserAllLikeCount());
+            }
+            this.f9115l = kKUserInfoV;
+        }
+        SuperFollowCache.y.getClass();
+        this.f9108d.m8029n0(bF, null, Byte.valueOf(SuperFollowCache.z.z().y(m8165B0())));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: Q0 */
+    public void m8134Q0() {
+        b().reportRequestStart(847389);
+        UserInfoDataModel userInfoDataModel = this.f9109f;
+        if (userInfoDataModel != null) {
+            userInfoDataModel.t9(new int[]{m8165B0().uintValue()});
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: V0 */
+    public synchronized void m8140V0(int i, String str) {
+        try {
+            if (!this.f9106B && !TextUtils.isEmpty(str)) {
+                if (this.f9107C.get(str) == null) {
+                    this.f9107C.put(str, String.valueOf(i));
+                }
+                UserInfoStruct userInfoStructM8185g0 = m8185g0();
+                if (this.f9107C.containsKey("rank_show") && this.f9107C.containsKey("live_status") && this.f9107C.containsKey("relation")) {
+                    wvk.z.getClass();
+                    wvk wvkVarZ = wvk.z.z(7);
+                    wvkVarZ.z(true, ((BaseProfilePage) this).y, this);
+                    wvkVarZ.with("bigo_id", userInfoStructM8185g0 != null ? Utils.l0(userInfoStructM8185g0.id) : 0).with("profile_uid", m8165B0().stringValue()).with("rank_show", this.f9107C.get("rank_show")).with("live_status", this.f9107C.get("live_status")).with("relation", this.f9107C.get("relation")).with("refer_moment_source", ((BaseProfilePage) this).c.Yc().getValue()).with("refer_moment_tab", ((BaseProfilePage) this).c.Ff().getValue()).with("page_source", ((BaseProfilePage) this).c.P0().getValue());
+                    wvk wvkVarZ2 = wvk.z.z(m8165B0().isMyself() ? 58 : 59);
+                    wvkVarZ2.z(true, ((BaseProfilePage) this).y, this);
+                    wvkVarZ2.with("bigo_id", userInfoStructM8185g0 != null ? Utils.l0(userInfoStructM8185g0.id) : 0).with("profile_uid", m8165B0().stringValue()).with("rank_show", this.f9107C.get("rank_show")).with("live_status", this.f9107C.get("live_status")).with("relation", this.f9107C.get("relation")).with("refer_moment_source", ((BaseProfilePage) this).c.Yc().getValue()).with("refer_moment_tab", ((BaseProfilePage) this).c.Ff().getValue()).with("page_source", ((BaseProfilePage) this).c.P0().getValue());
+                    if (!m8165B0().isMyself()) {
+                        wvkVarZ2.with("visible_tab", this.f9108d.m7985G());
+                    }
+                    if (m8165B0().isMyself()) {
+                        int iM8003Y = this.f9108d.m8003Y();
+                        if (iM8003Y == 1) {
+                            wvkVarZ2.with("pat_status", 1);
+                            wvkVarZ2.with("visitor_status", 0);
+                        } else if (iM8003Y != 2) {
+                            wvkVarZ2.with("pat_status", 0);
+                            wvkVarZ2.with("visitor_status", 0);
+                        } else {
+                            wvkVarZ2.with("pat_status", 0);
+                            wvkVarZ2.with("visitor_status", 1);
+                        }
+                    }
+                    if (userInfoStructM8185g0 != null) {
+                        wvkVarZ2.with("profie_completeness", Integer.valueOf(sg.bigo.live.setting.profilesettings.z.v(userInfoStructM8185g0)));
+                        if (m8165B0().isMyself()) {
+                            wvkVarZ.with("profie_completeness", Integer.valueOf(sg.bigo.live.setting.profilesettings.z.v(userInfoStructM8185g0)));
+                        }
+                        wvkVarZ.with("profile_uid_private_status", Integer.valueOf(m8185g0().isPrivateAccount ? 1 : 0));
+                    }
+                    wvkVarZ.report();
+                    wvkVarZ2.report();
+                    if (!a()) {
+                        this.f9107C.clear();
+                        this.f9106B = true;
+                    }
+                }
+            }
+        } finally {
+        }
+    }
+
+    /* renamed from: X0 */
+    private void m8143X0() {
+        VisitProfileLimitDialogKt.m8326z(((BaseProfilePage) this).y, new C3600f(this));
+    }
+
+    /* renamed from: Y0 */
+    private void m8145Y0() {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        if (x.c() || !m8165B0().isMyself() || userInfoStructM8185g0 == null || userInfoStructM8185g0.profileBgId == 0) {
+            return;
+        }
+        this.f9117n.m8067c(userInfoStructM8185g0.profileBgId, userInfoStructM8185g0.profileBgExpireTime * 1000);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: a1 */
+    public void m8148a1() {
+        this.f9111h = -1;
+        ((BaseProfilePage) this).c.e9(new z.l(new h9n(-1, 0, 0, 0, 0, 0, 0, 0)));
+        if (m8119F0() || m8126K0()) {
+            this.f9108d.m8023k0(0);
+        }
+        ((BaseProfilePage) this).c.e9(new z.t());
+    }
+
+    /* renamed from: p */
+    public static void m8157p(UserProfilePage userProfilePage) {
+        ProfileGuideManagerProxy profileGuideManagerProxy = userProfilePage.f9117n;
+        profileGuideManagerProxy.m8073x(true);
+        if (!x.c() && userProfilePage.m8165B0().isMyself()) {
+            profileGuideManagerProxy.m8068d();
+        }
+        userProfilePage.m8145Y0();
+        final awk awkVar = userProfilePage.f9116m;
+        awkVar.getClass();
+        qdp.w(new Runnable() { // from class: video.like.zvk
+            @Override // java.lang.Runnable
+            public final void run() {
+                awk.m15556y(awkVar);
+            }
+        });
+    }
+
+    /* renamed from: w0 */
+    private void m8163w0() {
+        if (!a() || m8165B0() == null || m8165B0().longValue() == x.z().longValue()) {
+            return;
+        }
+        m8180Z0(x.z());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0030  */
+    /* renamed from: A0 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final p m8164A0() {
+        String str;
+        String str2;
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        if (this.f9110g != null) {
+            str = "";
+        } else if (userInfoStructM8185g0 == null) {
+            str2 = "https://static-web.likeevideo.com/as/likee-static/61062/default_logo.webp";
+            String str3 = str2;
+            this.f9110g = new p(this, ((BaseProfilePage) this).y, 4, m8165B0(), str3);
+            str = str3;
+        } else {
+            if (!TextUtils.isEmpty(userInfoStructM8185g0.middleHeadUrl)) {
+                str2 = userInfoStructM8185g0.middleHeadUrl;
+            } else if (!TextUtils.isEmpty(userInfoStructM8185g0.bigHeadUrl)) {
+                str2 = userInfoStructM8185g0.bigHeadUrl;
+            } else if (!TextUtils.isEmpty(userInfoStructM8185g0.headUrl)) {
+                str2 = userInfoStructM8185g0.headUrl;
+            }
+            String str32 = str2;
+            this.f9110g = new p(this, ((BaseProfilePage) this).y, 4, m8165B0(), str32);
+            str = str32;
+        }
+        if (userInfoStructM8185g0 != null) {
+            if (this.f9123t == null) {
+                ProfileShareBean profileShareBean = new ProfileShareBean(str, userInfoStructM8185g0.getName(), m8165B0().uintValue(), userInfoStructM8185g0.getDisplayId(), deq.w(userInfoStructM8185g0.getUserAuthType()), (List) null);
+                this.f9123t = profileShareBean;
+                this.f9110g.J(profileShareBean);
+            } else {
+                if (!TextUtils.isEmpty(userInfoStructM8185g0.middleHeadUrl)) {
+                    ((BaseShareBean) this.f9123t).ownerAvatar = userInfoStructM8185g0.middleHeadUrl;
+                } else if (!TextUtils.isEmpty(userInfoStructM8185g0.bigHeadUrl)) {
+                    ((BaseShareBean) this.f9123t).ownerAvatar = userInfoStructM8185g0.bigHeadUrl;
+                } else if (!TextUtils.isEmpty(userInfoStructM8185g0.headUrl)) {
+                    ((BaseShareBean) this.f9123t).ownerAvatar = userInfoStructM8185g0.headUrl;
+                }
+                ((BaseShareBean) this.f9123t).ownerName = userInfoStructM8185g0.getName();
+                ProfileShareBean profileShareBean2 = this.f9123t;
+                ((BaseShareBean) profileShareBean2).ownedUid = userInfoStructM8185g0.uid;
+                profileShareBean2.likeId = userInfoStructM8185g0.getDisplayId();
+                this.f9123t.pgc = deq.w(userInfoStructM8185g0.getUserAuthType());
+            }
+            if (u7e.y(this.f9123t.urls)) {
+                final ProfileShareBean profileShareBean3 = this.f9123t;
+                final qiq qiqVarM8115C0 = m8115C0();
+                AppExecutors.g().a(TaskType.IO, new Runnable() { // from class: video.like.kiq
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        j puller;
+                        qiq qiqVar = qiqVarM8115C0;
+                        if (qiqVar == null || qiqVar.n() <= 0) {
+                            return;
+                        }
+                        UserVideosListFragment userVideosListFragmentS = qiqVar.S(0);
+                        if (!(userVideosListFragmentS instanceof UserVideosListFragment) || (puller = userVideosListFragmentS.getPuller()) == null) {
+                            return;
+                        }
+                        ArrayList arrayListN = puller.n();
+                        if (u7e.y(arrayListN)) {
+                            return;
+                        }
+                        ArrayList arrayList = new ArrayList();
+                        Iterator it = arrayListN.iterator();
+                        while (it.hasNext()) {
+                            VideoPost videoPost = (VideoPost) it.next();
+                            if (videoPost != null && !TextUtils.isEmpty(videoPost.l()) && !VideoPost.u0(videoPost.D)) {
+                                arrayList.add(videoPost.l());
+                            }
+                            if (arrayList.size() >= 3) {
+                                break;
+                            }
+                        }
+                        ProfileShareBean profileShareBean4 = profileShareBean3;
+                        if (profileShareBean4 == null || arrayList.size() < 3) {
+                            return;
+                        }
+                        profileShareBean4.setUrls(arrayList);
+                    }
+                });
+            }
+            this.f9110g.N(userInfoStructM8185g0.getName() != null ? userInfoStructM8185g0.getName() : "");
+            this.f9110g.G(a20.x(userInfoStructM8185g0));
+            this.f9110g.H(tvi.N(((Byte) ((BaseProfilePage) this).c.za().getValue()).byteValue()));
+        }
+        return this.f9110g;
+    }
+
+    /* renamed from: B0 */
+    protected final Uid m8165B0() {
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        return ozkVar != null ? (Uid) ozkVar.getUid().getValue() : Uid.invalidUid();
+    }
+
+    /* renamed from: D0 */
+    protected void mo8048D0() {
+        CompatBaseActivity compatBaseActivity = ((BaseProfilePage) this).y;
+        oeb oebVarZ = oeb.z.z(compatBaseActivity, m8165B0());
+        this.f9113j = oebVarZ;
+        oebVarZ.e9(new miq.z());
+        this.f9113j.Pa().observe(compatBaseActivity, new C3591w());
+        this.f9108d.m7991L();
+        this.f9114k.m7241dk().observe(compatBaseActivity, new C3590v());
+    }
+
+    /* renamed from: E0 */
+    protected void mo8166E0() {
+        UserInfoDataModel userInfoDataModel = this.f9109f;
+        if (userInfoDataModel != null) {
+            userInfoDataModel.u9(this.f9121r);
+        }
+        m8163w0();
+        this.f9108d.mo7992M();
+    }
+
+    /* renamed from: G0 */
+    public final boolean m8167G0() {
+        return m8168H0() || this.f9116m.m15559b();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    /* renamed from: H0 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean m8168H0() {
+        boolean guideState;
+        if (!BaseProfilePage.j(((BaseProfilePage) this).y) && !((BaseProfilePage) this).w.Wj()) {
+            qiq qiqVarM8115C0 = m8115C0();
+            if (qiqVarM8115C0 == null || qiqVarM8115C0.n() <= 0) {
+                guideState = false;
+                if (guideState) {
+                    return false;
+                }
+            } else {
+                UserPostVideosListFragment userPostVideosListFragmentS = qiqVarM8115C0.S(0);
+                if (userPostVideosListFragmentS instanceof UserPostVideosListFragment) {
+                    guideState = userPostVideosListFragmentS.getGuideState();
+                }
+                if (guideState) {
+                }
+            }
+        }
+        return true;
+    }
+
+    /* renamed from: J0 */
+    public final boolean m8169J0() {
+        if (a()) {
+            CompatBaseFragment compatBaseFragment = ((BaseProfilePage) this).x;
+            if (compatBaseFragment == null || !compatBaseFragment.isResumed() || !((BaseProfilePage) this).x.isVisible()) {
+                return false;
+            }
+        } else {
+            CompatBaseActivity compatBaseActivity = ((BaseProfilePage) this).y;
+            if (compatBaseActivity == null || !compatBaseActivity.bi()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /* renamed from: K2 */
+    public final boolean m8170K2(boolean z) {
+        if (!pgm.z && z) {
+            return false;
+        }
+        if (pgm.z && !z) {
+            return false;
+        }
+        m8173N0();
+        ((BaseProfilePage) this).y.finish();
+        return true;
+    }
+
+    /* renamed from: L0 */
+    protected final void m8171L0() throws Resources.NotFoundException {
+        m8201w();
+        m8132P0();
+        this.f9108d.m7996R();
+        b().reportRequestStart(1802525);
+        UserInfoDataModel userInfoDataModel = this.f9109f;
+        if (userInfoDataModel != null) {
+            userInfoDataModel.r9(m8165B0());
+        }
+        m8189i0(-1);
+        m8134Q0();
+    }
+
+    /* renamed from: M0 */
+    public final void m8172M0() {
+        this.f9108d.m8000W();
+    }
+
+    /* renamed from: N0 */
+    public final void m8173N0() {
+        BigoVideoDetail bigoVideoDetail;
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        if (ozkVar == null || (bigoVideoDetail = (BigoVideoDetail) ozkVar.N2().getValue()) == null) {
+            return;
+        }
+        pkk.y(bigoVideoDetail.post_id, bigoVideoDetail.post_uid.longValue(), true);
+    }
+
+    /* renamed from: O0 */
+    protected final void m8174O0() {
+        CompatBaseFragment compatBaseFragment = a() ? ((BaseProfilePage) this).x : ((BaseProfilePage) this).y;
+        if (ProfileConfigHelperKt.u()) {
+            this.f9108d = new LiveProfilePageView(compatBaseFragment, a(), this, this, ((BaseProfilePage) this).y, this.f9117n, mo8056z0(), ((BaseProfilePage) this).c, ((BaseProfilePage) this).w, this.f9114k);
+        } else {
+            this.f9108d = new StandardProfilePageView(compatBaseFragment, a(), this, this, ((BaseProfilePage) this).y, this.f9117n, mo8056z0(), ((BaseProfilePage) this).c, ((BaseProfilePage) this).w, this.f9114k);
+        }
+        this.f9108d.mo8059x();
+    }
+
+    /* renamed from: R0 */
+    public final void m8175R0() {
+        m8163w0();
+        ((BaseProfilePage) this).c.e9(new z.u());
+    }
+
+    /* renamed from: S0 */
+    public final void m8176S0() {
+        ((BaseProfilePage) this).c.e9(new z.p());
+    }
+
+    /* renamed from: T0 */
+    public final void m8177T0(byte b) {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        wvk.z.getClass();
+        wvk wvkVarZ = wvk.z.z(b);
+        wvkVarZ.z(vvk.x(b), ((BaseProfilePage) this).y, this);
+        wvkVarZ.with("bigo_id", Integer.valueOf(userInfoStructM8185g0 != null ? userInfoStructM8185g0.id : 0)).with("profile_uid", Integer.valueOf(m8165B0().uintValue())).with("rank_show", 0).with("follow_uid", 0).with("create_time", Long.valueOf(System.currentTimeMillis() / 1000)).with("useflutter", 0).with("is_following_flutter", 0).with("top_cnt", 0).with("special_friend_setting_status", 0).with("post_id", 0).with("user_click", 0).report();
+    }
+
+    /* renamed from: U0 */
+    public final void m8178U0(byte b, int i, int i2) {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        wvk.z.getClass();
+        wvk wvkVarZ = wvk.z.z(b);
+        wvkVarZ.z(vvk.x(b), ((BaseProfilePage) this).y, this);
+        wvkVarZ.with("bigo_id", Integer.valueOf(userInfoStructM8185g0 != null ? userInfoStructM8185g0.id : 0)).with("profile_uid", Integer.valueOf(m8165B0().uintValue())).with("rank_show", 0).with("follow_uid", 0).with("create_time", Long.valueOf(System.currentTimeMillis() / 1000)).with("useflutter", 0).with("is_following_flutter", 0).with("top_cnt", 0).with("special_friend_setting_status", 0).with("post_id", 0).with("user_click", 0);
+        if (i != -1) {
+            wvkVarZ.with("refer_moment_source", Integer.valueOf(i));
+        }
+        if (i2 != -1) {
+            wvkVarZ.with("refer_moment_tab", Integer.valueOf(i2));
+        }
+        wvkVarZ.report();
+    }
+
+    /* renamed from: W0 */
+    public final void m8179W0(byte b) {
+        UserInfoStruct userInfoStructM8185g0;
+        int i;
+        if (m8119F0()) {
+            pkp.w(oqh.a(2131886378, new Object[0]), 0);
+            return;
+        }
+        if (m8119F0()) {
+            pkp.w(oqh.a(2131891709, new Object[0]), 0);
+            return;
+        }
+        m8177T0(b);
+        m8164A0();
+        this.f9110g.T(m8165B0());
+        this.f9110g.getClass();
+        this.f9110g.X();
+        UserInfoStruct userInfoStructM8185g02 = m8185g0();
+        if (m8165B0().isMyself() || ((userInfoStructM8185g02 == null || !userInfoStructM8185g02.isLessThan13User || (i = userInfoStructM8185g02.relation) == 0 || i == 1) && ((userInfoStructM8185g0 = m8185g0()) == null || !userInfoStructM8185g0.isPrivateAccount))) {
+            this.f9110g.R(true);
+        } else {
+            this.f9110g.R(false);
+        }
+    }
+
+    /* renamed from: Z0 */
+    protected final void m8180Z0(@Nullable Uid uid) {
+        if (uid == null) {
+            uid = Uid.invalidUid();
+        }
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        if (ozkVar != null) {
+            ozkVar.e9(new z.q(uid));
+        }
+    }
+
+    @NotNull
+    /* renamed from: d */
+    public final String m8181d() {
+        return ((BaseProfilePage) this).c.d().getValue() != null ? (String) ((BaseProfilePage) this).c.d().getValue() : "";
+    }
+
+    public final void dispatchTouchEvent(MotionEvent motionEvent) {
+        this.f9108d.m8012f(motionEvent);
+    }
+
+    @NotNull
+    /* renamed from: e */
+    public final String m8182e() {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        return (userInfoStructM8185g0 == null || userInfoStructM8185g0.roomId <= 0) ? "" : String.valueOf(t9b.c().getSessionId());
+    }
+
+    @NotNull
+    /* renamed from: f */
+    public final String m8183f() {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        if (userInfoStructM8185g0 == null) {
+            return "";
+        }
+        long j = userInfoStructM8185g0.roomId;
+        return j > 0 ? String.valueOf(j) : "";
+    }
+
+    @NotNull
+    /* renamed from: g */
+    public final String m8184g() {
+        BaseProfilePageView baseProfilePageView = this.f9108d;
+        return baseProfilePageView != null ? baseProfilePageView.m8026m() : "";
+    }
+
+    @Nullable
+    /* renamed from: g0 */
+    public final UserInfoStruct m8185g0() {
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        if (ozkVar != null) {
+            return (UserInfoStruct) ozkVar.g0().getValue();
+        }
+        return null;
+    }
+
+    @NotNull
+    /* renamed from: h */
+    public final String m8186h() {
+        BigoVideoDetail bigoVideoDetail;
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        return (ozkVar == null || (bigoVideoDetail = (BigoVideoDetail) ozkVar.N2().getValue()) == null) ? "" : String.valueOf(bigoVideoDetail.post_id);
+    }
+
+    /* renamed from: h0 */
+    public final void m8187h0() {
+        cxk cxkVar = new cxk(((BaseProfilePage) this).y);
+        cxkVar.w(m8185g0(), m8165B0().uintValue());
+        cxkVar.u(139, ((BaseProfilePage) this).y, this);
+    }
+
+    @NotNull
+    /* renamed from: i */
+    public final String m8188i() {
+        BigoVideoDetail bigoVideoDetail;
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        return (ozkVar == null || (bigoVideoDetail = (BigoVideoDetail) ozkVar.N2().getValue()) == null) ? "" : String.valueOf((int) bigoVideoDetail.fromList);
+    }
+
+    /* renamed from: i0 */
+    public final void m8189i0(int i) {
+        if (this.f9109f == null || !m8165B0().isValid()) {
+            return;
+        }
+        this.f9111h = i;
+        this.f9109f.p9(m8165B0().uintValue());
+    }
+
+    /* renamed from: j0 */
+    public final void m8190j0(int i) {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        wvk.z.getClass();
+        wvk wvkVarZ = wvk.z.z(81);
+        wvkVarZ.z(vvk.x(81), ((BaseProfilePage) this).y, this);
+        wvkVarZ.with("bigo_id", Integer.valueOf(userInfoStructM8185g0 != null ? userInfoStructM8185g0.id : 0)).with("profile_uid", Integer.valueOf(m8165B0().uintValue())).with("rank_show", 0).with("follow_uid", 0).with("create_time", Long.valueOf(System.currentTimeMillis() / 1000)).with("useflutter", 0).with("is_following_flutter", 0).with("top_cnt", Integer.valueOf(i)).with("special_friend_setting_status", 0).with("post_id", 0).with("user_click", 0).report();
+    }
+
+    /* renamed from: k */
+    public void mo8051k(@org.jetbrains.annotations.Nullable CompatBaseActivity<?> compatBaseActivity, @org.jetbrains.annotations.Nullable CompatBaseFragment<?> compatBaseFragment, @org.jetbrains.annotations.Nullable Bundle bundle) {
+        super.k(compatBaseActivity, compatBaseFragment, bundle);
+        wbb wbbVarY = d4c.y();
+        if (wbbVarY != null && (compatBaseActivity instanceof UserProfileActivity)) {
+            wbbVarY.e(this.f9119p);
+        }
+        this.f9114k = r.y(v(), (q.y) null).z(ProfileBgUpdateViewModel.class);
+        FragmentManager fragmentManagerL0 = l0();
+        if (bundle == null || fragmentManagerL0 == null) {
+            return;
+        }
+        for (Fragment fragment : fragmentManagerL0.l0()) {
+            if (fragment != null && ((fragment instanceof ProfileTabLiveItemTabFragment) || (fragment instanceof ProfileVideosTabFragment))) {
+                androidx.fragment.app.p pVarI = fragmentManagerL0.i();
+                pVarI.i(fragment);
+                pVarI.b();
+                hrp.u("UserProfilePage", "deleteProfileTabRestoreFragmentIfNeed, f= ".concat(fragment.getClass().getName()));
+            }
+        }
+    }
+
+    /* renamed from: k0 */
+    public final void m8191k0() {
+        this.f9108d.m7998T();
+    }
+
+    /* renamed from: l */
+    public final void m8192l() {
+        UserInfoDataModel userInfoDataModel = this.f9109f;
+        if (userInfoDataModel != null) {
+            userInfoDataModel.v9(this.f9121r);
+        }
+        sg.bigo.core.eventbus.z.y().u(this);
+        m8177T0((byte) 20);
+        bmb.z.getClass();
+        if (bmb.z.z() != null) {
+            bmb.z.z().h().y(((BaseProfilePage) this).y);
+        }
+        g10.n((byte) 5).s(this);
+        C3618x c3618x = C3618x.f9196z;
+        C3618x.m8268g(((BaseProfilePage) this).y);
+        Runnable runnable = this.f9120q;
+        if (runnable != null) {
+            qdp.x(runnable);
+        }
+        wbb wbbVarY = d4c.y();
+        if (wbbVarY != null) {
+            wbbVarY.b(this.f9119p);
+        }
+        this.f9108d.mo7999V();
+    }
+
+    /* renamed from: m */
+    public final void m8193m() {
+        BigoVideoDetail bigoVideoDetail;
+        ozk ozkVar = ((BaseProfilePage) this).c;
+        if (ozkVar != null && (bigoVideoDetail = (BigoVideoDetail) ozkVar.N2().getValue()) != null) {
+            pkk.y(bigoVideoDetail.post_id, bigoVideoDetail.post_uid.longValue(), false);
+        }
+        qdp.x(this.f9105A);
+    }
+
+    /* renamed from: n */
+    public final void m8194n() {
+        HashMap map;
+        boolean zA = a();
+        ProfileGuideManagerProxy profileGuideManagerProxy = this.f9117n;
+        if (zA && m8165B0() != null && m8165B0().isMyself() && yk3.q()) {
+            profileGuideManagerProxy.m8066b(((BaseProfilePage) this).y);
+        }
+        if (a() && m8165B0() != null && m8165B0().isMyself() && LinkAccountDialogHelper.y(LinkAccountDialogHelper.EntranceType.ONE_KEY_IN_ME_PAGE)) {
+            profileGuideManagerProxy.m8065a(((BaseProfilePage) this).y);
+        }
+        this.f9108d.mo8002X();
+        if (!a()) {
+            bkr.w().j("p02");
+        }
+        l6k.k();
+        if (!m8165B0().isMyself() && RateGPConditionUtils.l()) {
+            RateGPConditionUtils.C(2);
+            RateGPConditionUtils.D(1);
+            if (!m8167G0()) {
+                Rate5StarDialogUiManagerKt.z(((BaseProfilePage) this).y);
+            }
+        }
+        if (m8165B0().isMyself() && RateGPConditionUtils.m()) {
+            RateGPConditionUtils.C(3);
+            RateGPConditionUtils.D(1);
+            if (!m8167G0()) {
+                Rate5StarDialogUiManagerKt.z(((BaseProfilePage) this).y);
+            }
+        }
+        if (m8165B0().isMyself() && a() && (map = this.f9107C) != null && map.containsKey("rank_show") && map.containsKey("live_status") && map.containsKey("relation")) {
+            m8140V0(0, "rank_show");
+        }
+        if (this.f9112i) {
+            this.f9112i = false;
+            hrp.u("UserProfilePage", "reloadDataWhenResume");
+            m8134Q0();
+            ((BaseProfilePage) this).c.e9(new z.o());
+        }
+        qdp.v(new Runnable() { // from class: video.like.jiq
+            @Override // java.lang.Runnable
+            public final void run() {
+                UserProfilePage.m8157p(this.f18751z);
+            }
+        }, 500L);
+    }
+
+    public void onActivityResult(int i, int i2, Intent intent) {
+        int i3 = i2 & 15;
+        int i4 = i2 & 240;
+        if (i != 1) {
+            m8164A0();
+            this.f9110g.B(i, i2, intent);
+            return;
+        }
+        if (i4 == 16) {
+            this.f9108d.m8016h(m8165B0());
+        }
+        if (i3 == 1) {
+            m8201w();
+            return;
+        }
+        if (i3 == 4 || i3 == 3) {
+            if (i3 == 4) {
+                m8201w();
+            }
+            if (c() || ((BaseProfilePage) this).y == null) {
+                return;
+            }
+            Runnable runnable = this.f9105A;
+            qdp.x(runnable);
+            qdp.w(runnable);
+        }
+    }
+
+    public final void onBackPressed() {
+        m8173N0();
+    }
+
+    public void onBusEvent(String str, @Nullable Bundle bundle) throws Resources.NotFoundException {
+        ArrayList parcelableArrayList;
+        ArrayList parcelableArrayList2;
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_ADD_FOLLOW") || TextUtils.equals(str, "video.like.action.NOTIFY_ADD_FOLLOW_REQUESTED")) {
+            if (bundle == null) {
+                return;
+            }
+            ArrayList<Integer> integerArrayList = bundle.getIntegerArrayList("video.like.action.NOTIFY_ADD_FOLLOW_UIDS");
+            this.f9108d.m7997S(integerArrayList);
+            if (integerArrayList == null || !integerArrayList.contains(Integer.valueOf(m8165B0().uintValue()))) {
+                return;
+            }
+            m8134Q0();
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_DELETE_FOLLOW")) {
+            if (bundle == null) {
+                return;
+            }
+            ArrayList<Integer> integerArrayList2 = bundle.getIntegerArrayList("video.like.action.NOTIFY_DELETE_FOLLOW_UIDS");
+            this.f9108d.m7997S(integerArrayList2);
+            if (integerArrayList2 == null || !integerArrayList2.contains(Integer.valueOf(m8165B0().uintValue()))) {
+                return;
+            }
+            m8134Q0();
+            return;
+        }
+        if ("video.like.action.NOTIFY_KANKAN_VIDEO_DELETED".equals(str) || "video.like.action.NOTIFY_KANKAN_VIDEO_PUBLISH".equals(str) || "video.like.action.NOTIFY_KANKAN_ATLAS_PUBLISH".equals(str) || "video.like.action.NOTIFY_KANKAN_VIDEO_LIKE_CHANGED".equals(str) || "video.like.action.NOTIFY_FAVORITES_VIDEO_CHANGE".equals(str) || "local_collect_music".equals(str) || ".action.NOTIFY_FANS_GROUP_CHANGE".equals(str) || ".action.NOTIFY_RECOMMEND_TO_FRIEND_ACTION".equals(str)) {
+            m8189i0(-1);
+            return;
+        }
+        if (".action.NOTIFY_FAVORITES_STICKER_CHANGE".equals(str)) {
+            this.f9111h = 7;
+            KKUserInfo kKUserInfo = this.f9115l;
+            if (kKUserInfo != null) {
+                ((BaseProfilePage) this).c.e9(new z.l(new h9n(7, kKUserInfo.getVideosNum(), this.f9115l.getLikesNum(), this.f9115l.getTopicsNum(), this.f9115l.getSuperFollowVideosNum(), this.f9115l.getFavoritesVideoAndMusicNum(), this.f9115l.getUserFansGroupCount(), this.f9115l.getRepostPostNum())));
+                return;
+            }
+            return;
+        }
+        if (".action.NOTIFY_USER_FAVORITE_COLLECTION_CHANGE".equals(str) || "topic_follow_changed".equals(str) || ".action.NOTIFY_FAVORITES_POI_CHANGE".equals(str)) {
+            this.f9111h = 7;
+            m8189i0(7);
+            return;
+        }
+        if ("action_profile_live_status_changed".equals(str)) {
+            if (bundle == null) {
+                return;
+            }
+            int i = bundle.getInt("key_live_uid");
+            if (m8165B0() == null || i == 0 || m8165B0().uintValue() == i) {
+                UserInfoStruct userInfoStructM8185g0 = m8185g0();
+                if (bundle.getBoolean("key_user_live_status", false)) {
+                    if (m8165B0() != null && userInfoStructM8185g0 != null && !userInfoStructM8185g0.isLiving) {
+                        Intrinsics.checkNotNullParameter(userInfoStructM8185g0, "<this>");
+                        if (userInfoStructM8185g0.isOnMic()) {
+                            Bundle bundle2 = new Bundle();
+                            bundle2.putInt("key_live_uid", m8165B0().uintValue());
+                            sg.bigo.core.eventbus.z.y().w(bundle2, "action_update_user_live_info");
+                            return;
+                        }
+                    }
+                    if (userInfoStructM8185g0 == null || userInfoStructM8185g0.roomId != 0) {
+                        return;
+                    }
+                    m8201w();
+                    return;
+                }
+                if (m8165B0() == null || userInfoStructM8185g0 == null) {
+                    return;
+                }
+                if (userInfoStructM8185g0.roomId <= 0) {
+                    Intrinsics.checkNotNullParameter(userInfoStructM8185g0, "<this>");
+                    if (!userInfoStructM8185g0.isOnMic()) {
+                        return;
+                    }
+                }
+                userInfoStructM8185g0.roomId = 0L;
+                userInfoStructM8185g0.micOwnerUid = 0L;
+                userInfoStructM8185g0.micRoomId = 0L;
+                Bundle bundle3 = new Bundle();
+                bundle3.putInt("key_live_uid", m8165B0().uintValue());
+                sg.bigo.core.eventbus.z.y().w(bundle3, "action_update_user_live_info");
+                return;
+            }
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_ADD_STAR_FRIEND")) {
+            if (bundle == null || (parcelableArrayList2 = bundle.getParcelableArrayList("video.like.action.NOTIFY_ADD_STAR_FRIEND_UIDS")) == null || !parcelableArrayList2.contains(m8165B0())) {
+                return;
+            }
+            m8134Q0();
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_DELETE_STAR_FRIEND")) {
+            if (bundle == null || (parcelableArrayList = bundle.getParcelableArrayList("video.like.action.NOTIFY_DELETE_STAR_FRIEND_UIDS")) == null || !parcelableArrayList.contains(m8165B0())) {
+                return;
+            }
+            m8134Q0();
+            return;
+        }
+        if (TextUtils.equals(str, "notify_visitor_count_changed")) {
+            if (bundle != null) {
+                bundle.getLong("key_total_visit_count");
+                this.f9108d.m7987I(bundle.getLong("key_new_visit_count"), bundle.getLong("key_new_pat_count"));
+                return;
+            }
+            return;
+        }
+        if (TextUtils.equals(str, "local_event_change_show_on_profile") || TextUtils.equals(str, "local_event_bind_third_account_success") || TextUtils.equals(str, "local_event_unbind_third_account")) {
+            Runnable runnable = new Runnable() { // from class: s.b.p.page.d
+                @Override // java.lang.Runnable
+                public final void run() throws Resources.NotFoundException {
+                    this.f9132z.m8171L0();
+                }
+            };
+            this.f9120q = runnable;
+            qdp.v(runnable, FriendRecommendFragment.TIMEOUT_UPLOAD_CONTACT_TIME_MILLIS);
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.SYNC_USER_INFO")) {
+            m8201w();
+            this.f9108d.m8014g();
+            m8134Q0();
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_UPDATE_RELATION_FOR_BECOME_FRIEND")) {
+            if (bundle == null) {
+                return;
+            }
+            ArrayList<Integer> integerArrayList3 = bundle.getIntegerArrayList("video.like.action.NOTIFY_UPDATE_RELATION_FOR_BECOME_FRIEND");
+            this.f9108d.m7997S(integerArrayList3);
+            if (integerArrayList3 == null || !integerArrayList3.contains(Integer.valueOf(m8165B0().uintValue()))) {
+                return;
+            }
+            m8134Q0();
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_SUBSCRIBE_SUPERFOLLOW")) {
+            m8134Q0();
+            return;
+        }
+        if (TextUtils.equals(str, "video.like.action.NOTIFY_MY_USER_INFO")) {
+            if (bundle == null) {
+                return;
+            }
+            mo8195q0((UserInfoStruct) bundle.getParcelable("key_refresh_my_user_info"));
+            return;
+        }
+        if (!TextUtils.equals(str, "local_event_user_profile_change")) {
+            if (TextUtils.equals(str, ".action.NOTIFY_REPOSTS_TAB_MODE_CHANGE")) {
+                if (bundle == null) {
+                    return;
+                }
+                ((BaseProfilePage) this).c.e9(new z.j(bundle.getInt("key_reposts_tab_mode", 0)));
+                return;
+            } else {
+                if (!TextUtils.equals(str, ".action.NOTIFY_LIKE_VISIBILITY_CHANGE") || bundle == null) {
+                    return;
+                }
+                this.f9113j.e9(new miq.x(bundle.getInt("key_like_visibility", 0)));
+                return;
+            }
+        }
+        if (bundle == null) {
+            return;
+        }
+        int i2 = bundle.getInt("key_local_event_user_profile_change_dressup", -1);
+        if (i2 == 0 || i2 == 1) {
+            if (a() || m8165B0().isMyself()) {
+                m8132P0();
+                return;
+            }
+            return;
+        }
+        if (i2 != 2) {
+            return;
+        }
+        long j = bundle.getLong("key_local_event_user_profile_change_uid");
+        if (m8165B0().longValue() == j || (a() && j == x.w())) {
+            m8132P0();
+        }
+    }
+
+    public final void onLoadError(Throwable th) {
+    }
+
+    public final void onLoadFinish(List<AlbumBean> list) {
+        if (u7e.y(list)) {
+            return;
+        }
+        sg.bigo.live.pref.z.A().p1.a(list.get(0).getModified());
+        new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    }
+
+    public final void onUserLeaveHint() {
+        if (m8165B0().isMyself()) {
+            VideoWalkerStat.getInstance().onEvent("p_profile#ex");
+        }
+    }
+
+    /* renamed from: q0 */
+    protected void mo8195q0(@NonNull UserInfoStruct userInfoStruct) throws Resources.NotFoundException {
+        if (!a() && userInfoStruct.isVisitProfileLimit()) {
+            m8143X0();
+        }
+        ((BaseProfilePage) this).c.e9(new z.r(userInfoStruct));
+        this.f9108d.m8008d(userInfoStruct);
+        this.f9108d.m8013f0(userInfoStruct);
+        if (m8123I0() || m8119F0() || m8126K0()) {
+            m8148a1();
+        }
+        this.f9108d.mo8057U(userInfoStruct);
+        this.f9108d.m8006c(userInfoStruct);
+        m8145Y0();
+        if (!x.c() && m8165B0().isMyself() && hgq.x()) {
+            this.f9114k.m7240ck();
+        }
+        if (m8119F0() || m8126K0()) {
+            this.f9108d.m8015g0(MakeCommonException.ERROR_CODE_OTHER);
+            this.f9108d.m8017h0(MakeCommonException.ERROR_CODE_OTHER);
+        }
+    }
+
+    /* renamed from: r0 */
+    public final String m8196r0() {
+        return vvj.y(m8165B0());
+    }
+
+    @org.jetbrains.annotations.Nullable
+    /* renamed from: s0 */
+    public final o51 m8197s0() {
+        return o51.y();
+    }
+
+    /* renamed from: t0 */
+    public final boolean m8198t0(MenuItem menuItem) {
+        UserInfoStruct userInfoStructM8185g0 = m8185g0();
+        if (userInfoStructM8185g0 != null && userInfoStructM8185g0.isAccountDeleted() && menuItem.getItemId() != 16908332) {
+            pkp.w(c8m.d(2131886378), 0);
+            return true;
+        }
+        if (userInfoStructM8185g0 != null && userInfoStructM8185g0.isVisitProfileLimit() && menuItem.getItemId() != 16908332) {
+            pkp.w(c8m.d(2131891709), 0);
+            return true;
+        }
+        int itemId = menuItem.getItemId();
+        if (itemId == 16908332) {
+            m8173N0();
+            ((BaseProfilePage) this).y.finish();
+            return true;
+        }
+        if (itemId == 2131361879) {
+            m8179W0((byte) 9);
+            return true;
+        }
+        if (itemId == 2131361861) {
+            if (m8123I0()) {
+                pkp.w(((BaseProfilePage) this).y.getString(2131886678), 0);
+                return true;
+            }
+            if (!b.c(602, ((BaseProfilePage) this).y) && !m8165B0().isMyself() && !x.a()) {
+                long jUintValue = 4294967295L & m8165B0().uintValue();
+                bmb.z zVar = bmb.z;
+                zVar.getClass();
+                if (bmb.z.z() != null) {
+                    CompatBaseActivity compatBaseActivity = ((BaseProfilePage) this).y;
+                    zVar.getClass();
+                    bmb.z.y(compatBaseActivity, jUintValue, userInfoStructM8185g0);
+                }
+                m8178U0((byte) 46, ((Integer) ((BaseProfilePage) this).c.Yc().getValue()).intValue(), ((Integer) ((BaseProfilePage) this).c.Ff().getValue()).intValue());
+            }
+            return true;
+        }
+        if (itemId != 2131361867) {
+            if (itemId == 2131361886) {
+                m8179W0((byte) 47);
+                return true;
+            }
+            if (itemId != 2131361884) {
+                return false;
+            }
+            if (userInfoStructM8185g0 != null) {
+                UserReportWebActivity.e1.u(((BaseProfilePage) this).y, m8165B0(), userInfoStructM8185g0.getName() == null ? "" : userInfoStructM8185g0.getName(), tvi.N(((Byte) ((BaseProfilePage) this).c.z
 ~~~
 
 ## sg/bigo/flashcall/AbstractC3868z.java
@@ -4659,7 +8186,568 @@ public final class FlashCallVerifyComponent extends ViewComponent {
         PhoneVerifyParams phoneVerifyParams = flashCallVerifyComponent.f9626c;
         String phoneWithCountry = phoneVerifyParams.getPhoneWithCountry();
         byte reportType = phoneVerifyParams.getReportType();
-        String str = userRegisterInfo.pinCode
+        String str = userRegisterInfo.pinCode;
+        zVar.getClass();
+        SimplifyPwSettingActivity.z.z(flashCallVerifyComponent.f9628f, phoneWithCountry, reportType, 10, str, phoneCallLogData);
+        flashCallVerifyComponent.f9628f.finish();
+    }
+
+    /* renamed from: I0 */
+    public static final void m8718I0(FlashCallVerifyComponent flashCallVerifyComponent, String str, byte[] bArr, byte[] bArr2, PhoneCallLogData phoneCallLogData) {
+        flashCallVerifyComponent.getClass();
+        SimplifyPwSettingActivity.z zVar = SimplifyPwSettingActivity.l0;
+        PhoneVerifyParams phoneVerifyParams = flashCallVerifyComponent.f9626c;
+        long serverPhoneNum = phoneVerifyParams.getServerPhoneNum();
+        Country country = phoneVerifyParams.getCountry();
+        String str2 = country != null ? country.code : null;
+        zVar.getClass();
+        CompatBaseActivity<?> compatBaseActivity = flashCallVerifyComponent.f9628f;
+        Intrinsics.checkNotNullParameter(compatBaseActivity, "activity");
+        Intent intent = new Intent((Context) compatBaseActivity, (Class<?>) SimplifyPwSettingActivity.class);
+        intent.putExtra("extra_key_pw_setting_helper_from", 17);
+        intent.putExtra("phoneNo", serverPhoneNum);
+        intent.putExtra("countryCode", str2);
+        intent.putExtra("pinCode", str);
+        if (bArr != null) {
+            intent.putExtra("tempCookie", bArr);
+        }
+        if (bArr2 != null) {
+            intent.putExtra("salt", bArr2);
+        }
+        intent.putExtra("regMode", 0);
+        int i = SignupPwActivity.w0;
+        intent.putExtra("from_page", 3);
+        intent.putExtra("extra_key_pincode_type", PinCodeType.FLASH_CALL.getValue());
+        intent.putExtra("extra_key_phone_call_log", (Parcelable) phoneCallLogData);
+        compatBaseActivity.startActivity(intent);
+        compatBaseActivity.finish();
+    }
+
+    /* renamed from: J0 */
+    public static final void m8719J0(FlashCallVerifyComponent flashCallVerifyComponent, String str, byte[] bArr, byte[] bArr2, PhoneCallLogData phoneCallLogData) {
+        flashCallVerifyComponent.getClass();
+        UserRegisterInfo userRegisterInfo = new UserRegisterInfo();
+        PhoneVerifyParams phoneVerifyParams = flashCallVerifyComponent.f9626c;
+        userRegisterInfo.phoneNo = phoneVerifyParams.getServerPhoneNum();
+        userRegisterInfo.countryCode = phoneVerifyParams.getCountry().code;
+        userRegisterInfo.pinCode = str;
+        userRegisterInfo.tempCookie = bArr;
+        userRegisterInfo.tempSalt = bArr2;
+        userRegisterInfo.forceRegister = 0;
+        userRegisterInfo.gender = "2";
+        userRegisterInfo.company = null;
+        userRegisterInfo.iconUrl = null;
+        userRegisterInfo.iconUrlBig = null;
+        userRegisterInfo.selfSetAvatar = false;
+        userRegisterInfo.middleIconUrl = null;
+        HashMap map = new HashMap();
+        map.put("telphone", String.valueOf(userRegisterInfo.phoneNo));
+        if (userRegisterInfo.tempSalt == null) {
+            pkp.z(2131894262, 1);
+            flashCallVerifyComponent.f9628f.finish();
+        } else {
+            flashCallVerifyComponent.f9625b.e9(new AbstractC3868z.a(map, userRegisterInfo, phoneCallLogData));
+        }
+    }
+
+    @NotNull
+    /* renamed from: K0 */
+    public final g18 m8720K0() {
+        return this.f9630h;
+    }
+
+    @NotNull
+    /* renamed from: L0 */
+    public final C3866x m8721L0() {
+        return this.f9629g;
+    }
+
+    /* renamed from: M0 */
+    public final long m8722M0() {
+        return this.f9631i;
+    }
+
+    @NotNull
+    /* renamed from: N0 */
+    public final CompatBaseActivity<?> m8723N0() {
+        return this.f9628f;
+    }
+
+    @NotNull
+    /* renamed from: O0 */
+    public final PhoneVerifyParams m8724O0() {
+        return this.f9626c;
+    }
+
+    /* renamed from: P0 */
+    public final void m8725P0() {
+        this.f9628f.mf(2131893378);
+        this.f9625b.e9(new AbstractC3868z.w());
+    }
+
+    @NotNull
+    /* renamed from: Q0 */
+    public final FragmentManager m8726Q0() {
+        return this.f9627d;
+    }
+
+    @NotNull
+    /* renamed from: R0 */
+    public final InterfaceC3861u m8727R0() {
+        return this.f9625b;
+    }
+
+    /* renamed from: S0 */
+    public final void m8728S0(@NotNull sw2 sw2Var) {
+        Intrinsics.checkNotNullParameter(sw2Var, "data");
+        PhoneVerifyParams phoneVerifyParams = this.f9626c;
+        if (phoneVerifyParams.getOpType() == LoginOperationType.OPERATION_VERIFY_LOGIN_PIN_CODE || phoneVerifyParams.getOpType() == LoginOperationType.OPERATION_FORGET_PW) {
+            sg.bigo.live.login.b.D("7", (PinCodeType) null);
+        }
+        enf.y().a(3, phoneVerifyParams.getOpType().toCodeVerificationSrc(), 0L);
+        if (sw2Var.m20464v() == 426) {
+            AccountDeletingDialog.z zVar = AccountDeletingDialog.Companion;
+            String strM20467y = sw2Var.m20467y();
+            C3849y c3849y = new C3849y(sw2Var);
+            zVar.getClass();
+            AccountDeletingDialog.z.z(this.f9627d, strM20467y, "2", c3849y);
+        } else if (sw2Var.m20464v() == 465) {
+            LoginCommonErrorDialogKt.z(w0(), oqh.a(2131890654, new Object[0]));
+        } else if (sw2Var.m20464v() == 466) {
+            LoginCommonErrorDialogKt.z(w0(), oqh.a(2131890653, new Object[0]));
+        } else {
+            pkp.w(p6m.z(sw2Var.m20464v(), rrp.w()), 1);
+        }
+        if (sw2Var.m20464v() == 524) {
+            m8731V0();
+        }
+    }
+
+    /* renamed from: T0 */
+    public final void m8729T0(int i, @Nullable String str, @NotNull String str2, @Nullable PhoneCallLogData phoneCallLogData) {
+        CompatBaseActivity<?> compatBaseActivity = this.f9628f;
+        Intrinsics.checkNotNullParameter(str2, "pin");
+        sg.bigo.live.login.b.D("7", (PinCodeType) null);
+        if (i == 25 && str != null) {
+            try {
+                sf3 sf3Var = new sf3();
+                sf3Var.f(str);
+                if (sf3Var.z()) {
+                    slf slfVar = new slf();
+                    slfVar.d(compatBaseActivity);
+                    slfVar.c();
+                    slfVar.f(sf3Var.b());
+                    slfVar.e(yk3.u());
+                    slfVar.i(String.valueOf(sf3Var.e()));
+                    slfVar.h(sf3Var.w());
+                    slfVar.g(new C3848x());
+                    slfVar.z().show(compatBaseActivity);
+                } else {
+                    tjf.x("USER_COMPLAIN", "checkPinCodeForLogin : parseJson success : " + sf3Var);
+                    pkp.w(p6m.z(i, rrp.w()), 1);
+                }
+            } catch (Exception unused) {
+                tjf.x("USER_COMPLAIN", "checkPinCodeForLogin : parseJson fail");
+                pkp.w(p6m.z(i, rrp.w()), 1);
+            }
+        } else if (i == 426) {
+            AccountDeletingDialog.z zVar = AccountDeletingDialog.Companion;
+            C3847w c3847w = new C3847w(str2, phoneCallLogData);
+            zVar.getClass();
+            AccountDeletingDialog.z.z(this.f9627d, str, "2", c3847w);
+        } else if (i == 465) {
+            LoginCommonErrorDialogKt.z(w0(), oqh.a(2131890654, new Object[0]));
+        } else if (i == 466) {
+            LoginCommonErrorDialogKt.z(w0(), oqh.a(2131890653, new Object[0]));
+        } else {
+            pkp.w(p6m.z(i, rrp.w()), 1);
+        }
+        if (i == 13 && Utils.L(rrp.w())) {
+            Bundle bundle = new Bundle();
+            bundle.putString("EXTRA", "FlashCallVerifyComponent:checkPinCodeForLogin");
+            sg.bigo.core.eventbus.z.y().w(bundle, "video.like.action.REPORT_NETWORK_STATISTIC");
+        }
+        sg.bigo.live.login.b.G();
+        if (i == 524) {
+            m8731V0();
+        }
+    }
+
+    /* renamed from: U0 */
+    public final void m8730U0() {
+        int i = PhoneCallControlUtils.f9678v;
+        if (!PhoneCallControlUtils.m8801y(rrp.w(), false)) {
+            enf.y().w(462);
+            m8725P0();
+            return;
+        }
+        CompatBaseActivity<?> compatBaseActivity = this.f9628f;
+        if (compatBaseActivity.ef()) {
+            C3866x.z zVar = C3866x.f9690b;
+            PhoneVerifyParams phoneVerifyParams = this.f9626c;
+            String phoneWithCountry = phoneVerifyParams.getPhoneWithCountry();
+            zVar.getClass();
+            long jM8821z = C3866x.z.m8821z(phoneWithCountry);
+            InterfaceC3861u interfaceC3861u = this.f9625b;
+            if (1 > jM8821z || jM8821z >= 60) {
+                this.f9631i = System.currentTimeMillis();
+                compatBaseActivity.mf(2131893378);
+                interfaceC3861u.e9(new AbstractC3868z.x(this.f9631i));
+                return;
+            }
+            this.f9629g.m8818f();
+            hrp.u("FlashCallVerifyComponent", "startFlashCall in InValidTime saveFlashCallPrefix:" + InterfaceC3861u.z.m8795z());
+            String strM8795z = InterfaceC3861u.z.m8795z();
+            if (strM8795z == null || strM8795z.length() <= 0 || InterfaceC3861u.z.m8794y() <= 0) {
+                return;
+            }
+            interfaceC3861u.e9(new AbstractC3868z.v(C3866x.z.m8821z(phoneVerifyParams.getPhoneWithCountry())));
+        }
+    }
+
+    /* renamed from: V0 */
+    public final void m8731V0() {
+        C3866x c3866x = this.f9629g;
+        c3866x.w();
+        c3866x.m8815c();
+        c3866x.m8816d();
+    }
+
+    protected final void onCreate() {
+        super.onCreate();
+        InterfaceC3861u interfaceC3861u = this.f9625b;
+        interfaceC3861u.mo8774wh().w(this, new Function1<Unit, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.1
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((Unit) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull Unit unit) {
+                Intrinsics.checkNotNullParameter(unit, "it");
+                FlashCallVerifyComponent.m8715F0(FlashCallVerifyComponent.this);
+            }
+        });
+        interfaceC3861u.mo8762n0().w(this, new Function1<Unit, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.2
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((Unit) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull Unit unit) {
+                Intrinsics.checkNotNullParameter(unit, "it");
+                FlashCallVerifyComponent.this.m8721L0().m8818f();
+                FlashCallVerifyComponent.this.m8723N0().S0();
+                pkp.w(oqh.a(2131892661, new Object[0]), 0);
+            }
+        });
+        interfaceC3861u.mo8753R().w(this, new C38403());
+        interfaceC3861u.mo8754T5().w(this, new Function1<bxl, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.4
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((bxl) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull bxl bxlVar) {
+                Intrinsics.checkNotNullParameter(bxlVar, "it");
+                if (ijq.x()) {
+                    FlashCallVerifyComponent.m8718I0(FlashCallVerifyComponent.this, bxlVar.m15764x(), bxlVar.m15765y(), bxlVar.m15763w(), bxlVar.m15766z());
+                } else {
+                    FlashCallVerifyComponent.m8719J0(FlashCallVerifyComponent.this, bxlVar.m15764x(), bxlVar.m15765y(), bxlVar.m15763w(), bxlVar.m15766z());
+                }
+            }
+        });
+        interfaceC3861u.mo8756bb().w(this, new Function1<axl, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.5
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((axl) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull axl axlVar) {
+                Intrinsics.checkNotNullParameter(axlVar, "it");
+                if (axlVar.m15572z() == 409) {
+                    return;
+                }
+                if (axlVar.m15572z() == 420) {
+                    pkp.w(p6m.z(axlVar.m15572z(), rrp.w()), 1);
+                } else if (axlVar.m15572z() == 521) {
+                    FlashCallVerifyComponent.this.m8723N0().Ui(0, p6m.z(axlVar.m15572z(), rrp.w()), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                } else {
+                    pkp.w(p6m.z(axlVar.m15572z(), rrp.w()), 1);
+                }
+                if (axlVar.m15572z() == 524) {
+                    FlashCallVerifyComponent.this.m8731V0();
+                }
+            }
+        });
+        interfaceC3861u.mo8769sc().w(y0(), new Function1<fxl, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.6
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((fxl) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull fxl fxlVar) {
+                Intrinsics.checkNotNullParameter(fxlVar, "it");
+                FlashCallVerifyComponent.m8717H0(FlashCallVerifyComponent.this, fxlVar.m16712y(), fxlVar.m16713z());
+            }
+        });
+        interfaceC3861u.mo8758j7().w(y0(), new Function1<exl, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.7
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((exl) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull exl exlVar) {
+                Intrinsics.checkNotNullParameter(exlVar, "it");
+                sg.bigo.live.login.b.D("7", (PinCodeType) null);
+                if (exlVar.m16459y() == 524) {
+                    pkp.w(p6m.z(exlVar.m16459y(), rrp.w()), 1);
+                    CompatBaseActivity<?> compatBaseActivityM8723N0 = FlashCallVerifyComponent.this.m8723N0();
+                    int i = PinCodeVerifyActivityV2.Q0;
+                    compatBaseActivityM8723N0.finish();
+                    sg.bigo.live.login.b.K();
+                } else if (exlVar.m16459y() == 420) {
+                    SignupPwActivity.sj(FlashCallVerifyComponent.this.m8723N0());
+                } else if (exlVar.m16459y() == 531) {
+                    try {
+                        sf3 sf3Var = new sf3();
+                        String strM16460z = exlVar.m16460z();
+                        if (strM16460z == null) {
+                            strM16460z = "";
+                        }
+                        sf3Var.f(strM16460z);
+                        if (sf3Var.v() != null) {
+                            h0.i0(sf3Var, FlashCallVerifyComponent.this.m8723N0());
+                        } else {
+                            pkp.w(p6m.z(exlVar.m16459y(), FlashCallVerifyComponent.this.m8723N0()), 1);
+                        }
+                    } catch (Exception unused) {
+                        hrp.x("USER_COMPLAIN", "doLogin:no complain :parse fail");
+                        pkp.w(p6m.z(exlVar.m16459y(), FlashCallVerifyComponent.this.m8723N0()), 1);
+                    }
+                } else if (exlVar.m16459y() == 465) {
+                    LoginCommonErrorDialogKt.z(FlashCallVerifyComponent.this.w0(), oqh.a(2131890654, new Object[0]));
+                } else if (exlVar.m16459y() == 466) {
+                    LoginCommonErrorDialogKt.z(FlashCallVerifyComponent.this.w0(), oqh.a(2131890653, new Object[0]));
+                } else {
+                    pkp.w(p6m.z(exlVar.m16459y(), FlashCallVerifyComponent.this.m8723N0()), 1);
+                }
+                FlashCallVerifyComponent.this.m8731V0();
+                if (exlVar.m16459y() == 13 && Utils.L(rrp.w())) {
+                    Bundle bundle = new Bundle();
+                    bundle.putString("EXTRA", "PinCodeVerifyActivityV2:registerPhoneAndLoginWithPinCode");
+                    sg.bigo.core.eventbus.z.y().w(bundle, "video.like.action.REPORT_NETWORK_STATISTIC");
+                }
+            }
+        });
+        interfaceC3861u.mo8750Bj().w(y0(), new Function1<uw2, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.8
+
+            /* renamed from: sg.bigo.flashcall.FlashCallVerifyComponent$onCreate$8$z */
+            public static final class z implements wf3.a {
+
+                /* renamed from: y */
+                final /* synthetic */ uw2 f9635y;
+
+                /* renamed from: z */
+                final /* synthetic */ FlashCallVerifyComponent f9636z;
+
+                z(FlashCallVerifyComponent flashCallVerifyComponent, uw2 uw2Var) {
+                    this.f9636z = flashCallVerifyComponent;
+                    this.f9635y = uw2Var;
+                }
+
+                public final void onCompleted() {
+                }
+
+                public final void onError(@NotNull Throwable th) {
+                    Intrinsics.checkNotNullParameter(th, "e");
+                    uw2 uw2Var = this.f9635y;
+                    this.f9636z.m8729T0(uw2Var.m20970v(), uw2Var.m20973y(), uw2Var.m20971w(), uw2Var.m20974z());
+                }
+
+                public final void onSubscribe(@NotNull yio yioVar) {
+                    Intrinsics.checkNotNullParameter(yioVar, "d");
+                }
+            }
+
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((uw2) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull uw2 uw2Var) {
+                Intrinsics.checkNotNullParameter(uw2Var, "it");
+                int i = AccountSwitcher.w;
+                AccountSwitcher.c(uw2Var.m20970v(), -2, FlashCallVerifyComponent.this.m8723N0(), uw2Var.m20972x()).f(new z(FlashCallVerifyComponent.this, uw2Var));
+            }
+        });
+        interfaceC3861u.mo8757j4().w(y0(), new Function1<Unit, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.9
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((Unit) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull Unit unit) {
+                Intrinsics.checkNotNullParameter(unit, "it");
+                FlashCallVerifyComponent.this.m8723N0().S0();
+                PhoneVerifyChannelChooseActivity.z zVar = PhoneVerifyChannelChooseActivity.l0;
+                CompatBaseActivity<?> compatBaseActivityM8723N0 = FlashCallVerifyComponent.this.m8723N0();
+                PhoneVerifyParams phoneVerifyParamsM8724O0 = FlashCallVerifyComponent.this.m8724O0();
+                StatValuePhonePageSource statValuePhonePageSource = StatValuePhonePageSource.FLASHCALL;
+                zVar.getClass();
+                PhoneVerifyChannelChooseActivity.z.z(compatBaseActivityM8723N0, phoneVerifyParamsM8724O0, statValuePhonePageSource);
+            }
+        });
+        interfaceC3861u.mo8772vd().w(y0(), new Function1<b39, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.10
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((b39) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull b39 b39Var) {
+                Intrinsics.checkNotNullParameter(b39Var, "it");
+                FlashCallVerifyComponent.this.m8723N0().S0();
+                FlashCallVerifyComponent.this.m8723N0().Ui(0, p6m.z(b39Var.m15582y(), FlashCallVerifyComponent.this.m8723N0()), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                if (b39Var.m15583z()) {
+                    FlashCallVerifyComponent.this.m8723N0().finish();
+                }
+            }
+        });
+        interfaceC3861u.mo8768s9().w(y0(), new Function1<tw2, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.11
+
+            /* renamed from: sg.bigo.flashcall.FlashCallVerifyComponent$onCreate$11$z */
+            public /* synthetic */ class z {
+
+                /* renamed from: z */
+                public static final /* synthetic */ int[] f9632z;
+
+                static {
+                    int[] iArr = new int[LoginOperationType.values().length];
+                    try {
+                        iArr[LoginOperationType.OPERATION_VERIFY_LOGIN_PIN_CODE.ordinal()] = 1;
+                    } catch (NoSuchFieldError unused) {
+                    }
+                    try {
+                        iArr[LoginOperationType.OPERATION_FORGET_PW.ordinal()] = 2;
+                    } catch (NoSuchFieldError unused2) {
+                    }
+                    f9632z = iArr;
+                }
+            }
+
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((tw2) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull tw2 tw2Var) {
+                Intrinsics.checkNotNullParameter(tw2Var, "it");
+                if (FlashCallVerifyComponent.this.m8724O0().getOpType() != LoginOperationType.OPERATION_VERIFY_LOGIN_PIN_CODE && FlashCallVerifyComponent.this.m8724O0().getOpType() != LoginOperationType.OPERATION_FORGET_PW) {
+                    hrp.x("FlashCallVerifyComponent", "doCheckPinCodeAndSetPwd error unknown OpType:" + FlashCallVerifyComponent.this.m8724O0().getOpType());
+                    FlashCallVerifyComponent.this.m8723N0().finish();
+                    return;
+                }
+                sg.bigo.live.login.b.E("7", (PinCodeType) null);
+                int i = z.f9632z[FlashCallVerifyComponent.this.m8724O0().getOpType().ordinal()];
+                int i2 = i != 1 ? i != 2 ? 1 : 14 : 7;
+                SimplifyPwSettingActivity.z zVar = SimplifyPwSettingActivity.l0;
+                CompatBaseActivity<?> compatBaseActivityM8723N0 = FlashCallVerifyComponent.this.m8723N0();
+                String phoneWithCountry = FlashCallVerifyComponent.this.m8724O0().getPhoneWithCountry();
+                byte reportType = FlashCallVerifyComponent.this.m8724O0().getReportType();
+                String strM20732y = tw2Var.m20732y();
+                PhoneCallLogData phoneCallLogDataM20733z = tw2Var.m20733z();
+                zVar.getClass();
+                SimplifyPwSettingActivity.z.z(compatBaseActivityM8723N0, phoneWithCountry, reportType, i2, strM20732y, phoneCallLogDataM20733z);
+                FlashCallVerifyComponent.this.m8723N0().finish();
+            }
+        });
+        interfaceC3861u.mo8752La().w(y0(), new Function1<sw2, Unit>() { // from class: sg.bigo.flashcall.FlashCallVerifyComponent.onCreate.12
+
+            /* renamed from: sg.bigo.flashcall.FlashCallVerifyComponent$onCreate$12$z */
+            public static final class z implements wf3.a {
+
+                /* renamed from: y */
+                final /* synthetic */ sw2 f9633y;
+
+                /* renamed from: z */
+                final /* synthetic */ FlashCallVerifyComponent f9634z;
+
+                z(FlashCallVerifyComponent flashCallVerifyComponent, sw2 sw2Var) {
+                    this.f9634z = flashCallVerifyComponent;
+                    this.f9633y = sw2Var;
+                }
+
+                public final void onCompleted() {
+                }
+
+                public final void onError(@NotNull Throwable th) {
+                    Intrinsics.checkNotNullParameter(th, "e");
+                    tjf.x("FlashCallVerifyComponent", "checkPinCode onOpFailed onError");
+                    this.f9634z.m8728S0(this.f9633y);
+                }
+
+                public final void onSubscribe(@NotNull yio yioVar) {
+                    Intrinsics.checkNotNullParameter(yioVar, "d");
+                }
+            }
+
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((sw2) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull sw2 sw2Var) {
+                Intrinsics.checkNotNullParameter(sw2Var, "it");
+                int i = AccountSwitcher.w;
+                AccountSwitcher.c(sw2Var.m20464v(), -2, FlashCallVerifyComponent.this.m8723N0(), sw2Var.m20466x()).f(new z(FlashCallVerifyComponent.this, sw2Var));
+            }
+        });
+    }
+}
+
 ~~~
 
 ## sg/bigo/flashcall/FlashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.java
@@ -5075,7 +9163,427 @@ final class FlashCallVerifyViewModelImpl extends xmn<InterfaceC3861u> implements
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             s2 = flashCallVerifyViewModelImpl$checkPinCodeForLogin$1.S$0;
-            phoneCallLogData = (PhoneCallLogData) flashCallVerifyView
+            phoneCallLogData = (PhoneCallLogData) flashCallVerifyViewModelImpl$checkPinCodeForLogin$1.L$2;
+            str = (String) flashCallVerifyViewModelImpl$checkPinCodeForLogin$1.L$1;
+            flashCallVerifyViewModelImpl = (FlashCallVerifyViewModelImpl) flashCallVerifyViewModelImpl$checkPinCodeForLogin$1.L$0;
+            kotlin.u.y(obj);
+        }
+        long serverPhoneNum = flashCallVerifyViewModelImpl.f9658y.getServerPhoneNum();
+        byte[] bytes = str.getBytes(Charsets.UTF_8);
+        Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
+        s23.w(serverPhoneNum, bytes, s2, PinCodeType.FLASH_CALL.getValue(), phoneCallLogData != null ? phoneCallLogData.getCallLogType() : PhoneCallLogData.CallLogType.UNKNOWN.getValue(), phoneCallLogData != null ? (int) phoneCallLogData.getDuration() : 0, true, new C3854a(flashCallVerifyViewModelImpl, str, phoneCallLogData));
+        return Unit.z;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0019  */
+    /* renamed from: jk */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object m8747jk(String str, short s2, PhoneCallLogData phoneCallLogData, ContinuationImpl continuationImpl) {
+        FlashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1 flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1;
+        short s3;
+        FlashCallVerifyViewModelImpl flashCallVerifyViewModelImpl;
+        PhoneCallLogData phoneCallLogData2;
+        String str2 = str;
+        if (continuationImpl instanceof FlashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1) {
+            flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1 = (FlashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1) continuationImpl;
+            int i = flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.label;
+            if ((i & ViewTypeContract.ITEM_VIEW_TYPE_FOOTER) != 0) {
+                flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.label = i - ViewTypeContract.ITEM_VIEW_TYPE_FOOTER;
+            } else {
+                flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1 = new FlashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1(this, continuationImpl);
+            }
+        }
+        Object obj = flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.result;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i2 = flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.label;
+        if (i2 == 0) {
+            kotlin.u.y(obj);
+            hrp.u("FlashCallVerifyViewModelImpl", "doCheckPinCodeAndSetPwd pin:" + str2);
+            x.z zVar = m.x.common.utils.network.x.z;
+            flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.L$0 = this;
+            flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.L$1 = str2;
+            flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.L$2 = phoneCallLogData;
+            s3 = s2;
+            flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.S$0 = s3;
+            flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.label = 1;
+            zVar.getClass();
+            if (x.z.y(flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1) == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+            flashCallVerifyViewModelImpl = this;
+            phoneCallLogData2 = phoneCallLogData;
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            short s4 = flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.S$0;
+            phoneCallLogData2 = (PhoneCallLogData) flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.L$2;
+            String str3 = (String) flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.L$1;
+            flashCallVerifyViewModelImpl = (FlashCallVerifyViewModelImpl) flashCallVerifyViewModelImpl$doCheckPinCodeAndSetPwd$1.L$0;
+            kotlin.u.y(obj);
+            s3 = s4;
+            str2 = str3;
+        }
+        byte bZ = i9k.z(flashCallVerifyViewModelImpl.f9658y.getReportType());
+        boolean z = bZ == 3;
+        long serverPhoneNum = flashCallVerifyViewModelImpl.f9658y.getServerPhoneNum();
+        byte[] bytes = str2.getBytes(Charsets.UTF_8);
+        Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
+        short s5 = s3;
+        s23.v(serverPhoneNum, bytes, bZ, s5, PinCodeType.FLASH_CALL.getValue(), phoneCallLogData2 != null ? phoneCallLogData2.getCallLogType() : PhoneCallLogData.CallLogType.UNKNOWN.getValue(), phoneCallLogData2 != null ? (int) phoneCallLogData2.getDuration() : 0, true, z, new C3856c(flashCallVerifyViewModelImpl, str2, phoneCallLogData2, s5));
+        return Unit.z;
+    }
+
+    @Nullable
+    /* renamed from: tk */
+    public static PhoneCallLogData m8748tk(long j, @NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "callPhone");
+        for (PhoneCallLogData phoneCallLogData : CollectionsKt.u0(PhoneCallControlUtils.m8799w(j), new C3859f())) {
+            if (phoneCallLogData.getNumber().length() > 1 && StringsKt.e0(phoneCallLogData.getNumber(), "+", false)) {
+                String strSubstring = phoneCallLogData.getNumber().substring(1);
+                Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
+                if (StringsKt.o(strSubstring, str, false)) {
+                    String strSubstring2 = phoneCallLogData.getNumber().substring(1);
+                    Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
+                    phoneCallLogData.setNumber(strSubstring2);
+                    hrp.u("FlashCallVerifyViewModelImpl", "getInComingCallLogByTime match: " + phoneCallLogData);
+                    enf enfVarY = enf.y();
+                    enfVarY.o("call_log_number", phoneCallLogData.getNumber());
+                    enfVarY.w(451);
+                    return phoneCallLogData;
+                }
+            }
+            if (StringsKt.o(phoneCallLogData.getNumber(), str, false)) {
+                hrp.u("FlashCallVerifyViewModelImpl", "getInComingCallLogByTime match: " + phoneCallLogData);
+                enf enfVarY2 = enf.y();
+                enfVarY2.o("call_log_number", phoneCallLogData.getNumber());
+                enfVarY2.w(451);
+                return phoneCallLogData;
+            }
+        }
+        enf enfVarY3 = enf.y();
+        enfVarY3.o("call_log_number", (String) null);
+        enfVarY3.w(451);
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: zk */
+    public final void m8749zk(long j, String str) {
+        hrp.u("FlashCallVerifyViewModelImpl", "handleListenCallState flashcallPrefix:" + str + ", deniedPhonePermissions:" + PhoneCallControlUtils.m8800x());
+        JobSupport jobSupport = this.f9651k;
+        if (jobSupport != null) {
+            jobSupport.a((CancellationException) null);
+        }
+        this.f9651k = kotlinx.coroutines.a.x(getViewModelScope(), (CoroutineContext) null, (CoroutineStart) null, new FlashCallVerifyViewModelImpl$handleListenCallState$1(str, j, this, null), 3);
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: Bj */
+    public final sg.bigo.arch.mvvm.w mo8750Bj() {
+        return this.f9648h;
+    }
+
+    /* renamed from: Bk */
+    public final void m8751Bk(int i) {
+        this.f9653m = i;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: La */
+    public final sg.bigo.arch.mvvm.w mo8752La() {
+        return this.f9650j;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: R */
+    public final sg.bigo.arch.mvvm.w mo8753R() {
+        return this.f9655v;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: T5 */
+    public final sg.bigo.arch.mvvm.w mo8754T5() {
+        return this.f9644c;
+    }
+
+    /* renamed from: Xj */
+    public final void m8755Xj(@NotNull lh lhVar) {
+        Intrinsics.checkNotNullParameter(lhVar, "action");
+        boolean z = lhVar instanceof AbstractC3868z.x;
+        byte reportType = 3;
+        PhoneVerifyParams phoneVerifyParams = this.f9658y;
+        if (z) {
+            this.f9652l = ((AbstractC3868z.x) lhVar).m8829y();
+            try {
+                long jCurrentTimeMillis = System.currentTimeMillis();
+                int i = C3852y.f9659z[phoneVerifyParams.getOpType().ordinal()];
+                if (i != 1 && i != 2) {
+                    reportType = (i == 3 || i == 4) ? (byte) 2 : i != 5 ? (byte) 0 : (byte) 1;
+                }
+                if (phoneVerifyParams.getReportType() != -1) {
+                    reportType = phoneVerifyParams.getReportType();
+                }
+                byte b = reportType;
+                hrp.u("FlashCallVerifyViewModelImpl", "getFlashCallNumber LbsLet.getPinCode");
+                ktd.v(b, PinCodeType.FLASH_CALL.getValue(), phoneVerifyParams.getServerPhoneNum(), new C3858e(this, jCurrentTimeMillis), false, false);
+                return;
+            } catch (YYServiceUnboundException unused) {
+                return;
+            }
+        }
+        if (lhVar instanceof AbstractC3868z.a) {
+            AbstractC3868z.a aVar = (AbstractC3868z.a) lhVar;
+            UserRegisterInfo userRegisterInfoM8822w = aVar.m8822w();
+            HashMap<String, String> mapM8823x = aVar.m8823x();
+            PhoneCallLogData phoneCallLogDataM8824y = aVar.m8824y();
+            hrp.u("FlashCallVerifyViewModelImpl", "performRegWithPinReq");
+            long j = userRegisterInfoM8822w.phoneNo;
+            String str = userRegisterInfoM8822w.pinCode;
+            Intrinsics.checkNotNullExpressionValue(str, "pinCode");
+            byte[] bytes = str.getBytes(Charsets.UTF_8);
+            Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
+            s23.e(j, bytes, userRegisterInfoM8822w.forceRegister == 1, mapM8823x, userRegisterInfoM8822w.inviteCode, PinCodeType.FLASH_CALL.getValue(), phoneCallLogDataM8824y != null ? phoneCallLogDataM8824y.getCallLogType() : PhoneCallLogData.CallLogType.UNKNOWN.getValue(), phoneCallLogDataM8824y != null ? (int) phoneCallLogDataM8824y.getDuration() : 0, new C3860g(userRegisterInfoM8822w, this, phoneCallLogDataM8824y));
+            return;
+        }
+        if (lhVar instanceof AbstractC3868z.u) {
+            kotlinx.coroutines.a.x(getViewModelScope(), (CoroutineContext) null, (CoroutineStart) null, new FlashCallVerifyViewModelImpl$onAction$1(this, lhVar, null), 3);
+            return;
+        }
+        if (lhVar instanceof AbstractC3868z.z) {
+            hrp.u("FlashCallVerifyViewModelImpl", "onAction: CheckCallLog");
+            PhoneCallControlUtils.C3862z c3862z = new PhoneCallControlUtils.C3862z(false, "", -1);
+            String strM8795z = InterfaceC3861u.z.m8795z();
+            kotlinx.coroutines.a.x(getViewModelScope(), (CoroutineContext) null, (CoroutineStart) null, new FlashCallVerifyViewModelImpl$onAction$2(this, c3862z, m8748tk(((AbstractC3868z.z) lhVar).m8834y(), strM8795z != null ? strM8795z : ""), lhVar, null), 3);
+            return;
+        }
+        if (lhVar instanceof AbstractC3868z.b) {
+            JobSupport jobSupport = this.f9651k;
+            if (jobSupport != null) {
+                jobSupport.a((CancellationException) null);
+            }
+            InterfaceC3861u.z.m8793x("");
+            InterfaceC3861u.z.m8792w(0L);
+            return;
+        }
+        if (!(lhVar instanceof AbstractC3868z.v)) {
+            if (lhVar instanceof AbstractC3868z.w) {
+                emit(this.f9654u, Unit.z);
+                return;
+            } else {
+                if (lhVar instanceof AbstractC3868z.y) {
+                    kotlinx.coroutines.a.x(getViewModelScope(), (CoroutineContext) null, (CoroutineStart) null, new FlashCallVerifyViewModelImpl$onAction$3(this, lhVar, null), 3);
+                    return;
+                }
+                return;
+            }
+        }
+        AbstractC3868z.v vVar = (AbstractC3868z.v) lhVar;
+        hrp.u("FlashCallVerifyViewModelImpl", "onAction: ListenFlashCall validTime:" + vVar.m8828y());
+        if (vVar.m8828y() > 1) {
+            m8749zk(InterfaceC3861u.z.m8794y(), InterfaceC3861u.z.m8795z());
+        } else {
+            e9(new AbstractC3868z.z(InterfaceC3861u.z.m8794y(), false));
+        }
+        enf enfVarY = enf.y();
+        enfVarY.o("is_listen", String.valueOf(vVar.m8828y() > 1));
+        enfVarY.o("flashcall_prefix", String.valueOf(InterfaceC3861u.z.m8794y()));
+        enfVarY.o("mobile_num", String.valueOf(phoneVerifyParams.getServerPhoneNum()));
+        enfVarY.w(448);
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: bb */
+    public final sg.bigo.arch.mvvm.w mo8756bb() {
+        return this.f9645d;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: j4 */
+    public final sg.bigo.arch.mvvm.w mo8757j4() {
+        return this.f9654u;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: j7 */
+    public final sg.bigo.arch.mvvm.w mo8758j7() {
+        return this.f9647g;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0019  */
+    @Nullable
+    /* renamed from: kk */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object m8759kk(@NotNull String str, @Nullable PhoneCallLogData phoneCallLogData, @NotNull ContinuationImpl continuationImpl) {
+        FlashCallVerifyViewModelImpl$doRegCheckPinCode$1 flashCallVerifyViewModelImpl$doRegCheckPinCode$1;
+        FlashCallVerifyViewModelImpl flashCallVerifyViewModelImpl;
+        String str2;
+        PhoneCallLogData phoneCallLogData2;
+        if (continuationImpl instanceof FlashCallVerifyViewModelImpl$doRegCheckPinCode$1) {
+            flashCallVerifyViewModelImpl$doRegCheckPinCode$1 = (FlashCallVerifyViewModelImpl$doRegCheckPinCode$1) continuationImpl;
+            int i = flashCallVerifyViewModelImpl$doRegCheckPinCode$1.label;
+            if ((i & ViewTypeContract.ITEM_VIEW_TYPE_FOOTER) != 0) {
+                flashCallVerifyViewModelImpl$doRegCheckPinCode$1.label = i - ViewTypeContract.ITEM_VIEW_TYPE_FOOTER;
+            } else {
+                flashCallVerifyViewModelImpl$doRegCheckPinCode$1 = new FlashCallVerifyViewModelImpl$doRegCheckPinCode$1(this, continuationImpl);
+            }
+        }
+        Object obj = flashCallVerifyViewModelImpl$doRegCheckPinCode$1.result;
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i2 = flashCallVerifyViewModelImpl$doRegCheckPinCode$1.label;
+        if (i2 == 0) {
+            kotlin.u.y(obj);
+            hrp.u("FlashCallVerifyViewModelImpl", "doRegCheckPinCode pinCodeStr:" + str);
+            x.z zVar = m.x.common.utils.network.x.z;
+            flashCallVerifyViewModelImpl$doRegCheckPinCode$1.L$0 = this;
+            flashCallVerifyViewModelImpl$doRegCheckPinCode$1.L$1 = str;
+            flashCallVerifyViewModelImpl$doRegCheckPinCode$1.L$2 = phoneCallLogData;
+            flashCallVerifyViewModelImpl$doRegCheckPinCode$1.label = 1;
+            zVar.getClass();
+            if (x.z.y(flashCallVerifyViewModelImpl$doRegCheckPinCode$1) == coroutineSingletons) {
+                return coroutineSingletons;
+            }
+            flashCallVerifyViewModelImpl = this;
+            str2 = str;
+            phoneCallLogData2 = phoneCallLogData;
+        } else {
+            if (i2 != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            phoneCallLogData2 = (PhoneCallLogData) flashCallVerifyViewModelImpl$doRegCheckPinCode$1.L$2;
+            String str3 = (String) flashCallVerifyViewModelImpl$doRegCheckPinCode$1.L$1;
+            flashCallVerifyViewModelImpl = (FlashCallVerifyViewModelImpl) flashCallVerifyViewModelImpl$doRegCheckPinCode$1.L$0;
+            kotlin.u.y(obj);
+            str2 = str3;
+        }
+        try {
+            PhoneVerifyParams phoneVerifyParams = flashCallVerifyViewModelImpl.f9658y;
+            ktd.y(MakeCommonException.ERROR_CODE_OTHER, phoneVerifyParams.getServerPhoneNum(), 0, phoneVerifyParams.getReportType() == -1 ? (byte) 1 : phoneVerifyParams.getReportType(), PinCodeType.FLASH_CALL.getValue(), str2, phoneCallLogData2 != null ? phoneCallLogData2.getCallLogType() : PhoneCallLogData.CallLogType.UNKNOWN.getValue(), phoneCallLogData2 != null ? (int) phoneCallLogData2.getDuration() : 0, new C3857d(flashCallVerifyViewModelImpl, str2, phoneCallLogData2));
+        } catch (YYServiceUnboundException unused) {
+        }
+        return Unit.z;
+    }
+
+    @NotNull
+    /* renamed from: lk */
+    public final sg.bigo.arch.mvvm.w<sw2> m8760lk() {
+        return this.f9650j;
+    }
+
+    @NotNull
+    /* renamed from: mk */
+    public final sg.bigo.arch.mvvm.w<tw2> m8761mk() {
+        return this.f9649i;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: n0 */
+    public final sg.bigo.arch.mvvm.w mo8762n0() {
+        return this.f9656w;
+    }
+
+    @NotNull
+    /* renamed from: nk */
+    public final sg.bigo.arch.mvvm.w<uw2> m8763nk() {
+        return this.f9648h;
+    }
+
+    @NotNull
+    /* renamed from: ok */
+    public final sg.bigo.arch.mvvm.w<Unit> m8764ok() {
+        return this.f9657x;
+    }
+
+    public final void onCleared() {
+        super.onCleared();
+        JobSupport jobSupport = this.f9651k;
+        if (jobSupport != null) {
+            jobSupport.a((CancellationException) null);
+        }
+    }
+
+    /* renamed from: pk */
+    public final long m8765pk() {
+        return this.f9652l;
+    }
+
+    @NotNull
+    /* renamed from: qk */
+    public final sg.bigo.arch.mvvm.w<s29> m8766qk() {
+        return this.f9655v;
+    }
+
+    @NotNull
+    /* renamed from: rk */
+    public final sg.bigo.arch.mvvm.w<Unit> m8767rk() {
+        return this.f9656w;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: s9 */
+    public final sg.bigo.arch.mvvm.w mo8768s9() {
+        return this.f9649i;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: sc */
+    public final sg.bigo.arch.mvvm.w mo8769sc() {
+        return this.f9646f;
+    }
+
+    /* renamed from: sk */
+    public final int m8770sk() {
+        return this.f9653m;
+    }
+
+    @NotNull
+    /* renamed from: uk */
+    public final sg.bigo.arch.mvvm.w<axl> m8771uk() {
+        return this.f9645d;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: vd */
+    public final sg.bigo.arch.mvvm.w mo8772vd() {
+        return this.f9643b;
+    }
+
+    @NotNull
+    /* renamed from: vk */
+    public final sg.bigo.arch.mvvm.w<bxl> m8773vk() {
+        return this.f9644c;
+    }
+
+    @Override // sg.bigo.flashcall.InterfaceC3861u
+    /* renamed from: wh */
+    public final sg.bigo.arch.mvvm.w mo8774wh() {
+        return this.f9657x;
+    }
+
+    @NotNull
+    /* renamed from: wk */
+    public final sg.bigo.arch.mvvm.w<exl> m8775wk() {
+        return this.f9647g;
+    }
+
+    @NotNull
+    /* renamed from: xk */
+    public final sg.bigo.arch.mvvm.w<fxl> m8776xk() {
+        return this.f9646f;
+    }
+
+    @NotNull
+    /* renamed from: yk */
+    public final PhoneVerifyParams m8777yk() {
+        return this.f9658y;
+    }
+}
+
 ~~~
 
 ## sg/bigo/uplinksms/AbstractC5376y.java
@@ -5868,7 +10376,578 @@ public final class UplinkSmsSendDialog extends LiveBaseDialog implements LoginSt
             long jLongValue = l != null ? l.longValue() : 0L;
             long jUptimeMillis = SystemClock.uptimeMillis();
             if (jUptimeMillis - jLongValue > this.f14343y) {
-                view2.setTag(2131365750, Long.valueOf(jUptimeMillis))
+                view2.setTag(2131365750, Long.valueOf(jUptimeMillis));
+                Intrinsics.checkNotNull(view);
+                UplinkSmsSendDialog uplinkSmsSendDialog = this.f14342x;
+                uplinkSmsSendDialog.getContext();
+                if (boh.z()) {
+                    enf.y().w(487);
+                    FragmentActivity activity = uplinkSmsSendDialog.getActivity();
+                    if (activity == null) {
+                        return;
+                    }
+                    Intrinsics.checkNotNull(activity);
+                    if (uplinkSmsSendDialog.getUplinkSmsSendViewModel().mo14822dj() == 0 || uplinkSmsSendDialog.getUplinkSmsSendViewModel().mo14814Bh().length() == 0) {
+                        uplinkSmsSendDialog.dismissAllowingStateLoss();
+                        return;
+                    }
+                    UplinkSmsVerifyDialog.C5361z c5361z = UplinkSmsVerifyDialog.Companion;
+                    UplinkSmsVerifyData uplinkSmsVerifyData = new UplinkSmsVerifyData(uplinkSmsSendDialog.getParams(), uplinkSmsSendDialog.getUplinkSmsSendViewModel().mo14822dj(), uplinkSmsSendDialog.getUplinkSmsSendViewModel().mo14814Bh());
+                    c5361z.getClass();
+                    UplinkSmsVerifyDialog.C5361z.m14770z(activity, uplinkSmsVerifyData);
+                    uplinkSmsSendDialog.dismissAllowingStateLoss();
+                }
+            }
+        }
+    }
+
+    @SourceDebugExtension({"SMAP\nViewExt.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ViewExt.kt\nsg/bigo/live/model/component/ViewExtKt$throttleClickListener$1\n+ 2 UplinkSmsSendDialog.kt\nsg/bigo/uplinksms/UplinkSmsSendDialog\n*L\n1#1,250:1\n231#2,17:251\n*E\n"})
+    /* renamed from: sg.bigo.uplinksms.UplinkSmsSendDialog$x */
+    public static final class ViewOnClickListenerC5349x implements View.OnClickListener {
+
+        /* renamed from: x */
+        final /* synthetic */ UplinkSmsSendDialog f14345x;
+
+        /* renamed from: y */
+        final /* synthetic */ long f14346y;
+
+        /* renamed from: z */
+        final /* synthetic */ View f14347z;
+
+        public ViewOnClickListenerC5349x(View view, long j, UplinkSmsSendDialog uplinkSmsSendDialog) {
+            this.f14347z = view;
+            this.f14346y = j;
+            this.f14345x = uplinkSmsSendDialog;
+        }
+
+        @Override // android.view.View.OnClickListener
+        public final void onClick(View view) {
+            View view2 = this.f14347z;
+            Object tag = view2.getTag(2131365750);
+            Long l = tag instanceof Long ? (Long) tag : null;
+            long jLongValue = l != null ? l.longValue() : 0L;
+            long jUptimeMillis = SystemClock.uptimeMillis();
+            if (jUptimeMillis - jLongValue > this.f14346y) {
+                view2.setTag(2131365750, Long.valueOf(jUptimeMillis));
+                Intrinsics.checkNotNull(view);
+                UplinkSmsSendDialog uplinkSmsSendDialog = this.f14345x;
+                uplinkSmsSendDialog.getContext();
+                if (boh.z() && !uplinkSmsSendDialog.checkIsLoadingAndToast()) {
+                    if (!(uplinkSmsSendDialog.getParams().getUplinkState() instanceof UplinkSmsSendDialogState.FAILED)) {
+                        enf.y().w(485);
+                    } else if (uplinkSmsSendDialog.getParams().isInOtherPage()) {
+                        enf.y().w(497);
+                    } else {
+                        enf.y().w(490);
+                    }
+                    uplinkSmsSendDialog.getUplinkSmsSendViewModel().e9(new AbstractC5376y.z(!uplinkSmsSendDialog.getParams().isInOtherPage()));
+                }
+            }
+        }
+    }
+
+    @SourceDebugExtension({"SMAP\nViewExt.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ViewExt.kt\nsg/bigo/live/model/component/ViewExtKt$throttleClickListener$1\n+ 2 UplinkSmsSendDialog.kt\nsg/bigo/uplinksms/UplinkSmsSendDialog\n*L\n1#1,250:1\n228#2,2:251\n*E\n"})
+    /* renamed from: sg.bigo.uplinksms.UplinkSmsSendDialog$y */
+    public static final class ViewOnClickListenerC5350y implements View.OnClickListener {
+
+        /* renamed from: x */
+        final /* synthetic */ UplinkSmsSendDialog f14348x;
+
+        /* renamed from: y */
+        final /* synthetic */ long f14349y;
+
+        /* renamed from: z */
+        final /* synthetic */ View f14350z;
+
+        public ViewOnClickListenerC5350y(View view, long j, UplinkSmsSendDialog uplinkSmsSendDialog) {
+            this.f14350z = view;
+            this.f14349y = j;
+            this.f14348x = uplinkSmsSendDialog;
+        }
+
+        @Override // android.view.View.OnClickListener
+        public final void onClick(View view) {
+            View view2 = this.f14350z;
+            Object tag = view2.getTag(2131365750);
+            Long l = tag instanceof Long ? (Long) tag : null;
+            long jLongValue = l != null ? l.longValue() : 0L;
+            long jUptimeMillis = SystemClock.uptimeMillis();
+            if (jUptimeMillis - jLongValue > this.f14349y) {
+                view2.setTag(2131365750, Long.valueOf(jUptimeMillis));
+                Intrinsics.checkNotNull(view);
+                this.f14348x.dismissAllowingStateLoss();
+            }
+        }
+    }
+
+    /* renamed from: sg.bigo.uplinksms.UplinkSmsSendDialog$z */
+    public static final class C5351z {
+        public C5351z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+
+        @NotNull
+        /* renamed from: z */
+        public static void m14764z(@NotNull Activity activity, @NotNull UplinkSmsSendParams uplinkSmsSendParams) {
+            Intrinsics.checkNotNullParameter(activity, "activity");
+            Intrinsics.checkNotNullParameter(uplinkSmsSendParams, "data");
+            hrp.u(UplinkSmsSendDialog.TAG, "show");
+            UplinkSmsSendDialog uplinkSmsSendDialog = new UplinkSmsSendDialog();
+            Bundle bundle = new Bundle();
+            bundle.putParcelable("params_data", uplinkSmsSendParams);
+            uplinkSmsSendDialog.setArguments(bundle);
+            uplinkSmsSendDialog.show(activity instanceof CompatBaseActivity ? (CompatBaseActivity) activity : null);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final boolean checkIsLoadingAndToast() {
+        boolean z = getBinding().f19203x.z() || getBinding().f19204y.z();
+        if (z) {
+            pkp.w(oqh.a(2131886971, new Object[0]), 0);
+        }
+        return z;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void getPinFailed525Handle(r8q r8qVar) {
+        CompatBaseActivity activity = getActivity();
+        CompatBaseActivity compatBaseActivity = activity instanceof CompatBaseActivity ? activity : null;
+        if (compatBaseActivity == null) {
+            return;
+        }
+        dismissAllowingStateLoss();
+        pkp.w(p6m.z(r8qVar.m19993z(), getContext()), 0);
+        if (!r8qVar.m19992y()) {
+            compatBaseActivity.setResult(-1);
+            compatBaseActivity.finish();
+            return;
+        }
+        PhoneVerifyChannelChooseActivity.z zVar = PhoneVerifyChannelChooseActivity.l0;
+        PhoneVerifyParams phoneVerifyParams = getParams().getPhoneVerifyParams();
+        StatValuePhonePageSource statValuePhonePageSource = StatValuePhonePageSource.UPLINK;
+        zVar.getClass();
+        PhoneVerifyChannelChooseActivity.z.z(compatBaseActivity, phoneVerifyParams, statValuePhonePageSource);
+    }
+
+    private final void initVM() {
+        FragmentActivity activity = getActivity();
+        if (activity == null) {
+            dismissAllowingStateLoss();
+        } else {
+            UplinkSmsSendParams params = getParams();
+            Intrinsics.checkNotNullParameter(activity, "viewModelStoreOwner");
+            Intrinsics.checkNotNullParameter(params, "params");
+            C5373v c5373vZ = new q(activity, new C5374w()).z(C5373v.class);
+            C5373v c5373v = c5373vZ;
+            c5373v.getClass();
+            Intrinsics.checkNotNullParameter(params, "<set-?>");
+            c5373v.f14387y = params;
+            setUplinkSmsSendViewModel(c5373vZ);
+            setUplinkSmsConfigManagerViewModel((x8q) sg.bigo.arch.mvvm.u.x(activity, x8q.class, (q.y) null));
+        }
+        getUplinkSmsSendViewModel().mo14824y5().w(this, new Function1<Boolean, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsSendDialog.initVM.1
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke(((Boolean) obj).booleanValue());
+                return Unit.z;
+            }
+
+            public final void invoke(boolean z) {
+                if (z) {
+                    UplinkSmsSendDialog.this.getBinding().f19203x.y();
+                } else {
+                    UplinkSmsSendDialog.this.getBinding().f19204y.y();
+                }
+            }
+        });
+        getUplinkSmsSendViewModel().mo14823n0().w(this, new C53442());
+        getUplinkSmsSendViewModel().mo14817R().w(this, new Function1<r8q, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsSendDialog.initVM.3
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((r8q) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull final r8q r8qVar) {
+                Intrinsics.checkNotNullParameter(r8qVar, "it");
+                CompatBaseActivity activity2 = UplinkSmsSendDialog.this.getActivity();
+                CompatBaseActivity compatBaseActivity = activity2 instanceof CompatBaseActivity ? activity2 : null;
+                if (compatBaseActivity == null) {
+                    return;
+                }
+                enf enfVarY = enf.y();
+                enfVarY.o("fail_reason", String.valueOf(r8qVar.m19993z()));
+                enfVarY.w(507);
+                if (r8qVar.m19992y()) {
+                    UplinkSmsSendDialog.this.getBinding().f19203x.x();
+                } else {
+                    UplinkSmsSendDialog.this.getBinding().f19204y.x();
+                }
+                int iM19993z = r8qVar.m19993z();
+                if (iM19993z == 409) {
+                    compatBaseActivity.Qi(0, 2131893114, (MaterialDialog.a) null);
+                    return;
+                }
+                if (iM19993z == 522) {
+                    String strA = oqh.a(2131891370, new Object[]{UplinkSmsSendDialog.this.getParams().getPhoneWithCountry()});
+                    Intrinsics.checkNotNullExpressionValue(strA, "getString(...)");
+                    pkp.w(strA, 1);
+                } else if (iM19993z != 525) {
+                    String strZ = p6m.z(r8qVar.m19993z(), compatBaseActivity);
+                    Intrinsics.checkNotNullExpressionValue(strZ, "error2String(...)");
+                    compatBaseActivity.Ui(0, strZ, (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                } else {
+                    PinCodeType pinCodeType = PinCodeType.UPLINK_SMS;
+                    PhoneVerifyParams phoneVerifyParams = UplinkSmsSendDialog.this.getParams().getPhoneVerifyParams();
+                    final UplinkSmsSendDialog uplinkSmsSendDialog = UplinkSmsSendDialog.this;
+                    LoginHelperKt.a(new Function0<Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsSendDialog.initVM.3.1
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                        {
+                            super(0);
+                        }
+
+                        public /* bridge */ /* synthetic */ Object invoke() {
+                            m24755invoke();
+                            return Unit.z;
+                        }
+
+                        /* renamed from: invoke, reason: collision with other method in class */
+                        public final void m24755invoke() {
+                            uplinkSmsSendDialog.getPinFailed525Handle(r8qVar);
+                        }
+                    }, compatBaseActivity, phoneVerifyParams, pinCodeType);
+                }
+            }
+        });
+    }
+
+    private final void initView() {
+        kod binding = getBinding();
+        if (getUplinkSmsConfigManagerViewModel().Wj()) {
+            getUplinkSmsConfigManagerViewModel().Xj();
+            TextView textView = binding.f19199f;
+            Intrinsics.checkNotNullExpressionValue(textView, "tvTryOtherMethod");
+            textView.setVisibility(8);
+        } else {
+            TextView textView2 = binding.f19199f;
+            Intrinsics.checkNotNullExpressionValue(textView2, "tvTryOtherMethod");
+            textView2.setVisibility(0);
+        }
+        CommonLoadingViewV4 commonLoadingViewV4 = binding.f19204y;
+        Intrinsics.checkNotNullExpressionValue(commonLoadingViewV4, "btnOther");
+        commonLoadingViewV4.setVisibility(getParams().isInOtherPage() ? 8 : 0);
+        ImageView imageView = binding.f19201v;
+        Intrinsics.checkNotNullExpressionValue(imageView, "ivClose");
+        imageView.setOnClickListener(new ViewOnClickListenerC5350y(imageView, 1200L, this));
+        CommonLoadingViewV4 commonLoadingViewV42 = binding.f19203x;
+        Intrinsics.checkNotNullExpressionValue(commonLoadingViewV42, "btnSend");
+        commonLoadingViewV42.setOnClickListener(new ViewOnClickListenerC5349x(commonLoadingViewV42, 1200L, this));
+        ConstraintLayout constraintLayout = binding.f19202w;
+        Intrinsics.checkNotNullExpressionValue(constraintLayout, "btnSent");
+        constraintLayout.setOnClickListener(new ViewOnClickListenerC5348w(constraintLayout, 1200L, this));
+        CommonLoadingViewV4 commonLoadingViewV43 = binding.f19204y;
+        Intrinsics.checkNotNullExpressionValue(commonLoadingViewV43, "btnOther");
+        commonLoadingViewV43.setOnClickListener(new ViewOnClickListenerC5347v(commonLoadingViewV43, 1200L, this));
+        TextView textView3 = binding.f19199f;
+        Intrinsics.checkNotNullExpressionValue(textView3, "tvTryOtherMethod");
+        textView3.setOnClickListener(new ViewOnClickListenerC5346u(textView3, 1200L, this));
+        switchState$default(this, null, 1, null);
+    }
+
+    private final void initWindow() {
+        int i = Build.VERSION.SDK_INT;
+        View decorView = ((LiveBaseDialog) this).mWindow.getDecorView();
+        Intrinsics.checkNotNullExpressionValue(decorView, "getDecorView(...)");
+        decorView.setSystemUiVisibility(1280);
+        ((LiveBaseDialog) this).mWindow.addFlags(ViewTypeContract.ITEM_VIEW_TYPE_FOOTER);
+        ((LiveBaseDialog) this).mWindow.setStatusBarColor(0);
+        ((LiveBaseDialog) this).mWindow.setNavigationBarColor(oqh.z(2131101555));
+        if (i >= 29) {
+            ((LiveBaseDialog) this).mWindow.setNavigationBarContrastEnforced(false);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void sendSms(q8q q8qVar) {
+        try {
+            Uri uri = Uri.parse("smsto:" + q8qVar.m19693y());
+            Intrinsics.checkNotNullExpressionValue(uri, "parse(...)");
+            hrp.u(TAG, "sendSms " + q8qVar.m19693y() + ", body: " + q8qVar.m19692x());
+            Intent intent = new Intent("android.intent.action.SENDTO", uri);
+            intent.putExtra("sms_body", String.valueOf(q8qVar.m19692x()));
+            FragmentActivity activity = getActivity();
+            if (activity != null) {
+                activity.startActivity(intent);
+            }
+            this.isOnceGotoSms = true;
+        } catch (Throwable th) {
+            hrp.x(TAG, "send sms:" + q8qVar.m19693y() + ", body: " + q8qVar.m19692x() + "," + th);
+            this.isOnceGotoSms = false;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void switchState(UplinkSmsSendDialogState uplinkSmsSendDialogState) {
+        getParams().setUplinkState(uplinkSmsSendDialogState);
+        UplinkSmsSendDialogState uplinkState = getParams().getUplinkState();
+        if (uplinkState instanceof UplinkSmsSendDialogState.SEND) {
+            CommonLoadingViewV4 commonLoadingViewV4 = getBinding().f19203x;
+            Intrinsics.checkNotNullExpressionValue(commonLoadingViewV4, "btnSend");
+            commonLoadingViewV4.setVisibility(0);
+            getBinding().f19203x.setMainText(oqh.a(2131894197, new Object[0]));
+            ConstraintLayout constraintLayout = getBinding().f19202w;
+            Intrinsics.checkNotNullExpressionValue(constraintLayout, "btnSent");
+            constraintLayout.setVisibility(8);
+            CommonLoadingViewV4 commonLoadingViewV42 = getBinding().f19204y;
+            Intrinsics.checkNotNullExpressionValue(commonLoadingViewV42, "btnOther");
+            commonLoadingViewV42.setVisibility(0);
+            TextView textView = getBinding().f19198d;
+            Intrinsics.checkNotNullExpressionValue(textView, "tvTitle");
+            textView.setVisibility(8);
+            getBinding().f19197c.setText(oqh.a(2131894195, new Object[0]));
+            TextView textView2 = getBinding().f19196b;
+            Intrinsics.checkNotNullExpressionValue(textView2, "tvHint");
+            textView2.setVisibility(0);
+        } else if (uplinkState instanceof UplinkSmsSendDialogState.SENT) {
+            CommonLoadingViewV4 commonLoadingViewV43 = getBinding().f19203x;
+            Intrinsics.checkNotNullExpressionValue(commonLoadingViewV43, "btnSend");
+            commonLoadingViewV43.setVisibility(8);
+            ConstraintLayout constraintLayout2 = getBinding().f19202w;
+            Intrinsics.checkNotNullExpressionValue(constraintLayout2, "btnSent");
+            constraintLayout2.setVisibility(0);
+            CommonLoadingViewV4 commonLoadingViewV44 = getBinding().f19204y;
+            Intrinsics.checkNotNullExpressionValue(commonLoadingViewV44, "btnOther");
+            commonLoadingViewV44.setVisibility(0);
+            TextView textView3 = getBinding().f19198d;
+            Intrinsics.checkNotNullExpressionValue(textView3, "tvTitle");
+            textView3.setVisibility(8);
+            getBinding().f19197c.setText(oqh.a(2131894195, new Object[0]));
+            TextView textView4 = getBinding().f19196b;
+            Intrinsics.checkNotNullExpressionValue(textView4, "tvHint");
+            textView4.setVisibility(0);
+        } else if (uplinkState instanceof UplinkSmsSendDialogState.FAILED) {
+            CommonLoadingViewV4 commonLoadingViewV45 = getBinding().f19203x;
+            Intrinsics.checkNotNullExpressionValue(commonLoadingViewV45, "btnSend");
+            commonLoadingViewV45.setVisibility(0);
+            getBinding().f19203x.setMainText(oqh.a(2131894199, new Object[0]));
+            ConstraintLayout constraintLayout3 = getBinding().f19202w;
+            Intrinsics.checkNotNullExpressionValue(constraintLayout3, "btnSent");
+            constraintLayout3.setVisibility(8);
+            CommonLoadingViewV4 commonLoadingViewV46 = getBinding().f19204y;
+            Intrinsics.checkNotNullExpressionValue(commonLoadingViewV46, "btnOther");
+            commonLoadingViewV46.setVisibility(!getParams().isInOtherPage() ? 0 : 8);
+            TextView textView5 = getBinding().f19198d;
+            Intrinsics.checkNotNullExpressionValue(textView5, "tvTitle");
+            textView5.setVisibility(8);
+            UplinkSmsSendDialogState.FAILED uplinkState2 = getParams().getUplinkState();
+            UplinkSmsSendDialogState.FAILED failed = uplinkState2 instanceof UplinkSmsSendDialogState.FAILED ? uplinkState2 : null;
+            int code = failed != null ? failed.getCode() : 500;
+            if (code != 500) {
+                getBinding().f19197c.setText(p6m.z(code, getContext()));
+            } else {
+                getBinding().f19197c.setText(oqh.a(2131894207, new Object[0]));
+            }
+            TextView textView6 = getBinding().f19196b;
+            Intrinsics.checkNotNullExpressionValue(textView6, "tvHint");
+            textView6.setVisibility(8);
+        }
+        getBinding().f19200u.invalidate();
+    }
+
+    static /* synthetic */ void switchState$default(UplinkSmsSendDialog uplinkSmsSendDialog, UplinkSmsSendDialogState uplinkSmsSendDialogState, int i, Object obj) {
+        if ((i & 1) != 0) {
+            uplinkSmsSendDialogState = uplinkSmsSendDialog.getParams().getUplinkState();
+        }
+        uplinkSmsSendDialog.switchState(uplinkSmsSendDialogState);
+    }
+
+    @NotNull
+    protected bgr binding() {
+        kod kodVarInflate = kod.inflate(LayoutInflater.from(getContext()));
+        Intrinsics.checkNotNullExpressionValue(kodVarInflate, "inflate(...)");
+        ConstraintLayout constraintLayout = kodVarInflate.f19200u;
+        g96 g96Var = new g96();
+        g96Var.d(zl5.x(20));
+        g96Var.f(oqh.z(2131101579));
+        constraintLayout.setBackground(g96Var.w());
+        g96 g96Var2 = new g96();
+        float f = 22;
+        g96Var2.d(zl5.x(f));
+        g96Var2.f(oqh.z(2131099884));
+        g96Var2.b(oqh.z(2131099888));
+        kodVarInflate.f19203x.setBackground(g96Var2.w());
+        g96 g96Var3 = new g96();
+        g96Var3.d(zl5.x(f));
+        g96Var3.f(oqh.z(2131099884));
+        g96Var3.b(oqh.z(2131099888));
+        kodVarInflate.f19202w.setBackground(g96Var3.w());
+        g96 g96Var4 = new g96();
+        g96Var4.d(zl5.x(f));
+        g96Var4.h(zl5.x(1), oqh.z(2131100510));
+        g96Var4.c(oqh.z(2131100514));
+        kodVarInflate.f19204y.setBackground(g96Var4.w());
+        setBinding(kodVarInflate);
+        return getBinding();
+    }
+
+    @NotNull
+    public final kod getBinding() {
+        kod kodVar = this.binding;
+        if (kodVar != null) {
+            return kodVar;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("binding");
+        return null;
+    }
+
+    public boolean getCanceledOnTouchOutside() {
+        return false;
+    }
+
+    public int getDialogHeight() {
+        return -2;
+    }
+
+    public int getDialogWidth() {
+        int i = DisplayUtilsKt.y;
+        return c8m.u().widthPixels - zl5.x(64);
+    }
+
+    protected float getDimAnount() {
+        return 0.3f;
+    }
+
+    public int getGravity() {
+        return 17;
+    }
+
+    public int getLayoutID() {
+        return 1845755905;
+    }
+
+    @NotNull
+    public final UplinkSmsSendParams getParams() {
+        UplinkSmsSendParams uplinkSmsSendParams = this.params;
+        if (uplinkSmsSendParams != null) {
+            return uplinkSmsSendParams;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("params");
+        return null;
+    }
+
+    @NotNull
+    public final x8q getUplinkSmsConfigManagerViewModel() {
+        x8q x8qVar = this.uplinkSmsConfigManagerViewModel;
+        if (x8qVar != null) {
+            return x8qVar;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("uplinkSmsConfigManagerViewModel");
+        return null;
+    }
+
+    @NotNull
+    public final z8q getUplinkSmsSendViewModel() {
+        z8q z8qVar = this.uplinkSmsSendViewModel;
+        if (z8qVar != null) {
+            return z8qVar;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("uplinkSmsSendViewModel");
+        return null;
+    }
+
+    public final boolean isOnceGotoSms() {
+        return this.isOnceGotoSms;
+    }
+
+    public void onCreate(@Nullable Bundle bundle) {
+        super/*androidx.fragment.app.DialogFragment*/.onCreate(bundle);
+        if (bundle != null) {
+            dismissAllowingStateLoss();
+            return;
+        }
+        Bundle arguments = getArguments();
+        UplinkSmsSendParams uplinkSmsSendParams = arguments != null ? (UplinkSmsSendParams) arguments.getParcelable("params_data") : null;
+        hrp.u(TAG, "onCreate geteData: data:" + uplinkSmsSendParams);
+        if (uplinkSmsSendParams == null) {
+            dismiss();
+        } else {
+            setParams(uplinkSmsSendParams);
+        }
+    }
+
+    public void onDestroy() {
+        hrp.u(TAG, "onDestroy");
+        super/*androidx.fragment.app.Fragment*/.onDestroy();
+    }
+
+    @SuppressLint({"SetTextI18n"})
+    protected void onDialogCreated(@Nullable Bundle bundle) {
+        hrp.u(TAG, "onDialogCreated " + bundle);
+        new LoginStateObserver(this, this);
+        initWindow();
+        initVM();
+        initView();
+        if (getParams().getUplinkState() instanceof UplinkSmsSendDialogState.FAILED) {
+            return;
+        }
+        enf enfVarY = enf.y();
+        enfVarY.o("code_verification_src", String.valueOf(getParams().getOpType().toCodeVerificationSrc()));
+        enfVarY.w(484);
+    }
+
+    public void onLoginStateChanged(int i) {
+        dismissAllowingStateLoss();
+    }
+
+    public void onResume() {
+        super.onResume();
+        if (this.isOnceGotoSms) {
+            this.isOnceGotoSms = false;
+            enf.y().w(512);
+        }
+    }
+
+    public final void setBinding(@NotNull kod kodVar) {
+        Intrinsics.checkNotNullParameter(kodVar, "<set-?>");
+        this.binding = kodVar;
+    }
+
+    public final void setOnceGotoSms(boolean z) {
+        this.isOnceGotoSms = z;
+    }
+
+    public final void setParams(@NotNull UplinkSmsSendParams uplinkSmsSendParams) {
+        Intrinsics.checkNotNullParameter(uplinkSmsSendParams, "<set-?>");
+        this.params = uplinkSmsSendParams;
+    }
+
+    public final void setUplinkSmsConfigManagerViewModel(@NotNull x8q x8qVar) {
+        Intrinsics.checkNotNullParameter(x8qVar, "<set-?>");
+        this.uplinkSmsConfigManagerViewModel = x8qVar;
+    }
+
+    public final void setUplinkSmsSendViewModel(@NotNull z8q z8qVar) {
+        Intrinsics.checkNotNullParameter(z8qVar, "<set-?>");
+        this.uplinkSmsSendViewModel = z8qVar;
+    }
+
+    public void show(@Nullable CompatBaseActivity<?> compatBaseActivity) {
+        hrp.u(TAG, "show");
+        super.show(compatBaseActivity);
+    }
+
+    @NotNull
+    protected String tag() {
+        return TAG;
+    }
+}
+
 ~~~
 
 ## sg/bigo/uplinksms/UplinkSmsVerifyDialog.java
@@ -6167,7 +11246,452 @@ public final class UplinkSmsVerifyDialog extends LiveBaseDialog {
                     UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
                     activity2.finish();
                     if (!df.x()) {
-                        SimplifyPwSettingActivity.z.v(SimplifyPwSettingActivity.l0, activity2, UplinkS
+                        SimplifyPwSettingActivity.z.v(SimplifyPwSettingActivity.l0, activity2, UplinkSmsVerifyDialog.this.getParams().getSendParams().getPhoneWithCountry(), PinCodeType.PIN_CODE.getValue());
+                    }
+                    sg.bigo.core.eventbus.z.y().w((Bundle) null, "bind_phone_success");
+                    return;
+                }
+                if (i2 == 4) {
+                    UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
+                    UplinkSmsVerifyDialog.this.doLoginForward();
+                    sg.bigo.live.login.b.J(false);
+                    sg.bigo.live.login.b.E("2", (PinCodeType) null);
+                    sg.bigo.live.login.b.H();
+                    return;
+                }
+                sg.bigo.live.login.b.J(false);
+                sg.bigo.live.login.b.E("10", (PinCodeType) null);
+                if (UplinkSmsVerifyDialog.this.getParams().getSendParams().getOpType() != LoginOperationType.OPERATION_VERIFY_LOGIN_PIN_CODE) {
+                    sg.bigo.live.login.b.H();
+                    return;
+                }
+                SimplifyPwSettingActivity.z zVar2 = SimplifyPwSettingActivity.l0;
+                String phoneWithCountry2 = UplinkSmsVerifyDialog.this.getParams().getSendParams().getPhoneWithCountry();
+                byte businessType2 = UplinkSmsVerifyDialog.this.getParams().getSendParams().getBusinessType();
+                String strValueOf2 = String.valueOf(UplinkSmsVerifyDialog.this.getParams().getInBoundCode());
+                int value2 = PinCodeType.UPLINK_SMS.getValue();
+                zVar2.getClass();
+                SimplifyPwSettingActivity.z.w(activity2, phoneWithCountry2, businessType2, 7, strValueOf2, value2, (PhoneCallLogData) null, (byte[]) null);
+                UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
+            }
+        });
+        getUplinkSmsVerifyViewModel().mo14786m9().w(this, new Function1<o8q, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsVerifyDialog.initVM.2
+
+            /* renamed from: sg.bigo.uplinksms.UplinkSmsVerifyDialog$initVM$2$z */
+            public static final class z implements AccountDeletingDialog.y {
+
+                /* renamed from: z */
+                final /* synthetic */ UplinkSmsVerifyDialog f14352z;
+
+                z(UplinkSmsVerifyDialog uplinkSmsVerifyDialog) {
+                    this.f14352z = uplinkSmsVerifyDialog;
+                }
+
+                /* renamed from: z */
+                public final void m14768z() {
+                    this.f14352z.getUplinkSmsVerifyViewModel().e9(new AbstractC5376y.w((short) 64));
+                }
+            }
+
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((o8q) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull o8q o8qVar) {
+                FragmentManager supportFragmentManager;
+                Intrinsics.checkNotNullParameter(o8qVar, "it");
+                hrp.u(UplinkSmsVerifyDialog.TAG, ": checkPinFailed code:" + o8qVar.m19004z() + " ");
+                UplinkSmsVerifyDialog.this.setLastCheckPinFailedCode(o8qVar.m19004z());
+                if (o8qVar.m19004z() == 521 || o8qVar.m19004z() == 524 || o8qVar.m19004z() == 2 || o8qVar.m19004z() == 5 || o8qVar.m19004z() == 13 || o8qVar.m19004z() == 11) {
+                    return;
+                }
+                UplinkSmsVerifyDialog.this.reportCheckFailed(o8qVar.m19004z(), o8qVar.m19002x());
+                int iM19004z = o8qVar.m19004z();
+                if (iM19004z == 409) {
+                    String strA = oqh.a(2131893114, new Object[0]);
+                    CompatBaseActivity activity2 = UplinkSmsVerifyDialog.this.getActivity();
+                    CompatBaseActivity compatBaseActivity = activity2 instanceof CompatBaseActivity ? activity2 : null;
+                    if (compatBaseActivity != null) {
+                        compatBaseActivity.Ui(0, strA, (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                    }
+                    UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
+                    return;
+                }
+                if (iM19004z == 426) {
+                    FragmentActivity activity3 = UplinkSmsVerifyDialog.this.getActivity();
+                    if (activity3 == null || (supportFragmentManager = activity3.getSupportFragmentManager()) == null) {
+                        return;
+                    }
+                    UplinkSmsVerifyDialog uplinkSmsVerifyDialog = UplinkSmsVerifyDialog.this;
+                    AccountDeletingDialog.z zVar = AccountDeletingDialog.Companion;
+                    String strM19003y = o8qVar.m19003y();
+                    z zVar2 = new z(uplinkSmsVerifyDialog);
+                    zVar.getClass();
+                    AccountDeletingDialog.z.z(supportFragmentManager, strM19003y, "1", zVar2);
+                    return;
+                }
+                if (iM19004z == 465) {
+                    LoginCommonErrorDialogKt.z(UplinkSmsVerifyDialog.this.getActivity(), c8m.d(2131890654));
+                    UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
+                    return;
+                }
+                if (iM19004z == 466) {
+                    LoginCommonErrorDialogKt.z(UplinkSmsVerifyDialog.this.getActivity(), c8m.d(2131890653));
+                    UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
+                    return;
+                }
+                FragmentActivity activity4 = UplinkSmsVerifyDialog.this.getActivity();
+                if (activity4 != null) {
+                    UplinkSmsVerifyDialog uplinkSmsVerifyDialog2 = UplinkSmsVerifyDialog.this;
+                    UplinkSmsSendParams uplinkSmsSendParamsCopy$default = UplinkSmsSendParams.copy$default(uplinkSmsVerifyDialog2.getParams().getSendParams(), (UplinkSmsSendDialogSource) null, (UplinkSmsSendDialogState) null, (PhoneVerifyParams) null, 7, (Object) null);
+                    uplinkSmsSendParamsCopy$default.setUplinkState(new UplinkSmsSendDialogState.FAILED(o8qVar.m19004z()));
+                    UplinkSmsSendDialog.Companion.getClass();
+                    UplinkSmsSendDialog.C5351z.m14764z(activity4, uplinkSmsSendParamsCopy$default);
+                    uplinkSmsVerifyDialog2.dismissAllowingStateLoss();
+                }
+            }
+        });
+        getUplinkSmsVerifyViewModel().mo14787x1().w(this, new Function1<String, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsVerifyDialog.initVM.3
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((String) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull String str) {
+                Intrinsics.checkNotNullParameter(str, "it");
+                CompatBaseActivity activity2 = UplinkSmsVerifyDialog.this.getActivity();
+                CompatBaseActivity compatBaseActivity = activity2 instanceof CompatBaseActivity ? activity2 : null;
+                if (compatBaseActivity != null) {
+                    compatBaseActivity.Ui(0, str, (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                }
+            }
+        });
+        getUplinkSmsVerifyViewModel().mo14785k9().w(this, new Function1<gxl, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsVerifyDialog.initVM.4
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((gxl) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull gxl gxlVar) {
+                Intrinsics.checkNotNullParameter(gxlVar, "it");
+                UplinkSmsVerifyDialog.this.regetCookieFailed(gxlVar);
+            }
+        });
+        getUplinkSmsVerifyViewModel().mo14778dc().w(this, new Function1<lw3, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsVerifyDialog.initVM.5
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((lw3) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(@NotNull lw3 lw3Var) {
+                Intrinsics.checkNotNullParameter(lw3Var, "data");
+                if (!lw3Var.m18475z()) {
+                    FragmentActivity activity2 = UplinkSmsVerifyDialog.this.getActivity();
+                    if (activity2 != null) {
+                        UplinkSmsSendParams uplinkSmsSendParamsCopy$default = UplinkSmsSendParams.copy$default(UplinkSmsVerifyDialog.this.getParams().getSendParams(), (UplinkSmsSendDialogSource) null, (UplinkSmsSendDialogState) null, (PhoneVerifyParams) null, 7, (Object) null);
+                        uplinkSmsSendParamsCopy$default.setUplinkState(new UplinkSmsSendDialogState.FAILED(0, 1, (DefaultConstructorMarker) null));
+                        UplinkSmsSendDialog.Companion.getClass();
+                        UplinkSmsSendDialog.C5351z.m14764z(activity2, uplinkSmsSendParamsCopy$default);
+                    }
+                    UplinkSmsVerifyDialog.reportCheckFailed$default(UplinkSmsVerifyDialog.this, 0, lw3Var.m18474y(), 1, null);
+                }
+                UplinkSmsVerifyDialog.this.dismissAllowingStateLoss();
+            }
+        });
+        getUplinkSmsVerifyViewModel().mo14773Fd().w(this, new Function1<Integer, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsVerifyDialog.initVM.6
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke(((Number) obj).intValue());
+                return Unit.z;
+            }
+
+            public final void invoke(int i) {
+                UplinkSmsVerifyDialog.this.getBinding().f19714w.setText(oqh.a(2131894211, new Object[]{Integer.valueOf(i)}));
+            }
+        });
+    }
+
+    private final void initView() throws Resources.NotFoundException {
+        Animation animationLoadAnimation = AnimationUtils.loadAnimation(getContext(), 1845559296);
+        Intrinsics.checkNotNull(animationLoadAnimation, "null cannot be cast to non-null type android.view.animation.RotateAnimation");
+        getBinding().f19715x.startAnimation((RotateAnimation) animationLoadAnimation);
+    }
+
+    private final void initWindow() {
+        int i = Build.VERSION.SDK_INT;
+        View decorView = ((LiveBaseDialog) this).mWindow.getDecorView();
+        Intrinsics.checkNotNullExpressionValue(decorView, "getDecorView(...)");
+        decorView.setSystemUiVisibility(1280);
+        ((LiveBaseDialog) this).mWindow.addFlags(ViewTypeContract.ITEM_VIEW_TYPE_FOOTER);
+        ((LiveBaseDialog) this).mWindow.setStatusBarColor(0);
+        ((LiveBaseDialog) this).mWindow.setNavigationBarColor(oqh.z(2131101555));
+        if (i >= 29) {
+            ((LiveBaseDialog) this).mWindow.setNavigationBarContrastEnforced(false);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void onOpFailed$lambda$6(UplinkSmsVerifyDialog uplinkSmsVerifyDialog, MaterialDialog materialDialog, DialogAction dialogAction) {
+        Intrinsics.checkNotNullParameter(uplinkSmsVerifyDialog, "this$0");
+        Intrinsics.checkNotNullParameter(materialDialog, "dialog");
+        Intrinsics.checkNotNullParameter(dialogAction, "which");
+        sg.bigo.live.login.b.N(enf.y().x(), uplinkSmsVerifyDialog.getActivity());
+        FragmentActivity activity = uplinkSmsVerifyDialog.getActivity();
+        if (activity != null) {
+            activity.finish();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void regetCookieFailed(final gxl gxlVar) {
+        sg.bigo.live.login.b.D("10", (PinCodeType) null);
+        CompatBaseActivity activity = getActivity();
+        CompatBaseActivity compatBaseActivity = activity instanceof CompatBaseActivity ? activity : null;
+        if (compatBaseActivity == null || compatBaseActivity.isFinishing()) {
+            return;
+        }
+        int i = AccountSwitcher.w;
+        wf3 wf3VarC = AccountSwitcher.c(gxlVar.m17035z(), -2, compatBaseActivity, gxlVar.m17034y());
+        b9q b9qVar = new b9q();
+        final Function1<Throwable, Unit> function1 = new Function1<Throwable, Unit>() { // from class: sg.bigo.uplinksms.UplinkSmsVerifyDialog.regetCookieFailed.2
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            {
+                super(1);
+            }
+
+            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+                invoke((Throwable) obj);
+                return Unit.z;
+            }
+
+            public final void invoke(Throwable th) {
+                hrp.u(UplinkSmsVerifyDialog.TAG, "regetCookie onOpFailed onError");
+                UplinkSmsVerifyDialog.this.onOpFailed(gxlVar.m17035z());
+            }
+        };
+        wf3VarC.e(b9qVar, new jh() { // from class: video.like.c9q
+            public final void call(Object obj) {
+                UplinkSmsVerifyDialog.regetCookieFailed$lambda$5(function1, obj);
+            }
+        });
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void regetCookieFailed$lambda$5(Function1 function1, Object obj) {
+        Intrinsics.checkNotNullParameter(function1, "$tmp0");
+        function1.invoke(obj);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public final void reportCheckFailed(int i, long j) {
+        if (getParams().getSendParams().isInOtherPage()) {
+            enf enfVarY = enf.y();
+            enfVarY.o("fail_reason", String.valueOf(i));
+            enfVarY.o("sms_check_time", String.valueOf(System.currentTimeMillis() - j));
+            enfVarY.w(496);
+        } else {
+            enf enfVarY2 = enf.y();
+            enfVarY2.o("fail_reason", String.valueOf(i));
+            enfVarY2.o("sms_check_time", String.valueOf(System.currentTimeMillis() - j));
+            enfVarY2.w(489);
+        }
+        sg.bigo.live.login.b.D("10", (PinCodeType) null);
+    }
+
+    static /* synthetic */ void reportCheckFailed$default(UplinkSmsVerifyDialog uplinkSmsVerifyDialog, int i, long j, int i2, Object obj) {
+        if ((i2 & 1) != 0) {
+            i = uplinkSmsVerifyDialog.lastCheckPinFailedCode;
+        }
+        uplinkSmsVerifyDialog.reportCheckFailed(i, j);
+    }
+
+    @NotNull
+    protected bgr binding() {
+        lod lodVarInflate = lod.inflate(LayoutInflater.from(getContext()));
+        Intrinsics.checkNotNullExpressionValue(lodVarInflate, "inflate(...)");
+        ConstraintLayout constraintLayout = lodVarInflate.f19716y;
+        g96 g96Var = new g96();
+        g96Var.d(zl5.x(12));
+        g96Var.f(oqh.z(2131099890));
+        constraintLayout.setBackground(g96Var.w());
+        setBinding(lodVarInflate);
+        return getBinding();
+    }
+
+    @NotNull
+    public final lod getBinding() {
+        lod lodVar = this.binding;
+        if (lodVar != null) {
+            return lodVar;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("binding");
+        return null;
+    }
+
+    public boolean getCanceledOnTouchOutside() {
+        return false;
+    }
+
+    public int getDialogHeight() {
+        return -2;
+    }
+
+    public int getDialogWidth() {
+        int i = DisplayUtilsKt.y;
+        return c8m.u().widthPixels - zl5.x(TECameraResult.Info.TET_CAMERA_SUPPORT_HDR);
+    }
+
+    protected float getDimAnount() {
+        return 0.0f;
+    }
+
+    public int getGravity() {
+        return 17;
+    }
+
+    public final int getLastCheckPinFailedCode() {
+        return this.lastCheckPinFailedCode;
+    }
+
+    public int getLayoutID() {
+        return 1845755906;
+    }
+
+    @NotNull
+    public final UplinkSmsVerifyData getParams() {
+        UplinkSmsVerifyData uplinkSmsVerifyData = this.params;
+        if (uplinkSmsVerifyData != null) {
+            return uplinkSmsVerifyData;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("params");
+        return null;
+    }
+
+    @NotNull
+    public final d9q getUplinkSmsVerifyViewModel() {
+        d9q d9qVar = this.uplinkSmsVerifyViewModel;
+        if (d9qVar != null) {
+            return d9qVar;
+        }
+        Intrinsics.throwUninitializedPropertyAccessException("uplinkSmsVerifyViewModel");
+        return null;
+    }
+
+    protected boolean onBackPress() {
+        getUplinkSmsVerifyViewModel().e9(new AbstractC5376y.y());
+        return super.onBackPress();
+    }
+
+    public void onCreate(@Nullable Bundle bundle) {
+        super/*androidx.fragment.app.DialogFragment*/.onCreate(bundle);
+        if (bundle != null) {
+            dismissAllowingStateLoss();
+        }
+    }
+
+    public void onDestroy() {
+        super/*androidx.fragment.app.Fragment*/.onDestroy();
+    }
+
+    @SuppressLint({"SetTextI18n"})
+    protected void onDialogCreated(@Nullable Bundle bundle) throws Resources.NotFoundException {
+        initWindow();
+        hrp.u(TAG, "onDialogCreated " + bundle);
+        Bundle arguments = getArguments();
+        UplinkSmsVerifyData uplinkSmsVerifyData = arguments != null ? (UplinkSmsVerifyData) arguments.getParcelable("params_data") : null;
+        boolean z = uplinkSmsVerifyData == null;
+        if (z) {
+            dismiss();
+            return;
+        }
+        if (!z) {
+            Intrinsics.checkNotNull(uplinkSmsVerifyData);
+            setParams(uplinkSmsVerifyData);
+        }
+        initVM();
+        initView();
+        getUplinkSmsVerifyViewModel().e9(new AbstractC5376y.x());
+    }
+
+    public final void onOpFailed(int i) {
+        getContext();
+        vl0.y(3);
+        try {
+            dhb dhbVarG = vbs.G();
+            if (dhbVarG != null) {
+                dhbVarG.fh("");
+            }
+        } catch (YYServiceUnboundException | RemoteException unused) {
+        }
+        s23.a();
+        CompatBaseActivity activity = getActivity();
+        CompatBaseActivity compatBaseActivity = activity instanceof CompatBaseActivity ? activity : null;
+        if (compatBaseActivity == null || compatBaseActivity.isFinishing()) {
+            return;
+        }
+        compatBaseActivity.S0();
+        compatBaseActivity.Qi(0, 2131892169, new MaterialDialog.a() { // from class: video.like.a9q
+            /* renamed from: x */
+            public final void m15435x(MaterialDialog materialDialog, DialogAction dialogAction) {
+                UplinkSmsVerifyDialog.onOpFailed$lambda$6(this.f14730z, materialDialog, dialogAction);
+            }
+        });
+        if (i == 13 && Utils.L(getContext())) {
+            Bundle bundle = new Bundle();
+            bundle.putString("EXTRA", "PinCodeVerifyActivity:loginWithPinCode");
+            sg.bigo.core.eventbus.z.y().w(bundle, "video.like.action.REPORT_NETWORK_STATISTIC");
+        }
+    }
+
+    public final void setBinding(@NotNull lod lodVar) {
+        Intrinsics.checkNotNullParameter(lodVar, "<set-?>");
+        this.binding = lodVar;
+    }
+
+    public final void setLastCheckPinFailedCode(int i) {
+        this.lastCheckPinFailedCode = i;
+    }
+
+    public final void setParams(@NotNull UplinkSmsVerifyData uplinkSmsVerifyData) {
+        Intrinsics.checkNotNullParameter(uplinkSmsVerifyData, "<set-?>");
+        this.params = uplinkSmsVerifyData;
+    }
+
+    public final void setUplinkSmsVerifyViewModel(@NotNull d9q d9qVar) {
+        Intrinsics.checkNotNullParameter(d9qVar, "<set-?>");
+        this.uplinkSmsVerifyViewModel = d9qVar;
+    }
+
+    public void show(@Nullable CompatBaseActivity<?> compatBaseActivity) {
+        super.show(compatBaseActivity);
+    }
+
+    @NotNull
+    protected String tag() {
+        return TAG;
+    }
+}
+
 ~~~
 
 ## sg/bigo/uplinksms/UplinkSmsVerifyViewModelImpl$checkPinCode$1.java
