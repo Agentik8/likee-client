@@ -294,20 +294,45 @@ public class Api {
         return value.startsWith("http://") || value.startsWith("https://") ? value : null;
     }
 
-    /** Ссылка может лежать как в window.data.video_url, так и в originVideoInfo.video_url. */
+    private static String decodeMediaUrl(String value) {
+        if (value == null) return null;
+        return value.replace("\\\\/", "/")
+                .replace("\\\\u0026", "&").replace("\\\\u003d", "=")
+                .replace("\\\\u003D", "=").replace("&amp;", "&")
+                .replace("\\\\u002F", "/").replace("\\\\u002f", "/")
+                .trim();
+    }
+
+    /** Ищет MP4 в старом window.data и в новых вариантах HTML/JS-разметки Likee. */
     public static String parseVideoUrl(String html) {
+        if (html == null || html.length() == 0) return null;
         Matcher m = Pattern.compile("window\\.data\\s*=\\s*\\{").matcher(html);
-        if (!m.find()) return null;
-        int open = html.indexOf('{', m.start());
-        int end = objectEnd(html, open);
-        Matcher nested = Pattern.compile("[\"']?originVideoInfo[\"']?\\s*:\\s*\\{").matcher(html);
-        nested.region(open + 1, end);
-        if (nested.find()) {
-            int nestedOpen = html.indexOf('{', nested.start());
-            String value = videoUrlField(html, nestedOpen, objectEnd(html, nestedOpen));
-            if (value != null) return value;
+        if (m.find()) {
+            int open = html.indexOf('{', m.start());
+            int end = objectEnd(html, open);
+            Matcher nested = Pattern.compile("[\"']?originVideoInfo[\"']?\\s*:\\s*\\{").matcher(html);
+            nested.region(open + 1, end);
+            if (nested.find()) {
+                int nestedOpen = html.indexOf('{', nested.start());
+                String value = videoUrlField(html, nestedOpen, objectEnd(html, nestedOpen));
+                if (value != null) return decodeMediaUrl(value);
+            }
+            String value = videoUrlField(html, open + 1, end);
+            if (value != null) return decodeMediaUrl(value);
         }
-        return videoUrlField(html, open + 1, end);
+
+        // Разметка страницы меняется: videoUrl/playUrl могут находиться вне window.data.
+        Matcher fields = Pattern.compile("[\\\"']?(?:video_url|videoUrl|play_url|playUrl)[\\\"']?\\s*:\\s*[\\\"']((?:\\\\\\\\.|[^\\\"'\\\\])*)[\\\"']", Pattern.CASE_INSENSITIVE).matcher(html);
+        while (fields.find()) {
+            String value = decodeMediaUrl(fields.group(1));
+            if (value.startsWith("http://") || value.startsWith("https://")) return value;
+        }
+
+        // Последний резерв: абсолютный MP4 URL в script, video source или meta-теге.
+        String normalized = decodeMediaUrl(html);
+        Matcher mp4 = Pattern.compile("https?://[^\\\\s\\\"'<>]+?\\\\.mp4(?:\\\\?[^\\\\s\\\"'<>]*)?", Pattern.CASE_INSENSITIVE).matcher(normalized);
+        if (mp4.find()) return decodeMediaUrl(mp4.group());
+        return null;
     }
 
     /** Если в списке не было ссылки на файл, берём её со страницы видео. */
