@@ -1,6 +1,6 @@
 # Likee authentication source extraction
 
-Classes matched: 80
+Classes matched: 81
 
 ## sg/bigo/flashcall/FlashCallVerifyViewModelImpl$checkPinCodeForLogin$1.java
 
@@ -5691,7 +5691,7 @@ public final class MailPinCodeVerifyActivity extends BaseLoginActivity implement
 
 ## p023s/p024b/p025p/page/UserProfilePage.java
 
-Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType
+Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package p023s.p024b.p025p.page;
@@ -7139,7 +7139,145 @@ public abstract class UserProfilePage extends BaseProfilePage implements vnn.y, 
             if (itemId != 2131361884) {
                 return false;
             }
-      
+            if (userInfoStructM15054g0 != null) {
+                UserReportWebActivity.e1.u(((BaseProfilePage) this).y, m15034B0(), userInfoStructM15054g0.getName() == null ? "" : userInfoStructM15054g0.getName(), tvi.N(((Byte) ((BaseProfilePage) this).c.za().getValue()).byteValue()), 3);
+            }
+            return true;
+        }
+        if (m14992I0()) {
+            pkp.w(((BaseProfilePage) this).y.getString(2131886676), 0);
+            return true;
+        }
+        int i = gn0.u;
+        if (!sph.a()) {
+            pkp.z(2131891180, 1);
+        } else {
+            if (((Byte) ((BaseProfilePage) this).c.za().getValue()).byteValue() == 4) {
+                return true;
+            }
+            m15047U0((byte) 45, ((Integer) ((BaseProfilePage) this).c.Yc().getValue()).intValue(), ((Integer) ((BaseProfilePage) this).c.Ff().getValue()).intValue());
+            UserInfoDataModel userInfoDataModel = this.f16522f;
+            if (userInfoDataModel != null) {
+                userInfoDataModel.k9((byte) 13, m15034B0().uintValue(), ((BaseProfilePage) this).y, (String) ((BaseProfilePage) this).c.d().getValue());
+                pkk.w(((BaseProfilePage) this).c.x3(), m15034B0().longValue());
+            }
+        }
+        return true;
+    }
+
+    /* renamed from: u0 */
+    public final boolean m15068u0(Menu menu) {
+        ((BaseProfilePage) this).y.getMenuInflater().inflate(2131623951, menu);
+        final MenuItem menuItemFindItem = menu.findItem(2131361861);
+        if (menuItemFindItem.getActionView() != null) {
+            menuItemFindItem.getActionView().setOnClickListener(new View.OnClickListener() { // from class: video.like.eiq
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ((BaseProfilePage) this.f40780z).y.onOptionsItemSelected(menuItemFindItem);
+                }
+            });
+        }
+        final MenuItem menuItemFindItem2 = menu.findItem(2131361879);
+        if (menuItemFindItem2.getActionView() != null) {
+            menuItemFindItem2.getActionView().setOnClickListener(new View.OnClickListener() { // from class: video.like.fiq
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ((BaseProfilePage) this.f42237z).y.onOptionsItemSelected(menuItemFindItem2);
+                }
+            });
+        }
+        final MenuItem menuItemFindItem3 = menu.findItem(2131361867);
+        if (menuItemFindItem3.getActionView() != null) {
+            menuItemFindItem3.getActionView().setOnClickListener(new View.OnClickListener() { // from class: video.like.giq
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ((BaseProfilePage) this.f43397z).y.onOptionsItemSelected(menuItemFindItem3);
+                }
+            });
+        }
+        final MenuItem menuItemFindItem4 = menu.findItem(2131361886);
+        if (menuItemFindItem4.getActionView() != null) {
+            menuItemFindItem4.getActionView().setOnClickListener(new View.OnClickListener() { // from class: video.like.hiq
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ((BaseProfilePage) this.f44535z).y.onOptionsItemSelected(menuItemFindItem4);
+                }
+            });
+        }
+        final MenuItem menuItemFindItem5 = menu.findItem(2131361884);
+        if (menuItemFindItem5.getActionView() != null) {
+            menuItemFindItem5.getActionView().setOnClickListener(new View.OnClickListener() { // from class: video.like.iiq
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view) {
+                    ((BaseProfilePage) this.f45500z).y.onOptionsItemSelected(menuItemFindItem5);
+                }
+            });
+        }
+        this.f16521d.m14901p0(menu);
+        this.f16521d.m14863N();
+        this.f16521d.m14890j0();
+        return true;
+    }
+
+    /* renamed from: v0 */
+    final boolean m15069v0() {
+        return m15038J0() && !m15037H0();
+    }
+
+    /* renamed from: w */
+    public final void m15070w() {
+        if (a()) {
+            m15049Z0(x.z());
+        }
+        if (this.f16535s.compareAndSet(false, true)) {
+            sg.bigo.likee.moment.utils.x.x(((BaseProfilePage) this).y.getLifecycle(), new Function0() { // from class: s.b.p.page.e
+                public final Object invoke() {
+                    UserProfilePage userProfilePage = this.f16546z;
+                    userProfilePage.b().reportRequestStart(518685);
+                    UserInfoDataModel userInfoDataModel = userProfilePage.f16522f;
+                    if (userInfoDataModel != null) {
+                        userInfoDataModel.s9(userProfilePage.m15034B0().uintValue(), userProfilePage.a());
+                    }
+                    return Unit.z;
+                }
+            });
+        }
+    }
+
+    /* renamed from: x0 */
+    protected void mo15071x0() {
+        if (c() || m15034B0().isMyself()) {
+            return;
+        }
+        m15034B0().uintValue();
+        this.f16521d.m14865P();
+    }
+
+    @NotNull
+    /* renamed from: y0 */
+    public final int m15072y0() {
+        if (((BaseProfilePage) this).c.P0().getValue() != null) {
+            return ((Integer) ((BaseProfilePage) this).c.P0().getValue()).intValue();
+        }
+        return 0;
+    }
+
+    /* renamed from: z */
+    public final void m15073z() {
+        if (m15034B0().isMyself()) {
+            VideoWalkerStat.getInstance().onEvent("p_profile#fi");
+        } else {
+            RateGPConditionUtils.A();
+            C5911x c5911x = C5911x.f16609z;
+            C5911x.m15135e();
+        }
+        VideoWalkerStat.xlogInfo("user profile will finish");
+    }
+
+    /* renamed from: z0 */
+    abstract Bundle mo14925z0();
+}
+
 ~~~
 
 ## sg/bigo/flashcall/AbstractC6161z.java
@@ -13655,7 +13793,7 @@ public final class bxl {
 
 ## video/like/chi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -13832,7 +13970,7 @@ public final class chi implements k5b {
 
 ## video/like/dhi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -14329,7 +14467,7 @@ public final class ekm implements jkm {
 
 ## video/like/ghi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -14707,6 +14845,298 @@ public final class h0k {
 
 ~~~
 
+## video/like/hhi.java
+
+Matched patterns: (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class hhi implements k5b {
+
+    /* renamed from: p */
+    private static int f44497p;
+
+    /* renamed from: b */
+    @Nullable
+    private byte[] f44498b;
+
+    /* renamed from: c */
+    private int f44499c;
+
+    /* renamed from: d */
+    private int f44500d;
+
+    /* renamed from: f */
+    private int f44501f;
+
+    /* renamed from: g */
+    private short f44502g;
+
+    /* renamed from: i */
+    private byte f44504i;
+
+    /* renamed from: j */
+    private byte f44505j;
+
+    /* renamed from: v */
+    private int f44512v;
+
+    /* renamed from: w */
+    @Nullable
+    private byte[] f44513w;
+
+    /* renamed from: x */
+    private long f44514x;
+
+    /* renamed from: y */
+    private int f44515y;
+
+    /* renamed from: z */
+    private int f44516z;
+
+    /* renamed from: u */
+    @Nullable
+    private String f44511u = "";
+
+    /* renamed from: h */
+    @Nullable
+    private String f44503h = "";
+
+    /* renamed from: k */
+    @Nullable
+    private String f44506k = "";
+
+    /* renamed from: l */
+    @NotNull
+    private ArrayList f44507l = new ArrayList();
+
+    /* renamed from: m */
+    @NotNull
+    private ArrayList f44508m = new ArrayList();
+
+    /* renamed from: n */
+    @NotNull
+    private id0 f44509n = new id0();
+
+    /* renamed from: o */
+    @NotNull
+    private LinkedHashMap f44510o = new LinkedHashMap();
+
+    /* renamed from: video.like.hhi$z */
+    public static final class C13403z {
+        public C13403z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    static {
+        new C13403z(null);
+        f44497p = 1061140;
+    }
+
+    @Nullable
+    /* renamed from: a */
+    public final String m42772a() {
+        return this.f44503h;
+    }
+
+    /* renamed from: b */
+    public final short m42773b() {
+        return this.f44502g;
+    }
+
+    /* renamed from: c */
+    public final int m42774c() {
+        return this.f44500d;
+    }
+
+    @Nullable
+    /* renamed from: d */
+    public final byte[] m42775d() {
+        return this.f44513w;
+    }
+
+    @Nullable
+    /* renamed from: e */
+    public final String m42776e() {
+        return this.f44511u;
+    }
+
+    @NotNull
+    /* renamed from: f */
+    public final LinkedHashMap m42777f() {
+        return this.f44510o;
+    }
+
+    @NotNull
+    /* renamed from: g */
+    public final ArrayList m42778g() {
+        return this.f44507l;
+    }
+
+    /* renamed from: h */
+    public final int m42779h() {
+        return this.f44516z;
+    }
+
+    @Nullable
+    /* renamed from: i */
+    public final byte[] m42780i() {
+        return this.f44498b;
+    }
+
+    /* renamed from: j */
+    public final int m42781j() {
+        return this.f44512v;
+    }
+
+    /* renamed from: k */
+    public final byte m42782k() {
+        return this.f44504i;
+    }
+
+    /* renamed from: l */
+    public final int m42783l() {
+        return this.f44499c;
+    }
+
+    @NotNull
+    /* renamed from: m */
+    public final ArrayList m42784m() {
+        return this.f44508m;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        byteBuffer.putInt(this.f44516z);
+        byteBuffer.putInt(this.f44515y);
+        byteBuffer.putLong(this.f44514x);
+        h1l.c(this.f44513w, byteBuffer);
+        byteBuffer.putInt(this.f44512v);
+        h1l.b(this.f44511u, byteBuffer);
+        h1l.c(this.f44498b, byteBuffer);
+        byteBuffer.putInt(this.f44499c);
+        byteBuffer.putInt(this.f44500d);
+        byteBuffer.putInt(this.f44501f);
+        byteBuffer.putShort(this.f44502g);
+        h1l.b(this.f44503h, byteBuffer);
+        byteBuffer.put(this.f44504i);
+        byteBuffer.put(this.f44505j);
+        h1l.b(this.f44506k, byteBuffer);
+        h1l.u(byteBuffer, this.f44507l, mb2.class);
+        h1l.u(byteBuffer, this.f44508m, mb2.class);
+        this.f44509n.marshall(byteBuffer);
+        h1l.a(byteBuffer, this.f44510o, String.class);
+        return byteBuffer;
+    }
+
+    /* renamed from: n */
+    public final long m42785n() {
+        return this.f44514x;
+    }
+
+    @Nullable
+    /* renamed from: o */
+    public final String m42786o() {
+        return this.f44506k;
+    }
+
+    public final int seq() {
+        return this.f44515y;
+    }
+
+    public final void setSeq(int i) {
+        this.f44515y = i;
+    }
+
+    public final int size() {
+        int iW = h1l.w(this.f44513w) + 20 + h1l.z(this.f44511u) + h1l.w(this.f44498b) + 14 + h1l.z(this.f44503h) + 2 + h1l.z(this.f44506k) + h1l.y(this.f44507l) + h1l.y(this.f44508m);
+        IProtocolCompat32.z zVar = IProtocolCompat32.u;
+        id0 id0Var = this.f44509n;
+        zVar.getClass();
+        return iW + IProtocolCompat32.z.z(id0Var, true) + h1l.x(this.f44510o);
+    }
+
+    @NotNull
+    public final String toString() {
+        int i = this.f44516z;
+        int i2 = this.f44515y;
+        long j = this.f44514x;
+        byte[] bArr = this.f44513w;
+        int i3 = this.f44512v;
+        String str = this.f44511u;
+        byte[] bArr2 = this.f44498b;
+        int i4 = this.f44499c;
+        int i5 = this.f44500d;
+        int i6 = this.f44501f;
+        short s2 = this.f44502g;
+        String str2 = this.f44503h;
+        byte b = this.f44504i;
+        byte b2 = this.f44505j;
+        return " PCS_64EmailLoginRes{resCode=" + i + ",seqId=" + i2 + ",uid=" + j + ",cookie=" + bArr + ",shortId=" + i3 + ",extInfo=" + str + ",serviceToken=" + bArr2 + ",timestamp=" + i4 + ",clientIp=" + i5 + ",appId=" + i6 + ",auxFlag=" + ((int) s2) + ",auxData=" + str2 + ",status=" + ((int) b) + ",threshold=" + ((int) b2) + ",userId=" + this.f44506k + ",linkds=" + this.f44507l + ",udpLinkds=" + this.f44508m + ",antibanServer=" + this.f44509n + ",extInfos=" + this.f44510o + "}";
+    }
+
+    /* renamed from: u */
+    public final int m42787u() {
+        return this.f44501f;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f44516z = byteBuffer.getInt();
+            this.f44515y = byteBuffer.getInt();
+            this.f44514x = byteBuffer.getLong();
+            this.f44513w = h1l.k(byteBuffer);
+            this.f44512v = byteBuffer.getInt();
+            this.f44511u = b1l.z(byteBuffer);
+            this.f44498b = h1l.k(byteBuffer);
+            this.f44499c = byteBuffer.getInt();
+            this.f44500d = byteBuffer.getInt();
+            this.f44501f = byteBuffer.getInt();
+            this.f44502g = byteBuffer.getShort();
+            this.f44503h = b1l.z(byteBuffer);
+            this.f44504i = byteBuffer.get();
+            this.f44505j = byteBuffer.get();
+            this.f44506k = b1l.z(byteBuffer);
+            h1l.h(byteBuffer, this.f44507l, mb2.class);
+            h1l.h(byteBuffer, this.f44508m, mb2.class);
+            this.f44509n.unmarshall(byteBuffer);
+            if (byteBuffer.hasRemaining()) {
+                h1l.i(byteBuffer, this.f44510o, String.class, String.class);
+            }
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f44497p;
+    }
+
+    @NotNull
+    /* renamed from: x */
+    public final id0 m42788x() {
+        return this.f44509n;
+    }
+}
+
+~~~
+
 ## video/like/i0k.java
 
 Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
@@ -14782,7 +15212,7 @@ public final class i0k {
 
 ## video/like/ihi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15118,7 +15548,7 @@ public final class iwf {
 
 ## video/like/jhi.java
 
-Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth
+Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15377,7 +15807,7 @@ public final /* synthetic */ class k3m {
 
 ## video/like/khi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15519,7 +15949,7 @@ public final class khi implements k5b {
 
 ## video/like/lhi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -18808,6 +19238,1440 @@ public final /* synthetic */ class z2e implements Runnable {
                 ((hll) this.f62062y).m42854m(true);
                 break;
         }
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/chi.java
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class chi implements k5b {
+
+    /* renamed from: f */
+    @NotNull
+    public static final C12917z f38832f = new C12917z(null);
+
+    /* renamed from: g */
+    private static int f38833g = 1058068;
+
+    /* renamed from: c */
+    private int f38835c;
+
+    /* renamed from: u */
+    private byte f38837u;
+
+    /* renamed from: v */
+    private byte f38838v;
+
+    /* renamed from: w */
+    private byte f38839w;
+
+    /* renamed from: y */
+    private int f38841y;
+
+    /* renamed from: z */
+    @Nullable
+    private String f38842z = "";
+
+    /* renamed from: x */
+    @Nullable
+    private String f38840x = "";
+
+    /* renamed from: b */
+    @NotNull
+    private t13 f38834b = new t13();
+
+    /* renamed from: d */
+    @NotNull
+    private bd0 f38836d = new bd0();
+
+    /* renamed from: video.like.chi$z */
+    public static final class C12917z {
+        public C12917z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    /* renamed from: a */
+    public final void m39322a(byte b) {
+        this.f38839w = b;
+    }
+
+    /* renamed from: b */
+    public final void m39323b(@NotNull t13 t13Var) {
+        Intrinsics.checkNotNullParameter(t13Var, "<set-?>");
+        this.f38834b = t13Var;
+    }
+
+    /* renamed from: c */
+    public final void m39324c(int i) {
+        this.f38835c = i;
+    }
+
+    /* renamed from: d */
+    public final void m39325d(@Nullable String str) {
+        this.f38842z = str;
+    }
+
+    /* renamed from: e */
+    public final void m39326e(byte b) {
+        this.f38837u = b;
+    }
+
+    /* renamed from: f */
+    public final void m39327f(byte b) {
+        this.f38838v = b;
+    }
+
+    /* renamed from: g */
+    public final void m39328g(@Nullable String str) {
+        this.f38840x = str;
+    }
+
+    /* renamed from: h */
+    public final void m39329h(int i) {
+        this.f38841y = i;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        h1l.b(this.f38842z, byteBuffer);
+        byteBuffer.putInt(this.f38841y);
+        h1l.b(this.f38840x, byteBuffer);
+        byteBuffer.put(this.f38839w);
+        byteBuffer.put(this.f38838v);
+        byteBuffer.put(this.f38837u);
+        this.f38834b.marshall(byteBuffer);
+        byteBuffer.putInt(this.f38835c);
+        this.f38836d.marshall(byteBuffer);
+        return byteBuffer;
+    }
+
+    public final int seq() {
+        return this.f38841y;
+    }
+
+    public final void setSeq(int i) {
+        this.f38841y = i;
+    }
+
+    public final int size() {
+        int iZ = h1l.z(this.f38842z) + 4 + h1l.z(this.f38840x) + 3;
+        IProtocolCompat32.z zVar = IProtocolCompat32.u;
+        t13 t13Var = this.f38834b;
+        zVar.getClass();
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + 4 + IProtocolCompat32.z.z(this.f38836d, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        String str = this.f38842z;
+        int i = this.f38841y;
+        String str2 = this.f38840x;
+        byte b = this.f38839w;
+        byte b2 = this.f38838v;
+        byte b3 = this.f38837u;
+        return " PCS_64CheckEmailPinCodeReq{email=" + str + ",seqId=" + i + ",pinCode=" + str2 + ",businesstype=" + ((int) b) + ",needSalt=" + ((int) b2) + ",linkedStep=" + ((int) b3) + ",clientInfo=" + this.f38834b + ",clientVersionCode=" + this.f38835c + ",antibanClient=" + this.f38836d + "}";
+    }
+
+    /* renamed from: u */
+    public final void m39330u(@NotNull bd0 bd0Var) {
+        Intrinsics.checkNotNullParameter(bd0Var, "<set-?>");
+        this.f38836d = bd0Var;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f38842z = b1l.z(byteBuffer);
+            this.f38841y = byteBuffer.getInt();
+            this.f38840x = b1l.z(byteBuffer);
+            this.f38839w = byteBuffer.get();
+            this.f38838v = byteBuffer.get();
+            this.f38837u = byteBuffer.get();
+            this.f38834b.unmarshall(byteBuffer);
+            this.f38835c = byteBuffer.getInt();
+            this.f38836d.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f38833g;
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/dhi.java
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class dhi implements k5b {
+
+    /* renamed from: u */
+    private static int f39724u;
+
+    /* renamed from: w */
+    @Nullable
+    private byte[] f39726w;
+
+    /* renamed from: y */
+    private int f39728y;
+
+    /* renamed from: z */
+    private int f39729z;
+
+    /* renamed from: x */
+    @Nullable
+    private String f39727x = "";
+
+    /* renamed from: v */
+    @NotNull
+    private id0 f39725v = new id0();
+
+    /* renamed from: video.like.dhi$z */
+    public static final class C13023z {
+        public C13023z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    static {
+        new C13023z(null);
+        f39724u = 1058324;
+    }
+
+    /* renamed from: a */
+    public final int m39996a() {
+        return this.f39729z;
+    }
+
+    @Nullable
+    /* renamed from: b */
+    public final byte[] m39997b() {
+        return this.f39726w;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        byteBuffer.putInt(this.f39729z);
+        byteBuffer.putInt(this.f39728y);
+        h1l.b(this.f39727x, byteBuffer);
+        h1l.c(this.f39726w, byteBuffer);
+        this.f39725v.marshall(byteBuffer);
+        return byteBuffer;
+    }
+
+    public final int seq() {
+        return this.f39728y;
+    }
+
+    public final void setSeq(int i) {
+        this.f39728y = i;
+    }
+
+    public final int size() {
+        int iZ = 8 + h1l.z(this.f39727x) + h1l.w(this.f39726w);
+        IProtocolCompat32.z zVar = IProtocolCompat32.u;
+        id0 id0Var = this.f39725v;
+        zVar.getClass();
+        return iZ + IProtocolCompat32.z.z(id0Var, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        return " PCS_64CheckEmailPinCodeRes{resCode=" + this.f39729z + ",seqId=" + this.f39728y + ",pincodeCookie=" + this.f39727x + ",salt=" + this.f39726w + ",antibanServer=" + this.f39725v;
+    }
+
+    @Nullable
+    /* renamed from: u */
+    public final String m39998u() {
+        return this.f39727x;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f39729z = byteBuffer.getInt();
+            this.f39728y = byteBuffer.getInt();
+            this.f39727x = b1l.z(byteBuffer);
+            this.f39726w = h1l.k(byteBuffer);
+            this.f39725v.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f39724u;
+    }
+
+    @NotNull
+    /* renamed from: x */
+    public final id0 m39999x() {
+        return this.f39725v;
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/ghi.java
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class ghi implements k5b {
+
+    /* renamed from: m */
+    @NotNull
+    public static final C13309z f43355m = new C13309z(null);
+
+    /* renamed from: n */
+    private static int f43356n = 1060884;
+
+    /* renamed from: c */
+    private int f43358c;
+
+    /* renamed from: d */
+    private int f43359d;
+
+    /* renamed from: f */
+    private int f43360f;
+
+    /* renamed from: g */
+    private short f43361g;
+
+    /* renamed from: i */
+    private byte f43363i;
+
+    /* renamed from: x */
+    private int f43370x;
+
+    /* renamed from: z */
+    private int f43372z;
+
+    /* renamed from: y */
+    @Nullable
+    private String f43371y = "";
+
+    /* renamed from: w */
+    @NotNull
+    private byte[] f43369w = new byte[0];
+
+    /* renamed from: v */
+    @Nullable
+    private String f43368v = "";
+
+    /* renamed from: u */
+    @Nullable
+    private String f43367u = "";
+
+    /* renamed from: b */
+    @Nullable
+    private String f43357b = "";
+
+    /* renamed from: h */
+    @Nullable
+    private String f43362h = "";
+
+    /* renamed from: j */
+    @NotNull
+    private t13 f43364j = new t13();
+
+    /* renamed from: k */
+    @NotNull
+    private bd0 f43365k = new bd0();
+
+    /* renamed from: l */
+    @NotNull
+    private oe7 f43366l = new oe7();
+
+    /* renamed from: video.like.ghi$z */
+    public static final class C13309z {
+        public C13309z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    /* renamed from: a */
+    public final void m42019a(@NotNull bd0 bd0Var) {
+        Intrinsics.checkNotNullParameter(bd0Var, "<set-?>");
+        this.f43365k = bd0Var;
+    }
+
+    /* renamed from: b */
+    public final void m42020b(int i) {
+        this.f43370x = i;
+    }
+
+    /* renamed from: c */
+    public final void m42021c(@Nullable String str) {
+        this.f43362h = str;
+    }
+
+    /* renamed from: d */
+    public final void m42022d(short s2) {
+        this.f43361g = s2;
+    }
+
+    /* renamed from: e */
+    public final void m42023e(@NotNull t13 t13Var) {
+        Intrinsics.checkNotNullParameter(t13Var, "<set-?>");
+        this.f43364j = t13Var;
+    }
+
+    /* renamed from: f */
+    public final void m42024f(int i) {
+        this.f43358c = i;
+    }
+
+    /* renamed from: g */
+    public final void m42025g(@Nullable String str) {
+        this.f43357b = str;
+    }
+
+    /* renamed from: h */
+    public final void m42026h(@Nullable String str) {
+        this.f43371y = str;
+    }
+
+    /* renamed from: i */
+    public final void m42027i(@Nullable String str) {
+        this.f43368v = str;
+    }
+
+    /* renamed from: j */
+    public final void m42028j(@NotNull oe7 oe7Var) {
+        Intrinsics.checkNotNullParameter(oe7Var, "<set-?>");
+        this.f43366l = oe7Var;
+    }
+
+    /* renamed from: k */
+    public final void m42029k(byte b) {
+        this.f43363i = b;
+    }
+
+    /* renamed from: l */
+    public final void m42030l(@Nullable String str) {
+        this.f43367u = str;
+    }
+
+    /* renamed from: m */
+    public final void m42031m(@NotNull byte[] bArr) {
+        Intrinsics.checkNotNullParameter(bArr, "<set-?>");
+        this.f43369w = bArr;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        byteBuffer.putInt(this.f43372z);
+        h1l.b(this.f43371y, byteBuffer);
+        byteBuffer.putInt(this.f43370x);
+        h1l.c(this.f43369w, byteBuffer);
+        h1l.b(this.f43368v, byteBuffer);
+        h1l.b(this.f43367u, byteBuffer);
+        h1l.b(this.f43357b, byteBuffer);
+        byteBuffer.putInt(this.f43358c);
+        byteBuffer.putInt(this.f43359d);
+        byteBuffer.putInt(this.f43360f);
+        byteBuffer.putShort(this.f43361g);
+        h1l.b(this.f43362h, byteBuffer);
+        byteBuffer.put(this.f43363i);
+        this.f43364j.marshall(byteBuffer);
+        this.f43365k.marshall(byteBuffer);
+        this.f43366l.marshall(byteBuffer);
+        return byteBuffer;
+    }
+
+    /* renamed from: n */
+    public final void m42032n(int i) {
+        this.f43359d = i;
+    }
+
+    /* renamed from: o */
+    public final void m42033o(int i) {
+        this.f43372z = i;
+    }
+
+    /* renamed from: p */
+    public final void m42034p(int i) {
+        this.f43360f = i;
+    }
+
+    public final int seq() {
+        return this.f43372z;
+    }
+
+    public final void setSeq(int i) {
+        this.f43372z = i;
+    }
+
+    public final int size() {
+        int iZ = h1l.z(this.f43371y) + 8 + h1l.w(this.f43369w) + h1l.z(this.f43368v) + h1l.z(this.f43367u) + h1l.z(this.f43357b) + 14 + h1l.z(this.f43362h) + 1;
+        IProtocolCompat32.z zVar = IProtocolCompat32.u;
+        t13 t13Var = this.f43364j;
+        zVar.getClass();
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + IProtocolCompat32.z.z(this.f43365k, true) + IProtocolCompat32.z.z(this.f43366l, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        int i = this.f43372z;
+        String str = this.f43371y;
+        int i2 = this.f43370x;
+        byte[] bArr = this.f43369w;
+        String str2 = this.f43368v;
+        String str3 = this.f43367u;
+        String str4 = this.f43357b;
+        int i3 = this.f43358c;
+        int i4 = this.f43359d;
+        int i5 = this.f43360f;
+        short s2 = this.f43361g;
+        String str5 = this.f43362h;
+        byte b = this.f43363i;
+        return " PCS_64EmailLoginReq{seqId=" + i + ",email=" + str + ",authtype=" + i2 + ",salt=" + bArr + ",encryptedPasswd=" + str2 + ",pinCode=" + str3 + ",devName=" + str4 + ",clientVersionCode=" + i3 + ",sdkVersion=" + i4 + ",userFlag=" + i5 + ",auxFlag=" + ((int) s2) + ",auxData=" + str5 + ",linkedStep=" + ((int) b) + ",clientInfo=" + this.f43364j + ",antibanClient=" + this.f43365k + ",extraClientInfo=" + this.f43366l + "}";
+    }
+
+    /* renamed from: u */
+    public final short m42035u() {
+        return this.f43361g;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f43372z = byteBuffer.getInt();
+            this.f43371y = b1l.z(byteBuffer);
+            this.f43370x = byteBuffer.getInt();
+            byte[] bArrK = h1l.k(byteBuffer);
+            Intrinsics.checkNotNullExpressionValue(bArrK, "unMarshallByteArray(...)");
+            this.f43369w = bArrK;
+            this.f43368v = b1l.z(byteBuffer);
+            this.f43367u = b1l.z(byteBuffer);
+            this.f43357b = b1l.z(byteBuffer);
+            this.f43358c = byteBuffer.getInt();
+            this.f43359d = byteBuffer.getInt();
+            this.f43360f = byteBuffer.getInt();
+            this.f43361g = byteBuffer.getShort();
+            this.f43362h = b1l.z(byteBuffer);
+            this.f43363i = byteBuffer.get();
+            this.f43364j.unmarshall(byteBuffer);
+            this.f43365k.unmarshall(byteBuffer);
+            this.f43366l.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f43356n;
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/ihi.java
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class ihi implements k5b {
+
+    /* renamed from: h */
+    @NotNull
+    public static final C13500z f45431h = new C13500z(null);
+
+    /* renamed from: i */
+    private static int f45432i = 1059092;
+
+    /* renamed from: b */
+    private byte f45433b;
+
+    /* renamed from: f */
+    private int f45436f;
+
+    /* renamed from: z */
+    private int f45443z;
+
+    /* renamed from: y */
+    @Nullable
+    private String f45442y = "";
+
+    /* renamed from: x */
+    @Nullable
+    private String f45441x = "";
+
+    /* renamed from: w */
+    @Nullable
+    private String f45440w = "";
+
+    /* renamed from: v */
+    @Nullable
+    private String f45439v = "";
+
+    /* renamed from: u */
+    @NotNull
+    private byte[] f45438u = new byte[0];
+
+    /* renamed from: c */
+    @NotNull
+    private t13 f45434c = new t13();
+
+    /* renamed from: d */
+    @NotNull
+    private oe7 f45435d = new oe7();
+
+    /* renamed from: g */
+    @NotNull
+    private bd0 f45437g = new bd0();
+
+    /* renamed from: video.like.ihi$z */
+    public static final class C13500z {
+        public C13500z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    /* renamed from: a */
+    public final void m43413a(@NotNull t13 t13Var) {
+        Intrinsics.checkNotNullParameter(t13Var, "<set-?>");
+        this.f45434c = t13Var;
+    }
+
+    /* renamed from: b */
+    public final void m43414b(int i) {
+        this.f45436f = i;
+    }
+
+    /* renamed from: c */
+    public final void m43415c(@Nullable String str) {
+        this.f45441x = str;
+    }
+
+    /* renamed from: d */
+    public final void m43416d(@Nullable String str) {
+        this.f45442y = str;
+    }
+
+    /* renamed from: e */
+    public final void m43417e(@NotNull oe7 oe7Var) {
+        Intrinsics.checkNotNullParameter(oe7Var, "<set-?>");
+        this.f45435d = oe7Var;
+    }
+
+    /* renamed from: f */
+    public final void m43418f(byte b) {
+        this.f45433b = b;
+    }
+
+    /* renamed from: g */
+    public final void m43419g(@Nullable String str) {
+        this.f45440w = str;
+    }
+
+    /* renamed from: h */
+    public final void m43420h(@NotNull byte[] bArr) {
+        Intrinsics.checkNotNullParameter(bArr, "<set-?>");
+        this.f45438u = bArr;
+    }
+
+    /* renamed from: i */
+    public final void m43421i(int i) {
+        this.f45443z = i;
+    }
+
+    /* renamed from: j */
+    public final void m43422j(@Nullable String str) {
+        this.f45439v = str;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        byteBuffer.putInt(this.f45443z);
+        h1l.b(this.f45442y, byteBuffer);
+        h1l.b(this.f45441x, byteBuffer);
+        h1l.b(this.f45440w, byteBuffer);
+        h1l.b(this.f45439v, byteBuffer);
+        h1l.c(this.f45438u, byteBuffer);
+        byteBuffer.put(this.f45433b);
+        this.f45434c.marshall(byteBuffer);
+        this.f45435d.marshall(byteBuffer);
+        byteBuffer.putInt(this.f45436f);
+        this.f45437g.marshall(byteBuffer);
+        return byteBuffer;
+    }
+
+    public final int seq() {
+        return this.f45443z;
+    }
+
+    public final void setSeq(int i) {
+        this.f45443z = i;
+    }
+
+    public final int size() {
+        int iZ = h1l.z(this.f45442y) + 4 + h1l.z(this.f45441x) + h1l.z(this.f45440w) + h1l.z(this.f45439v) + h1l.w(this.f45438u) + 1;
+        IProtocolCompat32.z zVar = IProtocolCompat32.u;
+        t13 t13Var = this.f45434c;
+        zVar.getClass();
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + IProtocolCompat32.z.z(this.f45435d, true) + 4 + IProtocolCompat32.z.z(this.f45437g, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        int i = this.f45443z;
+        String str = this.f45442y;
+        String str2 = this.f45441x;
+        String str3 = this.f45440w;
+        String str4 = this.f45439v;
+        byte[] bArr = this.f45438u;
+        byte b = this.f45433b;
+        return " PCS_64EmailRegisterReq{seqId=" + i + ",email=" + str + ",devName=" + str2 + ",pincodeCookie=" + str3 + ",userPasswd=" + str4 + ",salt=" + bArr + ",linkedStep=" + ((int) b) + ",clientInfo=" + this.f45434c + ",extraClientInfo=" + this.f45435d + ",clientVersionCode=" + this.f45436f + ",antibanClient=" + this.f45437g + "}";
+    }
+
+    /* renamed from: u */
+    public final void m43423u(@NotNull bd0 bd0Var) {
+        Intrinsics.checkNotNullParameter(bd0Var, "<set-?>");
+        this.f45437g = bd0Var;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f45443z = byteBuffer.getInt();
+            this.f45442y = b1l.z(byteBuffer);
+            this.f45441x = b1l.z(byteBuffer);
+            this.f45440w = b1l.z(byteBuffer);
+            this.f45439v = b1l.z(byteBuffer);
+            byte[] bArrK = h1l.k(byteBuffer);
+            Intrinsics.checkNotNullExpressionValue(bArrK, "unMarshallByteArray(...)");
+            this.f45438u = bArrK;
+            this.f45433b = byteBuffer.get();
+            this.f45434c.unmarshall(byteBuffer);
+            this.f45435d.unmarshall(byteBuffer);
+            this.f45436f = byteBuffer.getInt();
+            this.f45437g.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f45432i;
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/khi.java
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class khi implements k5b {
+
+    /* renamed from: b */
+    @NotNull
+    public static final C13697z f47475b = new C13697z(null);
+
+    /* renamed from: c */
+    private static int f47476c = 1057044;
+
+    /* renamed from: u */
+    private int f47477u;
+
+    /* renamed from: x */
+    private byte f47480x;
+
+    /* renamed from: y */
+    private int f47481y;
+
+    /* renamed from: z */
+    @Nullable
+    private String f47482z = "";
+
+    /* renamed from: w */
+    @Nullable
+    private String f47479w = "";
+
+    /* renamed from: v */
+    @NotNull
+    private t13 f47478v = new t13();
+
+    /* renamed from: video.like.khi$z */
+    public static final class C13697z {
+        public C13697z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    /* renamed from: a */
+    public final void m44849a(@NotNull t13 t13Var) {
+        Intrinsics.checkNotNullParameter(t13Var, "<set-?>");
+        this.f47478v = t13Var;
+    }
+
+    /* renamed from: b */
+    public final void m44850b(int i) {
+        this.f47477u = i;
+    }
+
+    /* renamed from: c */
+    public final void m44851c(@Nullable String str) {
+        this.f47482z = str;
+    }
+
+    /* renamed from: d */
+    public final void m44852d(@Nullable String str) {
+        this.f47479w = str;
+    }
+
+    /* renamed from: e */
+    public final void m44853e(int i) {
+        this.f47481y = i;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        h1l.b(this.f47482z, byteBuffer);
+        byteBuffer.putInt(this.f47481y);
+        byteBuffer.put(this.f47480x);
+        h1l.b(this.f47479w, byteBuffer);
+        this.f47478v.marshall(byteBuffer);
+        byteBuffer.putInt(this.f47477u);
+        return byteBuffer;
+    }
+
+    public final int seq() {
+        return this.f47481y;
+    }
+
+    public final void setSeq(int i) {
+        this.f47481y = i;
+    }
+
+    public final int size() {
+        int iZ = h1l.z(this.f47482z) + 5 + h1l.z(this.f47479w);
+        IProtocolCompat32.z zVar = IProtocolCompat32.u;
+        t13 t13Var = this.f47478v;
+        zVar.getClass();
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + 4;
+    }
+
+    @NotNull
+    public final String toString() {
+        String str = this.f47482z;
+        int i = this.f47481y;
+        byte b = this.f47480x;
+        return " PCS_64GetEmailPinCodeReq{email=" + str + ",seqId=" + i + ",businesstype=" + ((int) b) + ",lang=" + this.f47479w + ",clientInfo=" + this.f47478v + ",clientVersionCode=" + this.f47477u + "}";
+    }
+
+    /* renamed from: u */
+    public final void m44854u(byte b) {
+        this.f47480x = b;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f47482z = b1l.z(byteBuffer);
+            this.f47481y = byteBuffer.getInt();
+            this.f47480x = byteBuffer.get();
+            this.f47479w = b1l.z(byteBuffer);
+            this.f47478v.unmarshall(byteBuffer);
+            this.f47477u = byteBuffer.getInt();
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f47476c;
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/lhi.java
+
+~~~java
+package video.like;
+
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class lhi implements k5b {
+
+    /* renamed from: x */
+    private static int f48412x;
+
+    /* renamed from: y */
+    private int f48413y;
+
+    /* renamed from: z */
+    private int f48414z;
+
+    /* renamed from: video.like.lhi$z */
+    public static final class C13779z {
+        public C13779z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    static {
+        new C13779z(null);
+        f48412x = 1057300;
+    }
+
+    @NotNull
+    public final ByteBuffer marshall(@NotNull ByteBuffer byteBuffer) {
+        Intrinsics.checkNotNullParameter(byteBuffer, "out");
+        byteBuffer.putInt(this.f48414z);
+        byteBuffer.putInt(this.f48413y);
+        return byteBuffer;
+    }
+
+    public final int seq() {
+        return this.f48413y;
+    }
+
+    public final void setSeq(int i) {
+        this.f48413y = i;
+    }
+
+    public final int size() {
+        return 8;
+    }
+
+    @NotNull
+    public final String toString() {
+        return " PCS_64GetEmailPinCodeRes{resCode=" + this.f48414z + ",seqId=" + this.f48413y + "}";
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f48414z = byteBuffer.getInt();
+            this.f48413y = byteBuffer.getInt();
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+        return f48412x;
+    }
+
+    /* renamed from: x */
+    public final int m45462x() {
+        return this.f48414z;
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/nxl.java
+
+~~~java
+package video.like;
+
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.IBinder;
+import android.text.TextUtils;
+import com.yy.iheima.CompatBaseActivity;
+import com.yy.iheima.login.SignupPwActivity;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import java.util.concurrent.TimeUnit;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import material.core.MaterialDialog;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.likee.login.EMailVerifyCodeEntrance;
+import sg.bigo.likee.login.EmailBusinessType;
+import sg.bigo.live.setting.SimplifyPwSettingActivity;
+import video.like.beans.UserRegisterInfo;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class nxl {
+
+    /* renamed from: a */
+    @NotNull
+    private final UserRegisterInfo f50697a;
+
+    /* renamed from: u */
+    @NotNull
+    private final CompatBaseActivity<?> f50698u;
+
+    /* renamed from: v */
+    private final long f50699v;
+
+    /* renamed from: w */
+    private long f50700w;
+
+    /* renamed from: x */
+    private int f50701x;
+
+    /* renamed from: y */
+    @Nullable
+    private String f50702y;
+
+    /* renamed from: z */
+    @NotNull
+    private final vca f50703z;
+
+    /* renamed from: video.like.nxl$y */
+    public static final class C13961y implements lea {
+
+        /* renamed from: y */
+        final /* synthetic */ int f50704y;
+
+        C13961y(int i) {
+            this.f50704y = i;
+        }
+
+        /* renamed from: Ff */
+        public final void m47008Ff(final int i, @Nullable String str, @Nullable byte[] bArr) {
+            final nxl nxlVar = nxl.this;
+            if (nxlVar.f50698u.m1()) {
+                return;
+            }
+            final int i2 = this.f50704y;
+            qdp.w(new Runnable() { // from class: video.like.qxl
+                @Override // java.lang.Runnable
+                public final void run() {
+                    int i3;
+                    nxl nxlVar2 = nxlVar;
+                    Intrinsics.checkNotNullParameter(nxlVar2, "this$0");
+                    if (nxlVar2.f50698u.m1()) {
+                        return;
+                    }
+                    enf enfVarY = enf.y();
+                    EMailVerifyCodeEntrance eMailVerifyCodeEntranceMo36865k = nxlVar2.f50703z.mo36865k();
+                    Intrinsics.checkNotNullParameter(eMailVerifyCodeEntranceMo36865k, "entrance");
+                    int i4 = k3m.f47167z[eMailVerifyCodeEntranceMo36865k.ordinal()];
+                    if (i4 != 1) {
+                        i3 = 2;
+                        if (i4 != 2 && i4 != 3) {
+                            i3 = (i4 == 4 || i4 == 5) ? 3 : 0;
+                        }
+                    } else {
+                        i3 = 1;
+                    }
+                    enfVarY.a(3, i3, 0L);
+                    nxlVar2.f50698u.S0();
+                    int i5 = i;
+                    if (i5 == 409) {
+                        return;
+                    }
+                    if (i5 == 420) {
+                        pkp.w(p6m.z(i5, gn0.w()), 1);
+                    } else {
+                        qkn.z();
+                        if (qkn.v()) {
+                            qkn.u(nxlVar2.f50698u, true);
+                        } else if (i5 == 521) {
+                            nxlVar2.f50698u.Ui(0, p6m.z(i5, gn0.w()), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+                        } else {
+                            pkp.w(p6m.z(i5, gn0.w()), 1);
+                        }
+                    }
+                    if (i5 == 524) {
+                        nxlVar2.f50703z.mo36863I0();
+                    }
+                    if (i5 == 521) {
+                        nxlVar2.f50702y = nxlVar2.f50703z.mo36861G0();
+                        nxlVar2.f50701x = i2;
+                        nxlVar2.f50700w = System.currentTimeMillis();
+                    }
+                }
+            });
+        }
+
+        @Nullable
+        public final IBinder asBinder() {
+            return null;
+        }
+
+        /* renamed from: bb */
+        public final void m47009bb(int i, @Nullable final String str, @Nullable final byte[] bArr) {
+            final nxl nxlVar = nxl.this;
+            if (nxlVar.f50698u.m1()) {
+                return;
+            }
+            qdp.w(new Runnable() { // from class: video.like.rxl
+                /* JADX WARN: Removed duplicated region for block: B:12:0x0043  */
+                @Override // java.lang.Runnable
+                /*
+                    Code decompiled incorrectly, please refer to instructions dump.
+                */
+                public final void run() {
+                    nxl nxlVar2 = nxlVar;
+                    Intrinsics.checkNotNullParameter(nxlVar2, "this$0");
+                    long jCurrentTimeMillis = (System.currentTimeMillis() - nxlVar2.f50703z.mo36862H0()) / 1000;
+                    enf enfVarY = enf.y();
+                    EMailVerifyCodeEntrance eMailVerifyCodeEntranceMo36865k = nxlVar2.f50703z.mo36865k();
+                    Intrinsics.checkNotNullParameter(eMailVerifyCodeEntranceMo36865k, "entrance");
+                    int i2 = k3m.f47167z[eMailVerifyCodeEntranceMo36865k.ordinal()];
+                    int i3 = 1;
+                    if (i2 != 1) {
+                        if (i2 != 2) {
+                            i3 = 3;
+                            if (i2 == 3) {
+                                i3 = 2;
+                            } else if (i2 != 4 && i2 != 5) {
+                                i3 = 0;
+                            }
+                        }
+                    }
+                    enfVarY.a(2, i3, jCurrentTimeMillis);
+                    boolean zX = ijq.x();
+                    String str2 = str;
+                    byte[] bArr2 = bArr;
+                    if (!zX) {
+                        nxl.m47001v(nxlVar2, nxlVar2.f50703z.mo36861G0(), nxlVar2.f50703z.mo36864J0(), str2, new byte[0], bArr2);
+                    } else {
+                        nxlVar2.f50698u.S0();
+                        nxl.m47002w(nxlVar2, str2, new byte[0], bArr2);
+                    }
+                }
+            });
+        }
+    }
+
+    /* renamed from: video.like.nxl$z */
+    public static final class C13962z {
+        public C13962z(DefaultConstructorMarker defaultConstructorMarker) {
+        }
+    }
+
+    static {
+        new C13962z(null);
+    }
+
+    public nxl(@NotNull vca vcaVar) {
+        Intrinsics.checkNotNullParameter(vcaVar, "iBaseView");
+        this.f50703z = vcaVar;
+        this.f50702y = "";
+        this.f50699v = TimeUnit.SECONDS.toMillis(15L);
+        this.f50698u = vcaVar.getActivity();
+        this.f50697a = new UserRegisterInfo();
+    }
+
+    /* renamed from: v */
+    public static final void m47001v(nxl nxlVar, String str, String str2, String str3, byte[] bArr, byte[] bArr2) {
+        UserRegisterInfo userRegisterInfo = nxlVar.f50697a;
+        userRegisterInfo.email = str;
+        vca vcaVar = nxlVar.f50703z;
+        userRegisterInfo.countryCode = vcaVar.getCountryCode();
+        userRegisterInfo.pinCode = str2;
+        userRegisterInfo.tempCookie = bArr;
+        userRegisterInfo.tempSalt = bArr2;
+        userRegisterInfo.forceRegister = 0;
+        userRegisterInfo.regMode = 1;
+        userRegisterInfo.gender = "2";
+        userRegisterInfo.company = null;
+        userRegisterInfo.iconUrl = null;
+        userRegisterInfo.iconUrlBig = null;
+        userRegisterInfo.selfSetAvatar = false;
+        userRegisterInfo.middleIconUrl = null;
+        if (bArr2 == null) {
+            pkp.z(2131894262, 1);
+            CompatBaseActivity<?> compatBaseActivity = nxlVar.f50698u;
+            compatBaseActivity.S0();
+            compatBaseActivity.finish();
+            return;
+        }
+        enf enfVarY = enf.y();
+        enfVarY.o("send_loginlbs_src", "10");
+        enfVarY.w(224);
+        s23.d(vcaVar.mo36861G0(), str3, "", bArr2, new pxl(nxlVar));
+    }
+
+    /* renamed from: w */
+    public static final void m47002w(nxl nxlVar, String str, byte[] bArr, byte[] bArr2) {
+        nxlVar.getClass();
+        CompatBaseActivity<?> compatBaseActivity = nxlVar.f50698u;
+        Intent intent = new Intent((Context) compatBaseActivity, (Class<?>) SignupPwActivity.class);
+        vca vcaVar = nxlVar.f50703z;
+        intent.putExtra("email", vcaVar.mo36861G0());
+        intent.putExtra("pinCode", vcaVar.mo36864J0());
+        intent.putExtra("pinCodeCookie", str);
+        intent.putExtra("countryCode", vcaVar.getCountryCode());
+        intent.putExtra("tempCookie", bArr);
+        if (bArr2 != null) {
+            intent.putExtra("salt", bArr2);
+        }
+        intent.putExtra("regMode", 1);
+        int i = SignupPwActivity.w0;
+        intent.putExtra("from_page", 4);
+        compatBaseActivity.startActivity(intent);
+        SimplifyPwSettingActivity.z zVar = SimplifyPwSettingActivity.l0;
+        String strMo36861G0 = vcaVar.mo36861G0();
+        String countryCode = vcaVar.getCountryCode();
+        String strMo36864J0 = vcaVar.mo36864J0();
+        zVar.getClass();
+        Intrinsics.checkNotNullParameter(compatBaseActivity, "activity");
+        Intent intent2 = new Intent((Context) compatBaseActivity, (Class<?>) SimplifyPwSettingActivity.class);
+        intent2.putExtra("extra_key_pw_setting_helper_from", 17);
+        intent2.putExtra("email", strMo36861G0);
+        intent2.putExtra("pinCode", strMo36864J0);
+        intent2.putExtra("pinCodeCookie", str);
+        intent2.putExtra("countryCode", countryCode);
+        intent2.putExtra("tempCookie", bArr);
+        if (bArr2 != null) {
+            intent2.putExtra("salt", bArr2);
+        }
+        intent2.putExtra("regMode", 1);
+        intent2.putExtra("from_page", 4);
+        compatBaseActivity.startActivity(intent2);
+        compatBaseActivity.finish();
+    }
+
+    /* renamed from: c */
+    public final void m47006c() {
+        vl0.y(4);
+        CompatBaseActivity<?> compatBaseActivity = this.f50698u;
+        compatBaseActivity.S0();
+        SimplifyPwSettingActivity.z zVar = SimplifyPwSettingActivity.l0;
+        UserRegisterInfo userRegisterInfo = this.f50697a;
+        SimplifyPwSettingActivity.z.x(zVar, this.f50698u, 11, userRegisterInfo.email, EmailBusinessType.TYPE_REGISTER, userRegisterInfo.pinCode);
+        compatBaseActivity.finish();
+    }
+
+    /* renamed from: d */
+    public final void m47007d() throws NumberFormatException {
+        int i;
+        vca vcaVar = this.f50703z;
+        if (TextUtils.isEmpty(vcaVar.mo36864J0()) || TextUtils.isEmpty(vcaVar.mo36861G0())) {
+            pkp.z(2131891373, 1);
+            return;
+        }
+        try {
+            String strMo36864J0 = vcaVar.mo36864J0();
+            Intrinsics.checkNotNull(strMo36864J0);
+            i = Integer.parseInt(strMo36864J0);
+        } catch (Exception unused) {
+            i = 0;
+        }
+        CompatBaseActivity<?> compatBaseActivity = this.f50698u;
+        if (i < 100000) {
+            qkn.z();
+            if (qkn.v()) {
+                qkn.u(compatBaseActivity, true);
+                return;
+            } else {
+                pkp.z(2131888373, 1);
+                return;
+            }
+        }
+        if (i == this.f50701x && Intrinsics.areEqual(vcaVar.mo36861G0(), this.f50702y) && System.currentTimeMillis() - this.f50700w <= this.f50699v) {
+            compatBaseActivity.Ui(0, p6m.z(521, gn0.w()), (MaterialDialog.a) null, (DialogInterface.OnDismissListener) null);
+            return;
+        }
+        if (ijq.x()) {
+            compatBaseActivity.mf(2131893378);
+        } else {
+            compatBaseActivity.mf(2131892279);
+        }
+        try {
+            ktd.z(vcaVar.mo36861G0(), vcaVar.mo36864J0(), EmailBusinessType.TYPE_REGISTER.getValue(), new C13961y(i));
+        } catch (YYServiceUnboundException unused2) {
+            compatBaseActivity.S0();
+        }
+    }
+}
+
+~~~
+
+## DIRECT TRACE: video/like/pxl.java
+
+~~~java
+package video.like;
+
+import android.os.Bundle;
+import android.os.IBinder;
+import com.facebook.appevents.AppEventsLogger;
+import com.yy.iheima.CompatBaseActivity;
+import com.yy.iheima.login.SignupPwActivity;
+import com.yy.iheima.login.utils.LoginCommonErrorDialogKt;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import java.util.Map;
+import kotlin.jvm.internal.Intrinsics;
+import m.x.common.utils.Utils;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.core.eventbus.z;
+import sg.bigo.live.accountAuth.h0;
+import sg.bigo.live.login.b;
+
+/* loaded from: /tmp/dex1/classes13.dex */
+public final class pxl implements zua {
+
+    /* renamed from: z */
+    final /* synthetic */ nxl f52764z;
+
+    pxl(nxl nxlVar) {
+        this.f52764z = nxlVar;
+    }
+
+    /* renamed from: Wc */
+    public final void m48469Wc(final int i, boolean z, @Nullable String str, @Nullable final String str2, @Nullable Map map) {
+        hrp.x("RegisterHelper", "registerWithPinCode onOpFailed error:" + i + ", data:" + str);
+        final nxl nxlVar = this.f52764z;
+        qdp.w(new Runnable() { // from class: video.like.oxl
+            @Override // java.lang.Runnable
+            public final void run() {
+                nxl nxlVar2 = nxlVar;
+                Intrinsics.checkNotNullParameter(nxlVar2, "this$0");
+                int i2 = i;
+                b.C(i2);
+                nxlVar2.f50698u.S0();
+                if (i2 == 420) {
+                    SignupPwActivity.sj(nxlVar2.f50698u);
+                } else if (i2 == 524) {
+                    pkp.w(p6m.z(i2, nxlVar2.f50698u), 1);
+                    CompatBaseActivity compatBaseActivity = nxlVar2.f50698u;
+                    Intrinsics.checkNotNullParameter(compatBaseActivity, "activity");
+                    compatBaseActivity.finish();
+                    b.K();
+                } else if (i2 == 531) {
+                    try {
+                        sf3 sf3Var = new sf3();
+                        String str3 = str2;
+                        if (str3 == null) {
+                            str3 = "";
+                        }
+                        sf3Var.m50262f(str3);
+                        if (sf3Var.m50264v() != null) {
+                            h0.i0(sf3Var, nxlVar2.f50698u);
+                        } else {
+                            pkp.w(p6m.z(i2, nxlVar2.f50698u), 1);
+                        }
+                    } catch (Exception unused) {
+                        hrp.x("USER_COMPLAIN", "doLogin:no complain :parse fail");
+                        pkp.w(p6m.z(i2, nxlVar2.f50698u), 1);
+                    }
+                } else if (i2 == 465) {
+                    LoginCommonErrorDialogKt.z(nxlVar2.f50698u, c8m.d(2131890654));
+                } else if (i2 != 466) {
+                    pkp.w(p6m.z(i2, nxlVar2.f50698u), 1);
+                } else {
+                    LoginCommonErrorDialogKt.z(nxlVar2.f50698u, c8m.d(2131890653));
+                }
+                nxlVar2.f50703z.mo36863I0();
+                if (i2 == 13 && Utils.L(nxlVar2.f50698u)) {
+                    Bundle bundle = new Bundle();
+                    bundle.putString("EXTRA", "RegisterHelper:registerMailAndLoginWithPinCode");
+                    z.y().w(bundle, "video.like.action.REPORT_NETWORK_STATISTIC");
+                }
+                b.G();
+            }
+        });
+    }
+
+    @Nullable
+    public final IBinder asBinder() {
+        return null;
+    }
+
+    /* renamed from: f4 */
+    public final void m48470f4(@Nullable Map<Object, Object> map) {
+        hrp.u("RegisterHelper", "registerWithPinCode onOpSuccess");
+        nxl nxlVar = this.f52764z;
+        if (nxlVar.f50698u.m1()) {
+            return;
+        }
+        try {
+            yk3.G(nxlVar.f50697a, (String) null);
+        } catch (YYServiceUnboundException unused) {
+        }
+        b.I(100, true);
+        nxlVar.m47006c();
+        enf.y().w(364);
+        b.M();
+        w82.y().getClass();
+        w82.b("email");
+        CompatBaseActivity compatBaseActivity = nxlVar.f50698u;
+        Intrinsics.checkNotNullParameter(compatBaseActivity, "context");
+        Bundle bundle = new Bundle();
+        bundle.putString("isNewUser", "1");
+        bundle.putString("loginType", "100");
+        AppEventsLogger.f1421y.getClass();
+        AppEventsLogger.C0556z.m1367y(compatBaseActivity).m1365y(bundle, "AdEvent_Login");
+        CompatBaseActivity unused2 = nxlVar.f50698u;
+        hnf.y(11);
+    }
+
+    /* renamed from: z4 */
+    public final void m48471z4() {
     }
 }
 
