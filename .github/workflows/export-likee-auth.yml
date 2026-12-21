@@ -97,6 +97,20 @@ jobs:
             out += [f'## {term}', f'Matches: {len(matches)}', '']
             for p,lo,hi,lines in matches[:35]:
               out += [f'### {p.relative_to(root)} lines {lo+1}-{hi}', '~~~java', *lines, '~~~', '']
+          # Determine whether the obfuscated OTP bridge classes are actually packaged.
+          inventory = ['# OTP SDK bridge dependency inventory', '']
+          for name in ['ktd','s23','vbs','mba','k5b','t13','bd0','oe7','jhi']:
+            found = list(root.rglob(name + '.java'))
+            inventory += [f'## {name}', f'Definition files: {len(found)}']
+            for p in found[:10]: inventory += [f'- {p.relative_to(root)}']
+            inventory += ['']
+          for p in files:
+            try: lines = p.read_text(errors='ignore').splitlines()
+            except Exception: continue
+            for n,line in enumerate(lines):
+              if any(x in line for x in ['import video.like.ktd', 'import video.like.s23', 'import video.like.vbs', 'import video.like.mba']):
+                lo=max(0,n-4); hi=min(len(lines),n+8)
+                inventory += [f'### {p.relative_to(root)} lines {lo+1}-{hi}', '~~~java', *lines[lo:hi], '~~~', '']
           Path('analysis').mkdir(exist_ok=True)
           Path('analysis/otp-transport-trace.md').write_text('\n'.join(out)[:5000000])
           print('Wrote OTP transport call-site trace')
