@@ -335,13 +335,61 @@ public class Api {
         return null;
     }
 
-    /** Если в списке не было ссылки на файл, берём её со страницы видео. */
+    /** Извлекает URL нужного ролика из getVideoInfo, включая вложенные массивы API. */
+    private static String findVideoInfoUrl(Object node, String postId, int depth) {
+        if (node == null || depth > 12) return null;
+        if (node instanceof JSONObject) {
+            JSONObject obj = (JSONObject) node;
+            String id = text(obj, "postId");
+            String url = decodeMediaUrl(text(obj, "videoUrl"));
+            if (url == null || url.length() == 0) url = decodeMediaUrl(text(obj, "video_url"));
+            if (url != null && url.startsWith("http") && (id.length() == 0 || id.equals(postId))) return url;
+            java.util.Iterator<String> keys = obj.keys();
+            while (keys.hasNext()) {
+                String found = findVideoInfoUrl(obj.opt(keys.next()), postId, depth + 1);
+                if (found != null) return found;
+            }
+        } else if (node instanceof JSONArray) {
+            JSONArray array = (JSONArray) node;
+            for (int i = 0; i < array.length(); i++) {
+                String found = findVideoInfoUrl(array.opt(i), postId, depth + 1);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    /** Запрашивает URL конкретного поста через videoApi/getVideoInfo. */
+    private static String resolveByPostId(Video v) throws IOException {
+        try {
+            JSONObject request = new JSONObject();
+            request.put("postIds", v.postId);
+            JSONObject response = call("getVideoInfo", "videoApi/getVideoInfo", request.toString());
+            String url = findVideoInfoUrl(response.opt("data"), v.postId, 0);
+            if (url != null) {
+                Diag.add("  getVideoInfo: ссылка на MP4 получена");
+                return https(url);
+            }
+            Diag.add("  getVideoInfo: сервер не вернул videoUrl для " + v.postId);
+        } catch (JSONException e) {
+            Diag.add("  getVideoInfo: ошибка разбора ответа");
+        } catch (LikeeException e) {
+            Diag.add("  getVideoInfo недоступен: код " + e.code);
+        }
+        return null;
+    }
+
+    /** Если список не содержит MP4, пробуем API детализации поста, затем HTML-страницу. */
     public static String resolve(Video v) throws IOException {
         if (v.videoUrl.length() > 0) return v.videoUrl;
+        if (v.postId != null && v.postId.length() > 0) {
+            String fromApi = resolveByPostId(v);
+            if (fromApi != null) { v.videoUrl = fromApi; return fromApi; }
+        }
         String url = parseVideoUrl(http(profileUrl(v.likeeId) + "/video/" + v.postId, null, false, VIDEO_PAGE_UA));
         if (url == null) {
-            Diag.add("  на странице видео нет ссылки на файл");
-            throw new IOException("Likee не отдал ссылку на видеофайл");
+            Diag.add("  getVideoInfo и HTML-страница не вернули ссылку на файл");
+            throw new IOException("Likee не выдал MP4 через getVideoInfo или страницу видео");
         }
         v.videoUrl = https(url);
         return v.videoUrl;
