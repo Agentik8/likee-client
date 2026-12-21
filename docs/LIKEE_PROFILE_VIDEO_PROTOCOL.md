@@ -403,3 +403,40 @@ This establishes that the shared library contains crypto and exchange-key machin
 Artifact: [likee-signature-native-trace.zip](https://github.com/Agentik8/likee-client/actions/runs/50897061187)
 
 The ELF export materially expands the evidence base, but it does not yet yield a defensible standalone signing formula. In particular, do not implement a guessed BLAKE2b/SHA/Ed25519 construction based solely on bundled strings. A runtime-generated signature sample paired with the exact input and mode state, or a more complete call-graph/decompilation of the native core, is still needed. The Android client remains unchanged by this analysis.
+
+
+## 16. Focused control-flow inspection of sign2 / sign3
+
+The full Thumb listing from run [50897061187](https://github.com/Agentik8/likee-client/actions/runs/50897061187) was inspected around both JNI call targets.
+
+### sign2 core at `0x234b0`
+
+The routine is not a thin wrapper around one visibly imported digest function. Its observed structure includes:
+
+- a stack-protected native function with substantial local state;
+- opaque arithmetic and state-dependent branches near the entry;
+- multiple dynamically sized stack regions;
+- guard checks and branches into separate initialization/error/processing paths;
+- one-time initialization calls through `__call_once`;
+- heap allocation, memory copies and corresponding deallocation paths;
+- calls to additional internal helpers, including code at `0x24d98`, `0x2be9c` and `0x2c0f4` in this build.
+
+The call targets at those addresses are internal stripped-code offsets. Nearby demangled labels emitted by `llvm-objdump` are not reliable function names.
+
+### sign3 core at `0x23bc8`
+
+The second routine has a similar obfuscated entry/state-check pattern, but it is not the same function as `sign2`. Its body includes its own initialization guards, memory allocation/copy paths and helper calls. It reaches a distinct internal helper at `0x20f88` and shares some lower-level utility/initialization paths with the surrounding library.
+
+### What can safely be concluded
+
+1. `sign2` and `sign3` are distinct native implementations.
+2. Both accept the JNI byte-array input and return an independently allocated byte-array result through the wrapper.
+3. The native code uses obfuscation/control-flow complexity; a linear reading of the disassembly is not sufficient to infer the cryptographic transformation.
+4. The current trace does not yet identify a direct call from `0x234b0` to a named BLAKE2b, Ed25519, SHA, HMAC or white-box primitive.
+5. The embedded crypto strings remain library-wide evidence only. They must not be presented as the algorithm used by the profile HTTP `sign2` path.
+
+### Next reverse-engineering step
+
+The next useful step is a control-flow and data-flow reconstruction of `0x234b0`: resolve its branch graph, recover the actual helper boundaries, and trace the input buffer and candidate output through those helpers. If the primitive remains inlined or table-driven, compare its constants and memory access patterns against the embedded `.rodata` tables. A live original-app request with the exact input and output, while secrets are redacted, would provide a valuable validation vector.
+
+No signing code has been added to Likee Viewer. The profile RPC remains unimplemented until the native transform and runtime prerequisites can be reproduced and validated.
