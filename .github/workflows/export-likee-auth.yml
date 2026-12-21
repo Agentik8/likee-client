@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'dex1.zip'
+      - 'dex2.zip'
       - '.github/workflows/export-likee-auth.yml'
 
 permissions:
@@ -17,9 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract and decompile DEX
         run: |
-          mkdir -p /tmp/dex /tmp/jadx
-          unzip -oq dex1.zip -d /tmp/dex
-          mapfile -t DEX_FILES < <(find /tmp/dex -type f -name '*.dex' | sort)
+          mkdir -p /tmp/dex1 /tmp/dex2 /tmp/jadx
+          unzip -oq dex1.zip -d /tmp/dex1
+          unzip -oq dex2.zip -d /tmp/dex2
+          mapfile -t DEX_FILES < <(find /tmp/dex1 /tmp/dex2 -type f -name '*.dex' | sort)
           test "${#DEX_FILES[@]}" -gt 0
           wget -q https://github.com/skylot/jadx/releases/download/v1.5.2/jadx-1.5.2.zip -O /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /tmp/jadx
