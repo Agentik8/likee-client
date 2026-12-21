@@ -62,3 +62,5 @@ jobs:
           git add analysis/auth-sources.md
           git commit -m "Export Likee email authentication source classes" || exit 0
           git push
+
+# Re-trigger export after workflow setup.
