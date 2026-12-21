@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/decompile-likee.yml"
+      - "docs/LIKEE_PROFILE_VIDEO_PROTOCOL.md"
   workflow_dispatch:
 
 permissions:
