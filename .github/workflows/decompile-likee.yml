@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Confirm workflow revision
+        run: echo "Running resilient JADX extraction"
       - name: Download reference APK
         shell: bash
         run: |
