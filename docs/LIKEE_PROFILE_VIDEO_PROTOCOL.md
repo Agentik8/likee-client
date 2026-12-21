@@ -534,3 +534,19 @@ This establishes the selected provider's digest implementation and its update/fi
 ### Implementation status
 
 No client-side signing code has been added. A correct implementation requires recovering the precise message/key framing and validating output against a captured request, timestamp, token and signature tuple from the original application. Until that evidence exists, using `MessageDigest("SHA-384")` or a generic HMAC implementation would be a guess.
+
+
+## 21. Caller-side data flow into the selected digest provider
+
+The call site around `0x23876–0x2390e` clarifies the immediate input contract of the provider adapter:
+
+- `r4` is treated as a small input descriptor: byte `[r4]` is a mode/ownership flag, `[r4+4]` is the input length, and `[r4+8]` is the input pointer. The code allocates an aligned stack buffer of that length and copies from `[r4+8]` (or from inline bytes at `r4+1` in the alternate mode).
+- The stack copy is passed onward as `r1` and its length as `r2` to `0x2c0f4`.
+- `r6` is passed as the selected provider/context object. `0x2c0f4` invokes its method at offset `0x20` to obtain an operation object, allocates a two-element auxiliary structure, then invokes a method at offset `0x14` on the returned interface. The operation receives the copied input and length, plus additional caller-provided state/output arguments.
+- The adapter returns a status/result in `r0`; the caller checks it and, on the success path, copies a resulting NUL-terminated byte sequence into the caller's output buffer. This observed output path uses `strlen` and `memcpy`, so the native `sign2` result at this stage is represented as text rather than a raw 48-byte SHA-384 digest.
+
+### Interpretation boundary
+
+This narrows the framing question: the bytes hashed/processed are first materialized as a byte sequence described by the `(mode, length, pointer)` input descriptor. The call site alone does not reveal who constructed that descriptor or whether its payload already contains a key, prefix, timestamp, token, or encoded body. Nor does the text-output copy establish the final signature encoding (hex/base64/etc.) without tracing the provider result construction. The exact secret/key schedule and message composition therefore remain unresolved.
+
+The `strlen`/`memcpy` observation is important: do not assume the Java `byte[]` returned by `SignUtil.sign2` is the 48-byte digest. The core may format or encode a digest-derived value before returning it.
