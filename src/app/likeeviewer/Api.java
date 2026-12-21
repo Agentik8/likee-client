@@ -296,10 +296,10 @@ public class Api {
 
     private static String decodeMediaUrl(String value) {
         if (value == null) return null;
-        return value.replace("\\\\/", "/")
-                .replace("\\\\u0026", "&").replace("\\\\u003d", "=")
-                .replace("\\\\u003D", "=").replace("&amp;", "&")
-                .replace("\\\\u002F", "/").replace("\\\\u002f", "/")
+        return value.replace("\\/", "/")
+                .replace("\\u0026", "&").replace("\\u003d", "=")
+                .replace("\\u003D", "=").replace("&amp;", "&")
+                .replace("\\u002F", "/").replace("\\u002f", "/")
                 .trim();
     }
 
@@ -322,7 +322,7 @@ public class Api {
         }
 
         // Разметка страницы меняется: videoUrl/playUrl могут находиться вне window.data.
-        Matcher fields = Pattern.compile("[\\\"']?(?:video_url|videoUrl|play_url|playUrl)[\\\"']?\\s*:\\s*[\\\"']((?:\\\\\\\\.|[^\\\"'\\\\])*)[\\\"']", Pattern.CASE_INSENSITIVE).matcher(html);
+        Matcher fields = Pattern.compile("[\"']?(?:video_url|videoUrl|play_url|playUrl)[\"']?\\s*:\\s*[\"']((?:\\\\.|[^\"'\\\\])*)[\"']", Pattern.CASE_INSENSITIVE).matcher(html);
         while (fields.find()) {
             String value = decodeMediaUrl(fields.group(1));
             if (value.startsWith("http://") || value.startsWith("https://")) return value;
@@ -330,7 +330,7 @@ public class Api {
 
         // Последний резерв: абсолютный MP4 URL в script, video source или meta-теге.
         String normalized = decodeMediaUrl(html);
-        Matcher mp4 = Pattern.compile("https?://[^\\\\s\\\"'<>]+?\\\\.mp4(?:\\\\?[^\\\\s\\\"'<>]*)?", Pattern.CASE_INSENSITIVE).matcher(normalized);
+        Matcher mp4 = Pattern.compile("https?://[^\\s\"'<>]+?\\.mp4(?:\\?[^\\s\"'<>]*)?", Pattern.CASE_INSENSITIVE).matcher(normalized);
         if (mp4.find()) return decodeMediaUrl(mp4.group());
         return null;
     }
