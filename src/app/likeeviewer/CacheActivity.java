@@ -29,7 +29,7 @@ public class CacheActivity extends Activity {
    final List<RootVideoCache.Entry> result=found;final String problem=error;
    runOnUiThread(new Runnable(){public void run(){if(isFinishing())return;
     if(problem!=null){status.setText("Не удалось прочитать кэш: "+problem);entries.clear();list.setAdapter(new ArrayAdapter<String>(CacheActivity.this,android.R.layout.simple_list_item_1,new String[0]));return;}
-    entries=new ArrayList<RootVideoCache.Entry>(result);status.setText("Найдено MP4-ссылок: "+entries.size()+". Сначала новые записи.");
+    entries=new ArrayList<RootVideoCache.Entry>(result);Set<String> files=new HashSet<String>();for(RootVideoCache.Entry e:entries)files.add(e.path);status.setText("Найдено MP4-ссылок: "+entries.size()+" в "+files.size()+" файлах. Сканируется до 1200 файлов кэша; сначала новые записи.");
     ArrayList<String> labels=new ArrayList<String>();for(RootVideoCache.Entry e:entries)labels.add(e.label());
     list.setAdapter(new ArrayAdapter<String>(CacheActivity.this,android.R.layout.simple_list_item_1,labels));
    }});
