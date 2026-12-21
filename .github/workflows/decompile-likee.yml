@@ -30,60 +30,90 @@ jobs:
           mkdir -p out
           apktool d -f /tmp/likee.apk -o out/apktool
           /opt/jadx/bin/jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk || test -d out/jadx/sources
-      - name: Trace profile feed models and RPC callers
+      - name: Export exact profile puller call chain
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import os,re
           root='out/jadx/sources'
-          rx=re.compile(r'(?i)VideoPost|video_url|videoUrl|GetFavoriteVideoList|SimpleVideoPost|GetUser.*Video|User.*Video.*List|profile.*video|video.*profile|video_front|brpc')
-          candidates=[]
+          wanted=[
+            'sg/bigo/live/community/mediashare/puller/i0.java',
+            'sg/bigo/live/community/mediashare/puller/j.java',
+            'sg/bigo/live/community/mediashare/puller/s0.java',
+            'sg/bigo/live/community/mediashare/personalpage/UserVideosListFragment.java',
+            'sg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment.java',
+            'sg/bigo/live/community/mediashare/personalpage/UserVideoViewModel.java',
+          ]
+          files={}
           for base,_,names in os.walk(root):
             for name in names:
-              if not name.endswith(('.java','.kt')): continue
+              if name.endswith('.java'):
+                p=os.path.join(base,name)
+                rel=os.path.relpath(p,root)
+                if rel in wanted:
+                  files[rel]=p
+          # Include every Java caller that constructs or configures the profile puller.
+          caller_rx=re.compile(r'(?i)(new\\s+i0\\s*\\(|puller\\.i0|Lsg/bigo/live/community/mediashare/puller/i0;|\.L0\\(|\.K0\\()')
+          for base,_,names in os.walk(root):
+            for name in names:
+              if not name.endswith('.java'): continue
               p=os.path.join(base,name)
+              try: s=open(p,encoding='utf-8',errors='replace').read()
+              except OSError: continue
+              if caller_rx.search(s): files[os.path.relpath(p,root)]=p
+          with open('out/profile-puller-full.txt','w') as out:
+            out.write('Selected source files: %d\\n' % len(files))
+            for rel,p in sorted(files.items()):
               try: lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
               except OSError: continue
-              hits=[i for i,line in enumerate(lines) if rx.search(line)]
-              if hits:
+              out.write('\\n\\n===== %s =====\\n' % rel)
+              for i,line in enumerate(lines,1): out.write('%d: %s\\n' % (i,line))
+          # Find protobuf RPC strings and request builders in classes linked to profile video loading.
+          rx=re.compile(r'(?i)(VideoPost|video_url|videoUrl|next_postid|nextPostId|sendProtoBuf|ensureSendProtoBuf|PBRequestCallback|welog\\.[A-Za-z0-9_]+/[A-Za-z0-9_]+/[A-Za-z0-9_]+|newBuilder\\(\\))')
+          with open('out/profile-rpc-crossrefs.txt','w') as out:
+            count=0
+            for base,_,names in os.walk(root):
+              for name in names:
+                if not name.endswith('.java'): continue
+                p=os.path.join(base,name)
+                try: lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
+                except OSError: continue
+                hits=[i for i,x in enumerate(lines) if rx.search(x)]
+                if not hits: continue
                 score=len(hits)
-                # Prioritize non-generated callers with request construction and dispatch.
                 text='\\n'.join(lines)
-                score += 30*bool(re.search(r'(?i)sendSuspend|ensureSend|\.send\(|\.request\(|BRPC|brpc',text))
-                score += 20*bool(re.search(r'(?i)profile|user.*video|video.*user',p))
-                candidates.append((score,p,lines,hits))
-          candidates.sort(key=lambda x:(-x[0],x[1]))
-          with open('out/profile-video-callchain.txt','w') as f:
-            f.write(f'Candidate source files: {len(candidates)}\\n')
-            for score,p,lines,hits in candidates[:350]:
-              f.write(f'\\n===== {p} (score={score}, hits={len(hits)}) =====\\n')
-              selected=set()
-              for i in hits[:100]:
-                selected.update(range(max(0,i-8),min(len(lines),i+12)))
-              last=-2
-              for i in sorted(selected):
-                if i>last+1: f.write('...\\n')
-                f.write(f'{i+1}: {lines[i]}\\n'); last=i
-          print('Candidate files:',len(candidates))
-          for score,p,_,_ in candidates[:120]: print(score,p)
+                score += 100*bool(re.search(r'(?i)sendProtoBuf|ensureSendProtoBuf|PBRequestCallback',text))
+                score += 80*bool(re.search(r'(?i)profile|puller|user.*video|video.*user',p))
+                if score<80: continue
+                count+=1
+                out.write('\\n===== %s score=%d hits=%d =====\\n' % (os.path.relpath(p,root),score,len(hits)))
+                selected=set()
+                for i in hits[:80]: selected.update(range(max(0,i-12),min(len(lines),i+20)))
+                last=-2
+                for i in sorted(selected):
+                  if i>last+1: out.write('...\\n')
+                  out.write('%d: %s\\n' % (i+1,lines[i])); last=i
+            out.write('\\nFiles matched: %d\\n' % count)
+          print('Exported exact puller sources:',len(files))
           PY
           {
-            echo '## Profile/feed-related smali symbols'
-            grep -RInE -m 15 'GetUser.*Video|User.*Video.*List|GetFavoriteVideoList|SimpleVideoPost|video_front|VideoPost|videoUrl|video_url' out/apktool/smali* 2>/dev/null | head -n 12000 || true
-          } > out/profile-video-smali.txt
+            echo '## Puller class smali and constructors'
+            grep -RInE 'Lsg/bigo/live/community/mediashare/puller/i0;|puller/i0;->|next_postid|video_front/VideoFront' out/apktool/smali* 2>/dev/null | head -n 20000 || true
+          } > out/profile-puller-smali.txt
           {
-            echo '## Protobuf and BRPC descriptors'
-            grep -RInE 'GetFavoriteVideoList|SimpleVideoPost|welog_event_brpc|video_front|BRPC|brpc' out/jadx/sources 2>/dev/null | head -n 10000 || true
-          } > out/video-feed-rpc.txt
-          echo "callchain lines: $(wc -l < out/profile-video-callchain.txt)"
-          echo "smali lines: $(wc -l < out/profile-video-smali.txt)"
-      - name: Upload focused reports
+            echo '## RPC strings in all decompiled Java'
+            grep -RInE 'welog\\.[A-Za-z0-9_]+/[A-Za-z0-9_]+/[A-Za-z0-9_]+' out/jadx/sources 2>/dev/null | head -n 20000 || true
+          } > out/all-rpc-methods.txt
+          echo "puller source lines: $(wc -l < out/profile-puller-full.txt)"
+          echo "crossref lines: $(wc -l < out/profile-rpc-crossrefs.txt)"
+      - name: Upload exact trace
         uses: actions/upload-artifact@v4
         with:
-          name: likee-profile-video-rpc-trace
+          name: likee-profile-puller-full-trace
           path: |
-            out/profile-video-callchain.txt
-            out/profile-video-smali.txt
-            out/video-feed-rpc.txt
+            out/profile-puller-full.txt
+            out/profile-rpc-crossrefs.txt
+            out/profile-puller-smali.txt
+            out/all-rpc-methods.txt
           retention-days: 14
