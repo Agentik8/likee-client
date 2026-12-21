@@ -3,11 +3,18 @@ package app.likeeviewer;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.*;
 import android.widget.*;
+import java.util.Locale;
 
 public class AccountActivity extends Activity {
     private LinearLayout root;
+    private EditText emailField;
+    private EditText passwordField;
+    private CheckBox terms;
+    private Button loginButton;
+    private TextView status;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -15,36 +22,51 @@ public class AccountActivity extends Activity {
         setTitle("Мой аккаунт");
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        int p = (int) (16 * getResources().getDisplayMetrics().density);
+        int p = (int) (18 * getResources().getDisplayMetrics().density);
         root.setPadding(p, p, p, p);
-        ScrollView s = new ScrollView(this);
-        s.addView(root);
-        setContentView(s);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(root);
+        setContentView(scroll);
         Session.restore(this);
         render("");
     }
 
-    private Button button(String title, View.OnClickListener l) {
-        Button x = new Button(this);
-        x.setText(title);
-        x.setOnClickListener(l);
-        root.addView(x);
-        return x;
-    }
-
-    private TextView text(String value) {
+    private TextView text(String value, int size) {
         TextView t = new TextView(this);
         t.setText(value);
+        t.setTextSize(size);
+        t.setPadding(0, 0, 0, dp(10));
         root.addView(t);
         return t;
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density);
+    }
+
+    private EditText field(String hint, int inputType) {
+        EditText e = new EditText(this);
+        e.setSingleLine(true);
+        e.setHint(hint);
+        e.setInputType(inputType);
+        root.addView(e, new LinearLayout.LayoutParams(-1, -2));
+        return e;
+    }
+
+    private Button button(String title, View.OnClickListener listener) {
+        Button b = new Button(this);
+        b.setText(title);
+        b.setOnClickListener(listener);
+        root.addView(b);
+        return b;
     }
 
     private void render(String message) {
         root.removeAllViews();
         final String uid = Session.uid(this);
         if (uid != null) {
-            text("В приложении сохранена API-сессия. uid: " + uid);
-            final TextView status = text(message);
+            text("API-сессия сохранена. UID: " + uid, 16);
+            status = text(message, 14);
             button("Мои видео", new View.OnClickListener() {
                 public void onClick(View v) {
                     startActivity(new Intent(AccountActivity.this, MainActivity.class).putExtra("uid", uid));
@@ -53,33 +75,86 @@ public class AccountActivity extends Activity {
             button("Проверить API-сессию", new View.OnClickListener() {
                 public void onClick(View v) {
                     status.setText("Проверяю…");
-                    new Thread() {
+                    new Thread(new Runnable() {
                         public void run() {
-                            String r = "Сессия действует.";
-                            try { Api.checkSession(); } catch (Exception e) { r = "Ошибка: " + e.getMessage(); }
-                            final String result = r;
+                            String result = "Сессия действует.";
+                            try { Api.checkSession(); }
+                            catch (Exception e) { result = "Ошибка проверки: " + e.getMessage(); }
+                            final String value = result;
                             runOnUiThread(new Runnable() {
-                                public void run() { status.setText(result); }
+                                public void run() { if (status != null) status.setText(value); }
                             });
                         }
-                    }.start();
+                    }).start();
                 }
             });
-            button("Выйти из API-сессии", new View.OnClickListener() {
+            button("Выйти", new View.OnClickListener() {
                 public void onClick(View v) {
                     Session.clear(AccountActivity.this);
                     render("Локальная API-сессия удалена.");
                 }
             });
-        } else {
-            text("Войти через официальный сайт Likee");
-            text("Откроется веб-страница Likee. Вводите почту, код подтверждения и пароль (если сайт его запросит) только на домене Likee. Приложение не перехватывает эти данные.");
-            button("Открыть Likee и войти", new View.OnClickListener() {
-                public void onClick(View v) {
-                    startActivity(new Intent(AccountActivity.this, LikeeWebLoginActivity.class));
-                }
-            });
-            text("Примечание: вход на сайте сохраняется в WebView как веб-сессия. Он не превращается автоматически в API-токен приложения; получение API-сессии поддерживается только после реализации официального обмена токенами.");
+            return;
         }
+
+        text("Вход в Likee", 24);
+        text("Войдите по email и паролю. Данные отправляются напрямую на API Likee по HTTPS; WebView и сайт не используются.", 14);
+        emailField = field("Email", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        passwordField = field("Пароль", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        terms = new CheckBox(this);
+        terms.setText("Я принимаю условия использования и политику конфиденциальности Likee.");
+        root.addView(terms);
+        status = text(message.length() == 0 ? " " : message, 14);
+        loginButton = button("Войти", new View.OnClickListener() {
+            public void onClick(View v) { submitLogin(); }
+        });
+        text("Примечание: вход по одноразовому коду email и этап указания года рождения пока не подключены. Используется подтверждённый API-вариант входа по email и паролю.", 12);
+    }
+
+    private void submitLogin() {
+        final String email = emailField.getText().toString().trim();
+        final String password = passwordField.getText().toString();
+        if (!email.matches("(?i)^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$")) {
+            status.setText("Введите корректный email.");
+            return;
+        }
+        if (password.length() == 0) {
+            status.setText("Введите пароль.");
+            return;
+        }
+        if (!terms.isChecked()) {
+            status.setText("Для продолжения подтвердите согласие с условиями и политикой конфиденциальности.");
+            return;
+        }
+        loginButton.setEnabled(false);
+        status.setText("Выполняется вход…");
+        final String country = Locale.getDefault().getCountry().length() == 0 ? "US" : Locale.getDefault().getCountry();
+        final String language = Locale.getDefault().getLanguage();
+        final String deviceId = Session.device(this);
+        new Thread(new Runnable() {
+            public void run() {
+                String result;
+                boolean success = false;
+                try {
+                    String[] session = Api.login(email, password, country, language, deviceId);
+                    Session.save(AccountActivity.this, session[0], session[1]);
+                    result = "Вход выполнен.";
+                    success = true;
+                } catch (Exception e) {
+                    result = "Не удалось войти: " + e.getMessage();
+                }
+                final String message = result;
+                final boolean loggedIn = success;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (loggedIn) render(message);
+                        else {
+                            status.setText(message);
+                            loginButton.setEnabled(true);
+                        }
+                    }
+                });
+            }
+        }).start();
     }
 }
