@@ -1,0 +1,74 @@
+name: Analyze Likee DEX
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract DEX archive
+        run: |
+          mkdir -p /tmp/likee-dex /tmp/jadx-out
+          unzip -o dex1.zip -d /tmp/likee-dex
+          find /tmp/likee-dex -type f -name '*.dex' -print | sort > /tmp/dex-files.txt
+          test -s /tmp/dex-files.txt
+          cat /tmp/dex-files.txt
+      - name: Install JADX
+        run: |
+          wget -q https://github.com/skylot/jadx/releases/download/v1.5.2/jadx-1.5.2.zip -O /tmp/jadx.zip
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+      - name: Decompile and extract authentication code
+        run: |
+          mapfile -t DEX_FILES < /tmp/dex-files.txt
+          /tmp/jadx/bin/jadx --show-bad-code --deobf -d /tmp/jadx-out "${DEX_FILES[@]}" 2>&1 | tee /tmp/jadx.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('/tmp/jadx-out/sources')
+          patterns = re.compile(r'(?i)(accountApi|loginByEmail|loginByTel|send.*(email|code|otp)|verify.*(email|code|otp)|check.*(email|code|otp)|birth.?year|birthday|date.?of.?birth|email.?code|otp)')
+          files = []
+          for p in root.rglob('*.java'):
+              try:
+                  s = p.read_text(errors='ignore')
+              except Exception:
+                  continue
+              hits = [m.start() for m in patterns.finditer(s)]
+              if hits:
+                  files.append((p, s, hits))
+          out = ['# Likee DEX analysis report', '', f'Java files scanned: {sum(1 for _ in root.rglob("*.java"))}', f'Files with auth/email/birthday matches: {len(files)}', '', '## DEX inputs', '']
+          out += ['- ' + x.strip() for x in Path('/tmp/dex-files.txt').read_text().splitlines()]
+          out += ['', '## Matching source excerpts', '']
+          for p, s, hits in sorted(files, key=lambda x: str(x[0])):
+              out += [f'### `{p.relative_to(root)}`', '']
+              lines = s.splitlines()
+              chosen = set()
+              for pos in hits[:80]:
+                  ln = s.count('\n', 0, pos)
+                  for i in range(max(0, ln-5), min(len(lines), ln+7)):
+                      chosen.add(i)
+              last = -2
+              for i in sorted(chosen):
+                  if i > last + 1: out.append('...')
+                  out.append(f'{i+1}: {lines[i][:500]}')
+                  last = i
+              out.append('')
+          Path('analysis').mkdir(exist_ok=True)
+          Path('analysis/dex-report.md').write_text('\n'.join(out)[:900000])
+          PY
+          echo "JADX log tail:"
+          tail -n 40 /tmp/jadx.log
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/dex-report.md
+          git commit -m "Add automated Likee DEX analysis report" || exit 0
+          git push
