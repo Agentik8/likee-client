@@ -5691,7 +5691,7 @@ public final class MailPinCodeVerifyActivity extends BaseLoginActivity implement
 
 ## p023s/p024b/p025p/page/UserProfilePage.java
 
-Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)getMailPinCode|LbsCheckMailPinCode|interestBirthYear|OPERATION_VERIFY_PIN_CODE_ONLY|enum EmailBusinessType, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package p023s.p024b.p025p.page;
@@ -13793,7 +13793,7 @@ public final class bxl {
 
 ## video/like/chi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -13970,7 +13970,7 @@ public final class chi implements k5b {
 
 ## video/like/dhi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -14467,7 +14467,7 @@ public final class ekm implements jkm {
 
 ## video/like/ghi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -14847,7 +14847,7 @@ public final class h0k {
 
 ## video/like/hhi.java
 
-Matched patterns: (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15212,7 +15212,7 @@ public final class i0k {
 
 ## video/like/ihi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15548,7 +15548,7 @@ public final class iwf {
 
 ## video/like/jhi.java
 
-Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)register.*email|email.*register|birth.?year|interestBirthYear|date.?of.?birth, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15807,7 +15807,7 @@ public final /* synthetic */ class k3m {
 
 ## video/like/khi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
@@ -15949,7 +15949,7 @@ public final class khi implements k5b {
 
 ## video/like/lhi.java
 
-Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\\s+ktd\\b|class\\s+bmk\\b|interface\\s+mba\\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
+Matched patterns: (?i)emailAddress|email.?pin|pinCode|checkMailPin|sendMailPin|verifyMail, (?i)class\s+ktd\b|class\s+bmk\b|interface\s+mba\b|PCS_64(GetEmailPinCode|CheckEmailPinCode|EmailLogin|EmailRegister)|interestBirthYear
 
 ~~~java
 package video.like;
