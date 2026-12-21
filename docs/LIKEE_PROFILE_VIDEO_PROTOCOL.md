@@ -202,3 +202,34 @@ The findings were extracted from the original Likee Android APK (package `video.
 - `VideoDetailDataSource.DetailData`
 
 The exact line numbers can vary between JADX versions and decompilation settings.
+
+
+## 10. Follow-up trace: authentication and signature details
+
+Workflow run [50891035572](https://github.com/Agentik8/likee-client/actions/runs/50891035572) completed successfully. Its exported decompilation clarifies several runtime dependencies and corrects one earlier shorthand description.
+
+### Service token and sender UID
+
+- The HTTP fallback's nested token provider calls `vbs.G()` to obtain the service binder, then calls `dhb.Cf()`. The returned byte array is converted directly to a Java `String` and cached by the provider.
+- `yk3.A()` delegates to `yk3.B()`; `B()` calls `vbs.G()`, then `dhb.D()`, and wraps the returned value as a `Uid`. If the service is unavailable, the code returns an invalid UID or raises the service-unbound exception handled by the caller.
+- Thus both token and sender identity are supplied by the authenticated Likee/YY service context, not by the public profile REST endpoints.
+
+### Signature: important distinction
+
+The trace shows:
+
+- `SignUtil` loads native libraries `c++_shared` and `exchangekey`.
+- `SignUtil.getSignVersion()` is a native method.
+- The HTTP fallback builds the UTF-8 string `body + token + elapsedRealtimeTimestamp`, then calls `RunUtil.safelyRun(new huj(...))` to populate the signature byte array.
+- `mnq.y(length, bytes)` only converts bytes to lowercase hexadecimal. It is not the cryptographic signing operation itself.
+- The exported Java source does not expose the implementation of the `huj` runnable's signing operation. The native library and/or runtime signing component therefore remain the unresolved part.
+
+Accordingly, the accurate description is **native/runtime-backed signature generation followed by hex encoding**. It is not accurate to say that `mnq.y` itself calculates the signature.
+
+### Request body construction and HTTP headers
+
+The fallback creates a JSON request body using the JSON media type (`application/json`) and posts it to the fixed fallback URL through the app's HTTP client. In the inspected `h6a.z(...)` builder path, the request body and URL are set directly; the exported excerpt does not show a special per-request authorization header being added. Authentication is carried in the JSON envelope. This does not rule out defaults or interceptors configured in the shared HTTP client.
+
+### Current implementation boundary
+
+The trace has now established where token and UID come from, that the signing-version getter is native, and that the actual signing work is delegated through `huj`. It still does **not** provide a safe, standalone recipe for generating a valid signature or obtaining the service token outside the original app runtime. No production request should be synthesized from the envelope alone.
