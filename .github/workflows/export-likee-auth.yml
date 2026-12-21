@@ -54,6 +54,11 @@ jobs:
           out = ['# Likee authentication source extraction', '', f'Classes matched: {len(hits)}', '']
           for p,s,found in hits[:220]:
             out += [f'## {p.relative_to(root)}', '', 'Matched patterns: ' + ', '.join(found), '', '~~~java', s[:60000], '~~~', '']
+          # Export exact obfuscated bridge/service classes called by the mail-login flow.
+          for rel in ['video/like/s23.java','video/like/d6n.java','video/like/ktd.java','video/like/bmk.java','video/like/mba.java','sg/bigo/likee/login/EmailBusinessType.java','sg/bigo/likee/login/EMailVerifyCodeEntrance.java']:
+            for p in root.rglob(rel.split('/')[-1]):
+              if p.as_posix().endswith(rel):
+                out += [f'## DIRECT TRACE: {p.relative_to(root)}', '', '~~~java', p.read_text(errors='ignore')[:100000], '~~~', '']
           Path('analysis').mkdir(exist_ok=True)
           Path('analysis/auth-sources.md').write_text('\n'.join(out)[:2500000])
           print(f'Exported {min(len(hits),220)} of {len(hits)} matching classes')
