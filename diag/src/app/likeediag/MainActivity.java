@@ -8,12 +8,12 @@ public class MainActivity extends Activity {
  pkg=new EditText(this);pkg.setSingleLine(true);pkg.setText("com.yy.likee");pkg.setHint("Package name");l.addView(pkg);
  status=new TextView(this);status.setText("Проверка root…");l.addView(status);
  start=new Button(this);start.setText("Начать сбор");l.addView(start);stop=new Button(this);stop.setText("Остановить");stop.setEnabled(false);l.addView(stop);export=new Button(this);export.setText("Экспорт ZIP");export.setEnabled(false);l.addView(export);setContentView(l);
- new Thread(()->{String s=su("id; command -v logcat");runOnUiThread(()->status.setText(s.contains("uid=0")?"Root доступен":"Root не подтверждён: "+s));}).start();
- start.setOnClickListener(v->begin());stop.setOnClickListener(v->running=false);export.setOnClickListener(v->zip());}
+ new Thread(new Runnable(){public void run(){final String s=su("id; command -v logcat");runOnUiThread(new Runnable(){public void run(){status.setText(s.contains("uid=0")?"Root доступен":"Root не подтверждён: "+s);}});}}).start();
+ start.setOnClickListener(new android.view.View.OnClickListener(){public void onClick(android.view.View v){begin();}});stop.setOnClickListener(new android.view.View.OnClickListener(){public void onClick(android.view.View v){running=false;}});export.setOnClickListener(new android.view.View.OnClickListener(){public void onClick(android.view.View v){zip();}});}
  void begin(){if(running)return;String p=pkg.getText().toString().trim();if(!p.matches("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")){status.setText("Некорректное имя пакета");return;}
  dir=new File(getExternalFilesDir(null),"capture_"+new SimpleDateFormat("yyyyMMdd_HHmmss",Locale.US).format(new Date()));if(!dir.mkdirs()){status.setText("Не удалось создать каталог");return;}
  running=true;start.setEnabled(false);stop.setEnabled(true);export.setEnabled(false);status.setText("Сбор активен. Выполните действия в Likee и нажмите Остановить.");
- new Thread(()->collect(p)).start();}
+ new Thread(new Runnable(){public void run(){collect(p);}}).start();}
  void collect(String p){try{File f=new File(dir,"diagnostics.txt");BufferedWriter w=new BufferedWriter(new FileWriter(f));long end=System.currentTimeMillis()+900000;int i=0;
  while(running&&System.currentTimeMillis()<end){String pid=su("pidof "+p).trim().replaceAll("[^0-9 ]","");String id=pid.isEmpty()?"":pid.split(" ")[0];String ts=new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ",Locale.US).format(new Date());
  StringBuilder s=new StringBuilder("\n===== "+ts+" =====\npackage="+p+" pid="+id+"\n");s.append(su("date; id; getprop ro.build.version.release; getprop ro.build.version.sdk"));
@@ -22,7 +22,7 @@ public class MainActivity extends Activity {
  if(i++%3==0)s.append("\n-- logcat snapshot --\n").append(su("logcat -d -t 1000 -v threadtime 2>/dev/null"));
  w.write(redact(s.toString()));w.flush();Thread.sleep(2500);}
  w.close();}catch(Exception e){try{FileWriter w=new FileWriter(new File(dir,"error.txt"));w.write(e.toString());w.close();}catch(Exception ignored){}}
- running=false;runOnUiThread(()->{start.setEnabled(true);stop.setEnabled(false);export.setEnabled(true);status.setText("Сбор завершён: "+dir.getAbsolutePath());});}
+ running=false;runOnUiThread(new Runnable(){public void run(){start.setEnabled(true);stop.setEnabled(false);export.setEnabled(true);status.setText("Сбор завершён: "+dir.getAbsolutePath());}});}
  String redact(String s){String[] ps={"(?i)(authorization\\s*[:=]\\s*)[^\\s,;]+","(?i)((?:cookie|set-cookie|service[-_]?token|access[-_]?token|refresh[-_]?token|auth[-_]?token|password|passwd|pinCode|pin_code|pincodeCookie|salt)\\s*[:=]\\s*)[^\\r\\n,;]+","(?i)(bearer\\s+)[A-Za-z0-9._~+/-]+=*"};for(String p:ps)s=Pattern.compile(p).matcher(s).replaceAll("$1[REDACTED]");return s;}
  String su(String c){StringBuilder b=new StringBuilder();try{Process x=new ProcessBuilder("su","-c",c).redirectErrorStream(true).start();BufferedReader r=new BufferedReader(new InputStreamReader(x.getInputStream()));String q;while((q=r.readLine())!=null)b.append(q).append('\n');x.waitFor();}catch(Exception e){b.append("ERROR ").append(e).append('\n');}return b.toString();}
  void zip(){try{File zf=new File(getExternalFilesDir(null),dir.getName()+".zip");java.util.zip.ZipOutputStream z=new java.util.zip.ZipOutputStream(new FileOutputStream(zf));File[] fs=dir.listFiles();if(fs!=null)for(File f:fs){z.putNextEntry(new java.util.zip.ZipEntry(f.getName()));FileInputStream in=new FileInputStream(f);byte[] a=new byte[8192];int n;while((n=in.read(a))>0)z.write(a,0,n);in.close();z.closeEntry();}z.close();status.setText("ZIP: "+zf.getAbsolutePath());}catch(Exception e){status.setText("Ошибка ZIP: "+e);}}
