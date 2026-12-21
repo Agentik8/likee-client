@@ -550,3 +550,29 @@ The call site around `0x23876–0x2390e` clarifies the immediate input contract 
 This narrows the framing question: the bytes hashed/processed are first materialized as a byte sequence described by the `(mode, length, pointer)` input descriptor. The call site alone does not reveal who constructed that descriptor or whether its payload already contains a key, prefix, timestamp, token, or encoded body. Nor does the text-output copy establish the final signature encoding (hex/base64/etc.) without tracing the provider result construction. The exact secret/key schedule and message composition therefore remain unresolved.
 
 The `strlen`/`memcpy` observation is important: do not assume the Java `byte[]` returned by `SignUtil.sign2` is the 48-byte digest. The core may format or encode a digest-derived value before returning it.
+
+
+## 22. Correction: sign2's second-stage descriptor is global configuration, not the Java message
+
+A closer register/stack reconstruction of `0x234b0` corrects the interpretation in the preceding section. The object in `r4` at `0x23876` is loaded from a global/GOT-backed location near function entry (`0x234ca–0x234d2`); it is not the Java input buffer and should not be described as a descriptor created from the Java argument.
+
+The Java JNI arguments are preserved separately by the core prologue:
+
+- `[r7-0x3c]`: output byte-array pointer slot (original `r3`);
+- `[r7-0x38]`: input byte-array pointer (original `r1`);
+- `[r7-0x30]`: output-length slot (original `r2`);
+- `[r7-0x34]`: original input length (original `r0`).
+
+At `0x23876–0x238b8`, the code reads the global descriptor:
+
+- `[r4]`: mode byte;
+- `[r4+4]`: byte count (or a mode-derived count);
+- `[r4+8]`: pointer to configured bytes; alternate mode uses inline bytes beginning at `r4+1`.
+
+Those configured bytes are copied to a temporary stack buffer (`r8`). The subsequent call at `0x2390e` passes the provider/context object (`r6`), that copied configuration (`r8`, length `r5`), and two additional arguments: the original Java input pointer (`[r7-0x38]`) and the 64-byte initialized state buffer (`r6`/its related state, as arranged by the caller). The provider adapter therefore receives both configured material and the Java-supplied message/state; the earlier statement that the descriptor itself represented the input message was incorrect.
+
+### What this narrows down
+
+This is consistent with a keyed or configured SHA-384 operation: the core supplies a global configured byte sequence separately from the Java input. It does **not** yet prove that the configured sequence is a secret key, nor establish whether the adapter implements HMAC, a keyed digest, a white-box transform, or a protocol-specific composition. The global descriptor's initialization site and the implementation behind the provider's virtual calls remain the next targets.
+
+The output path at `0x2399e–0x239b4` also confirms that the adapter's text result is measured with `strlen`, its length is written through the output-length pointer, and the bytes are copied to the Java output buffer. This is the native core's immediate Java-facing result contract.
