@@ -1,0 +1,204 @@
+# Likee profile video protocol — reverse-engineering notes
+
+**Status:** protocol path identified; authenticated HTTP request is not yet reproducible in this client.  
+**Scope:** server-side profile video retrieval only. This document does not describe or investigate local media caches.
+
+## 1. Why the current REST path is insufficient
+
+The client's existing REST calls to `/likee-activity-flow-micro/...` can return profile-video metadata, but sampled `getUserVideo` responses have `videoUrl: null`. The square-feed and `getVideoInfo` calls have repeatedly returned Likee error `52010` ("system busy"). This is why the current REST parser cannot reliably obtain playable server URLs.
+
+The original Likee Android application uses a separate internal RPC protocol for profile posts. The RPC response contains `VideoPost[]`; the original app maps the protobuf video URL field into its player model.
+
+## 2. Confirmed request path in the original application
+
+Relevant original-app classes:
+
+- `sg.bigo.live.community.mediashare.puller.i0` — profile-post puller; builds pagination and tab parameters.
+- `sg.bigo.live.manager.video.x` — request builder and callback dispatch.
+- `video.like.t9j` — request model for `PCS_KKBatchGetVideoPost`.
+- `video.like.u9j` — response model `PCS_KKBatchGetVideoPostRes`.
+- `video.like.enh` — transport dispatcher; chooses the YY/Linkd transport or HTTP fallback.
+- `video.like.guj` — HTTP fallback implementation.
+- `sg.bigo.live.manager.video.x.l` — response callback.
+
+The profile puller calls `x.W(...)`, which constructs a `t9j` request and submits it through `enh.x().w(0, request, callback)`.
+
+### Request parameters assembled by the profile puller
+
+The observed call supplies:
+
+| Parameter | Meaning / observed behavior |
+|---|---|
+| `uid` | Profile owner's Likee UID |
+| `tabType` | `0` for user posts; `1` for liked videos |
+| `count` | Usually 30; an alternate path uses 12 |
+| `last_postId` | Numeric pagination cursor |
+| `reserve` | Additional pagination/reservation value |
+| `is_reserve` | Reservation-mode flag |
+| recommendation group | Optional context, depending on the caller |
+| compatibility flags | Optional feature flags, depending on settings |
+
+The puller processes response pagination fields including `is_end`, `reserve`, `constructing_list`, and `next_postid`.
+
+Observed optional `otherValue` entries include:
+
+- `use_title_cover=1`
+- `support_picture=1`
+- `support_superfollow=1` when enabled
+- `support_short_play=1` conditionally
+- `get_top_post=1` for selected modes
+
+These flags are conditional; do not assume every request sends all of them.
+
+## 3. RPC request model
+
+Request class: `video.like.t9j`
+
+- RPC name: `PCS_KKBatchGetVideoPost`
+- RPC ID: `828189` (`0xCA31D`)
+- Compatibility base: `i5b`, which extends `IProtocolCompat32`
+- `v8b.y()` maps tab type 0 to `USER_POST_VIDEO` and 1 to `USER_LIKE_VIDEO`.
+
+Observed request fields:
+
+| Field | Type | Default / notes |
+|---|---|---|
+| `uid` | `Uid` | Invalid UID by default; must be populated |
+| `seqId` | int | Sequence ID |
+| `tabType` | byte | 0 = posts, 1 = liked videos |
+| `count` | int | Number of posts |
+| `last_postId` | long | Pagination cursor |
+| `platform` | int | Default 1 |
+| `clientVersionCode` | int | Filled from app version provider |
+| `otherValue` | map<string,string> | Optional request flags |
+
+The JSON marshaller emits these keys:
+
+```json
+{
+  "uid": "...",
+  "seqId": 0,
+  "tabType": 0,
+  "count": 30,
+  "last_postId": 0,
+  "reqFrom": 0,
+  "platform": 1,
+  "clientVersionCode": 0,
+  "otherValue": {}
+}
+```
+
+This is a structural example, not a ready-to-send request. Real UID, sequence, client version and optional values must come from the runtime context.
+
+The binary marshaller writes the fields in this order: UID, sequence ID, tab type, count, last post ID, request-origin byte (0), platform, client version, then the set/map payloads.
+
+## 4. Response model and video URL path
+
+Response class: `video.like.u9j`
+
+- RPC name: `PCS_KKBatchGetVideoPostRes`
+- RPC ID: `828445`
+- Response fields: `code`, `uid`, `seqId`, `tabType`, `posts`, `otherVal`.
+- JSON parsing reads root `code`; when it is 0, it reads `result.uid`, `result.seqId`, `result.tabType`, `result.posts`, and `result.otherVal`.
+- Each item in `result.posts` is parsed as a `VideoPost`.
+- The response model reports success for code 0 or 200.
+
+The profile callback forwards tab type, posts and `otherVal` into `kvd.J(...)`. The profile puller converts returned proto posts with `VideoSimpleItem.readFromProto(...)` and then to the app's `VideoPost` model.
+
+The original app's model path confirms that the protobuf `VideoPost` video URL field is mapped into `VideoSimpleItem.video_url` / detail-model `videoUrl`, which is subsequently supplied to the player. Therefore the profile RPC response is the relevant server-data source for playable URLs.
+
+## 5. HTTP fallback transport
+
+When the YY service connection is unavailable and the URI is eligible for HTTP fallback, `enh` routes the request through `guj`.
+
+Observed endpoint:
+
+```
+https://welogapi.bigo.sg/welog_http2yy_ex
+```
+
+The HTTP fallback wraps the serialized RPC request in an envelope with these fields:
+
+| Field | Source / purpose |
+|---|---|
+| `body` | JSON from `request.marshallJson()` |
+| `fromUid` | Runtime UID from `yk3.A()`, masked to unsigned 32-bit |
+| `token` | Service token obtained through the internal Likee service context |
+| `token_ext` | Empty string in the observed code path |
+| `uri` | Encoded RPC URI from `azc.z(request.uri())` |
+| `ts` | `SystemClock.elapsedRealtime()` |
+| `sign_ver` | `SignUtil.getSignVersion()` |
+| `sign` | Native-backed signature over request body, token and timestamp |
+
+Conceptually, the signature input assembled by the Java wrapper is:
+
+```
+body + token + timestamp
+```
+
+The bytes are passed to `mnq` through a safe native-call wrapper; the returned digest is rendered as hexadecimal. This is not sufficient information to reproduce the signature independently: the exact native implementation, signing version and runtime token are required.
+
+The HTTP fallback also uses the app's runtime sequence provider (`s1l`) to assign a sequence ID before sending the request.
+
+## 6. Authentication and transport dependencies
+
+The HTTP envelope depends on app-internal runtime state:
+
+1. **Service token:** obtained through `vbs.G()` and the service-token accessor (`dhb.Cf()`).
+2. **Sender UID:** obtained from `yk3.A()`.
+3. **Sequence ID:** assigned through the Linkd sequence provider (`s1l`).
+4. **Signing version:** supplied by `SignUtil.getSignVersion()`.
+5. **Signature:** computed through `mnq`, which is a native-backed component in the observed call path.
+6. **RPC URI encoding:** supplied by `azc.z(...)`.
+
+Consequently, the endpoint and envelope alone do not make this a public unauthenticated API. Replaying a guessed JSON body without the correct token, sequence and signature is not a valid implementation.
+
+## 7. What is established vs. still unknown
+
+### Established from original-app code
+
+- The profile-post request is `PCS_KKBatchGetVideoPost` (RPC 828189).
+- Its response is `PCS_KKBatchGetVideoPostRes` (RPC 828445).
+- The request includes UID, tab type, count and pagination cursor.
+- The response contains a list of protobuf `VideoPost` objects.
+- The original app maps the protobuf video URL into its player model.
+- The dispatcher has a YY/Linkd transport and an HTTP fallback.
+- The HTTP fallback endpoint and envelope field names are identified.
+- The signature wrapper combines body, token and elapsed-realtime timestamp before calling `mnq`.
+
+### Not yet established / not implemented in this client
+
+- Exact native implementation and output semantics of `mnq`.
+- Full implementation and runtime behavior of `SignUtil.getSignVersion()`.
+- How to obtain a valid service token outside the original app's service context.
+- Whether additional HTTP headers, device identifiers or anti-abuse checks are required.
+- A complete request/response capture from a live authenticated original-app session.
+- A tested implementation of this RPC in Likee Viewer.
+
+Until these are resolved, do not treat the sample JSON as a working API call and do not claim that the current client can fetch playable video URLs through this route.
+
+## 8. Suggested implementation sequence
+
+1. Finish tracing `mnq`, `SignUtil`, service-token acquisition, UID source and HTTP headers.
+2. Confirm the HTTP envelope against a real request generated by the original app, with secrets redacted.
+3. Confirm the server response shape and the exact `VideoPost` URL field using a successful response.
+4. Implement the RPC transport behind a separate API method; keep the existing REST metadata path isolated.
+5. Add pagination and tab handling (`USER_POST_VIDEO` / `USER_LIKE_VIDEO`).
+6. Validate that returned URLs are server-hosted, reachable and playable before wiring them into the player.
+
+## 9. Reverse-engineering source map
+
+The findings were extracted from the original Likee Android APK (package `video.like`, version `5.52.1`) using JADX/Smali inspection. Key classes to search in a decompilation:
+
+- `sg/bigo/live/community/mediashare/puller/i0`
+- `sg/bigo/live/manager/video/x`
+- `video/like/t9j`
+- `video/like/u9j`
+- `video/like/enh`
+- `video/like/guj`
+- `video/like/s1l`
+- `video/like/i5b`
+- `com/yy/sdk/module/videocommunity/data/VideoSimpleItem`
+- `VideoDetailDataSource.DetailData`
+
+The exact line numbers can vary between JADX versions and decompilation settings.
