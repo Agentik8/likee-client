@@ -265,3 +265,22 @@ The symbol table confirms these native methods are implemented in the bundled li
 **Now confirmed:** the exact signing call chain ends at `SignUtil.sign2(byte[])` in `libexchangekey.so`; its output is hex-encoded for the envelope's `sign` field.
 
 **Still unresolved:** the native signing algorithm and runtime prerequisites; obtaining the service token and sender UID from the internal service; and validating a complete request against a live authenticated session. The app client still has no tested implementation of this RPC, and no APK behavior has changed as a result of this analysis.
+
+
+## 12. Native signing initialization and mode selection
+
+The follow-up Java trace confirms the initialization sequence around SignUtil:
+
+- SignUtil loads c++_shared and exchangekey.
+- It obtains the application context through the Likee runtime (gn0.w()) and calls the native SignUtil.setContext(context) when available.
+- It then calls SignUtil.setUseOldSign(z.b()).
+- z.b() selects the old-sign mode when no exchange-key configuration provider is registered, when the native-crash preference is set, or when the white-box-sign preference is disabled. The relevant preferences include key_exchangekey_native_crash and key_exchangekey_whitebox_switch.
+- Startup initialization separately reads key_exchangekey_ecdhv2_switch_2 and sets the next exchange-key protocol version accordingly. The exchange-key startup task initializes the TcpNativeExchangeKeyImpl path when requested.
+
+TcpNativeExchangeKeyImpl is the separate TCP/Linkd exchange-key component. It initializes its native context with the app version (7347 in the inspected APK), selects an exchange-key protocol version, and creates a native key-exchanger instance. This is evidence of broader native exchange-key infrastructure, but it does not prove that SignUtil.sign2() directly uses that TCP key exchanger for each HTTP signature.
+
+### Native ELF inspection
+
+The bundled libexchangekey.so in this APK is an ARM 32-bit ELF shared object and is stripped. Its dynamic symbol table still exposes JNI entry points including SignUtil.sign2, sign3, getSignVersion, setContext, and setUseOldSign. Exported symbols establish the native boundary, but symbol names alone do not disclose the implementation.
+
+The analysis workflow has been extended to run ARM-aware disassembly against these JNI entry points and export their function bodies, symbol table, and relocations. The resulting disassembly must be reviewed before drawing conclusions about the actual hash/signature algorithm. No algorithm or signing key has been inferred from strings or symbol names alone.
