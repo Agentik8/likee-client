@@ -42,8 +42,8 @@ public class ApiTest {
         check("http://v.x/a_4.mp4?a=1&b=2".equals(Api.parseVideoUrl("window.data = {\"video_url\":\"http:\\/\\/v.x\\/a_4.mp4?a=1\\u0026b=2\"};")), "ссылка на файл со страницы видео");
         check("https://v.x/nested.mp4?a=1&b=2".equals(Api.parseVideoUrl("window.data = {\"originVideoInfo\":{\"video_url\":\"https:\\/\\/v.x/nested.mp4?a=1\\u0026b=2\"}};")), "ссылка из originVideoInfo");
         check("https://v.x/root.mp4".equals(Api.parseVideoUrl("window.data = {\"video_url\":\"https://v.x/root.mp4\"};")), "корневая ссылка на файл");
-        check("https://cdn.x/new.mp4?a=1&b=2".equals(Api.parseVideoUrl("<script>window.__INITIAL_STATE__={\\\"videoUrl\\\":\\\"https:\\\\/\\\\/cdn.x/new.mp4?a=1\\u0026b=2\\\"}</script>")), "ссылка из нового JS state вне window.data");
-        check("https://cdn.x/tag.mp4?token=abc&x=1".equals(Api.parseVideoUrl("<video src=\\\"https://cdn.x/tag.mp4?token=abc&amp;x=1\\\"></video>")), "ссылка из HTML video src");
+        check("https://cdn.x/new.mp4?a=1&b=2".equals(Api.parseVideoUrl("<script>window.__INITIAL_STATE__={\"videoUrl\":\"https://cdn.x/new.mp4?a=1\\u0026b=2\"}</script>")), "ссылка из нового JS state вне window.data");
+        check("https://cdn.x/tag.mp4?token=abc&x=1".equals(Api.parseVideoUrl("<video src=\"https://cdn.x/tag.mp4?token=abc&amp;x=1\"></video>")), "ссылка из HTML video src");
         Api.siteBase = Api.apiBase;
         Api.Video resolved = new Api.Video();
         resolved.likeeId = "creator";
