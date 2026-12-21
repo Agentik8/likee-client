@@ -114,54 +114,48 @@ jobs:
           python3 - <<'PY'
           import os,re
           root='out/jadx/sources'
-          patterns=[
-            re.compile(r'\\bt9j\\b'),
-            re.compile(r'\\benh\\b'),
-            re.compile(r'\\bclass\\s+x\\b'),
-            re.compile(r'\\bclass\\s+l\\b'),
-            re.compile(r'\\binterface\\s+.*Request'),
-            re.compile(r'(?i)VideoPost|GetUserVideo|next_postid|ensureSendProtoBuf|sendProtoBuf')
-          ]
           selected={}
           for base,_,names in os.walk(root):
             for name in names:
-              if not name.endswith('.java'): continue
+              if not name.endswith('.java'):
+                continue
               p=os.path.join(base,name)
-              try: s=open(p,encoding='utf-8',errors='replace').read()
-              except OSError: continue
               rel=os.path.relpath(p,root)
-              score=0
-              if re.search(r'\\bt9j\\b',s): score+=100
-              if re.search(r'\\benh\\b',s): score+=80
-              if 'sg/bigo/live/manager/video/x.java'==rel: score+=300
-              if 'sg/bigo/live/community/mediashare/puller/i0.java'==rel: score+=300
-              if score: selected[rel]=p
+              try:
+                source=open(p,encoding='utf-8',errors='replace').read()
+              except OSError:
+                continue
+              if rel in ('sg/bigo/live/manager/video/x.java','sg/bigo/live/community/mediashare/puller/i0.java'):
+                selected[rel]=p
+              elif re.search(r'class\\s+t9j\\b',source) or re.search(r'class\\s+enh\\b',source):
+                selected[rel]=p
+              elif 'enh.x().w(0, t9jVar' in source:
+                selected[rel]=p
           with open('out/profile-request-dispatch.txt','w') as out:
             for rel,p in sorted(selected.items()):
               lines=open(p,encoding='utf-8',errors='replace').read().splitlines()
               out.write('\\n===== '+rel+' =====\\n')
               for i,line in enumerate(lines,1):
-                if rel.endswith('/x.java') or re.search(r'\\bt9j\\b|\\benh\\b|ensureSendProtoBuf|sendProtoBuf|GetUserVideo|VideoPost',line):
+                if rel.endswith('/x.java') or 't9j' in line or 'enh' in line or 'ensureSendProtoBuf' in line or 'sendProtoBuf' in line or 'VideoPost' in line:
                   out.write('%d: %s\\n'%(i,line))
           PY
-          {
-            echo '## Request model class references'
-            grep -RIlE 'L[^;]*;->|L[^;]*; ' out/apktool/smali* 2>/dev/null | grep -E '/t9j\\.smali$|/enh\\.smali$|/x\\.smali        uses: actions/upload-artifact@v4
-        with:
-          name: likee-profile-puller-full-trace
-          path: |
-            out/profile-puller-full.txt
-            out/profile-rpc-crossrefs.txt
-            out/profile-puller-smali.txt
-            out/all-rpc-methods.txt
-            out/profile-request-dispatch.txt
-            out/profile-request-smali.txt
-          retention-days: 14
- | head -n 100 || true
-            echo '## Profile request dispatch and model'
-            grep -RInE 'Lsg/bigo/live/manager/video/x;->W|L[^;]*t9j;->|L[^;]*enh;->w|welog\\.video_front/VideoFront/' out/apktool/smali* 2>/dev/null | head -n 20000 || true
-          } > out/profile-request-smali.txt
-          echo "request dispatch report lines: $(wc -l < out/profile-request-dispatch.txt)"
+          python3 - <<'PY'
+          import os
+          roots=['out/apktool/smali']
+          roots += ['out/apktool/'+x for x in os.listdir('out/apktool') if x.startswith('smali_')]
+          with open('out/profile-request-smali.txt','w') as out:
+            for root in roots:
+              if not os.path.isdir(root):
+                continue
+              for base,_,names in os.walk(root):
+                for name in names:
+                  if name in ('t9j.smali','enh.smali') or base.endswith('/sg/bigo/live/manager/video') and name=='x.smali':
+                    p=os.path.join(base,name)
+                    out.write('\\n===== '+p+' =====\\n')
+                    out.write(open(p,encoding='utf-8',errors='replace').read())
+          print('Java report:',os.path.getsize('out/profile-request-dispatch.txt'))
+          print('Smali report:',os.path.getsize('out/profile-request-smali.txt'))
+          PY
       - name: Upload exact trace
         uses: actions/upload-artifact@v4
         with:
@@ -171,4 +165,6 @@ jobs:
             out/profile-rpc-crossrefs.txt
             out/profile-puller-smali.txt
             out/all-rpc-methods.txt
+            out/profile-request-dispatch.txt
+            out/profile-request-smali.txt
           retention-days: 14
