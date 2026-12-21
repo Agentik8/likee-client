@@ -628,3 +628,16 @@ This provides the next concrete experiment: run the original app on a locally co
 ### Addressing note
 
 The callback pointer is Thumb-tagged (`0x24635`); its code entry is `0x24634`, which immediately branches into the body at `0x24640`. Treating `0x24640` as the callback's literal entry omitted those initial instructions. The probe hooks the Thumb-tagged callback pointer.
+
+
+## Runtime probe hardening (2026-12-22)
+
+The metadata-only Frida probe in `tools/frida/trace-sign2-metadata.js` was hardened:
+
+- It waits for `libexchangekey.so` to load and installs hooks once.
+- It rejects non-32-bit-ARM processes rather than applying ARM32 offsets to another ABI.
+- It checks that hook addresses fall inside the loaded module and logs installation failures.
+- It records only pointer/length/mode metadata; it does not dump input, output, token, key, or configured bytes.
+- The probe still requires a real Likee 5.52.1 ARM32 process and has not been runtime-validated in this environment.
+
+The offsets are build-specific. A successful hook installation is not proof that the observed descriptor interpretation is correct; that requires comparing the runtime metadata and call sequence with the static analysis. No native signing algorithm or Android client implementation is claimed by this tooling change.
