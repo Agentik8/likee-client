@@ -233,3 +233,35 @@ The fallback creates a JSON request body using the JSON media type (`application
 ### Current implementation boundary
 
 The trace has now established where token and UID come from, that the signing-version getter is native, and that the actual signing work is delegated through `huj`. It still does **not** provide a safe, standalone recipe for generating a valid signature or obtaining the service token outside the original app runtime. No production request should be synthesized from the envelope alone.
+
+
+## 11. Follow-up trace: exact Java-to-native signing call
+
+Workflow run [50893261837](https://github.com/Agentik8/likee-client/actions/runs/50893261837) completed successfully and exported the `huj` runnable, `SignUtil` declarations, and the native symbol inventory.
+
+The previous section can now be made more precise:
+
+1. `guj.u(timestamp, body, token)` constructs the UTF-8 input `body + token + timestamp`.
+2. It creates a one-element byte-array holder and calls `RunUtil.safelyRun(new huj(holder, input))`.
+3. `huj.run()` executes `SignUtil.sign2(input.getBytes("utf-8"))` and stores the returned bytes in the holder.
+4. After the runnable completes, `guj.u()` converts the returned signature bytes to lowercase hexadecimal using `mnq.y(length, bytes)`.
+
+This confirms that **`SignUtil.sign2(byte[])` is the exact native entry point used for the HTTP fallback signature**. `mnq.y` remains only a byte-to-hex conversion routine.
+
+### Native library evidence
+
+The original APK includes `libexchangekey.so`. Its exported JNI symbol inventory includes:
+
+- `Java_sg_bigo_sdk_exchangekey_SignUtil_sign2`
+- `Java_sg_bigo_sdk_exchangekey_SignUtil_sign3`
+- `Java_sg_bigo_sdk_exchangekey_SignUtil_signWeb`
+- `Java_sg_bigo_sdk_exchangekey_SignUtil_getSignVersion`
+- `Java_sg_bigo_sdk_exchangekey_SignUtil_getSignLen`
+
+The symbol table confirms these native methods are implemented in the bundled library, but the Java trace and symbol names alone do not reveal the cryptographic algorithm, key material, signature format, or whether the native routine depends on additional initialized app state. `SignUtil` also loads `c++_shared` and `exchangekey` and initializes its native context from the Android application context.
+
+### Updated status
+
+**Now confirmed:** the exact signing call chain ends at `SignUtil.sign2(byte[])` in `libexchangekey.so`; its output is hex-encoded for the envelope's `sign` field.
+
+**Still unresolved:** the native signing algorithm and runtime prerequisites; obtaining the service token and sender UID from the internal service; and validating a complete request against a live authenticated session. The app client still has no tested implementation of this RPC, and no APK behavior has changed as a result of this analysis.
