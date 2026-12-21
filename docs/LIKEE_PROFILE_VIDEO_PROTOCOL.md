@@ -517,3 +517,20 @@ The neighboring table records corroborate the descriptor layout: their names res
 - Do not implement plain SHA-384 or HMAC-SHA384 in the client until the remaining key and message construction are recovered and the result is validated against a known Likee request/signature pair.
 
 The previous section's MD5 observation remains valid as a separate provider entry; MD5 is not the algorithm selected by the `sign2` index-4 path.
+
+
+## 20. SHA-384 provider callbacks and digest mechanics recovered
+
+The callback addresses in the selected descriptor at `0x5430c` have now been followed into executable code. This confirms that the descriptor is an operational SHA-384 provider, not merely a name/metadata record.
+
+- The descriptor records digest size `0x30` (48 bytes) and block size `0x80` (128 bytes).
+- The update callback routes to `0x31638`. It maintains a 128-bit byte counter, buffers partial input in the context at offset `0x50`, and invokes the compression routine for each complete 128-byte block.
+- The finalization callback routes to `0x316d6`. It appends the `0x80` padding byte, zero-fills the remainder, and writes the message bit length in big-endian byte order before the final compression pass. It copies the 48-byte digest from the SHA-384 state in big-endian word order.
+- The compression routine is `0x30c70`. It parses 128-byte blocks as big-endian 64-bit words, expands the SHA-512 message schedule, and performs the 80-round SHA-512 compression structure. SHA-384 uses this SHA-512 compression function with its own initial state and truncates the result to 48 bytes.
+- The SHA-384 initial state is initialized in the nearby provider initialization path; its context layout is 0xd8 bytes, including counters, buffered block and eight 64-bit chaining words.
+
+This establishes the selected provider's digest implementation and its update/final semantics. It still does **not** establish the complete `SignUtil.sign2` construction: the caller-side `0x24d98` dispatcher and provider adapter must still be traced to determine exactly which bytes are fed to the digest, whether a secret key is mixed in, and whether there is an outer/inner hash or other keyed transform. The SHA-384 compression routine is not by itself proof of HMAC-SHA384.
+
+### Implementation status
+
+No client-side signing code has been added. A correct implementation requires recovering the precise message/key framing and validating output against a captured request, timestamp, token and signature tuple from the original application. Until that evidence exists, using `MessageDigest("SHA-384")` or a generic HMAC implementation would be a guess.
