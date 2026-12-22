@@ -22791,6 +22791,288 @@ public final class TenorManager {
 
 ~~~
 
+### com/yy/iheima/BaseApplication.java
+~~~java
+package com.yy.iheima;
+
+import android.app.Application;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.os.Handler;
+import sg.bigo.core.task.AppExecutors;
+import video.like.d62;
+import video.like.e62;
+import video.like.gn0;
+import video.like.hk5;
+import video.like.pel;
+import video.like.s7n;
+import video.like.wqf;
+import video.like.x7k;
+import video.like.xg0;
+
+/* loaded from: classes3.dex */
+public abstract class BaseApplication extends Application {
+    private boolean z = false;
+
+    @Override // android.content.ContextWrapper
+    protected void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
+        gn0.d(context);
+        String[] strArr = {"video.like", "com.yy.iheima", "sg.bigo", "stat_sdk", "video.like"};
+        int i = e62.f12605x;
+        synchronized (e62.class) {
+            d62.x(strArr);
+        }
+    }
+
+    @Override // android.app.Application
+    public void onCreate() {
+        super.onCreate();
+        gn0.a(this);
+        pel.z();
+        AppExecutors.h();
+        z();
+        s7n.y(hk5.class, new wqf(this));
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
+        if (this.z || broadcastReceiver == null || !broadcastReceiver.getClass().getName().startsWith("rcalc") || !intentFilter.hasAction("android.intent.action.BATTERY_CHANGED")) {
+            return e62.w(broadcastReceiver, intentFilter, null, null);
+        }
+        this.z = true;
+        return null;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, String str, Handler handler) {
+        return e62.w(broadcastReceiver, intentFilter, str, handler);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void sendBroadcast(Intent intent) {
+        if (Build.VERSION.SDK_INT < 30 || !x7k.y()) {
+            e62.u(intent);
+            return;
+        }
+        try {
+            e62.u(intent);
+        } catch (Exception e) {
+            if (sg.bigo.live.pref.z.b().u().v()) {
+                return;
+            }
+            sg.bigo.live.pref.z.b().u().a(true);
+            h.c(e, false, null);
+        }
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void sendBroadcast(Intent intent, String str) {
+        e62.a(intent, str);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void unregisterReceiver(BroadcastReceiver broadcastReceiver) {
+        e62.b(broadcastReceiver);
+    }
+
+    public abstract xg0 z();
+}
+
+~~~
+
+### com/yy/iheima/MyApplication.java
+~~~java
+package com.yy.iheima;
+
+import android.app.Application;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
+import com.yy.iheima.l;
+import java.util.HashSet;
+import kotlin.jvm.internal.Intrinsics;
+import m.x.common.utils.Utils;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.likee.apkcheck.ApkChecker;
+import sg.bigo.live.dynamicfeature.abnormal.AbnormalApkActivity;
+import sg.bigo.mobile.android.market.gp.GpDelegate;
+import video.like.aaq;
+import video.like.e3o;
+import video.like.eaq;
+import video.like.gn0;
+import video.like.ibs;
+import video.like.iw1;
+import video.like.j6n;
+import video.like.n5;
+import video.like.ps1;
+import video.like.ptk;
+import video.like.px6;
+import video.like.qgn;
+import video.like.qo2;
+import video.like.s7n;
+import video.like.sdf;
+import video.like.sdg;
+import video.like.sxp;
+import video.like.u9q;
+import video.like.vtf;
+import video.like.wt4;
+import video.like.wtf;
+import video.like.x9q;
+import video.like.xg0;
+import video.like.y9q;
+import video.like.yk3;
+import video.like.zxf;
+
+/* loaded from: classes3.dex */
+public class MyApplication extends BaseApplication implements ps1 {
+
+    @Deprecated
+    public static long u;
+    private static MyApplication w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private int f5665x;
+    private com.yy.iheima.startup.w y;
+    private static e3o v = new e3o();
+
+    @Deprecated
+    public static int b = -1;
+
+    public static Application x() {
+        return w;
+    }
+
+    @Override // video.like.ps1
+    public final int D() {
+        int v2 = yk3.z.v();
+        if (v2 != 0) {
+            this.f5665x = v2;
+        }
+        if (this.f5665x == 0) {
+            this.f5665x = qgn.z("pref_config_wrapper").getInt("pref_key_uid", 0);
+        }
+        return this.f5665x;
+    }
+
+    @Override // video.like.ps1
+    public final boolean E() {
+        return Utils.N(ptk.z());
+    }
+
+    @Override // video.like.ps1
+    public final boolean F() {
+        return Utils.S(ptk.z());
+    }
+
+    @Override // com.yy.iheima.BaseApplication, android.content.ContextWrapper
+    protected final void attachBaseContext(Context context) {
+        e3o e3oVar = v;
+        e3oVar.f();
+        int i = gn0.u;
+        super.attachBaseContext(context);
+        if (!sdf.y(context)) {
+            video.like.i.c(this, ibs.z, new GpDelegate());
+            Intrinsics.checkNotNullParameter(this, "context");
+            String z = ptk.z();
+            ApkChecker.f7196x.getClass();
+            boolean y = ApkChecker.y();
+            if (!y && ptk.x(z)) {
+                Intent intent = new Intent(this, (Class<?>) AbnormalApkActivity.class);
+                intent.addFlags(268468224);
+                startActivity(intent);
+            }
+            if (!y && !n5.z(z)) {
+                System.exit(0);
+                throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
+            }
+            if (!n5.z(ptk.z())) {
+                com.tencent.mmkv.c.v(this, new wtf(), new vtf());
+            }
+            iw1.z(this);
+        }
+        String z2 = ptk.z();
+        if (ptk.x(z2)) {
+            this.y = new zxf();
+        } else if (z2 == null || !z2.endsWith(":service")) {
+            HashSet<Integer> hashSet = Utils.f;
+            if ((z2 == null || !z2.endsWith(":loaddex")) && !n5.z(z2)) {
+                this.y = new wt4();
+            } else {
+                this.y = new px6();
+            }
+        } else {
+            this.y = new j6n();
+        }
+        this.y.z(context);
+        e3oVar.e();
+    }
+
+    @Override // android.app.Application, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        this.y.onConfigurationChanged(configuration);
+    }
+
+    @Override // com.yy.iheima.BaseApplication, android.app.Application
+    public final void onCreate() {
+        e3o e3oVar = v;
+        e3oVar.h();
+        if (n5.z(ptk.z())) {
+            return;
+        }
+        super.onCreate();
+        s7n.y(x9q.class, new eaq(getApplicationContext(), new u9q()));
+        s7n.y(y9q.class, new aaq(getApplicationContext()));
+        u = System.currentTimeMillis();
+        w = this;
+        sdg sdgVar = new sdg();
+        Intrinsics.checkNotNullParameter(sdgVar, "<set-?>");
+        qo2.z = sdgVar;
+        this.y.l(this);
+        this.y.onCreate();
+        l.z zVar = l.u;
+        zVar.z(getApplicationContext()).w();
+        synchronized (zVar) {
+            l.a = null;
+        }
+        AppExecutors.g().x().execute(new k(this));
+        e3oVar.g();
+    }
+
+    @Override // android.app.Application, android.content.ComponentCallbacks
+    public final void onLowMemory() {
+        super.onLowMemory();
+        this.y.getClass();
+    }
+
+    @Override // android.app.Application
+    public final void onTerminate() {
+        super.onTerminate();
+        this.y.y();
+    }
+
+    @Override // android.app.Application, android.content.ComponentCallbacks2
+    public final void onTrimMemory(int i) {
+        if (sdf.y(this)) {
+            b = i;
+            sxp.y(i);
+            super.onTrimMemory(i);
+            this.y.onTrimMemory(i);
+        }
+    }
+
+    @Override // com.yy.iheima.BaseApplication
+    public final xg0 z() {
+        return new xg0();
+    }
+}
+
+~~~
+
 ### sg/bigo/live/accountAuth/m.java
 ~~~java
 package sg.bigo.live.accountAuth;
@@ -24979,203 +25261,4 @@ public final class c extends yi1<sg.bigo.live.fresco.z> {
             zVar.g.z(i);
             sf1 sf1Var2 = zVar.g;
             if (!(sf1Var2 instanceof p5a) && (sf1Var2 instanceof nlh) && (plhVar = zVar.f) != null) {
-                HashMap<Integer, String> p = plhVar.p();
-                if (!u7e.x(p)) {
-                    ((nlh) zVar.g).c(p);
-                }
-            }
-            w = zVar.g.w();
-        }
-        hashMap.putAll(w);
-        return hashMap;
-    }
-}
-
-~~~
-
-### sg/bigo/live/googleeap/w.java
-~~~java
-package sg.bigo.live.googleeap;
-
-import android.app.Activity;
-import android.app.PendingIntent;
-import android.content.IntentSender;
-import android.text.TextUtils;
-import androidx.activity.result.ActivityResult;
-import androidx.activity.result.IntentSenderRequest;
-import androidx.fragment.app.FragmentActivity;
-import com.google.android.gms.auth.api.identity.Identity;
-import com.google.android.gms.auth.api.identity.VerifyWithGoogleRequest;
-import com.google.android.gms.auth.api.identity.VerifyWithGoogleResult;
-import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.common.api.Scope;
-import com.yy.iheima.CompatBaseActivity;
-import com.yy.iheima.startup.MainActivity;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import kotlin.Unit;
-import kotlin.jvm.functions.Function1;
-import kotlin.jvm.internal.Intrinsics;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import sg.bigo.live.config.ABSettingsConsumer;
-import video.like.a5m;
-import video.like.dj2;
-import video.like.e3a;
-import video.like.hn;
-import video.like.hrp;
-import video.like.iik;
-import video.like.kz0;
-import video.like.l4m;
-import video.like.ln;
-import video.like.lna;
-import video.like.mn;
-import video.like.qcp;
-import video.like.s7n;
-import video.like.sp9;
-import video.like.t2i;
-
-/* loaded from: classes7.dex */
-final class w implements lna {
-
-    @Nullable
-    private static mn<IntentSenderRequest> y;
-
-    @NotNull
-    public static final w z = new w();
-
-    private static void v(String str) {
-        HashMap hashMap = new HashMap();
-        hashMap.put("Authorization", "Bearer " + str);
-        t2i d = ((sp9) s7n.z(sp9.class)).d();
-        a5m a5mVar = new a5m();
-        try {
-            a5mVar.e("https://verifywithgoogle.googleapis.com/v1/ageVerification");
-            if (hashMap.size() > 0) {
-                for (Map.Entry entry : hashMap.entrySet()) {
-                    a5mVar.z((String) entry.getKey(), (String) entry.getValue());
-                }
-            }
-            l4m y2 = a5mVar.y();
-            hrp.u("GoogleAgeEapAuthManager", "callAgeApi, token: " + str + ", request: " + y2);
-            d.z(y2).h(new e3a());
-        } catch (IllegalArgumentException e) {
-            hrp.w("GoogleAgeEapAuthManager", "getAsync fail", e);
-        }
-    }
-
-    public static void x(MainActivity activity, ActivityResult result) {
-        Intrinsics.checkNotNullParameter(activity, "$activity");
-        Intrinsics.checkNotNullParameter(result, "result");
-        try {
-            VerifyWithGoogleResult verifyWithGoogleResultFromIntent = Identity.getAuthorizationClient((Activity) activity).getVerifyWithGoogleResultFromIntent(result.getData());
-            Intrinsics.checkNotNullExpressionValue(verifyWithGoogleResultFromIntent, "getVerifyWithGoogleResultFromIntent(...)");
-            String accessToken = verifyWithGoogleResultFromIntent.getAccessToken();
-            hrp.u("GoogleAgeEapAuthManager", "accessToken: " + accessToken + ", serverCode: " + verifyWithGoogleResultFromIntent.getServerAuthCode());
-            if (TextUtils.isEmpty(accessToken)) {
-                return;
-            }
-            v(accessToken);
-        } catch (ApiException e) {
-            iik.l(4, "", "verifyWithGoogleLauncher getVerifyWithGoogleResultFromIntent api exception: " + e.getMessage());
-            hrp.w("GoogleAgeEapAuthManager", "Failed:", e);
-        }
-    }
-
-    public final boolean u() {
-        return y != null;
-    }
-
-    @Override // video.like.lna
-    public final void y(@NotNull final MainActivity activity) {
-        Intrinsics.checkNotNullParameter(activity, "activity");
-        int i = z.y;
-        mn<IntentSenderRequest> mnVar = null;
-        if (ABSettingsConsumer.t0() < 0 || sg.bigo.live.pref.z.x().Ma.v()) {
-            y = null;
-            return;
-        }
-        hrp.u("GoogleAgeEapAuthManager", "initVerifyWithGoogleLauncher, state: " + activity.getLifecycle().y());
-        try {
-            mnVar = activity.registerForActivityResult(new ln(), new hn() { // from class: sg.bigo.live.googleeap.x
-                @Override // video.like.hn
-                public final void onActivityResult(Object obj) {
-                    w.x(MainActivity.this, (ActivityResult) obj);
-                }
-            });
-        } catch (Exception e) {
-            hrp.w("GoogleAgeEapAuthManager", "initVerifyWithGoogleLauncher error", e);
-        }
-        y = mnVar;
-    }
-
-    @Override // video.like.lna
-    public final void z(@NotNull final CompatBaseActivity activity) {
-        Intrinsics.checkNotNullParameter(activity, "activity");
-        hrp.u("GoogleAgeEapAuthManager", "verifyWithGoogle");
-        VerifyWithGoogleRequest build = VerifyWithGoogleRequest.builder().setRequestedScopes(Arrays.asList(new Scope("https://www.googleapis.com/auth/verified.age.over18.standard"))).build();
-        Intrinsics.checkNotNullExpressionValue(build, "build(...)");
-        Identity.getAuthorizationClient((Activity) activity).verifyWithGoogle(build).addOnSuccessListener(new dj2(new Function1<VerifyWithGoogleResult, Unit>() { // from class: sg.bigo.live.googleeap.GoogleAgeEapAuthManager$verifyWithGoogle$1
-            {
-                super(1);
-            }
-
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(VerifyWithGoogleResult verifyWithGoogleResult) {
-                invoke2(verifyWithGoogleResult);
-                return Unit.z;
-            }
-
-            /* JADX WARN: Code restructure failed: missing block: B:5:0x0023, code lost:
-            
-                r0 = sg.bigo.live.googleeap.w.y;
-             */
-            /* renamed from: invoke, reason: avoid collision after fix types in other method */
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void invoke2(VerifyWithGoogleResult verifyWithGoogleResult) {
-                VerifyWithGoogleResult verifyWithGoogleResult2;
-                mn mnVar;
-                hrp.u("GoogleAgeEapAuthManager", "verify success and hasResolution： " + verifyWithGoogleResult.hasResolution());
-                if (verifyWithGoogleResult.hasResolution()) {
-                    PendingIntent pendingIntent = verifyWithGoogleResult.getPendingIntent();
-                    if (pendingIntent == null || mnVar == null) {
-                        return;
-                    }
-                    IntentSender intentSender = pendingIntent.getIntentSender();
-                    Intrinsics.checkNotNullExpressionValue(intentSender, "getIntentSender(...)");
-                    mnVar.y(new IntentSenderRequest.z(intentSender).z());
-                    return;
-                }
-                try {
-                    verifyWithGoogleResult2 = Identity.getAuthorizationClient((Activity) FragmentActivity.this).getVerifyWithGoogleResultFromIntent(FragmentActivity.this.getIntent());
-                } catch (ApiException e) {
-                    iik.l(4, "", "verifyWithGoogle getVerifyWithGoogleResultFromIntent api exception: " + e.getMessage());
-                    qcp.z("----getVerifyWithGoogleResultFromIntent cause exception： ", e.getMessage(), "GoogleAgeEapAuthManager");
-                    verifyWithGoogleResult2 = null;
-                }
-                qcp.z("verifyWithGoogle, token: ", verifyWithGoogleResult2 != null ? verifyWithGoogleResult2.getAccessToken() : null, "GoogleAgeEapAuthManager");
-            }
-        })).addOnFailureListener(new kz0());
-    }
-}
-
-~~~
-
-### sg/bigo/live/model/component/gift/blast/impl/LiveBlastGiftDownloader.java
-~~~java
-package sg.bigo.live.model.component.gift.blast.impl;
-
-import android.text.TextUtils;
-import java.io.IOException;
-import java.util.ArrayList;
-import kotlin.LazyThreadSafetyMode;
-import kotlin.jvm.functions.Function0;
-import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.jvm.internal.Intrinsics;
-import kotlin.jvm.internal.SourceDebugExtension;
-import kotlin.x;
-import kotlinx.coroutines.JobSupport;
-import kotlinx.coroutines.
+                HashMap<Integer, Str
