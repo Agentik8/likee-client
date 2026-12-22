@@ -345,7 +345,7 @@ jobs:
             for p in base.rglob('*.smali'):
               try: body=p.read_text(errors='replace')
               except OSError: continue
-              declaration=bool(re.search(r'^\\.implements Lvideo/like/e5b;',body,re.M))
+              declaration=bool(re.search(r'^\.implements Lvideo/like/e5b;',body,re.M))
               focused=p.stem in target
               refs=('Lvideo/like/e5b;' in body or 'Lvideo/like/asa;' in body or
                     'Lvideo/like/ira;' in body or '0x13f61d' in body or
