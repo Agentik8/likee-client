@@ -126,7 +126,7 @@ jobs:
               try: s=p.read_text(errors='replace')
               except OSError: continue
               rel=f'{base.name}/{p.relative_to(base)}'
-              if ('DFData' in p.name or 'ProtoXImpl' in p.name or 'g2l' in p.name or 'e2l' in p.name or 'mgn' in p.name or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/y.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/z.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/x.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/w.smali'))):
+              if ('DFData' in p.name or 'ProtoXImpl' in p.name or 'g2l' in p.name or 'e2l' in p.name or 'mgn' in p.name or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/y.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/z.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/x.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/w.smali')) or str(p).endswith('/sg/bigo/sdk/network/util/u.smali') or str(p).endswith('/video/like/mnq.smali')):
                 files[rel]=s
               lines=s.splitlines()
               hits=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
