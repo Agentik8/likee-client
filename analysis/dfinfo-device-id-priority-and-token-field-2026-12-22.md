@@ -40,3 +40,10 @@ and passes the resulting string to `video.like.mnq.C(String)`.
 - This is static analysis of Likee 5.52.1, not a runtime observation from a device.
 - It does not reveal the value of any user's identifiers.
 - It does not produce the private YYService token itself; it describes one input field in the token-request model.
+
+
+## Runtime-construction qualification
+
+The generic selector `z.u()` supports four branches in order: advertising ID, IMEI, Android ID, then random UUID. However, the ordinary context collector `z.w(Context)` explicitly assigns `imei = ""` before it populates the advertising ID and Android ID fields. Consequently, in the ordinary fresh-collection path, the effective sequence is advertising ID → Android ID → random UUID. The IMEI branch is reachable only if another path supplies a non-empty `imei` field (for example, deserialization or another population path); this collector does not read IMEI from TelephonyManager.
+
+The helper implementations `sg.bigo.sdk.network.util.u.y(Context)` and `u.z(Context)` are the next source-level audit targets. Their precise Android APIs/providers are not asserted until their method bodies are inspected.
