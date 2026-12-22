@@ -92,3 +92,33 @@ The Android service `com.yy.sdk.service.YYService` is declared in the manifest i
 ## Conclusion
 
 The request-construction details are now substantially better constrained: JSON body, User-Agent source, request observer, client entry point, and URI text conversion are identified. The concrete HTTP implementation and internal token provider are still the two decisive gaps. No live server media URL has been recovered or verified.
+
+
+## Additional OkHttp client implementation recovered
+
+The exported `t2i` source is the OkHttpClient-equivalent wrapper. It directly imports `okhttp3.CertificatePinner` and `okhttp3.Protocol`, and stores the standard transport dependencies: proxy, proxy selector, DNS, socket factory, SSL socket factory, X509 trust manager, TLS connection specs, protocols, hostname verifier, certificate pinner, dispatcher, connection pool, interceptors, and network interceptors.
+
+Its builder defaults establish:
+
+- protocol preference list: HTTP/2 followed by HTTP/1.1;
+- three independent timeout fields initialized to 10,000 ms each (the decompiled/obfuscated names do not safely identify which field is connect/read/write without further call-chain mapping);
+- default hostname verifier `r2i.z`;
+- default certificate pinner `CertificatePinner.w`;
+- platform socket factory and default proxy selector fallback;
+- default trust manager and SSL socket factory are created through `uck` when the selected connection specs include TLS;
+- interceptor and network-interceptor lists begin empty;
+- proxy is unset unless a caller supplies one.
+
+Important qualification: these are the **builder defaults**. They do not prove the effective configuration of the singleton registered under `sp9`, because the concrete `sp9` provider registration and any custom builder mutations have not yet been recovered.
+
+## Request body and headers — now directly confirmed
+
+`h6a.z(url, body, stat)` creates the request body with `q4m.create(application/json, body)`. The string factory encodes using UTF-8. It then builds a POST request and explicitly adds `User-Agent: hx4.z`, plus an `Object.class` tag containing the HTTP statistics observer. No explicit `Content-Type` header is added by `h6a`; the media type is attached to the request body. Additional headers may still be injected by the unknown provider/interceptor chain.
+
+## Remaining unknowns
+
+The source scan has not yet found the concrete class registered through `s7n.y(sp9.class, provider)`. `s7n` itself is only a typed service registry: `z(Class)` retrieves the registered provider, checks `isReady()`, and calls `init()` when needed. This makes the provider registration a necessary next search target.
+
+The token side is better typed but not yet resolved: `dhb` is the Binder interface `com.yy.sdk.config.IYYConfig`, and `Cf()` performs transaction 6 and reads a byte array. The implementation that supplies that byte array is still not recovered. `mba.id()` remains a separate `IAppUserManager` transaction 27 used to request/update the token.
+
+No live PCS response or server media URL has been obtained.
