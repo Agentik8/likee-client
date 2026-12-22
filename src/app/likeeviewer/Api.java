@@ -186,6 +186,89 @@ public class Api {
         return resolveShareUrl(url);
     }
 
+    /**
+     * Резервный resolver через Apify. API token передаётся только в Authorization header,
+     * не сохраняется и не попадает в диагностический журнал.
+     */
+    public static String resolveShareUrlWithApify(String shareUrl, String apiToken) throws IOException {
+        if (shareUrl == null || apiToken == null || apiToken.trim().length() == 0)
+            throw new IOException("Для резервного поиска нужны Share-ссылка и Apify API token");
+        URL inputUrl = new URL(shareUrl.trim());
+        String host = inputUrl.getHost().toLowerCase(Locale.US);
+        if (!"https".equalsIgnoreCase(inputUrl.getProtocol())
+                || !(host.equals("likee.video") || host.equals("www.likee.video") || host.equals("l.likee.video")))
+            throw new IOException("Apify принимает только HTTPS-ссылки Likee");
+        JSONObject input = new JSONObject();
+        JSONArray starts = new JSONArray();
+        JSONObject item = new JSONObject();
+        try {
+            item.put("url", shareUrl.trim());
+            starts.put(item);
+            input.put("startUrls", starts);
+            input.put("maxItems", 1);
+        } catch (JSONException e) {
+            throw new IOException("Не удалось подготовить запрос Apify");
+        }
+        HttpURLConnection c = (HttpURLConnection) new URL(
+                "https://api.apify.com/v2/acts/lagenuina_agency~likee-scraper/run-sync-get-dataset-items").openConnection();
+        c.setRequestMethod("POST");
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(120000);
+        c.setInstanceFollowRedirects(false);
+        c.setRequestProperty("Authorization", "Bearer " + apiToken.trim());
+        c.setRequestProperty("Content-Type", "application/json");
+        c.setRequestProperty("Accept", "application/json");
+        c.setDoOutput(true);
+        try {
+            OutputStream out = c.getOutputStream();
+            out.write(input.toString().getBytes("UTF-8"));
+            out.close();
+            int status = c.getResponseCode();
+            if (status != 200) {
+                Diag.add("Apify resolver: HTTP " + status + " (токен и тело ответа скрыты)");
+                throw new IOException(status == 401 || status == 403
+                        ? "Apify отклонил API token (HTTP " + status + ")"
+                        : "Apify вернул HTTP " + status);
+            }
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            for (int n; (n = in.read(buffer)) > 0;) {
+                bytes.write(buffer, 0, n);
+                if (bytes.size() > 2000000) throw new IOException("Ответ Apify слишком большой");
+            }
+            in.close();
+            JSONArray rows = new JSONArray(bytes.toString("UTF-8"));
+            for (int i = 0; i < rows.length(); i++) {
+                JSONObject row = rows.optJSONObject(i);
+                if (row == null) continue;
+                String candidate = row.optString("videoUrl", "");
+                if (candidate.length() == 0) candidate = row.optString("downloadUrl", "");
+                if (!validApifyMediaUrl(candidate)) continue;
+                Diag.add("Apify resolver: прямой MP4 URL получен");
+                return candidate;
+            }
+            Diag.add("Apify resolver: Actor не вернул прямой MP4 URL");
+            throw new IOException("Apify не вернул MP4. Для этого ролика Likee может не публиковать прямую ссылку.");
+        } catch (JSONException e) {
+            throw new IOException("Apify вернул некорректный JSON");
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    private static boolean validApifyMediaUrl(String value) {
+        try {
+            URL u = new URL(value);
+            String h = u.getHost().toLowerCase(Locale.US);
+            return "https".equalsIgnoreCase(u.getProtocol())
+                    && (h.equals("video.like.video") || h.endsWith(".video.like.video"))
+                    && u.getPath().toLowerCase(Locale.US).endsWith(".mp4");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** uid из HTML страницы профиля или null. */
     public static String parseUid(String html) {
         Matcher m = Pattern.compile("window\\.data\\s*=\\s*\\{").matcher(html);
