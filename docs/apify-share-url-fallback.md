@@ -1,6 +1,6 @@
 # Apify fallback for Likee Share links
 
-Likee Viewer 0.6.4 includes an optional fallback for public Likee Share URLs.
+Likee Viewer 0.6.5 includes an optional fallback for public Likee Share URLs.
 
 ## Flow
 
@@ -19,3 +19,8 @@ Likee Viewer 0.6.4 includes an optional fallback for public Likee Share URLs.
 - API tokens are sensitive. Enter only a token from your own Apify account and do not share screenshots containing it.
 
 Actor documentation: https://apify.com/lagenuina_agency/likee-scraper
+
+
+## Swipe-feed recovery (0.6.5)
+
+When a feed item has no playable media URL and the built-in resolver fails, tap the error message in the center of the screen and paste that video's actual Likee Share URL. The app first tries its local Share-page resolver; if no MP4 is exposed, it offers the same optional Apify lookup. The resulting MP4 is assigned to the current feed item and playback resumes.
