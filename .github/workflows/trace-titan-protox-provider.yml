@@ -25,12 +25,12 @@ jobs:
           import re
           root=Path('/tmp/likee')
           out=[]
-          patterns=['sg/bigo/titan/w.smali','sg/bigo/titan/y.smali','sg/bigo/titan/y$y.smali','video/like/qtd.smali','video/like/ttd.smali','video/like/q5e.smali','video/like/mh1.smali','video/like/lh1.smali','video/like/e2l.smali','video/like/std.smali','video/like/std$z.smali','sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y.smali','sg/bigo/titan/lbslinkd/protox/protoxwrapper/lbs/z.smali']
+          patterns=['sg/bigo/titan/w.smali','sg/bigo/titan/y.smali','sg/bigo/titan/y$y.smali','video/like/qtd.smali','video/like/ttd.smali','video/like/q5e.smali','video/like/mh1.smali','video/like/lh1.smali','video/like/e2l.smali','video/like/tip.smali','video/like/cas.smali','video/like/g2l.smali','video/like/el0.smali','video/like/std.smali','sg/bigo/titan/lbslinkd/protox/ProtoXImpl.smali','sg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl.smali','video/like/std$z.smali','sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y.smali','sg/bigo/titan/lbslinkd/protox/protoxwrapper/lbs/z.smali']
           for rel in patterns:
               hits=list(root.glob('smali*/'+rel))
               for p in hits:
                   out.append(f'## {p.relative_to(root)}\n~~~smali\n{p.read_text(errors="replace")}\n~~~')
-          needles=['Lvideo/like/qtd;','Lvideo/like/ttd;->F','Lvideo/like/e2l;->y','Lsg/bigo/titan/y$y;','Lsg/bigo/titan/w;->c(','Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;','ProtoXLinkd']
+          needles=['Lvideo/like/qtd;','Lvideo/like/ttd;->F','Lvideo/like/e2l;->y','Lvideo/like/tip;->r','Lvideo/like/std$z;->w','Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->K','Lsg/bigo/titan/y$y;','Lsg/bigo/titan/w;->c(','Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;','ProtoXLinkd']
           for p in root.glob('smali*/**/*.smali'):
               try: s=p.read_text(errors='replace')
               except: continue
