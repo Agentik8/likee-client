@@ -56,3 +56,10 @@ The current static trace establishes the request model, URI, serialization order
 ## Evidence boundary
 
 This is static analysis of the verified Likee 5.52.1 APK. No live token was obtained and no request was replayed. The response URI is not evidence that the request URI is the same. The string field is the value returned by `hbs.A5()`; its semantic meaning should not be guessed from the helper name alone.
+
+
+## Provenance of the two caller-supplied values
+
+The full exported `hbs` implementation resolves the integer field precisely: `hbs.D()` returns `SDKUserData.uid` when nonzero; otherwise it returns `SDKUserData.visitorUid` when nonzero; otherwise 0. This is a fallback identity selector, not a combination of the two IDs.
+
+The string field is returned by `hbs.A5()`, whose implementation is exactly `sg.bigo.sdk.network.util.y.w(context)`. The current evidence identifies the producer and its Context argument, but not the internal construction or semantic label of that string. It should therefore be described as a context-derived network-SDK string, not guessed to be a device ID, app key, signature, or user agent.
