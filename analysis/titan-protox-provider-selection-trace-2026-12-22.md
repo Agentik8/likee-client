@@ -8634,6 +8634,8364 @@ Likee 5.52.1; SHA-256 verified. Static Smali export.
 
 ~~~
 
+## smali_classes6/video/like/tip.smali
+~~~smali
+.class public final Lvideo/like/tip;
+.super Ljava/lang/Object;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lvideo/like/tip$z;
+    }
+.end annotation
+
+
+# instance fields
+.field private a:Lvideo/like/c23;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private b:Lvideo/like/e3m;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private c:Lvideo/like/ydf;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private d:Lvideo/like/kjp;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private e:Lsg/bigo/titan/nerv/z;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private f:Lvideo/like/zip;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private g:Lvideo/like/cd0;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private u:Lvideo/like/zjf;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end field
+
+.field private v:I
+
+.field private w:Lvideo/like/g27;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field private x:Lvideo/like/t31;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field private y:Lvideo/like/ei0;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field private z:Landroid/content/Context;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method static synthetic a(Lvideo/like/tip;Lvideo/like/ydf;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->c:Lvideo/like/ydf;
+
+    return-void
+.end method
+
+.method static synthetic b(Lvideo/like/tip;Lvideo/like/kjp;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->d:Lvideo/like/kjp;
+
+    return-void
+.end method
+
+.method static synthetic c(Lvideo/like/tip;Lsg/bigo/titan/nerv/z;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->e:Lsg/bigo/titan/nerv/z;
+
+    return-void
+.end method
+
+.method static synthetic d(Lvideo/like/tip;Lvideo/like/zip;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->f:Lvideo/like/zip;
+
+    return-void
+.end method
+
+.method static synthetic e(Lvideo/like/tip;Lvideo/like/cd0;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->g:Lvideo/like/cd0;
+
+    return-void
+.end method
+
+.method static synthetic f(Lvideo/like/tip;Lvideo/like/c23;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->a:Lvideo/like/c23;
+
+    return-void
+.end method
+
+.method static synthetic g(Lvideo/like/tip;Landroid/content/Context;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->z:Landroid/content/Context;
+
+    return-void
+.end method
+
+.method static synthetic u(Lvideo/like/tip;Lvideo/like/t31;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->x:Lvideo/like/t31;
+
+    return-void
+.end method
+
+.method static synthetic v(Lvideo/like/tip;Lvideo/like/ei0;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->y:Lvideo/like/ei0;
+
+    return-void
+.end method
+
+.method static synthetic w(Lvideo/like/tip;Lvideo/like/g27;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->w:Lvideo/like/g27;
+
+    return-void
+.end method
+
+.method static synthetic x(Lvideo/like/tip;Lvideo/like/zjf;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->u:Lvideo/like/zjf;
+
+    return-void
+.end method
+
+.method static synthetic y(Lvideo/like/tip;I)V
+    .locals 0
+
+    iput p1, p0, Lvideo/like/tip;->v:I
+
+    return-void
+.end method
+
+.method static synthetic z(Lvideo/like/tip;Lvideo/like/e3m;)V
+    .locals 0
+
+    iput-object p1, p0, Lvideo/like/tip;->b:Lvideo/like/e3m;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final h()Lvideo/like/cd0;
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/tip;->g:Lvideo/like/cd0;
+
+    return-object v0
+.end method
+
+.method public final i()Lvideo/like/di0;
+    .locals 1
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->y:Lvideo/like/ei0;
+
+    return-object v0
+.end method
+
+.method public final j()Lvideo/like/s31;
+    .locals 1
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->x:Lvideo/like/t31;
+
+    return-object v0
+.end method
+
+.method public final k()Lvideo/like/c23;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->a:Lvideo/like/c23;
+
+    return-object v0
+.end method
+
+.method public final l()Landroid/content/Context;
+    .locals 1
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->z:Landroid/content/Context;
+
+    return-object v0
+.end method
+
+.method public final m()Lvideo/like/f27;
+    .locals 1
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->w:Lvideo/like/g27;
+
+    return-object v0
+.end method
+
+.method public final n()Lvideo/like/u4a;
+    .locals 1
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->f:Lvideo/like/zip;
+
+    return-object v0
+.end method
+
+.method public final o()Lvideo/like/wdf;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->c:Lvideo/like/ydf;
+
+    return-object v0
+.end method
+
+.method public final p()Lvideo/like/xjf;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->u:Lvideo/like/zjf;
+
+    return-object v0
+.end method
+
+.method public final q()Lsg/bigo/titan/nerv/z;
+    .locals 1
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->e:Lsg/bigo/titan/nerv/z;
+
+    return-object v0
+.end method
+
+.method public final r()I
+    .locals 1
+
+    iget v0, p0, Lvideo/like/tip;->v:I
+
+    return v0
+.end method
+
+.method public final s()Lvideo/like/d3m;
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/tip;->b:Lvideo/like/e3m;
+
+    return-object v0
+.end method
+
+.method public final t()Lvideo/like/ubn;
+    .locals 1
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/tip;->d:Lvideo/like/kjp;
+
+    return-object v0
+.end method
+
+~~~
+
+## smali_classes3/video/like/cas.smali
+~~~smali
+.class public final Lvideo/like/cas;
+.super Lvideo/like/chb$z;
+
+# interfaces
+.implements Lvideo/like/dsa;
+.implements Lvideo/like/asa$z;
+.implements Lvideo/like/r3b;
+.implements Lvideo/like/doh;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lvideo/like/cas$q;
+    }
+.end annotation
+
+
+# static fields
+.field private static final A:J
+
+.field public static B:J
+
+.field public static C:J
+
+.field private static D:I
+
+.field private static E:I
+
+.field private static F:J
+
+.field private static G:J
+
+.field public static t:I
+
+
+# instance fields
+.field private b:Lvideo/like/ira;
+
+.field private c:Lvideo/like/y4o;
+
+.field private d:Lvideo/like/asa;
+
+.field private f:Lvideo/like/k5e;
+
+.field private g:Lvideo/like/w1b;
+
+.field private h:Z
+
+.field private i:Z
+
+.field private final j:Lvideo/like/iy1;
+
+.field private volatile k:Z
+
+.field private l:Z
+
+.field private m:Z
+
+.field private n:Lsg/bigo/titan/y$y;
+
+.field private o:Ljava/lang/Runnable;
+
+.field private p:Ljava/lang/Runnable;
+
+.field private q:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+.field private r:Ljava/lang/Runnable;
+
+.field private s:Z
+
+.field private u:Lvideo/like/asa;
+
+.field private v:Landroid/os/Handler;
+
+.field private w:Lvideo/like/u1i;
+
+.field private x:Landroid/content/Context;
+
+.field private y:Lvideo/like/pl3;
+
+.field private z:Lvideo/like/hbs;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    const-wide/16 v1, 0x5
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+
+    move-result-wide v0
+
+    sput-wide v0, Lvideo/like/cas;->A:J
+
+    const-wide/16 v0, -0x1
+
+    sput-wide v0, Lvideo/like/cas;->B:J
+
+    sput-wide v0, Lvideo/like/cas;->C:J
+
+    const/4 v0, 0x3
+
+    sput v0, Lvideo/like/cas;->D:I
+
+    const/4 v0, 0x4
+
+    sput v0, Lvideo/like/cas;->E:I
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 29
+
+    move-object/from16 v6, p0
+
+    invoke-direct/range {p0 .. p0}, Lvideo/like/chb$z;-><init>()V
+
+    invoke-static {}, Lvideo/like/rh4;->v()Landroid/os/Handler;
+
+    move-result-object v0
+
+    iput-object v0, v6, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, v6, Lvideo/like/cas;->h:Z
+
+    iput-boolean v0, v6, Lvideo/like/cas;->i:Z
+
+    new-instance v7, Lvideo/like/iy1;
+
+    invoke-direct {v7}, Lvideo/like/iy1;-><init>()V
+
+    iput-object v7, v6, Lvideo/like/cas;->j:Lvideo/like/iy1;
+
+    iput-boolean v0, v6, Lvideo/like/cas;->k:Z
+
+    iput-boolean v0, v6, Lvideo/like/cas;->l:Z
+
+    const/4 v8, 0x1
+
+    iput-boolean v8, v6, Lvideo/like/cas;->m:Z
+
+    new-instance v1, Lvideo/like/cas$x;
+
+    invoke-direct {v1, v6}, Lvideo/like/cas$x;-><init>(Lvideo/like/cas;)V
+
+    iput-object v1, v6, Lvideo/like/cas;->o:Ljava/lang/Runnable;
+
+    new-instance v1, Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-direct {v1, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
+
+    iput-object v1, v6, Lvideo/like/cas;->q:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    new-instance v0, Lvideo/like/cas$l;
+
+    invoke-direct {v0, v6}, Lvideo/like/cas$l;-><init>(Lvideo/like/cas;)V
+
+    iput-object v0, v6, Lvideo/like/cas;->r:Ljava/lang/Runnable;
+
+    invoke-virtual/range {p1 .. p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v15
+
+    iput-object v15, v6, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    new-instance v5, Lvideo/like/hbs;
+
+    invoke-direct {v5, v15}, Lvideo/like/hbs;-><init>(Landroid/content/Context;)V
+
+    iput-object v5, v6, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    new-instance v4, Lvideo/like/pl3;
+
+    invoke-direct {v4, v15, v5}, Lvideo/like/pl3;-><init>(Landroid/content/Context;Lvideo/like/hbs;)V
+
+    iput-object v4, v6, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v5}, Lvideo/like/hbs;->D()I
+
+    move-result v0
+
+    sput v0, Lvideo/like/cas;->t:I
+
+    invoke-static/range {p1 .. p1}, Lvideo/like/e6b;->x(Landroid/content/Context;)V
+
+    new-instance v0, Lvideo/like/bl0;
+
+    new-instance v27, Lvideo/like/a23;
+
+    invoke-direct/range {v27 .. v27}, Lvideo/like/a23;-><init>()V
+
+    const/16 v23, 0x1
+
+    const/16 v28, 0x1
+
+    const/16 v17, 0xd
+
+    const/16 v18, 0x1217
+
+    const/16 v19, 0x0
+
+    const/16 v20, 0x1
+
+    const/16 v21, 0x1
+
+    const/16 v22, 0x3
+
+    const/16 v24, 0x100
+
+    const-string v25, "video.like.visitor.android"
+
+    move-object/from16 v16, v0
+
+    move-object/from16 v26, v4
+
+    invoke-direct/range {v16 .. v28}, Lvideo/like/bl0;-><init>(ISLjava/lang/String;ZZIZSLjava/lang/String;Lvideo/like/vfa;Lvideo/like/tea;Z)V
+
+    new-instance v1, Lvideo/like/std$z;
+
+    invoke-direct {v1}, Lvideo/like/std$z;-><init>()V
+
+    new-instance v2, Lvideo/like/jjp;
+
+    invoke-direct {v2}, Lvideo/like/jjp;-><init>()V
+
+    invoke-virtual {v1, v2}, Lvideo/like/std$z;->y(Lvideo/like/jjp;)V
+
+    new-instance v2, Lvideo/like/vtd;
+
+    invoke-direct {v2}, Lvideo/like/vtd;-><init>()V
+
+    iput-object v2, v1, Lvideo/like/std$z;->u:Lvideo/like/vtd;
+
+    new-instance v2, Lvideo/like/zdk;
+
+    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+
+    iput-object v2, v1, Lvideo/like/std$z;->x:Lvideo/like/zdk;
+
+    new-instance v2, Lvideo/like/yas;
+
+    invoke-direct {v2, v6}, Lvideo/like/yas;-><init>(Lvideo/like/cas;)V
+
+    iput-object v2, v1, Lvideo/like/std$z;->y:Lvideo/like/rd7;
+
+    iput-object v0, v1, Lvideo/like/std$z;->v:Lvideo/like/bl0;
+
+    invoke-static {}, Lvideo/like/e2l;->y()Z
+
+    move-result v0
+
+    iput-boolean v0, v1, Lvideo/like/std$z;->w:Z
+
+    invoke-virtual {v1}, Lvideo/like/std$z;->z()Lvideo/like/std;
+
+    move-result-object v0
+
+    invoke-static {}, Lvideo/like/kjp;->z()Lvideo/like/kjp;
+
+    move-result-object v1
+
+    invoke-static {}, Lvideo/like/e2l;->z()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Lvideo/like/kjp;->w(I)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "initLbsLinkd, isEnableProtoX :"
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-static {}, Lvideo/like/e2l;->y()Z
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "YYClient"
+
+    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
+
+    move-result-object v0
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/titan/y$y;
+
+    iput-object v1, v6, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
+
+    invoke-virtual {v5}, Lvideo/like/hbs;->D()I
+
+    move-result v1
+
+    invoke-static {v1}, Lsg/bigo/live/storage/x;->e(I)V
+
+    invoke-virtual {v5}, Lvideo/like/hbs;->Z1()Z
+
+    move-result v1
+
+    invoke-static {v1}, Lsg/bigo/live/storage/x;->i(Z)V
+
+    sget v1, Lvideo/like/cas;->D:I
+
+    sget v2, Lvideo/like/cas;->E:I
+
+    sput v1, Lvideo/like/mja;->z:I
+
+    sput v2, Lvideo/like/mja;->y:I
+
+    invoke-static {}, Lvideo/like/o3l;->a()Lvideo/like/o3l;
+
+    move-result-object v1
+
+    invoke-virtual {v5}, Lvideo/like/hbs;->l()Lcom/yy/sdk/config/NetworkData;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v15, v2}, Lvideo/like/o3l;->g(Landroid/content/Context;Lcom/yy/sdk/config/NetworkData;)V
+
+    invoke-interface {v0}, Lvideo/like/qtd;->h()Lvideo/like/ira;
+
+    move-result-object v14
+
+    iput-object v14, v6, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-interface {v0}, Lvideo/like/qtd;->o()Lvideo/like/asa;
+
+    move-result-object v3
+
+    iput-object v3, v6, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    new-instance v2, Lvideo/like/y4o;
+
+    invoke-direct {v2, v15, v3}, Lvideo/like/y4o;-><init>(Landroid/content/Context;Lvideo/like/asa;)V
+
+    iput-object v2, v6, Lvideo/like/cas;->c:Lvideo/like/y4o;
+
+    invoke-static {v2}, Lvideo/like/grp;->w(Lvideo/like/y4o;)V
+
+    invoke-interface {v3, v2}, Lvideo/like/asa;->Q1(Lvideo/like/y4o;)V
+
+    invoke-interface {v3, v6}, Lvideo/like/asa;->b2(Lvideo/like/dsa;)V
+
+    invoke-interface {v3, v6}, Lvideo/like/asa;->U1(Lvideo/like/cas;)V
+
+    const/16 v0, 0x4c8
+
+    filled-new-array {v0}, [I
+
+    move-result-object v0
+
+    const/4 v1, 0x7
+
+    new-array v1, v1, [I
+
+    fill-array-data v1, :array_0
+
+    invoke-interface {v3, v0, v1}, Lvideo/like/asa;->O1([I[I)V
+
+    const v0, 0x17771d
+
+    filled-new-array {v0}, [I
+
+    move-result-object v0
+
+    invoke-interface {v3, v0}, Lvideo/like/asa;->Y1([I)V
+
+    invoke-interface {v3, v8}, Lvideo/like/asa;->W1(Z)V
+
+    const-class v0, Lvideo/like/sp9;
+
+    invoke-static {v0}, Lvideo/like/s7n;->z(Ljava/lang/Class;)Lvideo/like/p9b;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/sp9;
+
+    invoke-interface {v0}, Lvideo/like/sp9;->j()Lvideo/like/t2i;
+
+    move-result-object v0
+
+    invoke-interface {v3, v0}, Lvideo/like/asa;->c2(Lvideo/like/t2i;)V
+
+    iput-object v3, v6, Lvideo/like/cas;->d:Lvideo/like/asa;
+
+    new-instance v0, Lvideo/like/u1l;
+
+    invoke-direct {v0, v3}, Lvideo/like/u1l;-><init>(Lvideo/like/e5b;)V
+
+    invoke-static {}, Lvideo/like/zv1;->u()Lvideo/like/zv1;
+
+    move-result-object v0
+
+    invoke-virtual/range {p1 .. p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/aw1;->z()Lvideo/like/aw1;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1, v3, v3, v4}, Lvideo/like/aw1;->x(Landroid/content/Context;Lvideo/like/asa;Lvideo/like/asa;Lvideo/like/pl3;)V
+
+    new-instance v0, Lvideo/like/k5e;
+
+    invoke-direct {v0, v15, v3, v4, v2}, Lvideo/like/k5e;-><init>(Landroid/content/Context;Lvideo/like/e5b;Lvideo/like/vfa;Lvideo/like/fbb;)V
+
+    iput-object v0, v6, Lvideo/like/cas;->f:Lvideo/like/k5e;
+
+    invoke-interface {v3, v0}, Lvideo/like/asa;->V1(Lvideo/like/k5e;)V
+
+    new-instance v0, Lvideo/like/cas$z;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v1, Lvideo/like/cas$y;
+
+    invoke-direct {v1, v6}, Lvideo/like/cas$y;-><init>(Lvideo/like/cas;)V
+
+    invoke-static {v15, v2, v0, v1}, Lvideo/like/q8n;->o(Landroid/content/Context;Lvideo/like/y4o;Lvideo/like/q8n$x;Lvideo/like/q8n$y;)V
+
+    new-instance v0, Lvideo/like/fbs;
+
+    invoke-direct {v0, v6}, Lvideo/like/fbs;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/hra;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/gbs;
+
+    invoke-direct {v0, v6}, Lvideo/like/gbs;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/zra;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/s9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/s9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/ebb;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/jm0;
+
+    move-object v9, v0
+
+    move-object v10, v15
+
+    move-object v11, v5
+
+    move-object v12, v4
+
+    move-object v13, v3
+
+    invoke-direct/range {v9 .. v14}, Lvideo/like/jm0;-><init>(Landroid/content/Context;Lvideo/like/hbs;Lvideo/like/vfa;Lvideo/like/e5b;Lvideo/like/ira;)V
+
+    const-class v1, Lvideo/like/mba;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->z(Ljava/lang/Class;Landroid/os/IBinder;)V
+
+    new-instance v0, Lvideo/like/t9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/t9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/rja;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/u9s;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    const-class v1, Lsg/bigo/live/manager/statistic/IStatisticManager;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v9, Lsg/bigo/sdk/message/service/i;
+
+    const/4 v10, 0x1
+
+    move-object v0, v9
+
+    move-object v1, v15
+
+    move-object v13, v2
+
+    move-object v2, v4
+
+    move-object v14, v3
+
+    move-object v12, v4
+
+    move-object/from16 v4, p0
+
+    move-object v11, v5
+
+    move v5, v10
+
+    invoke-direct/range {v0 .. v5}, Lsg/bigo/sdk/message/service/i;-><init>(Landroid/content/Context;Lvideo/like/vfa;Lvideo/like/asa;Lvideo/like/r3b;B)V
+
+    new-instance v0, Lvideo/like/u1i;
+
+    invoke-direct {v0, v15, v14, v12, v9}, Lvideo/like/u1i;-><init>(Landroid/content/Context;Lvideo/like/e5b;Lvideo/like/vfa;Lsg/bigo/sdk/message/service/i;)V
+
+    iput-object v0, v6, Lvideo/like/cas;->w:Lvideo/like/u1i;
+
+    const-class v0, Lsg/bigo/sdk/message/service/z;
+
+    invoke-virtual {v7, v0, v9}, Lvideo/like/iy1;->z(Ljava/lang/Class;Landroid/os/IBinder;)V
+
+    new-instance v0, Lvideo/like/v9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/v9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/a6b;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/g3k;
+
+    invoke-direct {v0, v15, v11, v14}, Lvideo/like/g3k;-><init>(Landroid/content/Context;Lvideo/like/hbs;Lvideo/like/e5b;)V
+
+    const-class v1, Lvideo/like/p2b;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->z(Ljava/lang/Class;Landroid/os/IBinder;)V
+
+    new-instance v0, Lvideo/like/w9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/w9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/vpa;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/x9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/x9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/ncb;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/y9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/y9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/hua;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/z9s;
+
+    invoke-direct {v0, v6}, Lvideo/like/z9s;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lsg/bigo/live/manager/setting/ISettingManager;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/aas;
+
+    invoke-direct {v0, v6}, Lvideo/like/aas;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/nsa;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/bas;
+
+    invoke-direct {v0, v6}, Lvideo/like/bas;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/uea;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/vw7;
+
+    invoke-direct {v0, v15, v11, v14}, Lvideo/like/vw7;-><init>(Landroid/content/Context;Lvideo/like/hbs;Lvideo/like/e5b;)V
+
+    const-class v1, Lvideo/like/yja;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->z(Ljava/lang/Class;Landroid/os/IBinder;)V
+
+    new-instance v0, Lvideo/like/das;
+
+    invoke-direct {v0, v6}, Lvideo/like/das;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/wgb;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/lem;
+
+    invoke-direct {v0, v12, v14}, Lvideo/like/lem;-><init>(Lvideo/like/vfa;Lvideo/like/asa;)V
+
+    const-class v1, Lvideo/like/f8b;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->z(Ljava/lang/Class;Landroid/os/IBinder;)V
+
+    new-instance v0, Lvideo/like/eas;
+
+    invoke-direct {v0, v6}, Lvideo/like/eas;-><init>(Lvideo/like/cas;)V
+
+    const-class v1, Lvideo/like/gua;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    invoke-static {}, Lvideo/like/zv1;->u()Lvideo/like/zv1;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/aw1;->z()Lvideo/like/aw1;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lvideo/like/aw1;->y()Lvideo/like/kcl;
+
+    move-result-object v0
+
+    const-class v1, Lvideo/like/b6b;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->z(Ljava/lang/Class;Landroid/os/IBinder;)V
+
+    new-instance v0, Lvideo/like/fas;
+
+    invoke-direct {v0, v6}, Lvideo/like/fas;-><init>(Lvideo/like/cas;)V
+
+    const-class v2, Lvideo/like/dhb;
+
+    invoke-virtual {v7, v2, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/gas;
+
+    invoke-direct {v0, v6}, Lvideo/like/gas;-><init>(Lvideo/like/cas;)V
+
+    const-class v2, Lvideo/like/opa;
+
+    invoke-virtual {v7, v2, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/has;
+
+    invoke-direct {v0, v6}, Lvideo/like/has;-><init>(Lvideo/like/cas;)V
+
+    const-class v2, Lvideo/like/npa;
+
+    invoke-virtual {v7, v2, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/ias;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/jas;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    const-class v1, Lvideo/like/l6b;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    sget v0, Lvideo/like/dt1;->w:I
+
+    new-instance v0, Lvideo/like/kas;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    const-class v1, Lvideo/like/i9b;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    new-instance v0, Lvideo/like/las;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    const-class v1, Lcom/yy/sdk/multiaccount/z;
+
+    invoke-virtual {v7, v1, v0}, Lvideo/like/iy1;->y(Ljava/lang/Class;Lvideo/like/s6n;)V
+
+    invoke-static {}, Lvideo/like/w1l;->A()Lvideo/like/w1l;
+
+    move-result-object v9
+
+    invoke-static {}, Lvideo/like/rh4;->a()Landroid/os/Handler;
+
+    move-result-object v0
+
+    move-object v10, v15
+
+    move-object v11, v12
+
+    move-object v1, v12
+
+    move-object v12, v14
+
+    move-object v2, v14
+
+    move-object v14, v0
+
+    invoke-virtual/range {v9 .. v14}, Lvideo/like/w1l;->t(Landroid/content/Context;Lvideo/like/pl3;Lvideo/like/asa;Lvideo/like/y4o;Landroid/os/Handler;)V
+
+    invoke-static {}, Lvideo/like/w1l;->A()Lvideo/like/w1l;
+
+    move-result-object v0
+
+    sget-object v3, Lvideo/like/ibs;->w:Landroid/util/SparseBooleanArray;
+
+    sget-object v4, Lvideo/like/ibs;->v:Landroid/util/SparseBooleanArray;
+
+    invoke-virtual {v0, v3, v4}, Lvideo/like/w1l;->M(Landroid/util/SparseBooleanArray;Landroid/util/SparseBooleanArray;)V
+
+    invoke-static {}, Lvideo/like/w1l;->A()Lvideo/like/w1l;
+
+    move-result-object v0
+
+    invoke-interface {v2, v0}, Lvideo/like/asa;->b2(Lvideo/like/dsa;)V
+
+    invoke-virtual {v1}, Lvideo/like/pl3;->H()I
+
+    move-result v0
+
+    invoke-interface {v2}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v1
+
+    invoke-static {v15, v0, v1}, Lvideo/like/ibs;->x(Landroid/content/Context;IZ)V
+
+    new-instance v0, Lvideo/like/w1b;
+
+    invoke-direct {v0, v2, v2}, Lvideo/like/w1b;-><init>(Lvideo/like/e5b;Lvideo/like/asa;)V
+
+    iput-object v0, v6, Lvideo/like/cas;->g:Lvideo/like/w1b;
+
+    sput-object v2, Lsg/bigo/sdk/network/linkd/PushPingJobService;->x:Lvideo/like/asa;
+
+    invoke-static {}, Lsg/bigo/sdk/network/extra/NetworkReceiver;->w()Lsg/bigo/sdk/network/extra/NetworkReceiver;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v6}, Lsg/bigo/sdk/network/extra/NetworkReceiver;->x(Lvideo/like/doh;)V
+
+    invoke-static {}, Lsg/bigo/core/task/AppExecutors;->g()Lsg/bigo/core/task/AppExecutors;
+
+    move-result-object v0
+
+    sget-object v1, Lsg/bigo/core/task/TaskType;->IO:Lsg/bigo/core/task/TaskType;
+
+    new-instance v2, Lvideo/like/z4o;
+
+    invoke-direct {v2, v6, v8}, Lvideo/like/z4o;-><init>(Ljava/lang/Object;I)V
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/core/task/AppExecutors;->a(Lsg/bigo/core/task/TaskType;Ljava/lang/Runnable;)Lvideo/like/yio;
+
+    return-void
+
+    :array_0
+    .array-data 4
+        0x31c8
+        0xd68c
+        0x242489
+        0xf6a1d
+        0x55a0
+        0x2a0
+        0x1e5a0
+    .end array-data
+.end method
+
+.method static bridge synthetic A(Lvideo/like/cas;)Lvideo/like/pl3;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic A0(Lvideo/like/cas;)Landroid/os/IBinder;
+    .locals 1
+
+    const-class v0, Lsg/bigo/live/manager/setting/ISettingManager;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/os/IBinder;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic B(Lvideo/like/cas;)Lvideo/like/ira;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic C(Lvideo/like/cas;)Lvideo/like/asa;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic C0(Landroid/os/Bundle;Ljava/lang/String;Lvideo/like/zua;Lvideo/like/cas;)V
+    .locals 0
+
+    invoke-direct {p3, p0, p1, p2}, Lvideo/like/cas;->n1(Landroid/os/Bundle;Ljava/lang/String;Lvideo/like/zua;)V
+
+    return-void
+.end method
+
+.method private C1(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;[BLjava/lang/String;Ljava/lang/Short;Lvideo/like/fda;)V
+    .locals 16
+
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    if-eqz v1, :cond_0
+
+    invoke-static {}, Lvideo/like/t2;->v()Lvideo/like/zva;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_0
+
+    invoke-static {}, Lvideo/like/t2;->v()Lvideo/like/zva;
+
+    move-result-object v3
+
+    invoke-static {}, Lvideo/like/gn0;->w()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v5
+
+    iget-object v8, v0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual/range {p7 .. p7}, Ljava/lang/Short;->shortValue()S
+
+    move-result v14
+
+    iget-object v6, v0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    const-string v15, ""
+
+    move-object/from16 v4, p1
+
+    move-object/from16 v7, p8
+
+    move-object/from16 v9, p2
+
+    move/from16 v10, p3
+
+    move-object/from16 v11, p4
+
+    move-object/from16 v12, p6
+
+    move-object/from16 v13, p5
+
+    invoke-interface/range {v3 .. v15}, Lvideo/like/zva;->x(Ljava/lang/String;Landroid/content/Context;Lvideo/like/ira;Lvideo/like/fda;Lvideo/like/vfa;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;[BSLjava/lang/String;)Lvideo/like/xtd;
+
+    move-result-object v2
+
+    invoke-interface {v1, v2}, Lvideo/like/ira;->k(Lvideo/like/kh1;)Z
+
+    :cond_0
+    return-void
+.end method
+
+.method static E0(Lvideo/like/cas;)V
+    .locals 3
+
+    iget-object v0, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    const-string v0, "protocol_partial_config"
+
+    invoke-static {v0}, Lsg/bigo/core/pref/MultiprocessSharedPreferences;->z(Ljava/lang/String;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "protocol_partial_size"
+
+    const/4 v2, 0x6
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Lvideo/like/cas;->K2(I)V
+
+    const/16 v0, 0x8
+
+    invoke-virtual {p0, v0}, Lvideo/like/cas;->I2(I)V
+
+    return-void
+.end method
+
+.method static bridge synthetic H(Lvideo/like/cas;)Lvideo/like/fbb;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->c:Lvideo/like/y4o;
+
+    return-object p0
+.end method
+
+.method static H0(Lvideo/like/cas;)V
+    .locals 9
+
+    iget-object v0, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    const-string v0, "c_w_f_n"
+
+    invoke-static {v0}, Lsg/bigo/core/pref/MultiprocessSharedPreferences;->z(Ljava/lang/String;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const/16 v1, 0xb
+
+    new-array v2, v1, [I
+
+    const v3, 0x17771d
+
+    const/4 v4, 0x0
+
+    aput v3, v2, v4
+
+    const v3, 0xca31d
+
+    const/4 v5, 0x1
+
+    aput v3, v2, v5
+
+    const v3, 0xc3d1d
+
+    const/4 v5, 0x2
+
+    aput v3, v2, v5
+
+    const/4 v3, 0x3
+
+    const v6, 0x1b5b1d
+
+    aput v6, v2, v3
+
+    const/4 v3, 0x4
+
+    const v6, 0xc8f1d
+
+    aput v6, v2, v3
+
+    const/4 v3, 0x5
+
+    const v6, 0x1b941d
+
+    aput v6, v2, v3
+
+    const/4 v3, 0x6
+
+    const v6, 0x1bd51d
+
+    aput v6, v2, v3
+
+    const/4 v3, 0x7
+
+    const v6, 0xc88b
+
+    aput v6, v2, v3
+
+    const/16 v3, 0x8
+
+    const v6, 0xcc8b
+
+    aput v6, v2, v3
+
+    const/16 v3, 0x9
+
+    const v6, 0xb6189
+
+    aput v6, v2, v3
+
+    const/16 v3, 0xa
+
+    const v6, 0x10e17
+
+    aput v6, v2, v3
+
+    const v3, 0xca11d
+
+    aput v3, v2, v5
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v5, 0x0
+
+    :goto_0
+    if-ge v5, v1, :cond_1
+
+    aget v6, v2, v5
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v7
+
+    if-lez v7, :cond_0
+
+    const-string v7, ","
+
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_0
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    const-string v8, ""
+
+    invoke-direct {v7, v8}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    const-string v1, "key_xcp_p0_protos"
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Lvideo/like/cas;->j3(Ljava/lang/String;)V
+
+    const-string v1, "key_xcp_enable"
+
+    invoke-interface {v0, v1, v4}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    iget-object p0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p0, v0}, Lvideo/like/asa;->I1(Z)V
+
+    return-void
+.end method
+
+.method private H1(Lvideo/like/zua;ZILjava/lang/String;)V
+    .locals 8
+
+    const/4 v5, 0x0
+
+    const-string v6, ""
+
+    const/4 v7, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move v2, p2
+
+    move v3, p3
+
+    move-object v4, p4
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic J(Lvideo/like/cas;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lvideo/like/cas;->k:Z
+
+    return-void
+.end method
+
+.method static bridge synthetic K(Lvideo/like/cas;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lvideo/like/cas;->i:Z
+
+    return-void
+.end method
+
+.method static bridge synthetic K0(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;[BLjava/lang/String;Ljava/lang/Short;Lvideo/like/fda;)V
+    .locals 0
+
+    invoke-direct/range {p0 .. p8}, Lvideo/like/cas;->C1(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;[BLjava/lang/String;Ljava/lang/Short;Lvideo/like/fda;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic L0(ILjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;Z)V
+    .locals 0
+
+    invoke-direct {p3, p2, p4, p0, p1}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic M(Lvideo/like/cas;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;)V
+    .locals 0
+
+    invoke-direct/range {p0 .. p6}, Lvideo/like/cas;->V0(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic N(Lvideo/like/cas;Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BLjava/lang/String;Ljava/lang/String;II)V
+    .locals 16
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    const-wide/16 v4, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, -0x1
+
+    const/16 v10, 0x8
+
+    const/4 v13, 0x0
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v3, p3
+
+    move-object/from16 v6, p4
+
+    move-object/from16 v7, p5
+
+    move/from16 v11, p6
+
+    move/from16 v12, p7
+
+    invoke-direct/range {v0 .. v15}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    return-void
+.end method
+
+.method private N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+    .locals 6
+
+    if-eqz p2, :cond_0
+
+    :try_start_0
+    invoke-interface {p1, p7}, Lvideo/like/zua;->f4(Ljava/util/Map;)V
+
+    goto :goto_1
+
+    :catch_0
+    move-exception p1
+
+    move-object p4, p1
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, p1
+
+    move v1, p3
+
+    move v2, p5
+
+    move-object v3, p4
+
+    move-object v4, p6
+
+    move-object v5, p7
+
+    invoke-interface/range {v0 .. v5}, Lvideo/like/zua;->Wc(IZLjava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    :try_end_0
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/lang/NullPointerException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_1
+
+    :goto_0
+    iget-object p2, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    const-string p3, "YYClient_NullPointerException"
+
+    const/4 p5, 0x0
+
+    const-wide/16 p6, -0x1
+
+    invoke-static/range {p2 .. p7}, Lcom/yy/iheima/h;->d(Landroid/content/Context;Ljava/lang/String;Ljava/lang/NullPointerException;Ljava/lang/String;J)V
+
+    :catch_1
+    :goto_1
+    return-void
+.end method
+
+.method static O(JLjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;[B)V
+    .locals 9
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-direct {p4, v0, p3}, Lvideo/like/cas;->U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v8, Lvideo/like/oas;
+
+    invoke-direct {v8, p4, v3, p3}, Lvideo/like/oas;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    iget-object v2, p4, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    move-object v4, p2
+
+    move-wide v5, p0
+
+    move-object v7, p5
+
+    invoke-interface/range {v2 .. v8}, Lvideo/like/ira;->p(Ljava/lang/String;Ljava/lang/String;J[BLvideo/like/fda;)Z
+
+    :goto_0
+    return-void
+.end method
+
+.method static bridge synthetic O0(Lvideo/like/cas;Lvideo/like/zua;ILjava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+    .locals 8
+
+    const/4 v2, 0x0
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move v3, p2
+
+    move-object v4, p3
+
+    move-object v6, p4
+
+    move-object v7, p5
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    return-void
+.end method
+
+.method static Q(JLjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;[B)V
+    .locals 16
+
+    invoke-virtual/range {p4 .. p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->DEVICE_VERIFY:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    sget-object v0, Lcom/yy/iheima/outlets/PinCodeType;->PIN_CODE:Lcom/yy/iheima/outlets/PinCodeType;
+
+    invoke-virtual {v0}, Lcom/yy/iheima/outlets/PinCodeType;->getValue()I
+
+    move-result v12
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, -0x1
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v13, 0x0
+
+    move-object/from16 v0, p4
+
+    move-object/from16 v2, p3
+
+    move-object/from16 v3, p5
+
+    move-wide/from16 v4, p0
+
+    move-object/from16 v7, p2
+
+    invoke-direct/range {v0 .. v15}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    return-void
+.end method
+
+.method static Q0(Lvideo/like/cas;Lvideo/like/zua;ZILjava/lang/String;Ljava/lang/String;)V
+    .locals 8
+
+    const/4 v7, 0x0
+
+    const/4 v5, 0x0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move v2, p2
+
+    move v3, p3
+
+    move-object v4, p4
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    return-void
+.end method
+
+.method static S(Lvideo/like/cas;Lvideo/like/zua;)V
+    .locals 18
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "1k_"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    move-object/from16 v1, p0
+
+    iget-object v2, v1, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v2}, Lvideo/like/l95;->y(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    sget-object v3, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->ONE_KEY_REGISTER:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    sget-object v0, Lcom/yy/iheima/outlets/PinCodeType;->PIN_CODE:Lcom/yy/iheima/outlets/PinCodeType;
+
+    invoke-virtual {v0}, Lcom/yy/iheima/outlets/PinCodeType;->getValue()I
+
+    move-result v14
+
+    const/16 v16, 0x0
+
+    const/16 v17, 0x0
+
+    const/4 v5, 0x0
+
+    const-wide/16 v6, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, -0x1
+
+    const/4 v12, 0x0
+
+    const/4 v13, 0x0
+
+    const/4 v15, 0x0
+
+    move-object/from16 v2, p0
+
+    move-object/from16 v4, p1
+
+    invoke-direct/range {v2 .. v17}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    return-void
+.end method
+
+.method private S0()V
+    .locals 2
+
+    iget-object v0, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v0}, Lvideo/like/pl3;->u()Lvideo/like/ul0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iget-object v0, p0, Lvideo/like/cas;->r:Ljava/lang/Runnable;
+
+    iget-object v1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const-string v0, "checkLinkDelayClose"
+
+    invoke-virtual {p0, v0}, Lvideo/like/cas;->M2(Ljava/lang/String;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method static U(Lvideo/like/cas;Lvideo/like/zua;Ljava/lang/String;Ljava/lang/String;I)V
+    .locals 16
+
+    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PASSWD:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    move/from16 v0, p4
+
+    int-to-short v8, v0
+
+    sget-object v0, Lcom/yy/iheima/outlets/PinCodeType;->PIN_CODE:Lcom/yy/iheima/outlets/PinCodeType;
+
+    invoke-virtual {v0}, Lcom/yy/iheima/outlets/PinCodeType;->getValue()I
+
+    move-result v12
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    const/4 v3, 0x0
+
+    const-wide/16 v4, 0x0
+
+    const/4 v9, -0x1
+
+    const/4 v10, 0x2
+
+    const/4 v11, 0x0
+
+    const/4 v13, 0x0
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v2, p1
+
+    move-object/from16 v6, p2
+
+    move-object/from16 v7, p3
+
+    invoke-direct/range {v0 .. v15}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    return-void
+.end method
+
+.method public static U0(Landroid/content/Context;ILjava/lang/String;J)V
+    .locals 2
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object p0
+
+    const-string v1, "K979I2334C004K234E2546D"
+
+    invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    :try_start_0
+    invoke-virtual {v0}, Ljava/io/File;->createNewFile()Z
+
+    new-instance p0, Ljava/io/PrintWriter;
+
+    invoke-direct {p0, v0}, Ljava/io/PrintWriter;-><init>(Ljava/io/File;)V
+
+    invoke-virtual {p0, p1}, Ljava/io/PrintWriter;->println(I)V
+
+    invoke-virtual {p0, p3, p4}, Ljava/io/PrintWriter;->println(J)V
+
+    invoke-virtual {p0, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/PrintWriter;->flush()V
+
+    invoke-virtual {p0}, Ljava/io/PrintWriter;->close()V
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return-void
+.end method
+
+.method private U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+    .locals 4
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    const/4 v0, 0x0
+
+    const-string v1, "like-biz"
+
+    const/4 v2, 0x0
+
+    if-nez p1, :cond_0
+
+    invoke-static {}, Lm/x/common/utils/Utils;->M()Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    const-string p1, "[client]login fail due to no network."
+
+    invoke-static {v1, p1}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 p1, 0x2
+
+    invoke-direct {p0, p2, v2, p1, v0}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    return v2
+
+    :cond_0
+    iget-object p1, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p1}, Lvideo/like/e5b;->isConnecting()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    const-string p1, "[client]linkd is connecting, wait for the response."
+
+    invoke-static {v1, p1}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 p1, 0x5
+
+    invoke-direct {p0, p2, v2, p1, v0}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    return v2
+
+    :cond_1
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    if-eqz p1, :cond_2
+
+    iget-object v3, p0, Lvideo/like/cas;->p:Ljava/lang/Runnable;
+
+    invoke-virtual {p1, v3}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_2
+    invoke-direct {p0, p2}, Lvideo/like/cas;->q3(Lvideo/like/zua;)V
+
+    iget-boolean p1, p0, Lvideo/like/cas;->k:Z
+
+    const/4 v3, 0x1
+
+    if-eqz p1, :cond_3
+
+    const-string p1, "[client] can not start new login request"
+
+    invoke-static {v1, p1}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-direct {p0, p2, v2, v3, v0}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    return v2
+
+    :cond_3
+    iput-boolean v3, p0, Lvideo/like/cas;->k:Z
+
+    iget-object p1, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {p1}, Lvideo/like/hbs;->Z1()Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lvideo/like/cas;->m:Z
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    const-string p2, "prepareStartLogin mIsLoginFromVisitor:"
+
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-boolean p2, p0, Lvideo/like/cas;->m:Z
+
+    const-string v0, "YYClient"
+
+    invoke-static {p1, p2, v0}, Lvideo/like/of;->y(Ljava/lang/StringBuilder;ZLjava/lang/String;)V
+
+    return v3
+.end method
+
+.method private V0(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;)V
+    .locals 9
+
+    const-string v0, "doLbsSucceedAccountChanged onOpSuccess, accountChanged="
+
+    const-string v1, "like-biz"
+
+    invoke-static {v0, v1, p1}, Lcom/facebook/appevents/s;->z(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    if-eqz p1, :cond_0
+
+    new-instance p1, Lvideo/like/cas$a;
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object v6, p5
+
+    move-object v7, p6
+
+    move-object v8, p0
+
+    invoke-direct/range {v2 .. v8}, Lvideo/like/cas$a;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;Lvideo/like/cas;)V
+
+    iget-object p2, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p2, p1}, Lvideo/like/asa;->T1(Lvideo/like/fda;)V
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p1, Lvideo/like/r9s;
+
+    move-object v0, p1
+
+    move-object v1, p2
+
+    move-object v2, p4
+
+    move-object v3, p3
+
+    move-object v4, p5
+
+    move-object v5, p6
+
+    move-object v6, p0
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/r9s;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;Lvideo/like/cas;)V
+
+    iget-object p3, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p3, p2, p1}, Lvideo/like/asa;->Z1(Ljava/lang/String;Lvideo/like/fda;)V
+
+    :goto_0
+    return-void
+.end method
+
+.method private V1()V
+    .locals 2
+
+    const-class v0, Lvideo/like/uea;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/y13;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lvideo/like/y13;->reset()V
+
+    :cond_0
+    const-class v0, Lvideo/like/p2b;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/g3k;
+
+    if-eqz v0, :cond_1
+
+    sget-object v0, Lsg/bigo/mmkv/wrapper/SingleMMKVSharedPreferences;->w:Lsg/bigo/mmkv/wrapper/SingleMMKVSharedPreferences$z;
+
+    const-string v1, "service_payment_pref"
+
+    invoke-virtual {v0, v1}, Lsg/bigo/mmkv/wrapper/SingleMMKVSharedPreferences$z;->y(Ljava/lang/String;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->clear()Landroid/content/SharedPreferences$Editor;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :cond_1
+    const-class v0, Lvideo/like/ncb;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/bfp;
+
+    if-eqz v0, :cond_2
+
+    sget-object v0, Lsg/bigo/mmkv/wrapper/SingleMMKVSharedPreferences;->w:Lsg/bigo/mmkv/wrapper/SingleMMKVSharedPreferences$z;
+
+    const-string v1, "service_ticket_pref"
+
+    invoke-virtual {v0, v1}, Lsg/bigo/mmkv/wrapper/SingleMMKVSharedPreferences$z;->y(Ljava/lang/String;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->clear()Landroid/content/SharedPreferences$Editor;
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    :cond_2
+    const-class v0, Lsg/bigo/live/manager/setting/ISettingManager;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/manager/setting/v;
+
+    const-class v0, Lsg/bigo/sdk/message/service/z;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/sdk/message/service/i;
+
+    if-eqz v0, :cond_3
+
+    invoke-virtual {v0}, Lsg/bigo/sdk/message/service/i;->reset()V
+
+    :cond_3
+    return-void
+.end method
+
+.method static X(Lvideo/like/cas;Lvideo/like/zua;J[BBZZIIBIZ)V
+    .locals 28
+
+    move/from16 v0, p8
+
+    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    if-eqz p7, :cond_0
+
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PINCODE_RESET:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    int-to-short v8, v0
+
+    const/4 v9, -0x1
+
+    const/4 v11, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v2, p1
+
+    move-object/from16 v3, p4
+
+    move-wide/from16 v4, p2
+
+    move/from16 v10, p5
+
+    move/from16 v12, p9
+
+    move/from16 v13, p10
+
+    move/from16 v14, p11
+
+    move/from16 v15, p12
+
+    invoke-direct/range {v0 .. v15}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    goto :goto_0
+
+    :cond_0
+    sget-object v13, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PIN_CODE:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    int-to-short v0, v0
+
+    const/16 v21, -0x1
+
+    const/16 v23, 0x0
+
+    const/16 v18, 0x0
+
+    const/16 v19, 0x0
+
+    move-object/from16 v12, p0
+
+    move-object/from16 v14, p1
+
+    move-object/from16 v15, p4
+
+    move-wide/from16 v16, p2
+
+    move/from16 v20, v0
+
+    move/from16 v22, p5
+
+    move/from16 v24, p9
+
+    move/from16 v25, p10
+
+    move/from16 v26, p11
+
+    move/from16 v27, p12
+
+    invoke-direct/range {v12 .. v27}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    :goto_0
+    return-void
+.end method
+
+.method private X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+    .locals 22
+    .param p10    # B
+        .annotation build Landroid/annotation/SuppressLint;
+            value = {
+                "SupportAnnotationUsage"
+            }
+        .end annotation
+    .end param
+
+    move-object/from16 v9, p0
+
+    move-object/from16 v0, p1
+
+    move-object/from16 v8, p2
+
+    move-object/from16 v14, p3
+
+    move-wide/from16 v12, p4
+
+    move-object/from16 v10, p6
+
+    move-object/from16 v4, p7
+
+    move/from16 v15, p8
+
+    move/from16 v7, p9
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "YYClient doLogin,pin:"
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ",authType:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ",phone:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, ",registerAgainfalse,extraFlag"
+
+    invoke-static {v15, v12, v13, v2, v1}, Lvideo/like/ko4;->z(IJLjava/lang/String;Ljava/lang/StringBuilder;)V
+
+    const-string v2, ",businessType:"
+
+    const-string v3, ",securutiUid:"
+
+    move/from16 v11, p10
+
+    move/from16 v5, p11
+
+    invoke-static {v11, v5, v2, v3, v1}, Lvideo/like/b9g;->z(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+
+    const-string v2, ",pinCodeType:"
+
+    const-string v3, ",flashCallAnswerFlag:"
+
+    move/from16 v6, p12
+
+    move/from16 v11, p13
+
+    invoke-static {v6, v11, v2, v3, v1}, Lvideo/like/b9g;->z(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+
+    const-string v2, ",flashCallAnswerTime:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v3, p14
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "like-biz"
+
+    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    and-int/lit8 v1, v15, 0x40
+
+    const/16 v16, 0x1
+
+    if-lez v1, :cond_0
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    iput-boolean v1, v9, Lvideo/like/cas;->l:Z
+
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->OAUTH:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v1, :cond_1
+
+    invoke-static {}, Lsg/bigo/live/pref/z;->x()Lsg/bigo/live/pref/AppPrefStatus;
+
+    move-result-object v3
+
+    iget-object v3, v3, Lsg/bigo/live/pref/AppPrefStatus;->jb:Lvideo/like/enk;
+
+    invoke-virtual {v3}, Lvideo/like/enk;->v()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    iget-boolean v3, v9, Lvideo/like/cas;->m:Z
+
+    if-eqz v3, :cond_1
+
+    iget-object v3, v9, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v3}, Lvideo/like/e5b;->isConnecting()Z
+
+    move-result v18
+
+    if-eqz v18, :cond_1
+
+    const-string v5, "stopVisitorLogin"
+
+    invoke-static {v2, v5}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-interface {v3}, Lvideo/like/asa;->disconnect()V
+
+    const/4 v3, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    const/4 v3, 0x0
+
+    :goto_1
+    invoke-static/range {p15 .. p15}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v5
+
+    invoke-direct {v9, v5, v8}, Lvideo/like/cas;->U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_2
+
+    return-void
+
+    :cond_2
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v5
+
+    const/4 v6, 0x2
+
+    invoke-virtual {v5, v6}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v6
+
+    sget-object v5, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->DEVICE_VERIFY:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    const-string v11, ""
+
+    if-ne v0, v5, :cond_3
+
+    const-string v0, "YYClient doLogin with device verify"
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object v10, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-static {v12, v13, v11}, Lvideo/like/bs4;->z(JLjava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    new-instance v15, Lvideo/like/pas;
+
+    move-object v0, v15
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p7
+
+    move-object v3, v6
+
+    move-wide/from16 v4, p4
+
+    move-object/from16 v18, v6
+
+    move-object/from16 v6, p3
+
+    move/from16 v7, p9
+
+    move-object/from16 v8, p2
+
+    invoke-direct/range {v0 .. v8}, Lvideo/like/pas;-><init>(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;J[BILvideo/like/zua;)V
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    move-object/from16 p6, v10
+
+    move-object/from16 p7, v18
+
+    move-object/from16 p8, v11
+
+    move/from16 p9, v0
+
+    move-wide/from16 p10, p4
+
+    move/from16 p12, v1
+
+    move-object/from16 p13, v15
+
+    invoke-interface/range {p6 .. p13}, Lvideo/like/ira;->R(Ljava/lang/String;Ljava/lang/String;IJZLvideo/like/fda;)Z
+
+    goto/16 :goto_6
+
+    :cond_3
+    move-object/from16 v18, v6
+
+    sget-object v5, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PIN_CODE:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-eq v0, v5, :cond_5
+
+    sget-object v5, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PINCODE_RESET:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v5, :cond_4
+
+    goto :goto_2
+
+    :cond_4
+    move v6, v15
+
+    goto :goto_5
+
+    :cond_5
+    :goto_2
+    if-eqz v14, :cond_4
+
+    const-string v1, "YYClient doLogin with Pin"
+
+    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PINCODE_RESET:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v1, :cond_6
+
+    goto :goto_3
+
+    :cond_6
+    const/16 v16, 0x0
+
+    :goto_3
+    if-eqz v16, :cond_7
+
+    const/16 v0, 0x8
+
+    goto :goto_4
+
+    :cond_7
+    const/4 v0, 0x7
+
+    :goto_4
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/String;
+
+    invoke-direct {v1, v14}, Ljava/lang/String;-><init>([B)V
+
+    const-string v2, "pincode"
+
+    invoke-virtual {v0, v2, v1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    iget-object v10, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    new-instance v21, Lvideo/like/p9s;
+
+    move-object/from16 v0, v21
+
+    move-object/from16 v1, p0
+
+    move/from16 v2, v16
+
+    move-object/from16 v3, p3
+
+    move-wide/from16 v4, p4
+
+    move-object/from16 v6, v18
+
+    move-object/from16 v7, p2
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/p9s;-><init>(Lvideo/like/cas;Z[BJLjava/lang/String;Lvideo/like/zua;)V
+
+    move-object/from16 v11, v18
+
+    move-wide/from16 v12, p4
+
+    move-object/from16 v14, p3
+
+    move v6, v15
+
+    move/from16 v15, v16
+
+    move/from16 v16, p10
+
+    move/from16 v17, p8
+
+    move/from16 v18, p12
+
+    move/from16 v19, p13
+
+    move/from16 v20, p14
+
+    invoke-interface/range {v10 .. v21}, Lvideo/like/ira;->s(Ljava/lang/String;J[BZBSIBILvideo/like/p9s;)Z
+
+    goto/16 :goto_6
+
+    :goto_5
+    sget-object v5, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->PASSWD:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v5, :cond_8
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "YYClient doLogin with user:"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x6
+
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    iget-object v11, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    new-instance v14, Lvideo/like/qas;
+
+    move-object v0, v14
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p7
+
+    move-object/from16 v3, v18
+
+    move-object/from16 v4, p6
+
+    move/from16 v5, p10
+
+    move/from16 v6, p8
+
+    move-object/from16 v7, p2
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/qas;-><init>(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;BSLvideo/like/zua;)V
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    move-object/from16 p7, v11
+
+    move-object/from16 p8, v18
+
+    move-object/from16 p9, p6
+
+    move/from16 p10, v0
+
+    move-wide/from16 p11, p4
+
+    move/from16 p13, v1
+
+    move-object/from16 p14, v14
+
+    invoke-interface/range {p7 .. p14}, Lvideo/like/ira;->R(Ljava/lang/String;Ljava/lang/String;IJZLvideo/like/fda;)Z
+
+    goto/16 :goto_6
+
+    :cond_8
+    if-ne v0, v1, :cond_b
+
+    const-string v0, "YYClient doLogin with OAUTH, userName:"
+
+    const-string v1, " ;passwdMd5:"
+
+    const-string v5, " ;extraFlag:"
+
+    invoke-static {v0, v10, v1, v4, v5}, Lvideo/like/ll2;->y(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, " ;extraUri:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    if-nez v4, :cond_9
+
+    move-object v4, v11
+
+    :cond_9
+    new-instance v11, Ljava/util/HashMap;
+
+    invoke-direct {v11}, Ljava/util/HashMap;-><init>()V
+
+    const/16 v0, 0x93
+
+    if-ne v7, v0, :cond_a
+
+    const-string v0, "oauth_token_format"
+
+    const-string v1, "json"
+
+    invoke-virtual {v11, v0, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_a
+    iget-object v0, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-static {}, Lvideo/like/s1l;->v()Lvideo/like/s1l;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lvideo/like/s1l;->u()I
+
+    move-result v12
+
+    new-instance v13, Lvideo/like/ras;
+
+    move-object/from16 p10, v13
+
+    move/from16 p11, p9
+
+    move-object/from16 p12, v18
+
+    move-object/from16 p13, p2
+
+    move-object/from16 p14, p0
+
+    move/from16 p15, v3
+
+    invoke-direct/range {p10 .. p15}, Lvideo/like/ras;-><init>(ILjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;Z)V
+
+    move-object/from16 v1, v18
+
+    move-object/from16 v2, p6
+
+    move-object v3, v4
+
+    move/from16 v4, p8
+
+    move/from16 v5, p9
+
+    move v6, v12
+
+    move-object v7, v11
+
+    move-object v8, v13
+
+    invoke-interface/range {v0 .. v8}, Lvideo/like/ira;->W(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;SIILjava/util/HashMap;Lvideo/like/fda;)Z
+
+    goto/16 :goto_6
+
+    :cond_b
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->ONE_KEY_REGISTER:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v1, :cond_c
+
+    const-string v0, "YYClient doLogin with OneKey, newDeviceId:"
+
+    invoke-static {v0, v10, v2}, Lvideo/like/qcp;->z(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    new-instance v1, Lvideo/like/sas;
+
+    move-object/from16 v7, v18
+
+    invoke-direct {v1, v9, v7, v8}, Lvideo/like/sas;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    invoke-interface {v0, v7, v10, v1}, Lvideo/like/ira;->y(Ljava/lang/String;Ljava/lang/String;Lvideo/like/fda;)Z
+
+    goto/16 :goto_6
+
+    :cond_c
+    move-object/from16 v7, v18
+
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->SECURITY_VERIFY_PIN_CODE:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v1, :cond_d
+
+    const-string v0, "YYClient doLogin with SECURITY_VERIFY_PIN_CODE"
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/16 v0, 0xa
+
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    iget-object v0, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    new-instance v1, Lvideo/like/tas;
+
+    invoke-direct {v1, v9, v7, v8}, Lvideo/like/tas;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    move-object/from16 p4, v0
+
+    move-object/from16 p5, v7
+
+    move/from16 p6, p11
+
+    move-object/from16 p7, p3
+
+    move/from16 p8, p10
+
+    move-object/from16 p9, v1
+
+    invoke-interface/range {p4 .. p9}, Lvideo/like/ira;->Q(Ljava/lang/String;I[BBLvideo/like/fda;)Z
+
+    goto/16 :goto_6
+
+    :cond_d
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->IM_PIN:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v1, :cond_e
+
+    const-string v0, "YYClient doLogin with IM_PIN"
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/16 v0, 0xb
+
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    iget-object v0, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    new-instance v6, Lvideo/like/q9s;
+
+    invoke-direct {v6, v9, v7, v8}, Lvideo/like/q9s;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    move-object v1, v7
+
+    move/from16 v2, p11
+
+    move-object/from16 v3, p3
+
+    move/from16 v4, p10
+
+    move/from16 v5, p12
+
+    invoke-interface/range {v0 .. v6}, Lvideo/like/ira;->h(Ljava/lang/String;I[BBILvideo/like/q9s;)Z
+
+    goto :goto_6
+
+    :cond_e
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->SECURITY_VERIFY_PAY_PWD:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    if-ne v0, v1, :cond_f
+
+    const-string v0, "YYClient doLogin with SECURITY_VERIFY_PAY_PWD"
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object v11, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    new-instance v14, Lvideo/like/uas;
+
+    move-object v0, v14
+
+    move-object/from16 v1, p0
+
+    move-object v2, v7
+
+    move/from16 v3, p11
+
+    move-object/from16 v4, p7
+
+    move/from16 v5, p10
+
+    move-object/from16 v6, p2
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/uas;-><init>(Lvideo/like/cas;Ljava/lang/String;ILjava/lang/String;BLvideo/like/zua;)V
+
+    move-object/from16 p7, v11
+
+    move-object/from16 p8, v7
+
+    move-object/from16 p9, p6
+
+    move-wide/from16 p10, p4
+
+    move-object/from16 p12, v14
+
+    invoke-interface/range {p7 .. p12}, Lvideo/like/ira;->I(Ljava/lang/String;Ljava/lang/String;JLvideo/like/fda;)Z
+
+    goto :goto_6
+
+    :cond_f
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v3, "YYClient doLogin error: invalid argument!phone:"
+
+    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v12, v13}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v3, ",auth:"
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/16 v0, 0x67
+
+    invoke-static {v0, v7}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    const/16 v0, 0x9
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    invoke-direct {v9, v8, v2, v0, v1}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    iput-boolean v2, v9, Lvideo/like/cas;->k:Z
+
+    :goto_6
+    return-void
+.end method
+
+.method public static a(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+    .locals 2
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-direct {p0, v0, p2}, Lvideo/like/cas;->U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Lvideo/like/o9s;
+
+    invoke-direct {v1, p0, v0, p2}, Lvideo/like/o9s;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    iget-object p0, p0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-interface {p0, v0, p1, v1}, Lvideo/like/ira;->i(Ljava/lang/String;Ljava/lang/String;Lvideo/like/o9s;)Z
+
+    :goto_0
+    return-void
+.end method
+
+.method public static synthetic b(Landroid/os/Bundle;Ljava/lang/String;Lvideo/like/zua;Lvideo/like/cas;)V
+    .locals 15
+
+    move-object v1, p0
+
+    move-object/from16 v3, p1
+
+    invoke-virtual/range {p3 .. p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const-string v2, "YYClient loginWithSecurityVerifyImPin onOpFailed exception:"
+
+    const-string v4, "user_id"
+
+    const-string v5, "like-biz"
+
+    const-string v0, "result_code"
+
+    invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v9
+
+    const-string v6, "result_data"
+
+    invoke-virtual {p0, v6}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v0, "ext_info"
+
+    const-string v7, ""
+
+    invoke-virtual {p0, v0, v7}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
+
+    const-string v0, "ext_infos_map"
+
+    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;
+
+    move-result-object v0
+
+    move-object v13, v0
+
+    check-cast v13, Ljava/util/Map;
+
+    :try_start_0
+    invoke-virtual {p0, v4}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    invoke-static {v0, v2, v5}, Lcom/facebook/appevents/q;->z(Ljava/lang/Exception;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v0, v7
+
+    :goto_0
+    const/4 v14, 0x0
+
+    if-nez v9, :cond_0
+
+    const-string v2, "account_changed"
+
+    invoke-virtual {p0, v2, v14}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    const-string v1, "YYClient loginWithSecurityVerifyImPin onOpSuccess, accountChanged="
+
+    invoke-static {v1, v5, v2}, Lcom/facebook/appevents/s;->z(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    const/4 v6, 0x0
+
+    move-object/from16 v1, p3
+
+    move-object/from16 v3, p1
+
+    move-object v4, v10
+
+    move-object v5, v0
+
+    move-object/from16 v7, p2
+
+    invoke-direct/range {v1 .. v7}, Lvideo/like/cas;->V0(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;)V
+
+    goto :goto_3
+
+    :cond_0
+    const/16 v0, 0x1a5
+
+    const-string v7, "YYClient loginWithSecurityVerifyImPin onOpFailed:"
+
+    if-ne v9, v0, :cond_1
+
+    new-instance v8, Lorg/json/JSONObject;
+
+    invoke-direct {v8}, Lorg/json/JSONObject;-><init>()V
+
+    :try_start_1
+    invoke-virtual {p0, v4}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-virtual {v8, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    invoke-virtual {p0, v6}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v8, v6, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
+
+    goto :goto_1
+
+    :catch_1
+    move-exception v0
+
+    invoke-static {v0, v2, v5}, Lcom/facebook/appevents/q;->z(Ljava/lang/Exception;Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_1
+    const-string v0, "data:"
+
+    invoke-static {v9, v7, v0}, Lvideo/like/t23;->z(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v8}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v5, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {v9, v3}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    invoke-virtual {v8}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v10
+
+    const/4 v11, 0x0
+
+    const/4 v8, 0x0
+
+    move-object/from16 v6, p3
+
+    move-object/from16 v7, p2
+
+    invoke-direct/range {v6 .. v13}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    :goto_2
+    move-object/from16 v1, p3
+
+    goto :goto_3
+
+    :cond_1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v5, v0}, Lvideo/like/hrp;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {v9, v3}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    const/4 v8, 0x0
+
+    const/4 v11, 0x0
+
+    move-object/from16 v6, p3
+
+    move-object/from16 v7, p2
+
+    invoke-direct/range {v6 .. v13}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    goto :goto_2
+
+    :goto_3
+    iput-boolean v14, v1, Lvideo/like/cas;->k:Z
+
+    return-void
+.end method
+
+.method private b1(ZZZ)V
+    .locals 4
+
+    const-string v0, "doLogoutLocal autoKickOff:"
+
+    const-string v1, "  isReset:"
+
+    const-string v2, "  realLogout:"
+
+    invoke-static {v0, v1, p1, p2, v2}, Lvideo/like/p6c;->y(Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "YYClient"
+
+    invoke-static {v0, p3, v1}, Lvideo/like/of;->y(Ljava/lang/StringBuilder;ZLjava/lang/String;)V
+
+    if-eqz p2, :cond_0
+
+    iget-object p2, p0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-interface {p2}, Lvideo/like/ira;->disconnect()V
+
+    iget-object p2, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p2}, Lvideo/like/asa;->disconnect()V
+
+    iget-object p2, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {p2}, Lvideo/like/hbs;->X()Lcom/yy/sdk/config/SDKUserData;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lcom/yy/sdk/config/SDKUserData;->clearForLogout(Z)V
+
+    invoke-virtual {p2}, Lvideo/like/hbs;->v()V
+
+    invoke-virtual {p2}, Lvideo/like/hbs;->e()V
+
+    invoke-static {}, Lvideo/like/lbl;->v()Lvideo/like/lbl;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/aih;->w()Lvideo/like/aih;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lvideo/like/aih;->v()V
+
+    invoke-direct {p0}, Lvideo/like/cas;->V1()V
+
+    new-instance v0, Landroid/content/ContentValues;
+
+    invoke-direct {v0}, Landroid/content/ContentValues;-><init>()V
+
+    invoke-virtual {p2}, Lvideo/like/hbs;->D()I
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const-string v2, "uid"
+
+    invoke-virtual {v0, v2, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const-string v3, "login_st"
+
+    invoke-virtual {v0, v3, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    const-string v3, "is_visitor"
+
+    invoke-virtual {v0, v3, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Boolean;)V
+
+    sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    const-string v3, "is_have_related"
+
+    invoke-virtual {v0, v3, v2}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Boolean;)V
+
+    iget-object v2, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v2}, Lsg/bigo/live/storage/y;->z(Landroid/content/Context;)Lvideo/like/via;
+
+    move-result-object v2
+
+    invoke-interface {v2, v0}, Lvideo/like/via;->x(Landroid/content/ContentValues;)V
+
+    sput v1, Lvideo/like/cas;->t:I
+
+    invoke-static {}, Lvideo/like/q95;->c()V
+
+    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
+
+    move-result-object v0
+
+    invoke-virtual {p2}, Lvideo/like/hbs;->D()I
+
+    move-result p2
+
+    invoke-virtual {v0, p2}, Lsg/bigo/titan/w;->m(I)V
+
+    :cond_0
+    const/4 p2, 0x0
+
+    if-eqz p1, :cond_1
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->z()Lsg/bigo/core/eventbus/y;
+
+    move-result-object p1
+
+    const-string p3, "video.like.action.KICKOFF"
+
+    check-cast p1, Lsg/bigo/core/eventbus/BroadcastBus;
+
+    invoke-virtual {p1, p2, p3}, Lsg/bigo/core/eventbus/BroadcastBus;->x(Landroid/os/Bundle;Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_1
+    if-eqz p3, :cond_2
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->z()Lsg/bigo/core/eventbus/y;
+
+    move-result-object p1
+
+    const-string p3, "video.like.action.LOCAL_LOGOUT"
+
+    check-cast p1, Lsg/bigo/core/eventbus/BroadcastBus;
+
+    invoke-virtual {p1, p2, p3}, Lsg/bigo/core/eventbus/BroadcastBus;->x(Landroid/os/Bundle;Ljava/lang/String;)V
+
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method static c0(Lvideo/like/cas;Lvideo/like/zua;Ljava/lang/String;Ljava/lang/String;S)V
+    .locals 16
+
+    move-object/from16 v6, p2
+
+    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static/range {p2 .. p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_b
+
+    const-string v0, "fb"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/16 v0, 0x90
+
+    const/16 v9, 0x90
+
+    goto/16 :goto_1
+
+    :cond_0
+    const-string v0, "tw_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    const/16 v0, 0x92
+
+    const/16 v9, 0x92
+
+    goto/16 :goto_1
+
+    :cond_1
+    const-string v0, "line_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    goto/16 :goto_0
+
+    :cond_2
+    const-string v0, "gg_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    const/16 v0, 0x91
+
+    const/16 v9, 0x91
+
+    goto/16 :goto_1
+
+    :cond_3
+    const-string v0, "vk_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    const/16 v0, 0x93
+
+    const/16 v9, 0x93
+
+    goto :goto_1
+
+    :cond_4
+    const-string v0, "ig_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    const/16 v0, 0x94
+
+    const/16 v9, 0x94
+
+    goto :goto_1
+
+    :cond_5
+    const-string v0, "wx_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
+
+    const/16 v0, 0x95
+
+    const/16 v9, 0x95
+
+    goto :goto_1
+
+    :cond_6
+    const-string v0, "qq_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    const/16 v0, 0x96
+
+    const/16 v9, 0x96
+
+    goto :goto_1
+
+    :cond_7
+    const-string v0, "sina_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    const/16 v0, 0x97
+
+    const/16 v9, 0x97
+
+    goto :goto_1
+
+    :cond_8
+    const-string v0, "tc_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    const/16 v0, 0x98
+
+    const/16 v9, 0x98
+
+    goto :goto_1
+
+    :cond_9
+    const-string v0, "ok_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    const/16 v0, 0x99
+
+    const/16 v9, 0x99
+
+    goto :goto_1
+
+    :cond_a
+    const-string v0, "imo_"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    const/16 v0, 0x9b
+
+    const/16 v9, 0x9b
+
+    goto :goto_1
+
+    :cond_b
+    :goto_0
+    const/4 v0, -0x1
+
+    const/4 v9, -0x1
+
+    :goto_1
+    sget-object v1, Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;->OAUTH:Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;
+
+    sget-object v0, Lcom/yy/iheima/outlets/PinCodeType;->PIN_CODE:Lcom/yy/iheima/outlets/PinCodeType;
+
+    invoke-virtual {v0}, Lcom/yy/iheima/outlets/PinCodeType;->getValue()I
+
+    move-result v12
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    const/4 v3, 0x0
+
+    const-wide/16 v4, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v13, 0x0
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v2, p1
+
+    move-object/from16 v6, p2
+
+    move-object/from16 v7, p3
+
+    move/from16 v8, p4
+
+    invoke-direct/range {v0 .. v15}, Lvideo/like/cas;->X0(Lcom/yy/sdk/proto/lbs/LoginLbsAuthType;Lvideo/like/zua;[BJLjava/lang/String;Ljava/lang/String;SIBIIBIZ)V
+
+    return-void
+.end method
+
+.method public static e(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;Ljava/util/Map;Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 15
+
+    move-object/from16 v0, p5
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "doSdkLinkdConnect connect linkd result:"
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "like-biz"
+
+    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    const-string v1, "result_code"
+
+    const/16 v2, 0xc
+
+    invoke-virtual {v0, v1, v2}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;I)I
+
+    move-result v6
+
+    move-object/from16 v0, p1
+
+    invoke-static {v6, v0}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    if-nez v6, :cond_0
+
+    const/4 v12, 0x1
+
+    const-string v13, ""
+
+    const/4 v9, 0x1
+
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    move-object v7, p0
+
+    move-object/from16 v8, p2
+
+    move-object/from16 v14, p3
+
+    invoke-direct/range {v7 .. v14}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, p0
+
+    iget-object v1, v0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v1}, Lvideo/like/hbs;->X()Lcom/yy/sdk/config/SDKUserData;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lcom/yy/sdk/config/SDKUserData;->clearForLogout()V
+
+    const/4 v5, 0x0
+
+    const/4 v10, 0x0
+
+    const/4 v8, 0x1
+
+    const-string v9, ""
+
+    move-object v3, p0
+
+    move-object/from16 v4, p2
+
+    move-object/from16 v7, p4
+
+    invoke-direct/range {v3 .. v10}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public static e1(Lvideo/like/ira;Ljava/lang/String;Ljava/lang/String;BLvideo/like/fda;)V
+    .locals 9
+
+    if-eqz p0, :cond_0
+
+    invoke-static {}, Lvideo/like/t2;->v()Lvideo/like/zva;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lvideo/like/t2;->v()Lvideo/like/zva;
+
+    move-result-object v1
+
+    invoke-static {}, Lvideo/like/gn0;->w()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v3
+
+    const/4 v7, 0x2
+
+    move-object v2, p1
+
+    move-object v4, p0
+
+    move-object v5, p4
+
+    move-object v6, p2
+
+    move v8, p3
+
+    invoke-interface/range {v1 .. v8}, Lvideo/like/zva;->z(Ljava/lang/String;Landroid/content/Context;Lvideo/like/ira;Lvideo/like/fda;Ljava/lang/String;IB)Lvideo/like/xtd;
+
+    move-result-object p1
+
+    invoke-interface {p0, p1}, Lvideo/like/ira;->k(Lvideo/like/kh1;)Z
+
+    :cond_0
+    return-void
+.end method
+
+.method static bridge synthetic f(Lvideo/like/cas;)Lvideo/like/hbs;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    return-object p0
+.end method
+
+.method static f0(Lvideo/like/cas;)V
+    .locals 2
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const-string v0, "mark"
+
+    const-string v1, "doLogoutLocal"
+
+    invoke-static {v0, v1}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    invoke-direct {p0, v1, v0, v0}, Lvideo/like/cas;->b1(ZZZ)V
+
+    return-void
+.end method
+
+.method static bridge synthetic g0(Lvideo/like/cas;Z)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0, v0, p1}, Lvideo/like/cas;->b1(ZZZ)V
+
+    return-void
+.end method
+
+.method private h1(Ljava/lang/Class;)Landroid/os/IBinder;
+    .locals 1
+
+    :try_start_0
+    iget-object v0, p0, Lvideo/like/cas;->j:Lvideo/like/iy1;
+
+    invoke-virtual {p1}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Lvideo/like/iy1;->y4(Ljava/lang/String;)Landroid/os/IBinder;
+
+    move-result-object p1
+    :try_end_0
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+
+    check-cast p1, Landroid/os/IBinder;
+
+    return-object p1
+
+    :catch_0
+    const/4 p1, 0x0
+
+    return-object p1
+.end method
+
+.method static bridge synthetic i(Lvideo/like/cas;)Landroid/content/Context;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    return-object p0
+.end method
+
+.method static i0(Lvideo/like/cas;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;ILvideo/like/zua;)V
+    .locals 14
+
+    move-object v9, p0
+
+    move-object v10, p1
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    and-int/lit8 v0, p5, 0x40
+
+    const/4 v11, 0x0
+
+    if-lez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    iput-boolean v0, v9, Lvideo/like/cas;->l:Z
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    move-object/from16 v8, p6
+
+    invoke-direct {p0, v0, v8}, Lvideo/like/cas;->U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    const/4 v0, 0x6
+
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    const-string v1, "email"
+
+    invoke-virtual {v0, v1, p1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v12
+
+    new-instance v13, Lvideo/like/ebs;
+
+    move-object v0, v13
+
+    move-object v1, p0
+
+    move-object/from16 v2, p3
+
+    move-object v3, v12
+
+    move-object v4, p1
+
+    move/from16 v5, p2
+
+    move-object/from16 v6, p4
+
+    move/from16 v7, p5
+
+    move-object/from16 v8, p6
+
+    invoke-direct/range {v0 .. v8}, Lvideo/like/ebs;-><init>(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILvideo/like/zua;)V
+
+    iget-object v0, v9, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-static {v0, v12, p1, v11, v13}, Lvideo/like/cas;->e1(Lvideo/like/ira;Ljava/lang/String;Ljava/lang/String;BLvideo/like/fda;)V
+
+    :goto_1
+    return-void
+.end method
+
+.method static bridge synthetic k(Lvideo/like/cas;)Lvideo/like/w1b;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->g:Lvideo/like/w1b;
+
+    return-object p0
+.end method
+
+.method public static k1(Landroid/content/Context;)I
+    .locals 5
+
+    const-string v0, "getKickedReason result = "
+
+    new-instance v1, Ljava/io/File;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object p0
+
+    const-string v2, "K979I2334C004K234E2546D"
+
+    invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    const/4 p0, 0x0
+
+    const/16 v2, 0x12
+
+    :try_start_0
+    new-instance v3, Ljava/io/BufferedReader;
+
+    new-instance v4, Ljava/io/FileReader;
+
+    invoke-direct {v4, v1}, Ljava/io/FileReader;-><init>(Ljava/io/File;)V
+
+    invoke-direct {v3, v4}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    :try_start_1
+    invoke-virtual {v3}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v3}, Ljava/io/BufferedReader;->close()V
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    if-eqz p0, :cond_0
+
+    :try_start_2
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v2
+    :try_end_2
+    .catch Ljava/lang/NumberFormatException; {:try_start_2 .. :try_end_2} :catch_1
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_1
+
+    :catch_0
+    nop
+
+    move-object p0, v3
+
+    goto :goto_2
+
+    :catch_1
+    move-exception p0
+
+    :try_start_3
+    const-string v1, "YYClient"
+
+    const-string v4, "getKickedReason(): 18"
+
+    invoke-static {v1, v4, p0}, Lvideo/like/hrp;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_0
+    :goto_0
+    const-string p0, "like-biz"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_3
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_0
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    :try_start_4
+    invoke-virtual {v3}, Ljava/io/BufferedReader;->close()V
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_4
+
+    goto :goto_3
+
+    :catchall_1
+    move-exception v0
+
+    move-object v3, p0
+
+    move-object p0, v0
+
+    goto :goto_1
+
+    :catch_2
+    nop
+
+    goto :goto_2
+
+    :goto_1
+    if-eqz v3, :cond_1
+
+    :try_start_5
+    invoke-virtual {v3}, Ljava/io/BufferedReader;->close()V
+    :try_end_5
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_3
+
+    :catch_3
+    :cond_1
+    throw p0
+
+    :goto_2
+    if-eqz p0, :cond_2
+
+    :try_start_6
+    invoke-virtual {p0}, Ljava/io/BufferedReader;->close()V
+    :try_end_6
+    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_4
+
+    :catch_4
+    :cond_2
+    :goto_3
+    return v2
+.end method
+
+.method static bridge synthetic l(Lvideo/like/cas;)Ljava/util/concurrent/atomic/AtomicBoolean;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->q:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    return-object p0
+.end method
+
+.method static l0(Lvideo/like/cas;Ljava/lang/String;ILjava/lang/String;ILvideo/like/zua;)V
+    .locals 14
+
+    move-object v6, p0
+
+    move/from16 v0, p4
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    and-int/lit8 v1, v0, 0x40
+
+    const/4 v2, 0x0
+
+    if-lez v1, :cond_0
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    iput-boolean v1, v6, Lvideo/like/cas;->l:Z
+
+    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    move-object/from16 v5, p5
+
+    invoke-direct {p0, v1, v5}, Lvideo/like/cas;->U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v1
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v1, v3}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v7
+
+    const/4 v1, 0x7
+
+    invoke-static {v1}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v1
+
+    const-string v3, "pincode"
+
+    move-object/from16 v8, p3
+
+    invoke-virtual {v1, v3, v8}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v1
+
+    const-string v3, "email"
+
+    move-object v9, p1
+
+    invoke-virtual {v1, v3, p1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    new-array v10, v2, [B
+
+    int-to-short v0, v0
+
+    invoke-static {v0}, Ljava/lang/Short;->valueOf(S)Ljava/lang/Short;
+
+    move-result-object v11
+
+    new-instance v12, Lvideo/like/dbs;
+
+    move-object v0, v12
+
+    move-object v1, p0
+
+    move-object/from16 v2, p3
+
+    move-object v3, p1
+
+    move-object v4, v7
+
+    move-object/from16 v5, p5
+
+    invoke-direct/range {v0 .. v5}, Lvideo/like/dbs;-><init>(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvideo/like/zua;)V
+
+    const-string v13, ""
+
+    move-object v0, p0
+
+    move-object v1, v7
+
+    move-object v2, p1
+
+    move/from16 v3, p2
+
+    move-object/from16 v4, p3
+
+    move-object v5, v10
+
+    move-object v6, v13
+
+    move-object v7, v11
+
+    move-object v8, v12
+
+    invoke-direct/range {v0 .. v8}, Lvideo/like/cas;->C1(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;[BLjava/lang/String;Ljava/lang/Short;Lvideo/like/fda;)V
+
+    :goto_1
+    return-void
+.end method
+
+.method private n1(Landroid/os/Bundle;Ljava/lang/String;Lvideo/like/zua;)V
+    .locals 11
+
+    const-string v1, "like-biz"
+
+    const-string v2, "user_id"
+
+    const-string v4, "result_code"
+
+    invoke-virtual {p1, v4}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v4
+
+    const-string v5, "result_data"
+
+    invoke-virtual {p1, v5}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v7, "ext_info"
+
+    const-string v8, ""
+
+    invoke-virtual {p1, v7, v8}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v8, "ext_infos_map"
+
+    invoke-virtual {p1, v8}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;
+
+    move-result-object v8
+
+    check-cast v8, Ljava/util/Map;
+
+    const/4 v9, 0x0
+
+    if-nez v4, :cond_0
+
+    iget-object v1, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v1}, Lsg/bigo/live/storage/y;->z(Landroid/content/Context;)Lvideo/like/via;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v2}, Lvideo/like/hbs;->D()I
+
+    move-result v2
+
+    const/4 v4, 0x1
+
+    invoke-interface {v1, v2, v4}, Lvideo/like/via;->z(II)V
+
+    const-string v1, "account_changed"
+
+    invoke-virtual {p1, v1, v9}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    iget-object v0, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v0}, Lvideo/like/hbs;->D()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v0, 0x0
+
+    move-object v1, p0
+
+    move-object v3, p2
+
+    move-object v4, v6
+
+    move-object v6, v0
+
+    move-object v7, p3
+
+    invoke-direct/range {v1 .. v7}, Lvideo/like/cas;->V0(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;)V
+
+    goto :goto_1
+
+    :cond_0
+    const/16 v10, 0x1a5
+
+    if-ne v4, v10, :cond_1
+
+    new-instance v10, Lorg/json/JSONObject;
+
+    invoke-direct {v10}, Lorg/json/JSONObject;-><init>()V
+
+    :try_start_0
+    invoke-virtual {p1, v2}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-virtual {v10, v2, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
+
+    invoke-virtual {v10, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    const-string v2, "YYClient handleLoginWithCookieResult onOpFailed exception:"
+
+    invoke-static {v0, v2, v1}, Lcom/facebook/appevents/q;->z(Ljava/lang/Exception;Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_0
+    const-string v0, "YYClient handleLoginWithCookieResult onOpFailed:"
+
+    const-string v2, "data:"
+
+    invoke-static {v4, v0, v2}, Lvideo/like/t23;->z(ILjava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v10}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {v4, p2}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    invoke-virtual {v10}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    const/4 v6, 0x0
+
+    const/4 v3, 0x0
+
+    move-object v1, p0
+
+    move-object v2, p3
+
+    invoke-direct/range {v1 .. v8}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    goto :goto_1
+
+    :cond_1
+    invoke-static {v4, p2}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    const/4 v3, 0x0
+
+    const/4 v0, 0x0
+
+    move-object v1, p0
+
+    move-object v2, p3
+
+    move-object v5, v6
+
+    move v6, v0
+
+    invoke-direct/range {v1 .. v8}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    :goto_1
+    iput-boolean v9, p0, Lvideo/like/cas;->k:Z
+
+    return-void
+.end method
+
+.method static bridge synthetic o(Lvideo/like/cas;)Z
+    .locals 0
+
+    iget-boolean p0, p0, Lvideo/like/cas;->s:Z
+
+    return p0
+.end method
+
+.method static o0(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[BLvideo/like/zua;)V
+    .locals 12
+
+    move-object v6, p0
+
+    move-object v7, p1
+
+    move-object v8, p2
+
+    move-object/from16 v5, p5
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "YYClient doRegisterWithPinCodeCookie,pin:"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ",phone:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "like-biz"
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object v0, v6, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/e5b;->isConnecting()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    :cond_0
+    const-string v2, "[client]register user but linkd is in invalid state."
+
+    invoke-static {v1, v2}, Lvideo/like/hrp;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object v2, v6, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v2}, Lvideo/like/hbs;->X()Lcom/yy/sdk/config/SDKUserData;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lcom/yy/sdk/config/SDKUserData;->clearForLogout()V
+
+    invoke-interface {v0}, Lvideo/like/asa;->disconnect()V
+
+    :cond_1
+    invoke-static {}, Lm/x/common/utils/Utils;->M()Z
+
+    move-result v0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    if-nez v0, :cond_2
+
+    const-string v0, "[client]login fail due to no network."
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x2
+
+    invoke-direct {p0, v5, v3, v0, v2}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    goto/16 :goto_0
+
+    :cond_2
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    const-string v0, "[client]login fail due to phone is 0"
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/16 v0, 0x9
+
+    invoke-direct {p0, v5, v3, v0, v2}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    goto/16 :goto_0
+
+    :cond_3
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v9
+
+    iget-object v0, v6, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    if-eqz v0, :cond_4
+
+    iget-object v1, v6, Lvideo/like/cas;->p:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_4
+    invoke-direct {p0, v5}, Lvideo/like/cas;->q3(Lvideo/like/zua;)V
+
+    const/4 v0, 0x5
+
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    const-string v1, "email"
+
+    invoke-virtual {v0, v1, p1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    const-string v1, "pincodeCookie"
+
+    invoke-virtual {v0, v1, p2}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const-string v2, "forceRegister"
+
+    invoke-virtual {v0, v2, v1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    new-instance v10, Lvideo/like/was;
+
+    move-object v0, v10
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    move-object v4, v9
+
+    move-object/from16 v5, p5
+
+    invoke-direct/range {v0 .. v5}, Lvideo/like/was;-><init>(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvideo/like/zua;)V
+
+    iget-object v11, v6, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    if-eqz v11, :cond_5
+
+    invoke-static {}, Lvideo/like/t2;->v()Lvideo/like/zva;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_5
+
+    invoke-static {}, Lvideo/like/t2;->v()Lvideo/like/zva;
+
+    move-result-object v0
+
+    invoke-static {}, Lvideo/like/gn0;->w()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    iget-object v3, v6, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    iget-object v5, v6, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    move-object v1, v9
+
+    move-object v4, v10
+
+    move-object v6, p1
+
+    move-object v7, p2
+
+    move-object v8, p3
+
+    move-object/from16 v9, p4
+
+    invoke-interface/range {v0 .. v9}, Lvideo/like/zva;->v(Ljava/lang/String;Landroid/content/Context;Lvideo/like/ira;Lvideo/like/fda;Lvideo/like/vfa;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[B)Lvideo/like/xtd;
+
+    move-result-object v0
+
+    invoke-interface {v11, v0}, Lvideo/like/ira;->k(Lvideo/like/kh1;)Z
+
+    :cond_5
+    :goto_0
+    return-void
+.end method
+
+.method public static o1(Landroid/content/Context;)Z
+    .locals 2
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object p0
+
+    const-string v1, "K979I2334C004K234E2546D"
+
+    invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static bridge synthetic p(Lvideo/like/cas;)Z
+    .locals 0
+
+    iget-boolean p0, p0, Lvideo/like/cas;->m:Z
+
+    return p0
+.end method
+
+.method static bridge synthetic q(Lvideo/like/cas;)Lvideo/like/k5e;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->f:Lvideo/like/k5e;
+
+    return-object p0
+.end method
+
+.method private q3(Lvideo/like/zua;)V
+    .locals 3
+
+    new-instance v0, Lvideo/like/cas$q;
+
+    invoke-direct {v0, p0, p1}, Lvideo/like/cas$q;-><init>(Lvideo/like/cas;Lvideo/like/zua;)V
+
+    iput-object v0, p0, Lvideo/like/cas;->p:Ljava/lang/Runnable;
+
+    invoke-static {}, Lvideo/like/bds;->y()I
+
+    move-result p1
+
+    mul-int/lit8 p1, p1, 0x2
+
+    invoke-static {}, Lvideo/like/bds;->x()I
+
+    move-result v1
+
+    mul-int/lit8 v1, v1, 0x3
+
+    add-int/2addr v1, p1
+
+    const p1, 0x9c40
+
+    add-int/2addr v1, p1
+
+    int-to-long v1, v1
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+.end method
+
+.method static r0(Lvideo/like/cas;Lvideo/like/zua;[BJZ[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;IBI)V
+    .locals 18
+
+    move-object/from16 v8, p0
+
+    move-object/from16 v7, p1
+
+    move-object/from16 v3, p2
+
+    move-wide/from16 v9, p3
+
+    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "YYClient doRegisterWithPinCode,pin:"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    new-instance v1, Ljava/lang/String;
+
+    invoke-direct {v1, v3}, Ljava/lang/String;-><init>([B)V
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ",phone:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v9, v10}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v1, ",registerAgain:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v11, p5
+
+    invoke-virtual {v0, v11}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, ",pinCodeType:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v12, p9
+
+    invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ",flashCallAnswerFlag:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v13, p10
+
+    invoke-virtual {v0, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ",flashCallAnswerTime:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move/from16 v14, p11
+
+    invoke-virtual {v0, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "like-biz"
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object v0, v8, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/e5b;->isConnecting()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    :cond_0
+    const-string v2, "[client]register user but linkd is in invalid state."
+
+    invoke-static {v1, v2}, Lvideo/like/hrp;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object v2, v8, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v2}, Lvideo/like/hbs;->X()Lcom/yy/sdk/config/SDKUserData;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lcom/yy/sdk/config/SDKUserData;->clearForLogout()V
+
+    invoke-interface {v0}, Lvideo/like/asa;->disconnect()V
+
+    :cond_1
+    invoke-static {}, Lm/x/common/utils/Utils;->M()Z
+
+    move-result v0
+
+    const/4 v2, 0x0
+
+    const/4 v4, 0x0
+
+    if-nez v0, :cond_2
+
+    const-string v0, "[client]login fail due to no network."
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 v0, 0x2
+
+    invoke-direct {v8, v7, v4, v0, v2}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    goto/16 :goto_1
+
+    :cond_2
+    const-wide/16 v5, 0x0
+
+    cmp-long v0, v9, v5
+
+    if-nez v0, :cond_3
+
+    const-string v0, "[client]login fail due to phone is 0"
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/16 v0, 0x9
+
+    invoke-direct {v8, v7, v4, v0, v2}, Lvideo/like/cas;->H1(Lvideo/like/zua;ZILjava/lang/String;)V
+
+    goto/16 :goto_1
+
+    :cond_3
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v15
+
+    iget-object v0, v8, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    if-eqz v0, :cond_4
+
+    iget-object v1, v8, Lvideo/like/cas;->p:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_4
+    invoke-direct/range {p0 .. p1}, Lvideo/like/cas;->q3(Lvideo/like/zua;)V
+
+    const/4 v0, 0x5
+
+    invoke-static {v0}, Lvideo/like/s9k;->z(I)Lvideo/like/s9k;
+
+    move-result-object v0
+
+    if-nez v3, :cond_5
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_5
+    new-instance v1, Ljava/lang/String;
+
+    invoke-direct {v1, v3}, Ljava/lang/String;-><init>([B)V
+
+    :goto_0
+    const-string v2, "pincode"
+
+    invoke-virtual {v0, v2, v1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-static/range {p5 .. p5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const-string v2, "forceRegister"
+
+    invoke-virtual {v0, v2, v1}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    new-instance v6, Ljava/lang/String;
+
+    invoke-direct {v6, v3}, Ljava/lang/String;-><init>([B)V
+
+    new-instance v16, Lvideo/like/vas;
+
+    move-object/from16 v0, v16
+
+    move-object/from16 v1, p0
+
+    move/from16 v2, p5
+
+    move-object/from16 v3, p2
+
+    move-wide/from16 v4, p3
+
+    move-object/from16 v17, v6
+
+    move-object v6, v15
+
+    move-object/from16 v7, p1
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/vas;-><init>(Lvideo/like/cas;Z[BJLjava/lang/String;Lvideo/like/zua;)V
+
+    iget-object v0, v8, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    move-object v1, v15
+
+    move-wide/from16 v2, p3
+
+    move/from16 v4, p5
+
+    move-object/from16 v5, v17
+
+    move-object/from16 v6, p6
+
+    move-object/from16 v7, p7
+
+    move-object/from16 v8, p8
+
+    move/from16 v9, p9
+
+    move/from16 v10, p10
+
+    move/from16 v11, p11
+
+    move-object/from16 v12, v16
+
+    invoke-interface/range {v0 .. v12}, Lvideo/like/ira;->r(Ljava/lang/String;JZLjava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;IBILvideo/like/fda;)Z
+
+    :goto_1
+    return-void
+.end method
+
+.method static bridge synthetic s(Lvideo/like/cas;)Lvideo/like/u1i;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->w:Lvideo/like/u1i;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic t(Lvideo/like/cas;)Lvideo/like/e5b;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/cas;->d:Lvideo/like/asa;
+
+    return-object p0
+.end method
+
+.method public static synthetic v(Landroid/os/Bundle;Ljava/lang/String;Lvideo/like/zua;Lvideo/like/cas;)V
+    .locals 0
+
+    invoke-direct {p3, p0, p1, p2}, Lvideo/like/cas;->n1(Landroid/os/Bundle;Ljava/lang/String;Lvideo/like/zua;)V
+
+    return-void
+.end method
+
+.method static w0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;Lvideo/like/cas;)V
+    .locals 8
+
+    invoke-virtual {p5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v7, Lvideo/like/r9s;
+
+    move-object v0, v7
+
+    move-object v1, p0
+
+    move-object v2, p2
+
+    move-object v3, p1
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/r9s;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;Lvideo/like/cas;)V
+
+    iget-object p1, p5, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p1, p0, v7}, Lvideo/like/asa;->Z1(Ljava/lang/String;Lvideo/like/fda;)V
+
+    return-void
+.end method
+
+.method public static synthetic x(Lvideo/like/cas;Z[BJLjava/lang/String;Lvideo/like/zua;Landroid/os/Bundle;)V
+    .locals 12
+
+    move-object v9, p0
+
+    move-object/from16 v1, p7
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const-string v2, "like-biz"
+
+    const-string v0, "result_code"
+
+    invoke-virtual {v1, v0}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v4
+
+    const-string v0, "result_data"
+
+    invoke-virtual {v1, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v0, "ext_info"
+
+    const-string v3, ""
+
+    invoke-virtual {v1, v0, v3}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    :try_start_0
+    const-string v0, "user_id"
+
+    invoke-virtual {v1, v0}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    const-string v6, "YYClient loginWithPinCode get uidStr onOpFailed exception:"
+
+    invoke-static {v0, v6, v2}, Lcom/facebook/appevents/q;->z(Ljava/lang/Exception;Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v0, v3
+
+    :goto_0
+    const-string v3, "ext_infos_map"
+
+    invoke-virtual {v1, v3}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;
+
+    move-result-object v3
+
+    move-object v8, v3
+
+    check-cast v8, Ljava/util/Map;
+
+    if-eqz p1, :cond_0
+
+    const/16 v3, 0x8
+
+    goto :goto_1
+
+    :cond_0
+    const/4 v3, 0x7
+
+    :goto_1
+    invoke-static {v3}, Lvideo/like/t9k;->z(I)Lvideo/like/t9k;
+
+    move-result-object v3
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    const-string v10, "code"
+
+    invoke-virtual {v3, v10, v6}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v3
+
+    new-instance v6, Ljava/lang/String;
+
+    move-object v10, p2
+
+    invoke-direct {v6, p2}, Ljava/lang/String;-><init>([B)V
+
+    const-string v10, "pincode"
+
+    invoke-virtual {v3, v10, v6}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    const/16 v3, 0x209
+
+    if-eq v4, v3, :cond_2
+
+    const/16 v3, 0x1c5
+
+    if-eq v4, v3, :cond_2
+
+    if-eqz p1, :cond_1
+
+    const/4 v3, 0x3
+
+    :goto_2
+    move-wide v10, p3
+
+    goto :goto_3
+
+    :cond_1
+    const/4 v3, 0x2
+
+    goto :goto_2
+
+    :goto_3
+    invoke-static {v10, v11, v3}, Lvideo/like/c7k;->x(JB)V
+
+    :cond_2
+    const/4 v10, 0x0
+
+    if-nez v4, :cond_3
+
+    iget-object v3, v9, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v3}, Lsg/bigo/live/storage/y;->z(Landroid/content/Context;)Lvideo/like/via;
+
+    move-result-object v3
+
+    iget-object v4, v9, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v4}, Lvideo/like/hbs;->D()I
+
+    move-result v4
+
+    const/4 v6, 0x1
+
+    invoke-interface {v3, v4, v6}, Lvideo/like/via;->z(II)V
+
+    const-string v3, "account_changed"
+
+    invoke-virtual {v1, v3, v10}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v3
+
+    const-string v1, "loginWithPinCode onOpSuccess, accountChanged="
+
+    invoke-static {v1, v2, v3}, Lcom/facebook/appevents/s;->z(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    const/4 v6, 0x0
+
+    move-object v1, p0
+
+    move v2, v3
+
+    move-object/from16 v3, p5
+
+    move-object v4, v5
+
+    move-object v5, v0
+
+    move-object/from16 v7, p6
+
+    invoke-direct/range {v1 .. v7}, Lvideo/like/cas;->V0(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lvideo/like/zua;)V
+
+    goto :goto_4
+
+    :cond_3
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "loginWithPinCode onOpFailed:"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-object/from16 v1, p5
+
+    invoke-static {v4, v1}, Lvideo/like/lme;->d(ILjava/lang/String;)V
+
+    const/4 v3, 0x0
+
+    const/4 v6, 0x0
+
+    move-object v1, p0
+
+    move-object/from16 v2, p6
+
+    invoke-direct/range {v1 .. v8}, Lvideo/like/cas;->N1(Lvideo/like/zua;ZILjava/lang/String;ZLjava/lang/String;Ljava/util/Map;)V
+
+    :goto_4
+    iput-boolean v10, v9, Lvideo/like/cas;->k:Z
+
+    return-void
+.end method
+
+.method static y0(JLjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;[B)V
+    .locals 9
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-direct {p4, v0, p3}, Lvideo/like/cas;->U1(Ljava/lang/Boolean;Lvideo/like/zua;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    invoke-virtual {v0, v1}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v8, Lvideo/like/cbs;
+
+    invoke-direct {v8, p4, v3, p3}, Lvideo/like/cbs;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    iget-object v2, p4, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    move-object v4, p2
+
+    move-wide v5, p0
+
+    move-object v7, p5
+
+    invoke-interface/range {v2 .. v8}, Lvideo/like/ira;->p(Ljava/lang/String;Ljava/lang/String;J[BLvideo/like/fda;)Z
+
+    :goto_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public final Bd(Lvideo/like/c6b;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/cas;->d:Lvideo/like/asa;
+
+    invoke-static {v0, p1}, Lvideo/like/ral;->y(Lvideo/like/asa;Lvideo/like/c6b;)V
+
+    return-void
+.end method
+
+.method public final Cd(Ljava/util/HashMap;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/no7;->x()Lvideo/like/no7;
+
+    move-result-object v0
+
+    iput-object p1, v0, Lvideo/like/no7;->a:Ljava/util/HashMap;
+
+    sget p1, Lvideo/like/sip;->z:I
+
+    return-void
+.end method
+
+.method public final Ce(JLjava/lang/String;Lvideo/like/zua;[B)V
+    .locals 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    new-instance v7, Lvideo/like/abs;
+
+    move-object v0, v7
+
+    move-wide v1, p1
+
+    move-object v3, p3
+
+    move-object v4, p4
+
+    move-object v5, p0
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/abs;-><init>(JLjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;[B)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final D0(Z)V
+    .locals 1
+
+    iput-boolean p1, p0, Lvideo/like/cas;->s:Z
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->D0(Z)V
+
+    invoke-direct {p0}, Lvideo/like/cas;->S0()V
+
+    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lsg/bigo/titan/w;->k(Z)V
+
+    return-void
+.end method
+
+.method public final D2(J[BBIIBIZZLvideo/like/zua;)V
+    .locals 14
+
+    new-instance v13, Lvideo/like/cas$d;
+
+    move-object v0, v13
+
+    move-object v1, p0
+
+    move-object/from16 v2, p11
+
+    move-wide v3, p1
+
+    move-object/from16 v5, p3
+
+    move/from16 v6, p4
+
+    move/from16 v7, p10
+
+    move/from16 v8, p5
+
+    move/from16 v9, p6
+
+    move/from16 v10, p7
+
+    move/from16 v11, p8
+
+    move/from16 v12, p9
+
+    invoke-direct/range {v0 .. v12}, Lvideo/like/cas$d;-><init>(Lvideo/like/cas;Lvideo/like/zua;J[BBZIIBIZ)V
+
+    move-object v0, p0
+
+    iget-object v1, v0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {v1, v13}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final D9(I[BILvideo/like/zua;)V
+    .locals 9
+
+    invoke-static {}, Lsg/bigo/core/task/AppExecutors;->g()Lsg/bigo/core/task/AppExecutors;
+
+    move-result-object v0
+
+    sget-object v1, Lsg/bigo/core/task/TaskType;->NETWORK:Lsg/bigo/core/task/TaskType;
+
+    new-instance v8, Lvideo/like/cas$g;
+
+    move-object v2, v8
+
+    move-object v3, p0
+
+    move-object v4, p4
+
+    move-object v5, p2
+
+    move v6, p1
+
+    move v7, p3
+
+    invoke-direct/range {v2 .. v7}, Lvideo/like/cas$g;-><init>(Lvideo/like/cas;Lvideo/like/zua;[BII)V
+
+    invoke-virtual {v0, v1, v8}, Lsg/bigo/core/task/AppExecutors;->a(Lsg/bigo/core/task/TaskType;Ljava/lang/Runnable;)Lvideo/like/yio;
+
+    return-void
+.end method
+
+.method public final Dd()V
+    .locals 2
+
+    const-string v0, "YYClient"
+
+    const-string v1, "post logoutLocal"
+
+    invoke-static {v0, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    new-instance v0, Lvideo/like/cas$v;
+
+    invoke-direct {v0, p0}, Lvideo/like/cas$v;-><init>(Lvideo/like/cas;)V
+
+    iget-object v1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final E(Z)V
+    .locals 2
+
+    const-string v0, "setForeground:"
+
+    const-string v1, "RoomProXLog"
+
+    invoke-static {v0, v1, p1}, Lcom/facebook/appevents/s;->z(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    iget-object v0, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v0}, Lvideo/like/pl3;->u()Lvideo/like/ul0;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lvideo/like/ul0;->v(Z)V
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->E(Z)V
+
+    const-class v0, Lsg/bigo/live/manager/setting/ISettingManager;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/manager/setting/v;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Lsg/bigo/live/manager/setting/v;->b(Z)V
+
+    :cond_0
+    invoke-static {}, Lvideo/like/w1l;->A()Lvideo/like/w1l;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lvideo/like/w1l;->K(Z)V
+
+    invoke-static {}, Lvideo/like/o8a;->y()Lvideo/like/o8a;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lvideo/like/o8a;->a(Z)V
+
+    invoke-direct {p0}, Lvideo/like/cas;->S0()V
+
+    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lsg/bigo/titan/w;->j(Z)V
+
+    return-void
+.end method
+
+.method public final E2(Ljava/lang/String;ILjava/lang/String;ILvideo/like/zua;)V
+    .locals 8
+
+    new-instance v7, Lvideo/like/cas$n;
+
+    move-object v0, v7
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move v3, p2
+
+    move-object v4, p3
+
+    move v5, p4
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/cas$n;-><init>(Lvideo/like/cas;Ljava/lang/String;ILjava/lang/String;ILvideo/like/zua;)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final Eg(I[BILvideo/like/zua;)V
+    .locals 9
+
+    invoke-static {}, Lsg/bigo/core/task/AppExecutors;->g()Lsg/bigo/core/task/AppExecutors;
+
+    move-result-object v0
+
+    sget-object v1, Lsg/bigo/core/task/TaskType;->NETWORK:Lsg/bigo/core/task/TaskType;
+
+    new-instance v8, Lvideo/like/cas$f;
+
+    move-object v2, v8
+
+    move-object v3, p0
+
+    move-object v4, p4
+
+    move-object v5, p2
+
+    move v6, p1
+
+    move v7, p3
+
+    invoke-direct/range {v2 .. v7}, Lvideo/like/cas$f;-><init>(Lvideo/like/cas;Lvideo/like/zua;[BII)V
+
+    invoke-virtual {v0, v1, v8}, Lsg/bigo/core/task/AppExecutors;->a(Lsg/bigo/core/task/TaskType;Ljava/lang/Runnable;)Lvideo/like/yio;
+
+    return-void
+.end method
+
+.method public final Gg(Lvideo/like/kca;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lvideo/like/cas;->c:Lvideo/like/y4o;
+
+    instance-of v1, v0, Lvideo/like/y4o;
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v0, p1}, Lvideo/like/y4o;->f(Lvideo/like/kca;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public final I1(Z)V
+    .locals 3
+
+    invoke-static {}, Lsg/bigo/core/task/AppExecutors;->g()Lsg/bigo/core/task/AppExecutors;
+
+    move-result-object v0
+
+    sget-object v1, Lsg/bigo/core/task/TaskType;->IO:Lsg/bigo/core/task/TaskType;
+
+    new-instance v2, Lvideo/like/cas$p;
+
+    invoke-direct {v2, p0, p1}, Lvideo/like/cas$p;-><init>(Lvideo/like/cas;Z)V
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/core/task/AppExecutors;->a(Lsg/bigo/core/task/TaskType;Ljava/lang/Runnable;)Lvideo/like/yio;
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->I1(Z)V
+
+    return-void
+.end method
+
+.method public final I2(I)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->a2(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final Ib()J
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    sget-wide v0, Lvideo/like/cas;->B:J
+
+    return-wide v0
+.end method
+
+.method public final K2(I)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->S1(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final Kd(Z)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    invoke-static {p1}, Lvideo/like/n1l;->w(Z)V
+
+    return-void
+.end method
+
+.method public final M2(Ljava/lang/String;)V
+    .locals 14
+
+    iget-object v0, p0, Lvideo/like/cas;->q:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
+
+    move-result v3
+
+    if-nez v3, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {}, Lm/x/common/utils/Utils;->M()Z
+
+    move-result v3
+
+    iget-object v4, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v4}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v5
+
+    invoke-interface {v4}, Lvideo/like/e5b;->isConnecting()Z
+
+    move-result v6
+
+    iget-object v7, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v7}, Lvideo/like/hbs;->La()Z
+
+    move-result v8
+
+    iget-object v9, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v9}, Lvideo/like/pl3;->f()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-static {v10}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    xor-int/2addr v2, v10
+
+    invoke-virtual {v9}, Lvideo/like/pl3;->u()Lvideo/like/ul0;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Lvideo/like/ul0;->z()Z
+
+    move-result v10
+
+    invoke-virtual {v9}, Lvideo/like/pl3;->c()Z
+
+    move-result v9
+
+    invoke-virtual {v7}, Lvideo/like/hbs;->Z1()Z
+
+    invoke-virtual {v7}, Lvideo/like/hbs;->la()Z
+
+    move-result v7
+
+    xor-int/lit8 v11, v10, 0x1
+
+    new-instance v12, Ljava/lang/StringBuilder;
+
+    const-string v13, "msg:"
+
+    invoke-direct {v12, v13}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v12, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, ", network="
+
+    invoke-virtual {v12, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v12, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string p1, ", networkJudgment="
+
+    invoke-virtual {v12, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, ", isConnected="
+
+    const-string v13, ", isConnecting="
+
+    invoke-static {v12, v11, p1, v5, v13}, Lcom/moloco/sdk/xenoss/sdkdevkit/android/adrenderer/internal/e;->z(Ljava/lang/StringBuilder;ZLjava/lang/String;ZLjava/lang/String;)V
+
+    const-string p1, ", hasUserName="
+
+    const-string v11, ", foreground="
+
+    invoke-static {v12, v6, p1, v2, v11}, Lcom/moloco/sdk/xenoss/sdkdevkit/android/adrenderer/internal/e;->z(Ljava/lang/StringBuilder;ZLjava/lang/String;ZLjava/lang/String;)V
+
+    const-string p1, ", isPending="
+
+    const-string v2, ", isVisitorValid="
+
+    invoke-static {v12, v10, p1, v9, v2}, Lcom/moloco/sdk/xenoss/sdkdevkit/android/adrenderer/internal/e;->z(Ljava/lang/StringBuilder;ZLjava/lang/String;ZLjava/lang/String;)V
+
+    const-string p1, "YYClient"
+
+    invoke-static {v12, v7, p1}, Lvideo/like/of;->y(Ljava/lang/StringBuilder;ZLjava/lang/String;)V
+
+    if-nez v3, :cond_1
+
+    if-eqz v10, :cond_3
+
+    :cond_1
+    if-nez v8, :cond_2
+
+    if-eqz v7, :cond_3
+
+    :cond_2
+    if-nez v5, :cond_3
+
+    if-nez v6, :cond_3
+
+    if-nez v9, :cond_3
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object p1
+
+    const/4 v0, 0x3
+
+    invoke-virtual {p1, v0}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object p1
+
+    new-instance v0, Lvideo/like/cas$k;
+
+    invoke-direct {v0, p0, p1}, Lvideo/like/cas$k;-><init>(Lvideo/like/cas;Ljava/lang/String;)V
+
+    invoke-interface {v4, p1, v0}, Lvideo/like/asa;->Z1(Ljava/lang/String;Lvideo/like/fda;)V
+
+    goto :goto_0
+
+    :cond_3
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public final Mb()V
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    return-void
+.end method
+
+.method public final O5()J
+    .locals 2
+
+    sget-wide v0, Lvideo/like/vbs;->y:J
+
+    return-wide v0
+.end method
+
+.method public final Q1(ILjava/lang/String;)V
+    .locals 6
+
+    sget v0, Lvideo/like/cas;->t:I
+
+    const/16 v1, 0x24
+
+    if-eq p1, v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lsg/bigo/core/task/AppExecutors;->g()Lsg/bigo/core/task/AppExecutors;
+
+    move-result-object v2
+
+    sget-object v3, Lsg/bigo/core/task/TaskType;->WORK:Lsg/bigo/core/task/TaskType;
+
+    new-instance v4, Lvideo/like/mas;
+
+    invoke-direct {v4, v0}, Lvideo/like/mas;-><init>(I)V
+
+    invoke-virtual {v2, v3, v4}, Lsg/bigo/core/task/AppExecutors;->a(Lsg/bigo/core/task/TaskType;Ljava/lang/Runnable;)Lvideo/like/yio;
+
+    new-instance v2, Landroid/content/Intent;
+
+    invoke-direct {v2}, Landroid/content/Intent;-><init>()V
+
+    invoke-static {}, Lvideo/like/gn0;->w()Landroid/content/Context;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    const-string v3, "delAccKickOut"
+
+    invoke-virtual {v2, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+
+    const-string v3, "delUid"
+
+    invoke-virtual {v2, v3, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+
+    invoke-static {}, Lvideo/like/gn0;->w()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    :goto_0
+    iget-object v0, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    const/16 v2, 0x23
+
+    if-ne p1, v2, :cond_1
+
+    new-instance p1, Landroid/content/Intent;
+
+    const-string p2, "video.like.action.WEB_LOGIN"
+
+    invoke-direct {p1, p2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string p2, "video.like"
+
+    invoke-virtual {p1, p2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    invoke-virtual {v0, p1}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    goto/16 :goto_2
+
+    :cond_1
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "You are Global kicked offf, reason:"
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v3, ", info:"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "like-biz"
+
+    invoke-static {v3, v2}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    sget v2, Lvideo/like/cas;->t:I
+
+    invoke-static {v2}, Lsg/bigo/live/uid/Uid;->from(I)Lsg/bigo/live/uid/Uid;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lsg/bigo/live/uid/Uid;->longValue()J
+
+    move-result-wide v2
+
+    invoke-static {v0, p1, p2, v2, v3}, Lvideo/like/cas;->U0(Landroid/content/Context;ILjava/lang/String;J)V
+
+    const-string p1, "mark"
+
+    const-string p2, "doLogoutLocal"
+
+    invoke-static {p1, p2}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    const/4 p1, 0x1
+
+    invoke-direct {p0, p1, p1, p1}, Lvideo/like/cas;->b1(ZZZ)V
+
+    invoke-static {v0}, Lvideo/like/cas;->k1(Landroid/content/Context;)I
+
+    move-result p2
+
+    const/16 v2, 0x12
+
+    const v3, 0x7f121fdb
+
+    if-eq p2, v2, :cond_4
+
+    const/16 v2, 0x1c
+
+    if-eq p2, v2, :cond_5
+
+    const/16 v2, 0x1e
+
+    if-eq p2, v2, :cond_5
+
+    if-eq p2, v1, :cond_3
+
+    const/16 v1, 0x2c
+
+    if-eq p2, v1, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    const v3, 0x7f121fdc
+
+    goto :goto_1
+
+    :cond_3
+    const v3, 0x7f120486
+
+    :cond_4
+    :goto_1
+    invoke-static {}, Lvideo/like/uk0;->w()Lvideo/like/uk0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Lvideo/like/uk0;->x()V
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object p2
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p2, v1}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_5
+
+    const/high16 v1, 0x10000000
+
+    invoke-virtual {p2, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    const v1, 0x8000
+
+    invoke-virtual {p2, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    const-string v1, "come_from"
+
+    invoke-virtual {p2, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+
+    const/high16 v1, 0x4000000
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v2, p2, v1}, Landroid/app/PendingIntent;->getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+
+    move-result-object p2
+
+    const v1, 0x7f1202a0
+
+    invoke-static {v0, v1}, Lvideo/like/o6m;->z(Landroid/content/Context;I)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v4, Lvideo/like/qbl;->z:Lvideo/like/qbl$z;
+
+    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/qbl$z;->z()I
+
+    move-result v4
+
+    const v5, 0x7f121fdd
+
+    invoke-static {v0, v5}, Lvideo/like/o6m;->z(Landroid/content/Context;I)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v0, v3}, Lvideo/like/o6m;->z(Landroid/content/Context;I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {}, Lvideo/like/uk0;->w()Lvideo/like/uk0;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1}, Lvideo/like/uk0;->v(Ljava/lang/String;)Lvideo/like/exh;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v4}, Lvideo/like/exh;->C(I)V
+
+    invoke-virtual {v1, v5}, Lvideo/like/exh;->e(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v1, v5}, Lvideo/like/exh;->F(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v1, v0}, Lvideo/like/exh;->d(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v1, p2}, Lvideo/like/exh;->c(Landroid/app/PendingIntent;)V
+
+    invoke-virtual {v1, v2}, Lvideo/like/exh;->q(Z)V
+
+    invoke-virtual {v1, p1}, Lvideo/like/exh;->v(Z)V
+
+    const/4 p2, -0x1
+
+    invoke-virtual {v1, p2}, Lvideo/like/exh;->g(I)V
+
+    const-string p2, "#FFFF00FF"
+
+    invoke-static {p2}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+
+    move-result p2
+
+    const/16 v0, 0x3e8
+
+    invoke-virtual {v1, p2, v0, v0}, Lvideo/like/exh;->n(III)V
+
+    invoke-virtual {v1}, Lvideo/like/exh;->x()Landroid/app/Notification;
+
+    move-result-object p2
+
+    iget v1, p2, Landroid/app/Notification;->flags:I
+
+    or-int/2addr v1, p1
+
+    iput v1, p2, Landroid/app/Notification;->flags:I
+
+    invoke-static {p1, p2}, Lvideo/like/uyh;->z(ILandroid/app/Notification;)V
+
+    invoke-static {}, Lvideo/like/uyh;->x()[J
+
+    move-result-object p1
+
+    iput-object p1, p2, Landroid/app/Notification;->vibrate:[J
+
+    invoke-static {}, Lvideo/like/uk0;->w()Lvideo/like/uk0;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v0, p2}, Lvideo/like/uk0;->u(ILandroid/app/Notification;)V
+
+    :cond_5
+    :goto_2
+    return-void
+.end method
+
+.method public final R2([I)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->Y1([I)V
+
+    return-void
+.end method
+
+.method public final T2()Ljava/lang/String;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/cas;->g:Lvideo/like/w1b;
+
+    invoke-virtual {v0}, Lvideo/like/w1b;->f()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final Td()V
+    .locals 3
+
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lvideo/like/cas;->h:Z
+
+    iget-boolean v0, p0, Lvideo/like/cas;->i:Z
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lvideo/like/cas;->o:Ljava/lang/Runnable;
+
+    invoke-static {v0}, Lvideo/like/qdp;->x(Ljava/lang/Runnable;)V
+
+    iget-boolean v1, p0, Lvideo/like/cas;->h:Z
+
+    if-eqz v1, :cond_1
+
+    const-wide/16 v1, 0x0
+
+    invoke-static {v0, v1, v2}, Lvideo/like/qdp;->v(Ljava/lang/Runnable;J)V
+
+    goto :goto_0
+
+    :cond_1
+    sget-wide v1, Lvideo/like/cas;->A:J
+
+    invoke-static {v0, v1, v2}, Lvideo/like/qdp;->v(Ljava/lang/Runnable;J)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public final U6(Lvideo/like/zua;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    new-instance v0, Lvideo/like/cas$e;
+
+    invoke-direct {v0, p0, p1}, Lvideo/like/cas$e;-><init>(Lvideo/like/cas;Lvideo/like/zua;)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final U8(Lvideo/like/o7b;)V
+    .locals 1
+
+    new-instance v0, Lvideo/like/cas$w;
+
+    invoke-direct {v0, p0, p1}, Lvideo/like/cas$w;-><init>(Lvideo/like/cas;Lvideo/like/o7b;)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final Va(Lvideo/like/ada;)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    if-eqz p1, :cond_1
+
+    iget-object v0, p0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lvideo/like/q8n;->k()Lvideo/like/q8n;
+
+    move-result-object v1
+
+    const/16 v2, 0x13
+
+    invoke-virtual {v1, v2}, Lvideo/like/q8n;->V(B)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "1k_"
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v3, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v3}, Lvideo/like/l95;->y(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Lvideo/like/cas$m;
+
+    invoke-direct {v3, p1, v1}, Lvideo/like/cas$m;-><init>(Lvideo/like/ada;Ljava/lang/String;)V
+
+    invoke-interface {v0, v1, v2, v3}, Lvideo/like/ira;->D(Ljava/lang/String;Ljava/lang/String;Lvideo/like/fda;)Z
+
+    :cond_0
+    return-void
+
+    :cond_1
+    new-instance p1, Landroid/os/RemoteException;
+
+    const-string v0, "Parameter is null!"
+
+    invoke-direct {p1, v0}, Landroid/os/RemoteException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method public final W(Ljava/lang/String;)Landroid/os/IBinder;
+    .locals 1
+
+    :try_start_0
+    iget-object v0, p0, Lvideo/like/cas;->j:Lvideo/like/iy1;
+
+    invoke-virtual {v0, p1}, Lvideo/like/iy1;->y4(Ljava/lang/String;)Landroid/os/IBinder;
+
+    move-result-object p1
+    :try_end_0
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p1
+
+    :catch_0
+    const/4 p1, 0x0
+
+    return-object p1
+.end method
+
+.method public final W5()V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->w:Lvideo/like/u1i;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lvideo/like/u1i;->c()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final Xg(ZLvideo/like/s7b;)V
+    .locals 3
+
+    iget-object v0, p0, Lvideo/like/cas;->w:Lvideo/like/u1i;
+
+    if-eqz v0, :cond_0
+
+    const-class v0, Lvideo/like/mba;
+
+    invoke-direct {p0, v0}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/jm0;
+
+    iget-object v1, p0, Lvideo/like/cas;->w:Lvideo/like/u1i;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v2, Lvideo/like/v1i;
+
+    invoke-direct {v2, v1, p1, p2}, Lvideo/like/v1i;-><init>(Lvideo/like/u1i;ZLvideo/like/s7b;)V
+
+    invoke-virtual {v0, v2}, Lvideo/like/jm0;->l(Lvideo/like/kba;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final b2()V
+    .locals 2
+
+    new-instance v0, Lvideo/like/cas$u;
+
+    invoke-direct {v0, p0}, Lvideo/like/cas$u;-><init>(Lvideo/like/cas;)V
+
+    iget-object v1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final f1()I
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/asa;->f1()I
+
+    move-result v0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
+.end method
+
+.method public final f5()V
+    .locals 0
+
+    invoke-static {}, Lvideo/like/tjf;->v()V
+
+    return-void
+.end method
+
+.method public final fb()I
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/e2l;->z()I
+
+    move-result v0
+
+    iget-object v1, p0, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v1}, Lvideo/like/qtd;->c()I
+
+    move-result v1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    const/4 v3, 0x2
+
+    if-ne v0, v3, :cond_1
+
+    if-eq v1, v3, :cond_1
+
+    const/4 v0, 0x0
+
+    :cond_1
+    return v0
+.end method
+
+.method public final ha()J
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    sget-wide v0, Lvideo/like/cas;->C:J
+
+    return-wide v0
+.end method
+
+.method public final i2()Lvideo/like/asa;
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    return-object v0
+.end method
+
+.method public final i3(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v0, p1}, Lvideo/like/hbs;->K(Z)V
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lvideo/like/cas;->b:Lvideo/like/ira;
+
+    invoke-interface {p1}, Lvideo/like/ira;->disconnect()V
+
+    iget-object p1, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p1}, Lvideo/like/asa;->disconnect()V
+
+    invoke-static {}, Lvideo/like/lbl;->v()Lvideo/like/lbl;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/aih;->w()Lvideo/like/aih;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lvideo/like/aih;->v()V
+
+    invoke-direct {p0}, Lvideo/like/cas;->V1()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final i4()J
+    .locals 2
+
+    iget-object v0, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v0}, Lvideo/like/pl3;->z()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public final j2(JB)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v0, p1, p2, p3}, Lvideo/like/pl3;->m(JB)V
+
+    return-void
+.end method
+
+.method public final j3(Ljava/lang/String;)V
+    .locals 3
+
+    const-string v0, ","
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p1
+
+    array-length v0, p1
+
+    new-array v0, v0, [I
+
+    const/4 v1, 0x0
+
+    :goto_0
+    array-length v2, p1
+
+    if-ge v1, v2, :cond_0
+
+    :try_start_0
+    aget-object v2, p1, v1
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    aput v2, v0, v1
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p1, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {p1, v0}, Lvideo/like/asa;->N1([I)V
+
+    return-void
+.end method
+
+.method public final j5(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;ILvideo/like/zua;)V
+    .locals 9
+
+    new-instance v8, Lvideo/like/cas$o;
+
+    move-object v0, v8
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move v3, p2
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move v6, p5
+
+    move-object v7, p6
+
+    invoke-direct/range {v0 .. v7}, Lvideo/like/cas$o;-><init>(Lvideo/like/cas;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;ILvideo/like/zua;)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v8}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final j9(J[BZIIBIZLvideo/like/zua;)V
+    .locals 13
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    new-instance v12, Lvideo/like/cas$c;
+
+    move-object v0, v12
+
+    move-object v1, p0
+
+    move-object/from16 v2, p10
+
+    move-wide v3, p1
+
+    move-object/from16 v5, p3
+
+    move/from16 v6, p4
+
+    move/from16 v7, p5
+
+    move/from16 v8, p6
+
+    move/from16 v9, p7
+
+    move/from16 v10, p8
+
+    move/from16 v11, p9
+
+    invoke-direct/range {v0 .. v11}, Lvideo/like/cas$c;-><init>(Lvideo/like/cas;Lvideo/like/zua;J[BZIIBIZ)V
+
+    move-object v0, p0
+
+    iget-object v1, v0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {v1, v12}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final jd(Ljava/lang/String;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/no7;->x()Lvideo/like/no7;
+
+    move-result-object v0
+
+    iput-object p1, v0, Lvideo/like/no7;->b:Ljava/lang/String;
+
+    sget p1, Lvideo/like/sip;->z:I
+
+    return-void
+.end method
+
+.method public final l1()Ljava/lang/String;
+    .locals 4
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/asa;->F()I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    const-string v3, "N/A"
+
+    if-ne v1, v2, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/asa;->d2()Ljava/net/InetSocketAddress;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Ljava/net/InetSocketAddress;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    :cond_0
+    return-object v3
+.end method
+
+.method public final l3(Z)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    const-string v0, "setUseZstd "
+
+    const-string v1, "YYClient"
+
+    invoke-static {v0, v1, p1}, Lcom/facebook/appevents/s;->z(Ljava/lang/String;Ljava/lang/String;Z)V
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->W1(Z)V
+
+    return-void
+.end method
+
+.method public final lh(J[BZLvideo/like/zua;[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;IBI)V
+    .locals 15
+
+    const-string v0, "### YYClient register phone with pin code:"
+
+    const-string v1, ",code:"
+
+    move-wide/from16 v6, p1
+
+    invoke-static {v6, v7, v0, v1}, Lvideo/like/t9;->y(JLjava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/String;
+
+    move-object/from16 v5, p3
+
+    invoke-direct {v1, v5}, Ljava/lang/String;-><init>([B)V
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, ",invitedCode:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-object/from16 v1, p8
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "like-app"
+
+    invoke-static {v2, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    new-instance v0, Lvideo/like/cas$h;
+
+    move-object v2, v0
+
+    move-object v3, p0
+
+    move-object/from16 v4, p5
+
+    move/from16 v8, p4
+
+    move-object/from16 v9, p6
+
+    move-object/from16 v10, p7
+
+    move-object/from16 v11, p8
+
+    move/from16 v12, p9
+
+    move/from16 v13, p10
+
+    move/from16 v14, p11
+
+    invoke-direct/range {v2 .. v14}, Lvideo/like/cas$h;-><init>(Lvideo/like/cas;Lvideo/like/zua;[BJZ[Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;IBI)V
+
+    move-object v1, p0
+
+    iget-object v2, v1, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {v2, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final m1()I
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/asa;->K1()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final m2(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[BLvideo/like/zua;)V
+    .locals 8
+
+    new-instance v7, Lvideo/like/cas$i;
+
+    move-object v0, v7
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    move-object v3, p2
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/cas$i;-><init>(Lvideo/like/cas;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[BLvideo/like/zua;)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final m6(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v0, p1, p2}, Lvideo/like/j5d;->y(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public final n2(BIJ)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->y:Lvideo/like/pl3;
+
+    invoke-virtual {v0, p1, p2, p3, p4}, Lvideo/like/pl3;->n(BIJ)V
+
+    return-void
+.end method
+
+.method public final onLinkdConnCookieChanged(I[B)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final onLinkdConnStat(I)V
+    .locals 10
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "YYClient onLinkdConnStat:"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "YYClient"
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->z()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    check-cast v0, Lsg/bigo/core/eventbus/BroadcastBus;
+
+    const-string v2, "video.like.action.LINKD_CONN_CHANGE"
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/core/eventbus/BroadcastBus;->x(Landroid/os/Bundle;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    if-eqz v0, :cond_0
+
+    iget-object v1, p0, Lvideo/like/cas;->p:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :cond_0
+    iget-object v0, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v0}, Lvideo/like/hbs;->D()I
+
+    move-result v1
+
+    iget-object v2, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v2}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v2
+
+    iget-object v3, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    invoke-static {v3, v1, v2}, Lvideo/like/ibs;->x(Landroid/content/Context;IZ)V
+
+    const-class v1, Lsg/bigo/live/manager/setting/ISettingManager;
+
+    invoke-direct {p0, v1}, Lvideo/like/cas;->h1(Ljava/lang/Class;)Landroid/os/IBinder;
+
+    move-result-object v1
+
+    check-cast v1, Lsg/bigo/live/manager/setting/v;
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v1}, Lsg/bigo/live/manager/setting/v;->e()Lsg/bigo/live/manager/setting/w;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Lsg/bigo/live/manager/setting/w;->onLinkdConnStat(I)V
+
+    :cond_1
+    const/4 v1, 0x2
+
+    const-wide/16 v2, 0x0
+
+    if-ne p1, v1, :cond_4
+
+    invoke-virtual {v0}, Lvideo/like/hbs;->D()I
+
+    move-result p1
+
+    sput p1, Lvideo/like/cas;->t:I
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lvideo/like/cas;->i:Z
+
+    iget-object p1, p0, Lvideo/like/cas;->o:Ljava/lang/Runnable;
+
+    invoke-static {p1}, Lvideo/like/qdp;->x(Ljava/lang/Runnable;)V
+
+    iget-boolean v1, p0, Lvideo/like/cas;->h:Z
+
+    if-eqz v1, :cond_2
+
+    invoke-static {p1, v2, v3}, Lvideo/like/qdp;->v(Ljava/lang/Runnable;J)V
+
+    goto :goto_0
+
+    :cond_2
+    sget-wide v1, Lvideo/like/cas;->A:J
+
+    invoke-static {p1, v1, v2}, Lvideo/like/qdp;->v(Ljava/lang/Runnable;J)V
+
+    :goto_0
+    invoke-static {}, Lvideo/like/d7s;->x()Lsg/bigo/live/config/CommonSettings;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_3
+
+    invoke-interface {p1}, Lsg/bigo/live/config/CommonSettings;->stuckOptLzt202507()Z
+
+    move-result p1
+
+    if-nez p1, :cond_3
+
+    invoke-static {}, Lsg/bigo/core/task/AppExecutors;->g()Lsg/bigo/core/task/AppExecutors;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lsg/bigo/core/task/AppExecutors;->x()Ljava/util/concurrent/ThreadPoolExecutor;
+
+    move-result-object p1
+
+    new-instance v1, Lvideo/like/nas;
+
+    invoke-direct {v1, p0}, Lvideo/like/nas;-><init>(Lvideo/like/cas;)V
+
+    invoke-virtual {p1, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+
+    :cond_3
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v1
+
+    sput-wide v1, Lvideo/like/cas;->F:J
+
+    invoke-virtual {v0}, Lvideo/like/hbs;->X()Lcom/yy/sdk/config/SDKUserData;
+
+    move-result-object p1
+
+    invoke-virtual {v0}, Lvideo/like/hbs;->Z1()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    if-eqz p1, :cond_7
+
+    const-string v0, "0"
+
+    iput-object v0, p1, Lcom/yy/sdk/config/SDKUserData;->name:Ljava/lang/String;
+
+    goto :goto_1
+
+    :cond_4
+    if-nez p1, :cond_7
+
+    sget-boolean p1, Lvideo/like/xto;->K:Z
+
+    if-eqz p1, :cond_5
+
+    const/4 p1, 0x0
+
+    sput-boolean p1, Lvideo/like/xto;->K:Z
+
+    sget-object p1, Lvideo/like/xto;->L:Ljava/util/LinkedList;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    sget-object v0, Ljava/util/concurrent/TimeUnit;->DAYS:Ljava/util/concurrent/TimeUnit;
+
+    const-wide/16 v4, 0x1
+
+    invoke-virtual {v0, v4, v5}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+
+    move-result-wide v8
+
+    iget-object v4, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    const-string v5, "tcp_overflow"
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v4 .. v9}, Lcom/yy/iheima/h;->d(Landroid/content/Context;Ljava/lang/String;Ljava/lang/NullPointerException;Ljava/lang/String;J)V
+
+    invoke-virtual {p1}, Ljava/util/LinkedList;->clear()V
+
+    :cond_5
+    sget-wide v0, Lvideo/like/cas;->F:J
+
+    cmp-long p1, v0, v2
+
+    if-eqz p1, :cond_6
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    :cond_6
+    sput-wide v2, Lvideo/like/cas;->F:J
+
+    :cond_7
+    :goto_1
+    return-void
+.end method
+
+.method public final onNetworkStateChanged(Z)V
+    .locals 4
+
+    if-eqz p1, :cond_0
+
+    const-string p1, "onNetworkStateChanged"
+
+    invoke-virtual {p0, p1}, Lvideo/like/cas;->M2(Ljava/lang/String;)V
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    sput-wide v0, Lvideo/like/cas;->G:J
+
+    goto :goto_0
+
+    :cond_0
+    sget-wide v0, Lvideo/like/cas;->G:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long p1, v0, v2
+
+    if-eqz p1, :cond_1
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    :cond_1
+    sput-wide v2, Lvideo/like/cas;->G:J
+
+    :goto_0
+    return-void
+.end method
+
+.method public final p2(Z)V
+    .locals 2
+
+    sput-boolean p1, Lvideo/like/ibs;->z:Z
+
+    iget-object v0, p0, Lvideo/like/cas;->x:Landroid/content/Context;
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {p1}, Lvideo/like/hbs;->D()I
+
+    move-result p1
+
+    iget-object v1, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v1}, Lvideo/like/e5b;->isConnected()Z
+
+    move-result v1
+
+    invoke-static {v0, p1, v1}, Lvideo/like/ibs;->x(Landroid/content/Context;IZ)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lvideo/like/ibs;->y()V
+
+    :goto_0
+    return-void
+.end method
+
+.method public final q1()Z
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/asa;->P1()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final r1([I)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->r1([I)V
+
+    return-void
+.end method
+
+.method public final rc(JLjava/lang/String;Lvideo/like/zua;[B)V
+    .locals 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    new-instance v7, Lvideo/like/bbs;
+
+    move-object v0, v7
+
+    move-wide v1, p1
+
+    move-object v3, p3
+
+    move-object v4, p4
+
+    move-object v5, p0
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/bbs;-><init>(JLjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;[B)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final rd(Ljava/lang/String;Ljava/lang/String;ILvideo/like/zua;)V
+    .locals 7
+
+    new-instance v6, Lvideo/like/cas$j;
+
+    move-object v0, v6
+
+    move-object v1, p0
+
+    move-object v2, p4
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    move v5, p3
+
+    invoke-direct/range {v0 .. v5}, Lvideo/like/cas$j;-><init>(Lvideo/like/cas;Lvideo/like/zua;Ljava/lang/String;Ljava/lang/String;I)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v6}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final sf(Ljava/lang/String;Ljava/lang/String;ILvideo/like/zua;)V
+    .locals 8
+
+    const-string v0, "like-app"
+
+    const-string v1, "#### YYClient login with password,user:"
+
+    invoke-static {v0, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    new-instance v0, Lvideo/like/cas$b;
+
+    move-object v2, v0
+
+    move-object v3, p0
+
+    move-object v4, p4
+
+    move-object v5, p1
+
+    move-object v6, p2
+
+    move v7, p3
+
+    invoke-direct/range {v2 .. v7}, Lvideo/like/cas$b;-><init>(Lvideo/like/cas;Lvideo/like/zua;Ljava/lang/String;Ljava/lang/String;I)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final t7(Ljava/lang/String;Lvideo/like/zua;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "#### YYClient loginWithAuthFree, user:"
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "like-app"
+
+    invoke-static {v1, v0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    new-instance v0, Lvideo/like/n9s;
+
+    invoke-direct {v0, p0, p1, p2}, Lvideo/like/n9s;-><init>(Lvideo/like/cas;Ljava/lang/String;Lvideo/like/zua;)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final td(Ljava/lang/String;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    invoke-static {p1}, Lvideo/like/r8n;->b(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public final u6()Ljava/lang/String;
+    .locals 1
+
+    :try_start_0
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0}, Lvideo/like/asa;->d2()Ljava/net/InetSocketAddress;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/net/InetSocketAddress;->getAddress()Ljava/net/InetAddress;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v0
+
+    :catch_0
+    const-string v0, ""
+
+    return-object v0
+.end method
+
+.method public final ug(Lvideo/like/d0b;)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->z:Lvideo/like/hbs;
+
+    invoke-virtual {v0, p1}, Lvideo/like/hbs;->J(Lvideo/like/d0b;)V
+
+    return-void
+.end method
+
+.method public final v1(JLjava/lang/String;Lvideo/like/zua;[B)V
+    .locals 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    new-instance v7, Lvideo/like/xas;
+
+    move-object v0, v7
+
+    move-wide v1, p1
+
+    move-object v3, p3
+
+    move-object v4, p4
+
+    move-object v5, p0
+
+    move-object v6, p5
+
+    invoke-direct/range {v0 .. v6}, Lvideo/like/xas;-><init>(JLjava/lang/String;Lvideo/like/zua;Lvideo/like/cas;[B)V
+
+    iget-object p1, p0, Lvideo/like/cas;->v:Landroid/os/Handler;
+
+    invoke-virtual {p1, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final v2(Ljava/lang/String;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/cas;->u:Lvideo/like/asa;
+
+    invoke-interface {v0, p1}, Lvideo/like/asa;->J1(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public final x7(Lvideo/like/oja;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/io7;->w()Lvideo/like/io7;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lvideo/like/io7;->v(Lvideo/like/oja;)V
+
+    return-void
+.end method
+
+.method public final y2()V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/cas;->g:Lvideo/like/w1b;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Lvideo/like/w1b;->reset()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final yf()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lvideo/like/cas;->l:Z
+
+    return v0
+.end method
+
+.method public final z()Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+~~~
+
+## smali_classes6/video/like/g2l.smali
+~~~smali
+.class public final Lvideo/like/g2l;
+.super Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;
+
+
+# direct methods
+.method public constructor <init>(Lvideo/like/uip;Landroid/content/Context;Lvideo/like/std;Lsg/bigo/titan/ipc/y;Lvideo/like/ubn;Lsg/bigo/titan/y;Lvideo/like/d3m;Lvideo/like/di0;Lvideo/like/f27;Lvideo/like/hjp;IZ)V
+    .locals 13
+    .param p1    # Lvideo/like/uip;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Landroid/content/Context;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p3    # Lvideo/like/std;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p4    # Lsg/bigo/titan/ipc/y;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p5    # Lvideo/like/ubn;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+    .param p6    # Lsg/bigo/titan/y;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p7    # Lvideo/like/d3m;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+    .param p8    # Lvideo/like/di0;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p9    # Lvideo/like/f27;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p10    # Lvideo/like/hjp;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    move-object v12, p0
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    move-object v2, p2
+
+    move-object/from16 v3, p3
+
+    move-object/from16 v4, p5
+
+    move-object/from16 v5, p6
+
+    move-object/from16 v6, p8
+
+    move-object/from16 v7, p9
+
+    move-object/from16 v8, p7
+
+    move-object/from16 v9, p10
+
+    move/from16 v10, p11
+
+    move/from16 v11, p12
+
+    invoke-direct/range {v0 .. v11}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;-><init>(Lvideo/like/uip;Landroid/content/Context;Lvideo/like/std;Lvideo/like/ubn;Lsg/bigo/titan/y;Lvideo/like/di0;Lvideo/like/f27;Lvideo/like/d3m;Lvideo/like/hjp;IZ)V
+
+    const/4 v0, 0x3
+
+    move/from16 v1, p11
+
+    if-ne v1, v0, :cond_0
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    iget-object v1, v12, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    iget-object v2, v12, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    move-object/from16 v3, p4
+
+    move-object/from16 v4, p7
+
+    invoke-virtual {v0, v3, v1, v2, v4}, Lsg/bigo/titan/ipc/protox/b;->g(Lsg/bigo/titan/ipc/y;Lvideo/like/h5b;Lsg/bigo/protox/YYProtoX;Lvideo/like/d3m;)V
+
+    :cond_0
+    return-void
+.end method
+
+~~~
+
+## smali_classes6/video/like/el0.smali
+~~~smali
+.class public final Lvideo/like/el0;
+.super Lsg/bigo/titan/y$y;
+
+# interfaces
+.implements Lvideo/like/qtd;
+
+
+# instance fields
+.field private final a:Lvideo/like/uip;
+
+.field private b:Lvideo/like/epa;
+
+.field private final u:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/gsa;",
+            "Lvideo/like/dsa;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final v:Ljava/util/concurrent/CopyOnWriteArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/CopyOnWriteArrayList<",
+            "Lvideo/like/qtd$y;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final w:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lsg/bigo/protox/api/YYPushCallback;",
+            "Lvideo/like/l8l;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final x:Lvideo/like/p4n;
+
+.field private y:Lvideo/like/cud;
+
+.field private z:Lvideo/like/o5e;
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;Lvideo/like/uip;Lvideo/like/std;ILsg/bigo/titan/y;Lvideo/like/di0;Lvideo/like/f27;)V
+    .locals 28
+    .param p1    # Landroid/content/Context;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Lvideo/like/uip;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p3    # Lvideo/like/std;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p5    # Lsg/bigo/titan/y;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p6    # Lvideo/like/di0;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p7    # Lvideo/like/f27;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v10, p1
+
+    move-object/from16 v11, p3
+
+    move-object/from16 v12, p5
+
+    move-object/from16 v13, p7
+
+    invoke-direct/range {p0 .. p0}, Lsg/bigo/titan/y$y;-><init>()V
+
+    new-instance v1, Lvideo/like/p4n;
+
+    invoke-direct {v1}, Lvideo/like/p4n;-><init>()V
+
+    iput-object v1, v0, Lvideo/like/el0;->x:Lvideo/like/p4n;
+
+    new-instance v1, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v1}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v1, v0, Lvideo/like/el0;->w:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v1, Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-direct {v1}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
+
+    iput-object v1, v0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    new-instance v1, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v1}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v1, v0, Lvideo/like/el0;->u:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v1, Lvideo/like/el0$v;
+
+    invoke-direct {v1, v0}, Lvideo/like/el0$v;-><init>(Lvideo/like/el0;)V
+
+    iput-object v1, v0, Lvideo/like/el0;->b:Lvideo/like/epa;
+
+    move-object/from16 v2, p2
+
+    iput-object v2, v0, Lvideo/like/el0;->a:Lvideo/like/uip;
+
+    invoke-interface {v12, v0}, Lsg/bigo/titan/y;->P1(Lsg/bigo/titan/y$z;)V
+
+    iget-object v2, v11, Lvideo/like/std;->z:Lvideo/like/jjp;
+
+    invoke-virtual {v2}, Lvideo/like/jjp;->y()Lvideo/like/rtd$y;
+
+    move-result-object v2
+
+    iget-object v3, v11, Lvideo/like/std;->v:Lvideo/like/bl0;
+
+    const-string v4, "AppSDKWrapper"
+
+    if-nez v3, :cond_0
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v2
+
+    const-string v5, "appSDKHistoricalConfig is null"
+
+    invoke-virtual {v2, v4, v5}, Lsg/bigo/titan/x;->w(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto/16 :goto_3
+
+    :cond_0
+    invoke-virtual/range {p6 .. p6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-object v5, v13
+
+    check-cast v5, Lsg/bigo/titan/z;
+
+    invoke-virtual {v5}, Lsg/bigo/titan/z;->z()Ljava/lang/String;
+
+    move-result-object v14
+
+    const/4 v5, 0x0
+
+    if-eqz v2, :cond_3
+
+    invoke-interface {v2}, Lvideo/like/rtd$y;->y()Ljava/util/ArrayList;
+
+    move-result-object v6
+
+    invoke-interface {v2}, Lvideo/like/rtd$y;->z()Ljava/util/ArrayList;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/util/ArrayList;->size()I
+
+    move-result v8
+
+    if-lez v8, :cond_1
+
+    invoke-virtual {v7, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    :goto_0
+    move-object/from16 v18, v4
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {v6}, Ljava/util/ArrayList;->size()I
+
+    move-result v7
+
+    if-lez v7, :cond_2
+
+    invoke-virtual {v6, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    goto :goto_0
+
+    :cond_2
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v6
+
+    const-string v7, "testLbsIp is null"
+
+    invoke-virtual {v6, v4, v7}, Lsg/bigo/titan/x;->w(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_3
+    const-string v4, ""
+
+    goto :goto_0
+
+    :goto_1
+    if-eqz v2, :cond_4
+
+    const/16 v2, 0x3e8
+
+    const/16 v19, 0x3e8
+
+    goto :goto_2
+
+    :cond_4
+    const/16 v19, 0x0
+
+    :goto_2
+    sget v2, Lvideo/like/gn0;->u:I
+
+    iget-short v2, v3, Lvideo/like/bl0;->a:S
+
+    iget-object v4, v3, Lvideo/like/bl0;->b:Ljava/lang/String;
+
+    iget v15, v3, Lvideo/like/bl0;->z:I
+
+    iget-short v5, v3, Lvideo/like/bl0;->y:S
+
+    iget-object v6, v3, Lvideo/like/bl0;->x:Ljava/lang/String;
+
+    iget-boolean v7, v3, Lvideo/like/bl0;->w:Z
+
+    iget-boolean v8, v3, Lvideo/like/bl0;->v:Z
+
+    const/16 v22, 0x3
+
+    iget-boolean v9, v3, Lvideo/like/bl0;->u:Z
+
+    const/16 v23, 0x1
+
+    const/16 v24, 0x0
+
+    move/from16 v16, v5
+
+    move-object/from16 v17, v6
+
+    move/from16 v20, v7
+
+    move/from16 v21, v8
+
+    move/from16 v25, v9
+
+    move/from16 v26, v2
+
+    move-object/from16 v27, v4
+
+    invoke-static/range {v14 .. v27}, Lvideo/like/ci0;->c(Ljava/lang/String;ISLjava/lang/String;Ljava/lang/String;IZZIZZZSLjava/lang/String;)V
+
+    invoke-static {}, Lvideo/like/ci0;->d()Lvideo/like/ci0;
+
+    move-result-object v2
+
+    iget-object v4, v3, Lvideo/like/bl0;->d:Lvideo/like/tea;
+
+    invoke-virtual {v2, v4}, Lvideo/like/ci0;->l(Lvideo/like/tea;)V
+
+    invoke-static {}, Lvideo/like/ci0;->d()Lvideo/like/ci0;
+
+    move-result-object v2
+
+    new-instance v4, Lvideo/like/fl0;
+
+    invoke-direct {v4, v0}, Lvideo/like/fl0;-><init>(Lvideo/like/el0;)V
+
+    invoke-virtual {v2, v4}, Lvideo/like/ci0;->o(Lvideo/like/ci0$z;)V
+
+    invoke-static {}, Lvideo/like/ci0;->d()Lvideo/like/ci0;
+
+    move-result-object v2
+
+    new-instance v4, Lvideo/like/gl0;
+
+    iget-object v5, v11, Lvideo/like/std;->u:Lvideo/like/vtd;
+
+    invoke-direct {v4, v5}, Lvideo/like/gl0;-><init>(Lvideo/like/vtd;)V
+
+    invoke-virtual {v2, v4}, Lvideo/like/ci0;->m(Lvideo/like/rpa;)V
+
+    :goto_3
+    const/4 v2, 0x3
+
+    move/from16 v4, p4
+
+    if-ne v4, v2, :cond_5
+
+    new-instance v2, Lvideo/like/cud;
+
+    new-instance v4, Lvideo/like/jtd;
+
+    iget-object v5, v3, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    invoke-static {}, Lsg/bigo/sdk/network/extra/NetworkReceiver;->w()Lsg/bigo/sdk/network/extra/NetworkReceiver;
+
+    move-result-object v6
+
+    invoke-direct {v4, v10, v5, v6, v1}, Lvideo/like/jtd;-><init>(Landroid/content/Context;Lvideo/like/vfa;Lvideo/like/wza;Lvideo/like/epa;)V
+
+    iget-object v1, v3, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    invoke-direct {v2, v4, v1}, Lvideo/like/cud;-><init>(Lvideo/like/ira;Lvideo/like/vfa;)V
+
+    iput-object v2, v0, Lvideo/like/el0;->y:Lvideo/like/cud;
+
+    new-instance v8, Lvideo/like/f48;
+
+    invoke-direct {v8}, Lvideo/like/f48;-><init>()V
+
+    new-instance v14, Lvideo/like/o5e;
+
+    iget-object v3, v3, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    iget-object v4, v0, Lvideo/like/el0;->y:Lvideo/like/cud;
+
+    new-instance v5, Lvideo/like/lol;
+
+    invoke-direct {v5, v10}, Lvideo/like/lol;-><init>(Landroid/content/Context;)V
+
+    invoke-static {}, Lsg/bigo/sdk/network/extra/NetworkReceiver;->w()Lsg/bigo/sdk/network/extra/NetworkReceiver;
+
+    move-result-object v6
+
+    new-instance v7, Lvideo/like/s1d;
+
+    invoke-direct {v7, v10}, Lvideo/like/s1d;-><init>(Landroid/content/Context;)V
+
+    const/4 v9, 0x0
+
+    move-object v1, v14
+
+    move-object/from16 v2, p1
+
+    invoke-direct/range {v1 .. v9}, Lvideo/like/o5e;-><init>(Landroid/content/Context;Lvideo/like/vfa;Lvideo/like/ira;Lvideo/like/r6b;Lvideo/like/wza;Lvideo/like/cra;Lvideo/like/gka;Lvideo/like/e17$u;)V
+
+    iput-object v14, v0, Lvideo/like/el0;->z:Lvideo/like/o5e;
+
+    invoke-static {v14, v14}, Lvideo/like/dl0;->c(Lvideo/like/o5e;Lvideo/like/o5e;)V
+
+    iget-object v1, v0, Lvideo/like/el0;->z:Lvideo/like/o5e;
+
+    new-instance v2, Lvideo/like/hl0;
+
+    invoke-direct {v2, v13, v12, v11}, Lvideo/like/hl0;-><init>(Lvideo/like/f27;Lsg/bigo/titan/y;Lvideo/like/std;)V
+
+    invoke-virtual {v1, v2}, Lvideo/like/lh1;->b2(Lvideo/like/dsa;)V
+
+    :cond_5
+    invoke-static {}, Lvideo/like/xgi;->y()Lvideo/like/xgi;
+
+    move-result-object v1
+
+    new-instance v2, Lvideo/like/el0$z;
+
+    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+
+    invoke-virtual {v1, v2, v10}, Lvideo/like/xgi;->x(Lvideo/like/xgi$x;Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static synthetic D(Lvideo/like/el0;)Lvideo/like/uip;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/el0;->a:Lvideo/like/uip;
+
+    return-object p0
+.end method
+
+.method static E(Lvideo/like/el0;II)V
+    .locals 3
+
+    iget-object p0, p0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/qtd$y;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x2
+
+    invoke-interface {v0, v2, p1, p2, v1}, Lvideo/like/qtd$y;->y(IIII)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method static F(Lvideo/like/el0;II)V
+    .locals 2
+
+    iget-object p0, p0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/qtd$y;
+
+    const/4 v1, 0x2
+
+    invoke-interface {v0, v1, p1, p2}, Lvideo/like/qtd$y;->x(III)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method static synthetic G(Lvideo/like/el0;)Lvideo/like/epa;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/el0;->b:Lvideo/like/epa;
+
+    return-object p0
+.end method
+
+.method static synthetic H(Lvideo/like/el0;)Lvideo/like/cud;
+    .locals 0
+
+    iget-object p0, p0, Lvideo/like/el0;->y:Lvideo/like/cud;
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final A(Lsg/bigo/titan/antiban/config/OverwallRequestClient$y;)Z
+    .locals 2
+
+    iget-object v0, p0, Lvideo/like/el0;->u:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lvideo/like/dsa;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v1}, Lvideo/like/dl0;->g(Lvideo/like/dsa;)Z
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method public final C(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;)Z
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lsg/bigo/protox/api/YYRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/el0;->x:Lvideo/like/p4n;
+
+    invoke-virtual {v0}, Lvideo/like/p4n;->z()I
+
+    move-result v0
+
+    if-eqz p2, :cond_0
+
+    new-instance v1, Lvideo/like/il0;
+
+    invoke-direct {v1, p0, p2, p1, v0}, Lvideo/like/il0;-><init>(Lvideo/like/el0;Lsg/bigo/protox/api/YYRequestCallback;Lvideo/like/k5b;I)V
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    if-eqz v1, :cond_2
+
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result p2
+
+    iget-object v2, p0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_1
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lvideo/like/qtd$y;
+
+    const/4 v4, 0x2
+
+    invoke-interface {v3, v4, p2, v0}, Lvideo/like/qtd$y;->z(III)V
+
+    goto :goto_1
+
+    :cond_1
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1, v1}, Lvideo/like/dl0;->x(Lvideo/like/k5b;Lvideo/like/t4m;)Z
+
+    move-result p1
+
+    goto :goto_2
+
+    :cond_2
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lvideo/like/dl0;->h(Lvideo/like/k5b;)Z
+
+    move-result p1
+
+    :goto_2
+    return p1
+.end method
+
+.method public final c()I
+    .locals 1
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public final d(ILsg/bigo/protox/api/YYPushCallback;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYPushCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    new-instance p1, Lvideo/like/el0$x;
+
+    invoke-direct {p1, p0, p2}, Lvideo/like/el0$x;-><init>(Lvideo/like/el0;Lsg/bigo/protox/api/YYPushCallback;)V
+
+    iget-object v0, p0, Lvideo/like/el0;->w:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2, p1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lvideo/like/dl0;->d(Lvideo/like/l8l;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final e(Lvideo/like/l8l;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lvideo/like/dl0;->i(Lvideo/like/l8l;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final f(II)Z
+    .locals 1
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1, p2}, Lvideo/like/dl0;->f(II)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final g()I
+    .locals 1
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/dl0;->a()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final getLinkdState()I
+    .locals 3
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/dl0;->u()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_1
+
+    if-eq v0, v1, :cond_0
+
+    const/4 v1, 0x0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x1
+
+    :cond_1
+    :goto_0
+    return v1
+.end method
+
+.method public final h()Lvideo/like/ira;
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/el0;->y:Lvideo/like/cud;
+
+    return-object v0
+.end method
+
+.method public final i(I)Z
+    .locals 1
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lvideo/like/dl0;->e(I)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final m(Lvideo/like/k5b;Lvideo/like/t4m;Lvideo/like/n1l;)Z
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lvideo/like/t4m<",
+            "TE;>;",
+            "Lvideo/like/n1l;",
+            ")Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lvideo/like/el0;->x:Lvideo/like/p4n;
+
+    invoke-virtual {v0}, Lvideo/like/p4n;->z()I
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz p2, :cond_0
+
+    new-instance v2, Lvideo/like/el0$y;
+
+    invoke-direct {v2, p0, p2, p1, v0}, Lvideo/like/el0$y;-><init>(Lvideo/like/el0;Lvideo/like/t4m;Lvideo/like/k5b;I)V
+
+    goto :goto_0
+
+    :cond_0
+    move-object v2, v1
+
+    :goto_0
+    if-eqz v2, :cond_3
+
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result p2
+
+    iget-object v1, p0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_1
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lvideo/like/qtd$y;
+
+    const/4 v4, 0x2
+
+    invoke-interface {v3, v4, p2, v0}, Lvideo/like/qtd$y;->z(III)V
+
+    goto :goto_1
+
+    :cond_1
+    if-eqz p3, :cond_2
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1, v2, p3}, Lvideo/like/dl0;->w(Lvideo/like/k5b;Lvideo/like/t4m;Lvideo/like/n1l;)Z
+
+    move-result p1
+
+    goto :goto_2
+
+    :cond_2
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1, v2}, Lvideo/like/dl0;->x(Lvideo/like/k5b;Lvideo/like/t4m;)Z
+
+    move-result p1
+
+    goto :goto_2
+
+    :cond_3
+    if-eqz p3, :cond_4
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1, v1, p3}, Lvideo/like/dl0;->w(Lvideo/like/k5b;Lvideo/like/t4m;Lvideo/like/n1l;)Z
+
+    move-result p1
+
+    goto :goto_2
+
+    :cond_4
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lvideo/like/dl0;->h(Lvideo/like/k5b;)Z
+
+    move-result p1
+
+    :goto_2
+    return p1
+.end method
+
+.method public final o()Lvideo/like/asa;
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/el0;->z:Lvideo/like/o5e;
+
+    return-object v0
+.end method
+
+.method public final p(Lvideo/like/l8l;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lvideo/like/dl0;->d(Lvideo/like/l8l;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final s0()Ljava/lang/Object;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            ">(",
+            "Ljava/lang/String;",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            "Lsg/bigo/protox/api/PBRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    invoke-static {}, Lvideo/like/xgi;->y()Lvideo/like/xgi;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1, p2, p3}, Lvideo/like/xgi;->w(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final u(Lvideo/like/qtd$y;)V
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    iget-object v0, p0, Lvideo/like/el0;->y:Lvideo/like/cud;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Lvideo/like/cud;->b0(Lvideo/like/qtd$y;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final v(Lvideo/like/gsa;)Z
+    .locals 2
+
+    if-eqz p1, :cond_0
+
+    new-instance v0, Lvideo/like/el0$w;
+
+    invoke-direct {v0, p0, p1}, Lvideo/like/el0$w;-><init>(Lvideo/like/el0;Lvideo/like/gsa;)V
+
+    iget-object v1, p0, Lvideo/like/el0;->u:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p1, v0}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-static {}, Lvideo/like/dl0;->v()Lvideo/like/dl0;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v0}, Lvideo/like/dl0;->z(Lvideo/like/dsa;)Z
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+~~~
+
 ## smali_classes6/video/like/std.smali
 ~~~smali
 .class public final Lvideo/like/std;
@@ -8660,6 +17018,2237 @@ Likee 5.52.1; SHA-256 verified. Static Smali export.
 .field public y:Lvideo/like/rd7;
 
 .field public z:Lvideo/like/jjp;
+
+~~~
+
+## smali_classes6/sg/bigo/titan/lbslinkd/protox/ProtoXImpl.smali
+~~~smali
+.class public Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;
+.super Lsg/bigo/titan/y$y;
+
+# interfaces
+.implements Lvideo/like/qtd;
+
+
+# static fields
+.field private static h:Z
+
+.field public static final synthetic i:I
+
+
+# instance fields
+.field a:Lvideo/like/k2l;
+
+.field private final b:Lvideo/like/b2l;
+
+.field private final c:Lvideo/like/vfa;
+
+.field private final d:Lvideo/like/cud;
+
+.field private final e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
+
+.field private final f:Lvideo/like/p4n;
+
+.field private final g:Ljava/util/concurrent/CopyOnWriteArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/CopyOnWriteArrayList<",
+            "Lvideo/like/qtd$y;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final u:Lvideo/like/vnr;
+
+.field private final v:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/l8l;",
+            "Lsg/bigo/protox/api/YYPushCallback;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field protected final w:Lsg/bigo/protox/YYProtoX;
+
+.field protected final x:Lsg/bigo/protox/y;
+
+.field private final y:Lvideo/like/di0;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+.field private final z:Lvideo/like/uip;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 13
+
+    const-string v0, "load "
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    const-string v3, "zstd-jni"
+
+    const-string v4, "protox_shared"
+
+    filled-new-array {v3, v4}, [Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v4, 0x1
+
+    sput-boolean v4, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->h:Z
+
+    invoke-static {}, Lvideo/like/xdf;->z()Lvideo/like/wdf;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    :goto_0
+    const-string v7, "ProtoXImpl"
+
+    const/4 v8, 0x2
+
+    if-ge v6, v8, :cond_2
+
+    aget-object v8, v3, v6
+
+    const-string v9, " fail"
+
+    const-string v10, " success"
+
+    if-eqz v4, :cond_1
+
+    move-object v11, v4
+
+    check-cast v11, Lvideo/like/ydf;
+
+    invoke-virtual {v11, v8}, Lvideo/like/ydf;->z(Ljava/lang/String;)Z
+
+    move-result v11
+
+    const-string v12, "use loadLibraryDelegate load "
+
+    if-eqz v11, :cond_0
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v9
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v11, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v9, v7, v8}, Lsg/bigo/titan/x;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :cond_0
+    sput-boolean v5, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->h:Z
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v10
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11, v12}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v11, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v10, v7, v8}, Lsg/bigo/titan/x;->e(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :cond_1
+    :try_start_0
+    invoke-static {v8}, Lvideo/like/oe6;->z(Ljava/lang/String;)V
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v11
+
+    new-instance v12, Ljava/lang/StringBuilder;
+
+    invoke-direct {v12}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v12, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v12, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v12, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v12}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v11, v7, v10}, Lsg/bigo/titan/x;->i(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v10
+
+    sput-boolean v5, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->h:Z
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v11
+
+    invoke-static {v0, v8, v9}, Lvideo/like/lag;->y(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v11, v7, v8, v10}, Lsg/bigo/titan/x;->y(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    :goto_1
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v0
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    const-string v4, "load ProtoX so cost "
+
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    sub-long/2addr v4, v1
+
+    invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v1, "ms"
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v7, v1}, Lsg/bigo/titan/x;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Lvideo/like/uip;Landroid/content/Context;Lvideo/like/std;Lvideo/like/ubn;Lsg/bigo/titan/y;Lvideo/like/di0;Lvideo/like/f27;Lvideo/like/d3m;Lvideo/like/hjp;IZ)V
+    .locals 29
+    .param p1    # Lvideo/like/uip;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Landroid/content/Context;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p3    # Lvideo/like/std;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p4    # Lvideo/like/ubn;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+    .param p5    # Lsg/bigo/titan/y;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p6    # Lvideo/like/di0;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p7    # Lvideo/like/f27;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p8    # Lvideo/like/d3m;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+    .param p9    # Lvideo/like/hjp;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v15, p3
+
+    move-object/from16 v3, p5
+
+    move-object/from16 v4, p6
+
+    move-object/from16 v7, p7
+
+    invoke-direct/range {p0 .. p0}, Lsg/bigo/titan/y$y;-><init>()V
+
+    new-instance v5, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v5}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v5, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->v:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v5, Lvideo/like/p4n;
+
+    invoke-direct {v5}, Lvideo/like/p4n;-><init>()V
+
+    iput-object v5, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->f:Lvideo/like/p4n;
+
+    new-instance v5, Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-direct {v5}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
+
+    iput-object v5, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->g:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->z:Lvideo/like/uip;
+
+    iput-object v4, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->y:Lvideo/like/di0;
+
+    invoke-interface {v3, v0}, Lsg/bigo/titan/y;->P1(Lsg/bigo/titan/y$z;)V
+
+    new-instance v5, Lvideo/like/y77;
+
+    invoke-direct {v5}, Lvideo/like/y77;-><init>()V
+
+    new-instance v6, Lvideo/like/n2l;
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v8
+
+    invoke-direct {v6, v8}, Lvideo/like/n2l;-><init>(Lvideo/like/xjf;)V
+
+    new-instance v8, Lvideo/like/r2l;
+
+    move-object/from16 v9, p8
+
+    invoke-direct {v8, v9}, Lvideo/like/r2l;-><init>(Lvideo/like/d3m;)V
+
+    const/4 v9, 0x0
+
+    invoke-static {v5, v6, v8, v9}, Lsg/bigo/protox/YYProtoX;->globalInitialize(Lsg/bigo/protox/ExchangeKeyHandlerProvider;Lsg/bigo/protox/Logger;Lsg/bigo/protox/StatManager;Z)V
+
+    iget-object v5, v15, Lvideo/like/std;->v:Lvideo/like/bl0;
+
+    if-nez v5, :cond_0
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v5
+
+    const-string v6, "ProtoXImpl"
+
+    const-string v8, "appSDKHistoricalConfig is null"
+
+    invoke-virtual {v5, v6, v8}, Lsg/bigo/titan/x;->w(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_0
+    iget-object v14, v15, Lvideo/like/std;->v:Lvideo/like/bl0;
+
+    iget-object v13, v14, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    iput-object v13, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->c:Lvideo/like/vfa;
+
+    iget-short v5, v14, Lvideo/like/bl0;->y:S
+
+    invoke-static {v5}, Lvideo/like/an0;->u(I)V
+
+    iget-object v5, v14, Lvideo/like/bl0;->x:Ljava/lang/String;
+
+    invoke-static {v5}, Lvideo/like/an0;->v(Ljava/lang/String;)V
+
+    new-instance v12, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$y;
+
+    move-object/from16 v5, p9
+
+    invoke-direct {v12, v3, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$y;-><init>(Lsg/bigo/titan/y;Lvideo/like/hjp;)V
+
+    new-instance v6, Lvideo/like/a2l;
+
+    iget-object v3, v14, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    invoke-direct {v6, v4, v3}, Lvideo/like/a2l;-><init>(Lvideo/like/di0;Lvideo/like/vfa;)V
+
+    new-instance v11, Lvideo/like/b2l;
+
+    iget-object v3, v14, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    iget-object v5, v14, Lvideo/like/bl0;->d:Lvideo/like/tea;
+
+    invoke-direct {v11, v3, v5}, Lvideo/like/b2l;-><init>(Lvideo/like/vfa;Lvideo/like/tea;)V
+
+    iput-object v11, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->b:Lvideo/like/b2l;
+
+    new-instance v3, Lvideo/like/d2l;
+
+    invoke-direct {v3, v2, v7, v12}, Lvideo/like/d2l;-><init>(Landroid/content/Context;Lvideo/like/f27;Lvideo/like/wea;)V
+
+    new-instance v5, Lvideo/like/h2l;
+
+    iget-object v8, v15, Lvideo/like/std;->z:Lvideo/like/jjp;
+
+    invoke-direct {v5, v1, v8, v4}, Lvideo/like/h2l;-><init>(Lvideo/like/uip;Lvideo/like/rtd;Lvideo/like/di0;)V
+
+    new-instance v10, Lvideo/like/p2l;
+
+    iget-object v9, v15, Lvideo/like/std;->y:Lvideo/like/rd7;
+
+    invoke-direct {v10, v9}, Lvideo/like/p2l;-><init>(Lvideo/like/rd7;)V
+
+    new-instance v9, Lvideo/like/c2l;
+
+    invoke-direct {v9, v2}, Lvideo/like/c2l;-><init>(Landroid/content/Context;)V
+
+    move-object/from16 p5, v10
+
+    new-instance v10, Lvideo/like/f2l;
+
+    invoke-direct {v10, v1, v8, v4}, Lvideo/like/f2l;-><init>(Lvideo/like/uip;Lvideo/like/rtd;Lvideo/like/di0;)V
+
+    new-instance v4, Lvideo/like/vnr;
+
+    invoke-direct {v4, v2, v14}, Lvideo/like/vnr;-><init>(Landroid/content/Context;Lvideo/like/qd7;)V
+
+    iput-object v4, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->u:Lvideo/like/vnr;
+
+    new-instance v1, Lvideo/like/lhq;
+
+    move-object/from16 p1, v4
+
+    iget-object v4, v14, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    invoke-direct {v1, v4}, Lvideo/like/lhq;-><init>(Lvideo/like/vfa;)V
+
+    new-instance v4, Lvideo/like/n95;
+
+    invoke-direct {v4, v2}, Lvideo/like/n95;-><init>(Landroid/content/Context;)V
+
+    move-object/from16 p10, v13
+
+    new-instance v13, Lvideo/like/m2l;
+
+    invoke-direct {v13, v14}, Lvideo/like/m2l;-><init>(Lvideo/like/qd7;)V
+
+    move-object/from16 v23, v12
+
+    new-instance v12, Lvideo/like/s2l;
+
+    invoke-direct {v12, v2, v7, v14}, Lvideo/like/s2l;-><init>(Landroid/content/Context;Lvideo/like/f27;Lvideo/like/qd7;)V
+
+    invoke-virtual/range {p2 .. p2}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v16
+
+    invoke-virtual/range {v16 .. v16}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+
+    move-result-object v21
+
+    const/16 v20, 0x0
+
+    move-object/from16 v16, v6
+
+    move-object/from16 v17, v12
+
+    move-object/from16 v18, v11
+
+    move-object/from16 v19, v3
+
+    move-object/from16 v22, v9
+
+    invoke-static/range {v16 .. v22}, Lsg/bigo/protox/YYProtoX;->newInstance(Lsg/bigo/protox/AppConfig;Lsg/bigo/protox/VersionConfig;Lsg/bigo/protox/AuthInfoProvider;Lsg/bigo/protox/EnvironmentInfoProvider;Lsg/bigo/protox/YYSeqParseDelegate;Ljava/lang/String;Lsg/bigo/protox/BackgroundScheduler;)Lsg/bigo/protox/YYProtoX;
+
+    move-result-object v9
+
+    iput-object v9, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    new-instance v3, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$x;
+
+    invoke-direct {v3, v0, v15}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$x;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;Lvideo/like/std;)V
+
+    invoke-virtual {v9, v3}, Lsg/bigo/protox/YYProtoX;->setLinkdHttpDnsProvider(Lsg/bigo/protox/LinkdHttpDnsProvider;)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v9, v3}, Lsg/bigo/protox/YYProtoX;->onForegroundChanged(Z)V
+
+    invoke-static/range {p2 .. p2}, Lvideo/like/mnq;->i(Landroid/content/Context;)I
+
+    move-result v3
+
+    move-object/from16 p6, v1
+
+    const/4 v1, 0x1
+
+    if-eq v3, v1, :cond_3
+
+    const/4 v1, 0x2
+
+    if-eq v3, v1, :cond_2
+
+    const/4 v1, 0x3
+
+    if-eq v3, v1, :cond_1
+
+    sget-object v1, Lsg/bigo/protox/NetworkType;->N_WIFI:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :cond_1
+    sget-object v1, Lsg/bigo/protox/NetworkType;->N_3G:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :cond_2
+    sget-object v1, Lsg/bigo/protox/NetworkType;->N_2G:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :cond_3
+    sget-object v1, Lsg/bigo/protox/NetworkType;->N_WIFI:Lsg/bigo/protox/NetworkType;
+
+    :goto_0
+    invoke-virtual {v9, v1}, Lsg/bigo/protox/YYProtoX;->onNetworkChanged(Lsg/bigo/protox/NetworkType;)V
+
+    new-instance v3, Lsg/bigo/protox/y;
+
+    invoke-direct {v3, v9}, Lsg/bigo/protox/y;-><init>(Lsg/bigo/protox/YYProtoX;)V
+
+    iput-object v3, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    new-instance v1, Lvideo/like/k2l;
+
+    invoke-direct {v1}, Lvideo/like/k2l;-><init>()V
+
+    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->a:Lvideo/like/k2l;
+
+    new-instance v2, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$w;
+
+    invoke-direct {v2, v0}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$w;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)V
+
+    invoke-virtual {v1, v2}, Lvideo/like/k2l;->u(Lvideo/like/k2l$x;)V
+
+    new-instance v2, Lvideo/like/o2l;
+
+    invoke-direct {v2}, Lvideo/like/o2l;-><init>()V
+
+    move-object/from16 p8, v3
+
+    invoke-virtual {v10}, Lvideo/like/f2l;->e()Lsg/bigo/protox/HardCodeLbsAddrProvider;
+
+    move-result-object v3
+
+    move-object/from16 p9, v4
+
+    invoke-virtual {v1}, Lvideo/like/k2l;->v()Lsg/bigo/protox/LinkdIPRequest;
+
+    move-result-object v4
+
+    invoke-virtual {v9, v5, v3, v2, v4}, Lsg/bigo/protox/YYProtoX;->initLbs(Lsg/bigo/protox/LbsAddrProvider;Lsg/bigo/protox/HardCodeLbsAddrProvider;Lsg/bigo/protox/ProxyConfigProvider;Lsg/bigo/protox/LinkdIPRequest;)V
+
+    new-instance v5, Lvideo/like/cud;
+
+    new-instance v4, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/lbs/z;
+
+    iget-object v3, v14, Lvideo/like/bl0;->d:Lvideo/like/tea;
+
+    invoke-virtual {v10}, Lvideo/like/f2l;->f()Lvideo/like/hoa;
+
+    move-result-object v16
+
+    invoke-virtual {v1}, Lvideo/like/k2l;->w()Lvideo/like/bsa;
+
+    move-result-object v17
+
+    invoke-virtual {v8}, Lvideo/like/jjp;->v()Lvideo/like/rtd$v;
+
+    move-result-object v1
+
+    if-eqz p11, :cond_4
+
+    new-instance v8, Lsg/bigo/titan/lbslinkd/protox/y;
+
+    invoke-direct {v8, v0, v1}, Lsg/bigo/titan/lbslinkd/protox/y;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;Lvideo/like/rtd$v;)V
+
+    move-object/from16 v19, p6
+
+    move-object/from16 v18, v8
+
+    goto :goto_1
+
+    :cond_4
+    move-object/from16 v19, p6
+
+    move-object/from16 v18, v1
+
+    :goto_1
+    move-object v1, v4
+
+    move-object v10, v2
+
+    move-object/from16 v2, p2
+
+    move-object/from16 v8, p8
+
+    move-object/from16 v20, v3
+
+    move-object v3, v9
+
+    move-object/from16 v21, p1
+
+    move-object v0, v4
+
+    move-object v4, v8
+
+    move-object/from16 v24, v5
+
+    move-object v5, v6
+
+    move-object/from16 v7, p7
+
+    move-object v8, v12
+
+    move-object v12, v9
+
+    move-object v9, v11
+
+    move-object/from16 p1, p5
+
+    move-object/from16 p2, v10
+
+    move-object/from16 v10, v20
+
+    move-object/from16 v20, v11
+
+    move-object/from16 v11, p1
+
+    move-object/from16 v25, v12
+
+    move-object/from16 v22, v23
+
+    move-object/from16 v12, v21
+
+    move-object/from16 v26, p10
+
+    move-object/from16 v27, v13
+
+    move-object/from16 v13, v19
+
+    move-object/from16 v28, v14
+
+    move-object/from16 v14, p9
+
+    move-object/from16 v15, v16
+
+    move-object/from16 v16, v17
+
+    move-object/from16 v17, p2
+
+    move-object/from16 v19, v22
+
+    invoke-direct/range {v1 .. v19}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/lbs/z;-><init>(Landroid/content/Context;Lsg/bigo/protox/YYProtoX;Lvideo/like/g5b;Lsg/bigo/protox/AppConfig;Lvideo/like/iba;Lvideo/like/f27;Lsg/bigo/protox/VersionConfig;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/tea;Lsg/bigo/protox/SecurityPacketProvider;Lvideo/like/rgb;Lvideo/like/keb;Lvideo/like/dha;Lvideo/like/hoa;Lvideo/like/bsa;Lvideo/like/ioa;Lvideo/like/rtd$v;Lvideo/like/wea;)V
+
+    move-object/from16 v2, v24
+
+    move-object/from16 v1, v26
+
+    invoke-direct {v2, v0, v1}, Lvideo/like/cud;-><init>(Lvideo/like/ira;Lvideo/like/vfa;)V
+
+    move-object/from16 v0, p0
+
+    iput-object v2, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->d:Lvideo/like/cud;
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v5, p2
+
+    move-object/from16 v4, v25
+
+    move-object/from16 v3, v27
+
+    invoke-virtual {v4, v5, v3, v1}, Lsg/bigo/protox/YYProtoX;->initLinkd(Lsg/bigo/protox/ProxyConfigProvider;Lsg/bigo/protox/LinkdEventListener;Lsg/bigo/protox/SecurityPacketProvider;)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$v;
+
+    move-object/from16 v5, p3
+
+    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$v;-><init>(Lvideo/like/std;)V
+
+    invoke-virtual {v4, v1}, Lsg/bigo/protox/YYProtoX;->setupTunnelConfig(Lsg/bigo/protox/TunnelConfig;)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
+
+    move-object v15, v1
+
+    move-object/from16 v16, v4
+
+    move-object/from16 v17, p8
+
+    move-object/from16 v18, v2
+
+    move-object/from16 v19, v20
+
+    move-object/from16 v20, v21
+
+    move-object/from16 v21, v3
+
+    invoke-direct/range {v15 .. v21}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;-><init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
+
+    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
+
+    invoke-virtual {v3, v1}, Lvideo/like/m2l;->y(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)V
+
+    move-object/from16 v6, p8
+
+    move-object/from16 v2, p9
+
+    invoke-virtual {v2, v1, v6, v3}, Lvideo/like/n95;->u(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lsg/bigo/protox/y;Lvideo/like/m2l;)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;
+
+    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;-><init>(Lvideo/like/std;)V
+
+    invoke-virtual {v6, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
+
+    move-object/from16 v1, p4
+
+    invoke-direct {v0, v1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->M(Lvideo/like/ubn;)V
+
+    move-object/from16 v1, v28
+
+    iget-object v1, v1, Lvideo/like/bl0;->c:Lvideo/like/vfa;
+
+    check-cast v1, Lvideo/like/pl3;
+
+    invoke-virtual {v1, v0}, Lvideo/like/pl3;->r(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)V
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    const v2, 0x7d201
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v4, v1}, Lsg/bigo/protox/YYProtoX;->setKnownNoSeqResUris(Ljava/util/ArrayList;)V
+
+    if-eqz p11, :cond_5
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/z;
+
+    invoke-direct {v1, v0}, Lsg/bigo/titan/lbslinkd/protox/z;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)V
+
+    invoke-virtual {v4, v1}, Lsg/bigo/protox/YYProtoX;->setProxyProvider(Lsg/bigo/protox/ProxyProvider;)V
+
+    :cond_5
+    return-void
+.end method
+
+.method static synthetic D(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)Lvideo/like/uip;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->z:Lvideo/like/uip;
+
+    return-object p0
+.end method
+
+.method static synthetic E(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)Lvideo/like/b2l;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->b:Lvideo/like/b2l;
+
+    return-object p0
+.end method
+
+.method static synthetic F(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)Lvideo/like/vnr;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->u:Lvideo/like/vnr;
+
+    return-object p0
+.end method
+
+.method static synthetic G(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)Lvideo/like/cud;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->d:Lvideo/like/cud;
+
+    return-object p0
+.end method
+
+.method static synthetic H(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)Lvideo/like/di0;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->y:Lvideo/like/di0;
+
+    return-object p0
+.end method
+
+.method static I(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;II)V
+    .locals 3
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->g:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/qtd$y;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x2
+
+    invoke-interface {v0, v2, p1, p2, v1}, Lvideo/like/qtd$y;->y(IIII)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method static J(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;II)V
+    .locals 2
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->g:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/qtd$y;
+
+    const/4 v1, 0x2
+
+    invoke-interface {v0, v1, p1, p2}, Lvideo/like/qtd$y;->x(III)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method public static K()Z
+    .locals 1
+
+    sget-boolean v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->h:Z
+
+    return v0
+.end method
+
+.method private M(Lvideo/like/ubn;)V
+    .locals 4
+    .param p1    # Lvideo/like/ubn;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    if-eqz p1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    if-eqz v0, :cond_0
+
+    new-instance v1, Ljava/util/HashMap;
+
+    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+
+    const/4 v2, 0x1
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    check-cast p1, Lvideo/like/kjp;
+
+    const/16 v3, 0x101
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/16 v3, 0x201
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x3
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/16 v3, 0x301
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x4
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/16 v3, 0x401
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x5
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/16 v3, 0x501
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x6
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/16 v3, 0x601
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v2, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v2, 0x7
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/16 v3, 0x901
+
+    invoke-virtual {p1, v3}, Lvideo/like/kjp;->y(I)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, v2, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/YYProtoX;->onSettingsChanged(Ljava/util/HashMap;)V
+
+    :cond_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public final A(Lsg/bigo/titan/antiban/config/OverwallRequestClient$y;)Z
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/y;->j(Lvideo/like/gsa;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final C(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;)Z
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lsg/bigo/protox/api/YYRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v1, p1, p2, v0}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final L(ZB[B)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1, p2, p3}, Lsg/bigo/protox/YYProtoX;->onRoomStateChanged(ZB[B)V
+
+    return-void
+.end method
+
+.method public final a(Lvideo/like/ubn;)V
+    .locals 0
+    .param p1    # Lvideo/like/ubn;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    invoke-direct {p0, p1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->M(Lvideo/like/ubn;)V
+
+    return-void
+.end method
+
+.method public final c()I
+    .locals 1
+
+    const/4 v0, 0x2
+
+    return v0
+.end method
+
+.method public final d(ILsg/bigo/protox/api/YYPushCallback;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYPushCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/protox/y;->h(ILsg/bigo/protox/api/YYPushCallback;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final e(Lvideo/like/l8l;)Z
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->v:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/protox/api/YYPushCallback;
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {p1}, Lvideo/like/u2l;->getResUri()I
+
+    move-result p1
+
+    invoke-virtual {v1, p1, v0}, Lsg/bigo/protox/y;->t(ILsg/bigo/protox/api/YYPushCallback;)V
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :cond_0
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method public final f(II)Z
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/protox/y;->a(II)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final g()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/y;->e()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final getLinkdState()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/y;->d()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final h()Lvideo/like/ira;
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->d:Lvideo/like/cud;
+
+    return-object v0
+.end method
+
+.method public final i(I)Z
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/y;->u(I)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final k(I)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->c:Lvideo/like/vfa;
+
+    if-eqz v0, :cond_0
+
+    check-cast v0, Lvideo/like/pl3;
+
+    invoke-virtual {v0, p1}, Lvideo/like/pl3;->k(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final m(Lvideo/like/k5b;Lvideo/like/t4m;Lvideo/like/n1l;)Z
+    .locals 8
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lvideo/like/t4m<",
+            "TE;>;",
+            "Lvideo/like/n1l;",
+            ")Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->f:Lvideo/like/p4n;
+
+    invoke-virtual {v0}, Lvideo/like/p4n;->z()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    const/4 v3, 0x0
+
+    if-eqz p3, :cond_4
+
+    new-instance v4, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v4}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    iget-boolean v5, p3, Lvideo/like/n1l;->a:Z
+
+    invoke-virtual {v4, v5}, Lsg/bigo/protox/api/SendParamsWrapper$y;->w(Z)V
+
+    sget v5, Lvideo/like/z1l;->z:I
+
+    iget v5, p3, Lvideo/like/n1l;->z:I
+
+    const/4 v6, 0x0
+
+    if-eqz v5, :cond_3
+
+    if-eq v5, v2, :cond_2
+
+    const/4 v7, 0x3
+
+    if-eq v5, v7, :cond_1
+
+    const/4 v7, 0x5
+
+    if-eq v5, v7, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v6, 0x4
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v6, 0x3
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v6, 0x2
+
+    :cond_3
+    :goto_0
+    invoke-virtual {v4, v6}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    iget v5, p3, Lvideo/like/n1l;->x:I
+
+    invoke-virtual {v4, v5}, Lsg/bigo/protox/api/SendParamsWrapper$y;->v(I)V
+
+    iget p3, p3, Lvideo/like/n1l;->y:I
+
+    invoke-virtual {v4, p3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    invoke-virtual {v4}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p3
+
+    goto :goto_1
+
+    :cond_4
+    move-object p3, v3
+
+    :goto_1
+    if-eqz p2, :cond_5
+
+    new-instance v3, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$8;
+
+    invoke-direct {v3, p0, p2, p1, v0}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$8;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;Lvideo/like/t4m;Lvideo/like/k5b;I)V
+
+    :cond_5
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result p2
+
+    iget-object v4, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->g:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v4}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :goto_2
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_6
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lvideo/like/qtd$y;
+
+    invoke-interface {v5, v1, p2, v0}, Lvideo/like/qtd$y;->z(III)V
+
+    goto :goto_2
+
+    :cond_6
+    iget-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {p2, p1, v3, p3}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return v2
+.end method
+
+.method public final o()Lvideo/like/asa;
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
+
+    return-object v0
+.end method
+
+.method public final p(Lvideo/like/l8l;)Z
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    new-instance v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$10;
+
+    invoke-direct {v0, p0, p1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$10;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;Lvideo/like/l8l;)V
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->v:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p1, v0}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {p1}, Lvideo/like/u2l;->getResUri()I
+
+    move-result p1
+
+    invoke-virtual {v1, p1, v0}, Lsg/bigo/protox/y;->h(ILsg/bigo/protox/api/YYPushCallback;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final s(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->onForegroundChanged(Z)V
+
+    return-void
+.end method
+
+.method public final s0()Ljava/lang/Object;
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getTitanStat()Lsg/bigo/protox/TitanStat;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            ">(",
+            "Ljava/lang/String;",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            "Lsg/bigo/protox/api/PBRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p2, p3}, Lsg/bigo/protox/y;->m(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final u(Lvideo/like/qtd$y;)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->g:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->d:Lvideo/like/cud;
+
+    invoke-virtual {v0, p1}, Lvideo/like/cud;->b0(Lvideo/like/qtd$y;)V
+
+    return-void
+.end method
+
+.method public final v(Lvideo/like/gsa;)Z
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final x(Lsg/bigo/titan/NetworkType;Z)V
+    .locals 0
+
+    iget-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->a:Lvideo/like/k2l;
+
+    invoke-virtual {p2}, Lvideo/like/k2l;->w()Lvideo/like/bsa;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_0
+
+    invoke-interface {p2}, Lvideo/like/bsa;->clear()V
+
+    :cond_0
+    sget-object p2, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$z;->z:[I
+
+    invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result p1
+
+    aget p1, p2, p1
+
+    packed-switch p1, :pswitch_data_0
+
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_NONE:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :pswitch_0
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_WIFI:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :pswitch_1
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_5G:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :pswitch_2
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_4G:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :pswitch_3
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_3G:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :pswitch_4
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_2G:Lsg/bigo/protox/NetworkType;
+
+    goto :goto_0
+
+    :pswitch_5
+    sget-object p1, Lsg/bigo/protox/NetworkType;->N_NONE:Lsg/bigo/protox/NetworkType;
+
+    :goto_0
+    iget-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, p1}, Lsg/bigo/protox/YYProtoX;->onNetworkChanged(Lsg/bigo/protox/NetworkType;)V
+
+    return-void
+
+    :pswitch_data_0
+    .packed-switch 0x1
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public final y(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->onScreenStateChanged(Z)V
+
+    return-void
+.end method
+
+~~~
+
+## smali_classes6/sg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl.smali
+~~~smali
+.class public final Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;
+.super Lsg/bigo/titan/y$y;
+
+# interfaces
+.implements Lvideo/like/qtd;
+
+
+# instance fields
+.field private x:Ljava/util/concurrent/CopyOnWriteArrayList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/CopyOnWriteArrayList<",
+            "Lvideo/like/qtd$y;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final y:Lvideo/like/p4n;
+
+.field private final z:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/l8l;",
+            "Lsg/bigo/protox/api/YYPushCallback;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lsg/bigo/titan/ipc/w;Lvideo/like/l91;Lsg/bigo/titan/y;Lvideo/like/d3m;)V
+    .locals 1
+    .param p1    # Lsg/bigo/titan/ipc/w;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p2    # Lvideo/like/l91;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p3    # Lsg/bigo/titan/y;
+        .annotation build Landroidx/annotation/NonNull;
+        .end annotation
+    .end param
+    .param p4    # Lvideo/like/d3m;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    invoke-direct {p0}, Lsg/bigo/titan/y$y;-><init>()V
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v0, Lvideo/like/p4n;
+
+    invoke-direct {v0}, Lvideo/like/p4n;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->y:Lvideo/like/p4n;
+
+    new-instance v0, Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-direct {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->x:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-interface {p3, p0}, Lsg/bigo/titan/y;->P1(Lsg/bigo/titan/y$z;)V
+
+    new-instance p3, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$z;
+
+    invoke-direct {p3, p1, p4}, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$z;-><init>(Lsg/bigo/titan/ipc/w;Lvideo/like/d3m;)V
+
+    check-cast p2, Lvideo/like/m91;
+
+    invoke-virtual {p2, p3}, Lvideo/like/m91;->z(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method static D(Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;II)V
+    .locals 3
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->x:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/qtd$y;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x2
+
+    invoke-interface {v0, v2, p1, p2, v1}, Lvideo/like/qtd$y;->y(IIII)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method static E(Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;II)V
+    .locals 2
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->x:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lvideo/like/qtd$y;
+
+    const/4 v1, 0x2
+
+    invoke-interface {v0, v1, p1, p2}, Lvideo/like/qtd$y;->x(III)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+
+# virtual methods
+.method public final A(Lsg/bigo/titan/antiban/config/OverwallRequestClient$y;)Z
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lsg/bigo/titan/ipc/protox/b;->j(Lsg/bigo/titan/antiban/config/OverwallRequestClient$y;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final C(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;)Z
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lsg/bigo/protox/api/YYRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p1, p2, v1}, Lsg/bigo/titan/ipc/protox/b;->l(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final c()I
+    .locals 1
+
+    const/4 v0, 0x2
+
+    return v0
+.end method
+
+.method public final d(ILsg/bigo/protox/api/YYPushCallback;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYPushCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/titan/ipc/protox/b;->i(ILsg/bigo/protox/api/YYPushCallback;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final e(Lvideo/like/l8l;)Z
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    if-eqz p1, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p1}, Lj$/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lsg/bigo/protox/api/YYPushCallback;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz v1, :cond_1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Lvideo/like/u2l;->getResUri()I
+
+    move-result p1
+
+    invoke-virtual {v0, p1, v1}, Lsg/bigo/titan/ipc/protox/b;->m(ILsg/bigo/protox/api/YYPushCallback;)V
+
+    const/4 p1, 0x1
+
+    return p1
+
+    :goto_1
+    :try_start_1
+    monitor-exit v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw p1
+
+    :cond_1
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method public final f(II)Z
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/titan/ipc/protox/b;->v(II)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final g()I
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/titan/ipc/protox/b;->b()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final getLinkdState()I
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/titan/ipc/protox/b;->a()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final h()Lvideo/like/ira;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final i(I)Z
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lsg/bigo/titan/ipc/protox/b;->w(I)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final m(Lvideo/like/k5b;Lvideo/like/t4m;Lvideo/like/n1l;)Z
+    .locals 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lvideo/like/t4m<",
+            "TE;>;",
+            "Lvideo/like/n1l;",
+            ")Z"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->y:Lvideo/like/p4n;
+
+    invoke-virtual {v0}, Lvideo/like/p4n;->z()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x0
+
+    if-eqz p3, :cond_4
+
+    new-instance v3, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v3}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    iget-boolean v4, p3, Lvideo/like/n1l;->a:Z
+
+    invoke-virtual {v3, v4}, Lsg/bigo/protox/api/SendParamsWrapper$y;->w(Z)V
+
+    sget v4, Lvideo/like/z1l;->z:I
+
+    iget v4, p3, Lvideo/like/n1l;->z:I
+
+    const/4 v5, 0x0
+
+    if-eqz v4, :cond_3
+
+    const/4 v6, 0x1
+
+    if-eq v4, v6, :cond_2
+
+    const/4 v6, 0x3
+
+    if-eq v4, v6, :cond_1
+
+    const/4 v6, 0x5
+
+    if-eq v4, v6, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v5, 0x4
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v5, 0x3
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v5, 0x2
+
+    :cond_3
+    :goto_0
+    invoke-virtual {v3, v5}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    iget v4, p3, Lvideo/like/n1l;->x:I
+
+    invoke-virtual {v3, v4}, Lsg/bigo/protox/api/SendParamsWrapper$y;->v(I)V
+
+    iget p3, p3, Lvideo/like/n1l;->y:I
+
+    invoke-virtual {v3, p3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    invoke-virtual {v3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p3
+
+    goto :goto_1
+
+    :cond_4
+    move-object p3, v2
+
+    :goto_1
+    if-eqz p2, :cond_5
+
+    new-instance v2, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$2;
+
+    invoke-direct {v2, p0, p2, p1, v0}, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$2;-><init>(Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;Lvideo/like/t4m;Lvideo/like/k5b;I)V
+
+    :cond_5
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result p2
+
+    iget-object v3, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->x:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_2
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_6
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lvideo/like/qtd$y;
+
+    invoke-interface {v4, v1, p2, v0}, Lvideo/like/qtd$y;->z(III)V
+
+    goto :goto_2
+
+    :cond_6
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p1, v2, p3}, Lsg/bigo/titan/ipc/protox/b;->l(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final o()Lvideo/like/asa;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final p(Lvideo/like/l8l;)Z
+    .locals 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_3
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$4;
+
+    invoke-direct {v1, p0, p1}, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$4;-><init>(Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;Lvideo/like/l8l;)V
+
+    iget-object v2, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    monitor-enter v2
+
+    :try_start_0
+    iget-object v3, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v3, p1}, Lj$/util/concurrent/ConcurrentHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    const/4 v4, 0x1
+
+    if-nez v3, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1, v1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_2
+
+    :cond_0
+    :goto_0
+    monitor-exit v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz v0, :cond_2
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Lvideo/like/u2l;->getResUri()I
+
+    move-result v2
+
+    invoke-virtual {v0, v2, v1}, Lsg/bigo/titan/ipc/protox/b;->i(ILsg/bigo/protox/api/YYPushCallback;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    monitor-enter v1
+
+    :try_start_1
+    iget-object v2, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v2, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    monitor-exit v1
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception p1
+
+    monitor-exit v1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    throw p1
+
+    :cond_1
+    :goto_1
+    return v0
+
+    :cond_2
+    return v4
+
+    :goto_2
+    :try_start_2
+    monitor-exit v2
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw p1
+
+    :cond_3
+    return v0
+.end method
+
+.method public final s0()Ljava/lang/Object;
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/titan/ipc/protox/b;->e()Lsg/bigo/protox/TitanStat;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            ">(",
+            "Ljava/lang/String;",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            "Lsg/bigo/protox/api/PBRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1, p2, p3}, Lsg/bigo/titan/ipc/protox/b;->k(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public final u(Lvideo/like/qtd$y;)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->x:Ljava/util/concurrent/CopyOnWriteArrayList;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
+
+    return-void
+.end method
+
+.method public final v(Lvideo/like/gsa;)Z
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/titan/ipc/protox/b;->u()Lsg/bigo/titan/ipc/protox/b;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lsg/bigo/titan/ipc/protox/b;->x(Lvideo/like/gsa;)Z
+
+    move-result p1
+
+    return p1
+.end method
 
 ~~~
 
@@ -34436,117 +45025,6 @@ Likee 5.52.1; SHA-256 verified. Static Smali export.
 .end method
 ~~~
 
-## REFERENCES smali_classes6/video/like/el0.smali
-~~~smali
-.class public final Lvideo/like/el0;
-.super Lsg/bigo/titan/y$y;
-
-# interfaces
-.implements Lvideo/like/qtd;
-
-
-# instance fields
-.field private final a:Lvideo/like/uip;
-
-.field private b:Lvideo/like/epa;
-
-.field private final u:Lj$/util/concurrent/ConcurrentHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Lj$/util/concurrent/ConcurrentHashMap<",
-            "Lvideo/like/gsa;",
-            "Lvideo/like/dsa;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private final v:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CopyOnWriteArrayList<",
-            "Lvideo/like/qtd$y;",
-            ">;"
-.class public final Lvideo/like/el0;
-.super Lsg/bigo/titan/y$y;
-
-# interfaces
-.implements Lvideo/like/qtd;
-
-
-# instance fields
-.field private final a:Lvideo/like/uip;
-
-.field private b:Lvideo/like/epa;
-
-.field private final u:Lj$/util/concurrent/ConcurrentHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Lj$/util/concurrent/ConcurrentHashMap<",
-            "Lvideo/like/gsa;",
-            "Lvideo/like/dsa;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private final v:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CopyOnWriteArrayList<",
-            "Lvideo/like/qtd$y;",
-            ">;"
-        }
-    .end annotation
-.end field
-        .annotation build Landroidx/annotation/NonNull;
-        .end annotation
-    .end param
-    .param p7    # Lvideo/like/f27;
-        .annotation build Landroidx/annotation/NonNull;
-        .end annotation
-    .end param
-
-    move-object/from16 v0, p0
-
-    move-object/from16 v10, p1
-
-    move-object/from16 v11, p3
-
-    move-object/from16 v12, p5
-
-    move-object/from16 v13, p7
-
-    invoke-direct/range {p0 .. p0}, Lsg/bigo/titan/y$y;-><init>()V
-
-    new-instance v1, Lvideo/like/p4n;
-
-    invoke-direct {v1}, Lvideo/like/p4n;-><init>()V
-
-    iput-object v1, v0, Lvideo/like/el0;->x:Lvideo/like/p4n;
-
-    new-instance v1, Lj$/util/concurrent/ConcurrentHashMap;
-
-    invoke-direct {v1}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
-
-    iput-object v1, v0, Lvideo/like/el0;->w:Lj$/util/concurrent/ConcurrentHashMap;
-
-    new-instance v1, Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    invoke-direct {v1}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
-
-    iput-object v1, v0, Lvideo/like/el0;->v:Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    new-instance v1, Lj$/util/concurrent/ConcurrentHashMap;
-
-    invoke-direct {v1}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
-
-    iput-object v1, v0, Lvideo/like/el0;->u:Lj$/util/concurrent/ConcurrentHashMap;
-
-    new-instance v1, Lvideo/like/el0$v;
-
-~~~
-
 ## REFERENCES smali_classes6/video/like/qtd$y.smali
 ~~~smali
 .class public interface abstract Lvideo/like/qtd$y;
@@ -35972,6 +46450,102 @@ Likee 5.52.1; SHA-256 verified. Static Smali export.
 
 ~~~
 
+## REFERENCES smali_classes6/sg/bigo/titan/w$z.smali
+~~~smali
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 14
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iget-object v2, p0, Lsg/bigo/titan/w$z;->z:Lsg/bigo/titan/w;
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->z(Lsg/bigo/titan/w;)Lvideo/like/tip;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lvideo/like/tip;->r()I
+
+    move-result v3
+
+    const/4 v4, 0x2
+
+    if-ne v3, v4, :cond_0
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->y(Lsg/bigo/titan/w;)Lsg/bigo/titan/ipc/v;
+
+    move-result-object v3
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->z(Lsg/bigo/titan/w;)Lvideo/like/tip;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lvideo/like/tip;->l()Landroid/content/Context;
+
+    move-result-object v5
+
+    invoke-virtual {v3, v5}, Lsg/bigo/titan/ipc/v;->c(Landroid/content/Context;)V
+
+    :cond_0
+    invoke-static {v2}, Lsg/bigo/titan/w;->z(Lsg/bigo/titan/w;)Lvideo/like/tip;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lvideo/like/tip;->k()Lvideo/like/c23;
+    if-eqz v3, :cond_2
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->v(Lsg/bigo/titan/w;)Lvideo/like/vip;
+
+    move-result-object v6
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->z(Lsg/bigo/titan/w;)Lvideo/like/tip;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lvideo/like/tip;->k()Lvideo/like/c23;
+
+    move-result-object v7
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->z(Lsg/bigo/titan/w;)Lvideo/like/tip;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Lvideo/like/tip;->r()I
+
+    move-result v3
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->u(Lsg/bigo/titan/w;)Lvideo/like/m91;
+
+    move-result-object v8
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->y(Lsg/bigo/titan/w;)Lsg/bigo/titan/ipc/v;
+
+    move-result-object v9
+
+    invoke-static {}, Lsg/bigo/titan/ipc/x;->y()Lsg/bigo/titan/ipc/x;
+
+    move-result-object v10
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->z(Lsg/bigo/titan/w;)Lvideo/like/tip;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lvideo/like/tip;->m()Lvideo/like/f27;
+
+    move-result-object v11
+
+    invoke-static {v2}, Lsg/bigo/titan/w;->a(Lsg/bigo/titan/w;)Lvideo/like/xip;
+
+    move-result-object v12
+
+~~~
+
 ## REFERENCES smali_classes6/sg/bigo/titan/x$y.smali
 ~~~smali
 .class final Lsg/bigo/titan/x$y;
@@ -36663,550 +47237,6 @@ Likee 5.52.1; SHA-256 verified. Static Smali export.
 
     return-void
 .end method
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl.smali
-~~~smali
-.class public final Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;
-.super Lsg/bigo/titan/y$y;
-
-# interfaces
-.implements Lvideo/like/qtd;
-
-
-# instance fields
-.field private x:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CopyOnWriteArrayList<",
-            "Lvideo/like/qtd$y;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private final y:Lvideo/like/p4n;
-
-.field private final z:Lj$/util/concurrent/ConcurrentHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Lj$/util/concurrent/ConcurrentHashMap<",
-            "Lvideo/like/l8l;",
-            "Lsg/bigo/protox/api/YYPushCallback;",
-            ">;"
-        }
-    .end annotation
-.class public final Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;
-.super Lsg/bigo/titan/y$y;
-
-# interfaces
-.implements Lvideo/like/qtd;
-
-
-# instance fields
-.field private x:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CopyOnWriteArrayList<",
-            "Lvideo/like/qtd$y;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private final y:Lvideo/like/p4n;
-
-.field private final z:Lj$/util/concurrent/ConcurrentHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Lj$/util/concurrent/ConcurrentHashMap<",
-            "Lvideo/like/l8l;",
-            "Lsg/bigo/protox/api/YYPushCallback;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-
-    .locals 1
-    .param p1    # Lsg/bigo/titan/ipc/w;
-        .annotation build Landroidx/annotation/NonNull;
-        .end annotation
-    .end param
-    .param p2    # Lvideo/like/l91;
-        .annotation build Landroidx/annotation/NonNull;
-        .end annotation
-    .end param
-    .param p3    # Lsg/bigo/titan/y;
-        .annotation build Landroidx/annotation/NonNull;
-        .end annotation
-    .end param
-    .param p4    # Lvideo/like/d3m;
-        .annotation build Landroidx/annotation/Nullable;
-        .end annotation
-    .end param
-
-    invoke-direct {p0}, Lsg/bigo/titan/y$y;-><init>()V
-
-    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
-
-    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
-
-    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->z:Lj$/util/concurrent/ConcurrentHashMap;
-
-    new-instance v0, Lvideo/like/p4n;
-
-    invoke-direct {v0}, Lvideo/like/p4n;-><init>()V
-
-    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->y:Lvideo/like/p4n;
-
-    new-instance v0, Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    invoke-direct {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
-
-    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl;->x:Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    invoke-interface {p3, p0}, Lsg/bigo/titan/y;->P1(Lsg/bigo/titan/y$z;)V
-
-    new-instance p3, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$z;
-
-    invoke-direct {p3, p1, p4}, Lsg/bigo/titan/lbslinkd/protoxipc/ProtoXIpcUiImpl$z;-><init>(Lsg/bigo/titan/ipc/w;Lvideo/like/d3m;)V
-
-    check-cast p2, Lvideo/like/m91;
-
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/titan/lbslinkd/protox/ProtoXImpl.smali
-~~~smali
-.class public Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;
-.super Lsg/bigo/titan/y$y;
-
-# interfaces
-.implements Lvideo/like/qtd;
-
-
-# static fields
-.field private static h:Z
-
-.field public static final synthetic i:I
-
-
-# instance fields
-.field a:Lvideo/like/k2l;
-
-.field private final b:Lvideo/like/b2l;
-
-.field private final c:Lvideo/like/vfa;
-
-.field private final d:Lvideo/like/cud;
-
-.field private final e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-.field private final f:Lvideo/like/p4n;
-
-.field private final g:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-.class public Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;
-.super Lsg/bigo/titan/y$y;
-
-# interfaces
-.implements Lvideo/like/qtd;
-
-
-# static fields
-.field private static h:Z
-
-.field public static final synthetic i:I
-
-
-# instance fields
-.field a:Lvideo/like/k2l;
-
-.field private final b:Lvideo/like/b2l;
-
-.field private final c:Lvideo/like/vfa;
-
-.field private final d:Lvideo/like/cud;
-
-.field private final e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-.field private final f:Lvideo/like/p4n;
-
-.field private final g:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CopyOnWriteArrayList<",
-            "Lvideo/like/qtd$y;",
-            ">;"
-.implements Lvideo/like/qtd;
-
-
-# static fields
-.field private static h:Z
-
-.field public static final synthetic i:I
-
-
-# instance fields
-.field a:Lvideo/like/k2l;
-
-.field private final b:Lvideo/like/b2l;
-
-.field private final c:Lvideo/like/vfa;
-
-.field private final d:Lvideo/like/cud;
-
-.field private final e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-.field private final f:Lvideo/like/p4n;
-
-.field private final g:Ljava/util/concurrent/CopyOnWriteArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/concurrent/CopyOnWriteArrayList<",
-            "Lvideo/like/qtd$y;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private final u:Lvideo/like/vnr;
-
-.field private final v:Lj$/util/concurrent/ConcurrentHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Lj$/util/concurrent/ConcurrentHashMap<",
-            "Lvideo/like/l8l;",
-            "Lsg/bigo/protox/api/YYPushCallback;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field protected final w:Lsg/bigo/protox/YYProtoX;
-        .annotation build Landroidx/annotation/NonNull;
-        .end annotation
-    .end param
-
-    move-object/from16 v0, p0
-
-    move-object/from16 v1, p1
-
-    move-object/from16 v2, p2
-
-    move-object/from16 v15, p3
-
-    move-object/from16 v3, p5
-
-    move-object/from16 v4, p6
-
-    move-object/from16 v7, p7
-
-    invoke-direct/range {p0 .. p0}, Lsg/bigo/titan/y$y;-><init>()V
-
-    new-instance v5, Lj$/util/concurrent/ConcurrentHashMap;
-
-    invoke-direct {v5}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
-
-    iput-object v5, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->v:Lj$/util/concurrent/ConcurrentHashMap;
-
-    new-instance v5, Lvideo/like/p4n;
-
-    invoke-direct {v5}, Lvideo/like/p4n;-><init>()V
-
-    iput-object v5, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->f:Lvideo/like/p4n;
-
-    new-instance v5, Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    invoke-direct {v5}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
-
-    iput-object v5, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->g:Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->z:Lvideo/like/uip;
-
-    iput-object v4, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->y:Lvideo/like/di0;
-
-    invoke-interface {v3, v0}, Lsg/bigo/titan/y;->P1(Lsg/bigo/titan/y$z;)V
-
-    new-instance v5, Lvideo/like/y77;
-
-    move-object/from16 v1, p1
-
-    move-object/from16 v5, p2
-
-    move-object/from16 v4, v25
-
-    move-object/from16 v3, v27
-
-    invoke-virtual {v4, v5, v3, v1}, Lsg/bigo/protox/YYProtoX;->initLinkd(Lsg/bigo/protox/ProxyConfigProvider;Lsg/bigo/protox/LinkdEventListener;Lsg/bigo/protox/SecurityPacketProvider;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$v;
-
-    move-object/from16 v5, p3
-
-    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$v;-><init>(Lvideo/like/std;)V
-
-    invoke-virtual {v4, v1}, Lsg/bigo/protox/YYProtoX;->setupTunnelConfig(Lsg/bigo/protox/TunnelConfig;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    move-object v15, v1
-
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, p8
-
-    move-object/from16 v18, v2
-
-    move-object/from16 v19, v20
-
-    move-object/from16 v20, v21
-
-    move-object/from16 v21, v3
-
-    invoke-direct/range {v15 .. v21}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;-><init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
-
-    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    invoke-virtual {v3, v1}, Lvideo/like/m2l;->y(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)V
-
-    move-object/from16 v6, p8
-
-    move-object/from16 v2, p9
-
-    invoke-virtual {v2, v1, v6, v3}, Lvideo/like/n95;->u(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lsg/bigo/protox/y;Lvideo/like/m2l;)V
-
-    invoke-virtual {v4, v1}, Lsg/bigo/protox/YYProtoX;->setupTunnelConfig(Lsg/bigo/protox/TunnelConfig;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    move-object v15, v1
-
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, p8
-
-    move-object/from16 v18, v2
-
-    move-object/from16 v19, v20
-
-    move-object/from16 v20, v21
-
-    move-object/from16 v21, v3
-
-    invoke-direct/range {v15 .. v21}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;-><init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
-
-    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    invoke-virtual {v3, v1}, Lvideo/like/m2l;->y(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)V
-
-    move-object/from16 v6, p8
-
-    move-object/from16 v2, p9
-
-    invoke-virtual {v2, v1, v6, v3}, Lvideo/like/n95;->u(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lsg/bigo/protox/y;Lvideo/like/m2l;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;
-
-    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;-><init>(Lvideo/like/std;)V
-
-    invoke-virtual {v6, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
-
-    move-object/from16 v1, p4
-
-    invoke-direct {v0, v1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->M(Lvideo/like/ubn;)V
-
-    move-object/from16 v1, v28
-
-    iget-object v1, v1, Lvideo/like/bl0;->c:Lvideo/like/vfa;
-
-    check-cast v1, Lvideo/like/pl3;
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    move-object v15, v1
-
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, p8
-
-    move-object/from16 v18, v2
-
-    move-object/from16 v19, v20
-
-    move-object/from16 v20, v21
-
-    move-object/from16 v21, v3
-
-    invoke-direct/range {v15 .. v21}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;-><init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
-
-    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    invoke-virtual {v3, v1}, Lvideo/like/m2l;->y(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)V
-
-    move-object/from16 v6, p8
-
-    move-object/from16 v2, p9
-
-    invoke-virtual {v2, v1, v6, v3}, Lvideo/like/n95;->u(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lsg/bigo/protox/y;Lvideo/like/m2l;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;
-
-    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;-><init>(Lvideo/like/std;)V
-
-    invoke-virtual {v6, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
-
-    move-object/from16 v1, p4
-
-    invoke-direct {v0, v1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->M(Lvideo/like/ubn;)V
-
-    move-object/from16 v1, v28
-
-    iget-object v1, v1, Lvideo/like/bl0;->c:Lvideo/like/vfa;
-
-    check-cast v1, Lvideo/like/pl3;
-
-    invoke-virtual {v1, v0}, Lvideo/like/pl3;->r(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)V
-
-    move-object v15, v1
-
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, p8
-
-    move-object/from16 v18, v2
-
-    move-object/from16 v19, v20
-
-    move-object/from16 v20, v21
-
-    move-object/from16 v21, v3
-
-    invoke-direct/range {v15 .. v21}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;-><init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
-
-    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    invoke-virtual {v3, v1}, Lvideo/like/m2l;->y(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)V
-
-    move-object/from16 v6, p8
-
-    move-object/from16 v2, p9
-
-    invoke-virtual {v2, v1, v6, v3}, Lvideo/like/n95;->u(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lsg/bigo/protox/y;Lvideo/like/m2l;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;
-
-    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;-><init>(Lvideo/like/std;)V
-
-    invoke-virtual {v6, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
-
-    move-object/from16 v1, p4
-
-    invoke-direct {v0, v1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->M(Lvideo/like/ubn;)V
-
-    move-object/from16 v1, v28
-
-    iget-object v1, v1, Lvideo/like/bl0;->c:Lvideo/like/vfa;
-
-    check-cast v1, Lvideo/like/pl3;
-
-    invoke-virtual {v1, v0}, Lvideo/like/pl3;->r(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)V
-
-    new-instance v1, Ljava/util/ArrayList;
-
-    move-object/from16 v18, v2
-
-    move-object/from16 v19, v20
-
-    move-object/from16 v20, v21
-
-    move-object/from16 v21, v3
-
-    invoke-direct/range {v15 .. v21}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;-><init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
-
-    iput-object v1, v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    invoke-virtual {v3, v1}, Lvideo/like/m2l;->y(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)V
-
-    move-object/from16 v6, p8
-
-    move-object/from16 v2, p9
-
-    invoke-virtual {v2, v1, v6, v3}, Lvideo/like/n95;->u(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lsg/bigo/protox/y;Lvideo/like/m2l;)V
-
-    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;
-
-    invoke-direct {v1, v5}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$u;-><init>(Lvideo/like/std;)V
-
-    invoke-virtual {v6, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
-
-    move-object/from16 v1, p4
-
-    invoke-direct {v0, v1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->M(Lvideo/like/ubn;)V
-
-    move-object/from16 v1, v28
-
-    iget-object v1, v1, Lvideo/like/bl0;->c:Lvideo/like/vfa;
-
-    check-cast v1, Lvideo/like/pl3;
-
-    invoke-virtual {v1, v0}, Lvideo/like/pl3;->r(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;)V
-
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    const v2, 0x7d201
-
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-
-    check-cast v5, Lvideo/like/qtd$y;
-
-    invoke-interface {v5, v1, p2, v0}, Lvideo/like/qtd$y;->z(III)V
-
-    goto :goto_2
-
-    :cond_6
-    iget-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
-
-    invoke-virtual {p2, p1, v3, p3}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
-
-    return v2
-.end method
-
-.method public final o()Lvideo/like/asa;
-    .locals 1
-
-    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
-
-    return-object v0
-.end method
-
-.method public final p(Lvideo/like/l8l;)Z
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "<E::",
-            "Lvideo/like/k5b;",
-            ">(",
-            "Lvideo/like/l8l<",
-            "TE;>;)Z"
-        }
-    .end annotation
-
-    new-instance v0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$10;
-
-    invoke-direct {v0, p0, p1}, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl$10;-><init>(Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;Lvideo/like/l8l;)V
-
-    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->v:Lj$/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {v1, p1, v0}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
-
-    invoke-virtual {p1}, Lvideo/like/u2l;->getResUri()I
 ~~~
 
 ## REFERENCES smali_classes6/sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$w.smali
@@ -42041,4396 +52071,4 @@ Likee 5.52.1; SHA-256 verified. Static Smali export.
     const-string p3, "protobuf client not ready yet!!!"
 ~~~
 
-## REFERENCES smali_classes6/sg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/user/profile/favorite/effect/FavouriteEffectsRepositoryKt$getEffectPostCount$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1.smali
-~~~smali
-    invoke-static {v7, v8}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v6}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object v2, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1;->L$0:Ljava/lang/Object;
-
-    iput-object v6, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1;->L$1:Ljava/lang/Object;
-
-    iput v3, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1;->label:I
-
-    new-instance v3, Lvideo/like/fmm;
-
-    invoke-static/range {p0 .. p0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v7
-
-    invoke-direct {v3, v7}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v7
-
-    if-eqz v7, :cond_5
-
-    sget-object v7, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v6}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v7, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v7, v2, v6, v3}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v7}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_2
-
-    :cond_5
-    sget-object v2, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance v2, Lvideo/like/wb2$z;
-
-    new-instance v6, Ljava/lang/Exception;
-
-    const-string v7, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1.smali
-~~~smali
-    invoke-static {v5, v6}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object v2, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1;->L$0:Ljava/lang/Object;
-
-    iput-object v4, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1;->L$1:Ljava/lang/Object;
-
-    iput v3, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1;->label:I
-
-    new-instance v3, Lvideo/like/fmm;
-
-    invoke-static/range {p0 .. p0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v5
-
-    invoke-direct {v3, v5}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v5
-
-    if-eqz v5, :cond_5
-
-    sget-object v5, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v4}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v5, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v5, v2, v4, v3}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$fetchVisitorUnlockInfo$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v5}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_2
-
-    :cond_5
-    sget-object v2, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance v2, Lvideo/like/wb2$z;
-
-    new-instance v4, Ljava/lang/Exception;
-
-    const-string v5, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$addWatchedAd$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes6/sg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1.smali
-~~~smali
-    invoke-static {v5, v6}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object v2, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1;->L$0:Ljava/lang/Object;
-
-    iput-object v4, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1;->L$1:Ljava/lang/Object;
-
-    iput v3, v1, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1;->label:I
-
-    new-instance v3, Lvideo/like/fmm;
-
-    invoke-static/range {p0 .. p0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v5
-
-    invoke-direct {v3, v5}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v5
-
-    if-eqz v5, :cond_4
-
-    sget-object v5, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v4}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v5, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v5, v2, v4, v3}, Lsg/bigo/live/user/visitorrecord/model/VisitorRecordViewModel$doPaidUnlockVisitorRecord$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v5}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_1
-
-    :cond_4
-    sget-object v2, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance v2, Lvideo/like/wb2$z;
-
-    new-instance v4, Ljava/lang/Exception;
-
-    const-string v5, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes26/sg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$reportAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes26/sg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes26/sg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$fetchAiGenTemplate$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes26/sg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$deleteAiGenResult$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes26/sg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$checkImage$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes26/sg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/aimagic/data/AIMagicRepositoryKt$generateAIMagic$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/likee/vlog/produce/network/ResourceNetWorker.smali
-~~~smali
-    iput-object v4, v2, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$1;->L$1:Ljava/lang/Object;
-
-    iput-object v0, v2, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$1;->L$2:Ljava/lang/Object;
-
-    iput v11, v2, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$1;->I$0:I
-
-    iput-wide v8, v2, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$1;->J$0:J
-
-    iput v5, v2, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$1;->label:I
-
-    new-instance v5, Lvideo/like/fmm;
-
-    invoke-static {v2}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v6
-
-    invoke-direct {v5, v6}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v6
-
-    if-eqz v6, :cond_8
-
-    sget-object v6, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v0}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v6, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v6, v4, v0, v5}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v6}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_3
-
-    :catch_1
-    move-exception v0
-
-    move-wide v3, v8
-
-    move v5, v11
-
-    move-object v2, v13
-    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object v2, v0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$1;->L$0:Ljava/lang/Object;
-
-    iput-object p2, v0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$1;->L$1:Ljava/lang/Object;
-
-    iput-object p1, v0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$1;->L$2:Ljava/lang/Object;
-
-    iput v3, v0, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$1;->label:I
-
-    new-instance p3, Lvideo/like/fmm;
-
-    invoke-static {v0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object p4
-
-    invoke-direct {p3, p4}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object p4
-
-    if-eqz p4, :cond_8
-
-    sget-object p4, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance p4, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {p4, p2, p1, p3}, Lsg/bigo/likee/vlog/produce/network/ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {p4}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_4
-
-    :catch_1
-    move-exception p2
-
-    :goto_3
-    move-object p1, v2
-
-    goto :goto_8
-
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/live/produce/record/makeup/gear/GearManager.smali
-~~~smali
-    iput-object p0, v0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$1;->L$0:Ljava/lang/Object;
-
-    const-string v2, "welog.effect/EffectServer/GetChipLevel"
-
-    iput-object v2, v0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$1;->L$1:Ljava/lang/Object;
-
-    iput-object p1, v0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$1;->L$2:Ljava/lang/Object;
-
-    iput v4, v0, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$1;->label:I
-
-    new-instance v4, Lvideo/like/fmm;
-
-    invoke-static {v0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v5
-
-    invoke-direct {v4, v5}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v5
-
-    if-eqz v5, :cond_3
-
-    sget-object v5, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v5, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v5, v2, p1, v4}, Lsg/bigo/live/produce/record/makeup/gear/GearManager$doFetchGears$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v5}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_1
-
-    :cond_3
-    sget-object p1, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance p1, Lvideo/like/wb2$z;
-
-    new-instance v2, Ljava/lang/Exception;
-
-    const-string v5, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$reportCRMNotifyReadProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/live/ad/topview/proto/CRMNotifyProtoHelper$getCRMNotifyStatusProtobuf$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$callback:Lsg/bigo/protox/api/PBRequestCallback;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 6
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->needClassReification()V
-
-    new-instance v3, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1$1;
-
-    iget-object v4, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v5, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$callback:Lsg/bigo/protox/api/PBRequestCallback;
-
-    invoke-direct {v3, v4, v5}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1$1;-><init>(Ljava/lang/String;Lsg/bigo/protox/api/PBRequestCallback;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->needClassReification()V
-
-    new-instance v3, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1$1;
-
-    iget-object v4, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v5, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->$callback:Lsg/bigo/protox/api/PBRequestCallback;
-
-    invoke-direct {v3, v4, v5}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1$1;-><init>(Ljava/lang/String;Lsg/bigo/protox/api/PBRequestCallback;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBuf$rawLogic$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 6
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->needClassReification()V
-
-    new-instance v3, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1$1;
-
-    iget-object v4, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v5, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v4, v5}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->needClassReification()V
-
-    new-instance v3, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1$1;
-
-    iget-object v4, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v5, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v4, v5}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutine$2$rawLogic$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes8/sg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 6
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->needClassReification()V
-
-    new-instance v3, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1$1;
-
-    iget-object v4, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v5, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v4, v5}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    invoke-static {}, Lkotlin/jvm/internal/Intrinsics;->needClassReification()V
-
-    new-instance v3, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1$1;
-
-    iget-object v4, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$sUri:Ljava/lang/String;
-
-    iget-object v5, p0, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v4, v5}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/kt/common/ProtoSourceExtKt$ensureSendProtoBufCoroutineV2$2$rawLogic$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes12/sg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes12/sg/bigo/like/atlas/atlasflow/c.smali
-~~~smali
-    invoke-static {v6, v8}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object v1, v4, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$1;->L$0:Ljava/lang/Object;
-
-    iput-object v0, v4, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$1;->L$1:Ljava/lang/Object;
-
-    iput v2, v4, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$1;->label:I
-
-    new-instance v6, Lvideo/like/fmm;
-
-    invoke-static {v4}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v8
-
-    invoke-direct {v6, v8}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v8
-
-    if-eqz v8, :cond_d
-
-    sget-object v8, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v0}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v8, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v8, v1, v0, v6}, Lsg/bigo/like/atlas/atlasflow/AtlasFlowRepositoryKt$publishFavoriteVideo$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v8}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_6
-
-    :cond_d
-    sget-object v0, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance v0, Lvideo/like/wb2$z;
-
-    new-instance v1, Ljava/lang/Exception;
-
-    const-string v8, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes24/sg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupTabByPage$lambda$5$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes24/sg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/livefilter/dlg/makeup/MakeupConfigLet$doFetchMakeupByPage$lambda$13$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes24/sg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyListByPage$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes24/sg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/livefilter/dlg/newbeauty/model/BeautyRemoteDataSource$fetchBeautyTabByPage$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes36/sg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes36/sg/bigo/videohistory/page/VideoHistoryProtoKt.smali
-~~~smali
-    invoke-static {v5, v6}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object p0, v0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$1;->L$0:Ljava/lang/Object;
-
-    iput-object v2, v0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$1;->L$1:Ljava/lang/Object;
-
-    iput v4, v0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$1;->label:I
-
-    new-instance v4, Lvideo/like/fmm;
-
-    invoke-static {v0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v5
-
-    invoke-direct {v4, v5}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v5
-
-    if-eqz v5, :cond_5
-
-    sget-object v5, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v2}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v5, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v5, p0, v2, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v5}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_2
-
-    :cond_5
-    sget-object p0, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance p0, Lvideo/like/wb2$z;
-
-    new-instance v2, Ljava/lang/Exception;
-
-    const-string v5, "protobuf client not ready yet!!!"
-    invoke-static {p1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object p2, v0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$1;->L$0:Ljava/lang/Object;
-
-    iput-object p0, v0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$1;->L$1:Ljava/lang/Object;
-
-    iput v4, v0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$1;->label:I
-
-    new-instance p1, Lvideo/like/fmm;
-
-    invoke-static {v0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v2
-
-    invoke-direct {p1, v2}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_5
-
-    sget-object v2, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p0}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v2, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v2, p2, p0, p1}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v2}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_2
-
-    :cond_5
-    sget-object p0, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance p0, Lvideo/like/wb2$z;
-
-    new-instance p2, Ljava/lang/Exception;
-
-    const-string v2, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes36/sg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1.smali
-~~~smali
-    invoke-static {v4, v5}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object p1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1;->L$0:Ljava/lang/Object;
-
-    iput-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1;->L$1:Ljava/lang/Object;
-
-    iput v3, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1;->label:I
-
-    new-instance v3, Lvideo/like/fmm;
-
-    invoke-static {p0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v4
-
-    invoke-direct {v3, v4}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v4
-
-    if-eqz v4, :cond_4
-
-    sget-object v4, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v1}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v4, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v4, p1, v1, v3}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendReportVideoHistory$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v4}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_1
-
-    :cond_4
-    sget-object p1, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance p1, Lvideo/like/wb2$z;
-
-    new-instance v1, Ljava/lang/Exception;
-
-    const-string v4, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes36/sg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendGetVideoHistory$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes36/sg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lsg/bigo/videohistory/page/VideoHistoryProtoKt$sendDeleteVideo$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes3/video/like/vbs.smali
-~~~smali
-        value = {
-            "Ljava/util/HashSet<",
-            "Lvideo/like/vbs$a;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private static l:Z
-
-.field private static m:Lvideo/like/yca;
-
-.field public static final synthetic n:I
-
-.field private static u:I
-
-.field private static volatile v:Z
-
-.field private static w:Lsg/bigo/titan/y$y;
-
-.field private static x:Z
-
-.field public static final y:J
-
-.field private static volatile z:Landroid/content/Context;
-
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 2
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v0
-
-    sput-wide v0, Lvideo/like/vbs;->y:J
-
-    const/4 v0, 0x0
-
-    sput-boolean v0, Lvideo/like/vbs;->x:Z
-
-    const/4 v1, -0x1
-
-    sput v1, Lvideo/like/vbs;->u:I
-    invoke-virtual {v0, v1}, Lvideo/like/hy1;->y(Ljava/lang/Class;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Lvideo/like/vpa;
-
-    return-object v0
-
-    :cond_0
-    new-instance v0, Lcom/yy/iheima/outlets/YYServiceUnboundException;
-
-    const-string v1, "getSnsManager YYService is not bound yet"
-
-    invoke-direct {v0, v1}, Lcom/yy/iheima/outlets/YYServiceUnboundException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-.end method
-
-.method public static L()Lvideo/like/qtd;
-    .locals 1
-
-    sget-object v0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    return-object v0
-.end method
-
-.method public static M()I
-    .locals 1
-
-    sget-object v0, Lvideo/like/vbs;->i:Lvideo/like/chb;
-
-    if-eqz v0, :cond_0
-
-    :try_start_0
-    sget-object v0, Lvideo/like/vbs;->i:Lvideo/like/chb;
-
-    invoke-interface {v0}, Lvideo/like/chb;->f1()I
-
-    move-result v0
-    :try_end_0
-    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return v0
-
-    :catch_0
-    :cond_0
-
-    check-cast v0, Lvideo/like/vpa;
-
-    return-object v0
-
-    :cond_0
-    new-instance v0, Lcom/yy/iheima/outlets/YYServiceUnboundException;
-
-    const-string v1, "getSnsManager YYService is not bound yet"
-
-    invoke-direct {v0, v1}, Lcom/yy/iheima/outlets/YYServiceUnboundException;-><init>(Ljava/lang/String;)V
-
-    throw v0
-.end method
-
-.method public static L()Lvideo/like/qtd;
-    .locals 1
-
-    sget-object v0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    return-object v0
-.end method
-
-.method public static M()I
-    .locals 1
-
-    sget-object v0, Lvideo/like/vbs;->i:Lvideo/like/chb;
-
-    if-eqz v0, :cond_0
-
-    :try_start_0
-    sget-object v0, Lvideo/like/vbs;->i:Lvideo/like/chb;
-
-    invoke-interface {v0}, Lvideo/like/chb;->f1()I
-
-    move-result v0
-    :try_end_0
-    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return v0
-
-    :catch_0
-    :cond_0
-    const/4 v0, 0x0
-
-    return v0
-    invoke-direct {v6}, Lvideo/like/jjp;-><init>()V
-
-    invoke-virtual {v4, v6}, Lvideo/like/std$z;->y(Lvideo/like/jjp;)V
-
-    iput-object v13, v4, Lvideo/like/std$z;->v:Lvideo/like/bl0;
-
-    iput-boolean v3, v4, Lvideo/like/std$z;->w:Z
-
-    invoke-virtual {v4}, Lvideo/like/std$z;->z()Lvideo/like/std;
-
-    move-result-object v3
-
-    invoke-static {}, Lvideo/like/kjp;->z()Lvideo/like/kjp;
-
-    move-result-object v4
-
-    invoke-virtual {v4, p0}, Lvideo/like/kjp;->w(I)V
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz p0, :cond_1
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v0
-
-    :cond_1
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-    iput-object v13, v4, Lvideo/like/std$z;->v:Lvideo/like/bl0;
-
-    iput-boolean v3, v4, Lvideo/like/std$z;->w:Z
-
-    invoke-virtual {v4}, Lvideo/like/std$z;->z()Lvideo/like/std;
-
-    move-result-object v3
-
-    invoke-static {}, Lvideo/like/kjp;->z()Lvideo/like/kjp;
-
-    move-result-object v4
-
-    invoke-virtual {v4, p0}, Lvideo/like/kjp;->w(I)V
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz p0, :cond_1
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v0
-
-    :cond_1
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    move-result-object v4
-
-    invoke-virtual {v4, p0}, Lvideo/like/kjp;->w(I)V
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz p0, :cond_1
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v0
-
-    :cond_1
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v3
-
-    const-string v4, ", pushCallbackMap size: "
-
-    const-string v6, ", connStatListenerMap size: "
-
-
-    if-eqz p0, :cond_1
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v0
-
-    :cond_1
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v3
-
-    const-string v4, ", pushCallbackMap size: "
-
-    const-string v6, ", connStatListenerMap size: "
-
-    const-string v7, ", curLbsLinkdType: "
-
-    const-string v8, "transferLastLbsLinkdIpcData lastLbsLinkdType:"
-
-    if-ne v0, v1, :cond_3
-
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v0
-
-    :cond_1
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v3
-
-    const-string v4, ", pushCallbackMap size: "
-
-    const-string v6, ", connStatListenerMap size: "
-
-    const-string v7, ", curLbsLinkdType: "
-
-    const-string v8, "transferLastLbsLinkdIpcData lastLbsLinkdType:"
-
-    if-ne v0, v1, :cond_3
-
-    if-ne v3, v2, :cond_3
-
-
-    :cond_1
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v3
-
-    const-string v4, ", pushCallbackMap size: "
-
-    const-string v6, ", connStatListenerMap size: "
-
-    const-string v7, ", curLbsLinkdType: "
-
-    const-string v8, "transferLastLbsLinkdIpcData lastLbsLinkdType:"
-
-    if-ne v0, v1, :cond_3
-
-    if-ne v3, v2, :cond_3
-
-    invoke-static {}, Lvideo/like/m1b;->x()Lvideo/like/m1b;
-
-    move-result-object v1
-
-    invoke-virtual {p0, v3}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v3
-
-    const-string v4, ", pushCallbackMap size: "
-
-    const-string v6, ", connStatListenerMap size: "
-
-    const-string v7, ", curLbsLinkdType: "
-
-    const-string v8, "transferLastLbsLinkdIpcData lastLbsLinkdType:"
-
-    if-ne v0, v1, :cond_3
-
-    if-ne v3, v2, :cond_3
-
-    invoke-static {}, Lvideo/like/m1b;->x()Lvideo/like/m1b;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lvideo/like/m1b;->v()Lj$/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v1
-
-    invoke-static {}, Lvideo/like/m1b;->x()Lvideo/like/m1b;
-
-    move-result-object p0
-
-    move-object v3, p0
-
-    check-cast v3, Lsg/bigo/titan/y$y;
-
-    sput-object v3, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    if-eqz v0, :cond_5
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result p0
-
-    if-eq v0, p0, :cond_5
-
-    sget-object p0, Lvideo/like/vbs;->w:Lsg/bigo/titan/y$y;
-
-    invoke-interface {p0}, Lvideo/like/qtd;->c()I
-
-    move-result v3
-
-    const-string v4, ", pushCallbackMap size: "
-
-    const-string v6, ", connStatListenerMap size: "
-
-    const-string v7, ", curLbsLinkdType: "
-
-    const-string v8, "transferLastLbsLinkdIpcData lastLbsLinkdType:"
-
-    if-ne v0, v1, :cond_3
-
-    if-ne v3, v2, :cond_3
-
-    invoke-static {}, Lvideo/like/m1b;->x()Lvideo/like/m1b;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lvideo/like/m1b;->v()Lj$/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v1
-
-    invoke-static {}, Lvideo/like/m1b;->x()Lvideo/like/m1b;
-
-    move-result-object v2
-
-
-    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :goto_2
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lvideo/like/l8l;
-
-    invoke-interface {p0, v1}, Lvideo/like/qtd;->p(Lvideo/like/l8l;)Z
-
-    goto :goto_2
-
-    :cond_3
-    if-ne v0, v2, :cond_5
-
-    if-ne v3, v1, :cond_5
-
-    invoke-static {}, Lsg/bigo/titan/ipc/protox/w;->x()Lsg/bigo/titan/ipc/protox/w;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lsg/bigo/titan/ipc/protox/w;->v()Lj$/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v1
-
-    invoke-static {}, Lsg/bigo/titan/ipc/protox/w;->x()Lsg/bigo/titan/ipc/protox/w;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Lsg/bigo/titan/ipc/protox/w;->a()Lj$/util/concurrent/ConcurrentHashMap;
-
-    move-result-object v2
-
-    invoke-static {v8, v0, v7, v3, v6}, Lvideo/like/wq4;->y(Ljava/lang/String;ILjava/lang/String;ILjava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :goto_3
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_4
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lvideo/like/gsa;
-
-    invoke-interface {p0, v1}, Lvideo/like/qtd;->v(Lvideo/like/gsa;)Z
-
-    goto :goto_3
-
-    :cond_4
-    invoke-virtual {v2}, Lj$/util/concurrent/ConcurrentHashMap;->values()Ljava/util/Collection;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :goto_4
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lsg/bigo/protox/api/YYPushCallback;
-
-    invoke-virtual {v1}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
-
-
-    :goto_4
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lsg/bigo/protox/api/YYPushCallback;
-
-    invoke-virtual {v1}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
-
-    move-result v2
-
-    invoke-interface {p0, v2, v1}, Lvideo/like/qtd;->d(ILsg/bigo/protox/api/YYPushCallback;)Z
-
-    goto :goto_4
-
-    :cond_5
-    return-void
-.end method
-
-.method static m()V
-    .locals 3
-
-    sget-object v0, Lvideo/like/vbs;->d:Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    :cond_0
-    :goto_0
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-~~~
-
-## REFERENCES smali_classes3/video/like/cas.smali
-~~~smali
-.field private d:Lvideo/like/asa;
-
-.field private f:Lvideo/like/k5e;
-
-.field private g:Lvideo/like/w1b;
-
-.field private h:Z
-
-.field private i:Z
-
-.field private final j:Lvideo/like/iy1;
-
-.field private volatile k:Z
-
-.field private l:Z
-
-.field private m:Z
-
-.field private n:Lsg/bigo/titan/y$y;
-
-.field private o:Ljava/lang/Runnable;
-
-.field private p:Ljava/lang/Runnable;
-
-.field private q:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-.field private r:Ljava/lang/Runnable;
-
-.field private s:Z
-
-.field private u:Lvideo/like/asa;
-
-.field private v:Landroid/os/Handler;
-
-.field private w:Lvideo/like/u1i;
-
-.field private x:Landroid/content/Context;
-
-.field private y:Lvideo/like/pl3;
-
-.field private z:Lvideo/like/hbs;
-
-
-# direct methods
-.method static constructor <clinit>()V
-    .locals 3
-    invoke-direct {v2}, Lvideo/like/vtd;-><init>()V
-
-    iput-object v2, v1, Lvideo/like/std$z;->u:Lvideo/like/vtd;
-
-    new-instance v2, Lvideo/like/zdk;
-
-    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
-
-    iput-object v2, v1, Lvideo/like/std$z;->x:Lvideo/like/zdk;
-
-    new-instance v2, Lvideo/like/yas;
-
-    invoke-direct {v2, v6}, Lvideo/like/yas;-><init>(Lvideo/like/cas;)V
-
-    iput-object v2, v1, Lvideo/like/std$z;->y:Lvideo/like/rd7;
-
-    iput-object v0, v1, Lvideo/like/std$z;->v:Lvideo/like/bl0;
-
-    invoke-static {}, Lvideo/like/e2l;->y()Z
-
-    move-result v0
-
-    iput-boolean v0, v1, Lvideo/like/std$z;->w:Z
-
-    invoke-virtual {v1}, Lvideo/like/std$z;->z()Lvideo/like/std;
-
-    move-result-object v0
-
-    invoke-static {}, Lvideo/like/kjp;->z()Lvideo/like/kjp;
-
-    move-result-object v1
-
-    invoke-static {}, Lvideo/like/e2l;->z()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Lvideo/like/kjp;->w(I)V
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, "initLbsLinkd, isEnableProtoX :"
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-static {}, Lvideo/like/e2l;->y()Z
-
-    move-result-object v0
-
-    invoke-static {}, Lvideo/like/kjp;->z()Lvideo/like/kjp;
-
-    move-result-object v1
-
-    invoke-static {}, Lvideo/like/e2l;->z()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Lvideo/like/kjp;->w(I)V
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    const-string v2, "initLbsLinkd, isEnableProtoX :"
-
-    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-static {}, Lvideo/like/e2l;->y()Z
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "YYClient"
-
-    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
-
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    check-cast v1, Lsg/bigo/titan/y$y;
-
-    iput-object v1, v6, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
-
-    invoke-static {}, Lvideo/like/e2l;->y()Z
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "YYClient"
-
-    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
-
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    check-cast v1, Lsg/bigo/titan/y$y;
-
-    iput-object v1, v6, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->D()I
-
-    move-result v1
-
-    invoke-static {v1}, Lsg/bigo/live/storage/x;->e(I)V
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->Z1()Z
-
-    move-result v1
-
-    invoke-static {v1}, Lsg/bigo/live/storage/x;->i(Z)V
-
-    sget v1, Lvideo/like/cas;->D:I
-
-    sget v2, Lvideo/like/cas;->E:I
-
-    sput v1, Lvideo/like/mja;->z:I
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "YYClient"
-
-    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
-
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    check-cast v1, Lsg/bigo/titan/y$y;
-
-    iput-object v1, v6, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->D()I
-
-    move-result v1
-
-    invoke-static {v1}, Lsg/bigo/live/storage/x;->e(I)V
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->Z1()Z
-
-    move-result v1
-
-    invoke-static {v1}, Lsg/bigo/live/storage/x;->i(Z)V
-
-    sget v1, Lvideo/like/cas;->D:I
-
-    sget v2, Lvideo/like/cas;->E:I
-
-    sput v1, Lvideo/like/mja;->z:I
-
-    sput v2, Lvideo/like/mja;->y:I
-
-    invoke-static {}, Lvideo/like/o3l;->a()Lvideo/like/o3l;
-
-    move-result-object v1
-
-    move-result-object v1
-
-    const-string v2, "YYClient"
-
-    invoke-static {v2, v1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
-
-    invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Lsg/bigo/titan/w;->c(Lvideo/like/std;)Lvideo/like/qtd;
-
-    move-result-object v0
-
-    move-object v1, v0
-
-    check-cast v1, Lsg/bigo/titan/y$y;
-
-    iput-object v1, v6, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->D()I
-
-    move-result v1
-
-    invoke-static {v1}, Lsg/bigo/live/storage/x;->e(I)V
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->Z1()Z
-
-    move-result v1
-
-    invoke-static {v1}, Lsg/bigo/live/storage/x;->i(Z)V
-
-    sget v1, Lvideo/like/cas;->D:I
-
-    sget v2, Lvideo/like/cas;->E:I
-
-    sput v1, Lvideo/like/mja;->z:I
-
-    sput v2, Lvideo/like/mja;->y:I
-
-    invoke-static {}, Lvideo/like/o3l;->a()Lvideo/like/o3l;
-
-    move-result-object v1
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->l()Lcom/yy/sdk/config/NetworkData;
-
-    sget v1, Lvideo/like/cas;->D:I
-
-    sget v2, Lvideo/like/cas;->E:I
-
-    sput v1, Lvideo/like/mja;->z:I
-
-    sput v2, Lvideo/like/mja;->y:I
-
-    invoke-static {}, Lvideo/like/o3l;->a()Lvideo/like/o3l;
-
-    move-result-object v1
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->l()Lcom/yy/sdk/config/NetworkData;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v15, v2}, Lvideo/like/o3l;->g(Landroid/content/Context;Lcom/yy/sdk/config/NetworkData;)V
-
-    invoke-interface {v0}, Lvideo/like/qtd;->h()Lvideo/like/ira;
-
-    move-result-object v14
-
-    iput-object v14, v6, Lvideo/like/cas;->b:Lvideo/like/ira;
-
-    invoke-interface {v0}, Lvideo/like/qtd;->o()Lvideo/like/asa;
-
-    move-result-object v3
-
-    iput-object v3, v6, Lvideo/like/cas;->u:Lvideo/like/asa;
-
-    new-instance v2, Lvideo/like/y4o;
-
-    invoke-direct {v2, v15, v3}, Lvideo/like/y4o;-><init>(Landroid/content/Context;Lvideo/like/asa;)V
-
-    iput-object v2, v6, Lvideo/like/cas;->c:Lvideo/like/y4o;
-
-    invoke-static {v2}, Lvideo/like/grp;->w(Lvideo/like/y4o;)V
-
-    invoke-interface {v3, v2}, Lvideo/like/asa;->Q1(Lvideo/like/y4o;)V
-
-    invoke-interface {v3, v6}, Lvideo/like/asa;->b2(Lvideo/like/dsa;)V
-
-    invoke-interface {v3, v6}, Lvideo/like/asa;->U1(Lvideo/like/cas;)V
-
-    const/16 v0, 0x4c8
-
-    sput v2, Lvideo/like/mja;->y:I
-
-    invoke-static {}, Lvideo/like/o3l;->a()Lvideo/like/o3l;
-
-    move-result-object v1
-
-    invoke-virtual {v5}, Lvideo/like/hbs;->l()Lcom/yy/sdk/config/NetworkData;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v15, v2}, Lvideo/like/o3l;->g(Landroid/content/Context;Lcom/yy/sdk/config/NetworkData;)V
-
-    invoke-interface {v0}, Lvideo/like/qtd;->h()Lvideo/like/ira;
-
-    move-result-object v14
-
-    iput-object v14, v6, Lvideo/like/cas;->b:Lvideo/like/ira;
-
-    invoke-interface {v0}, Lvideo/like/qtd;->o()Lvideo/like/asa;
-
-    move-result-object v3
-
-    iput-object v3, v6, Lvideo/like/cas;->u:Lvideo/like/asa;
-
-    new-instance v2, Lvideo/like/y4o;
-
-    invoke-direct {v2, v15, v3}, Lvideo/like/y4o;-><init>(Landroid/content/Context;Lvideo/like/asa;)V
-
-    iput-object v2, v6, Lvideo/like/cas;->c:Lvideo/like/y4o;
-
-    invoke-static {v2}, Lvideo/like/grp;->w(Lvideo/like/y4o;)V
-
-    invoke-interface {v3, v2}, Lvideo/like/asa;->Q1(Lvideo/like/y4o;)V
-
-    invoke-interface {v3, v6}, Lvideo/like/asa;->b2(Lvideo/like/dsa;)V
-
-    invoke-interface {v3, v6}, Lvideo/like/asa;->U1(Lvideo/like/cas;)V
-
-    const/16 v0, 0x4c8
-
-    filled-new-array {v0}, [I
-
-    move-result-object v0
-
-    const/4 v1, 0x7
-
-
-    invoke-static {}, Lvideo/like/tjf;->v()V
-
-    return-void
-.end method
-
-.method public final fb()I
-    .locals 4
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    invoke-static {}, Lvideo/like/e2l;->z()I
-
-    move-result v0
-
-    iget-object v1, p0, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
-
-    const/4 v2, 0x0
-
-    if-eqz v1, :cond_0
-
-    invoke-interface {v1}, Lvideo/like/qtd;->c()I
-
-    move-result v1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x0
-
-    :goto_0
-    const/4 v3, 0x2
-
-    if-ne v0, v3, :cond_1
-
-    if-eq v1, v3, :cond_1
-
-    const/4 v0, 0x0
-
-    :cond_1
-    return v0
-.end method
-
-.method public final fb()I
-    .locals 4
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-    .end annotation
-
-    invoke-static {}, Lvideo/like/e2l;->z()I
-
-    move-result v0
-
-    iget-object v1, p0, Lvideo/like/cas;->n:Lsg/bigo/titan/y$y;
-
-    const/4 v2, 0x0
-
-    if-eqz v1, :cond_0
-
-    invoke-interface {v1}, Lvideo/like/qtd;->c()I
-
-    move-result v1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x0
-
-    :goto_0
-    const/4 v3, 0x2
-
-    if-ne v0, v3, :cond_1
-
-    if-eq v1, v3, :cond_1
-
-    const/4 v0, 0x0
-
-    :cond_1
-    return v0
-.end method
-
-.method public final ha()J
-    .locals 2
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Landroid/os/RemoteException;
-        }
-~~~
-
-## REFERENCES smali_classes3/com/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt.smali
-~~~smali
-    invoke-static {v6, v7}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
-
-    iput-object p0, v1, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$1;->L$0:Ljava/lang/Object;
-
-    iput-object v3, v1, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$1;->L$1:Ljava/lang/Object;
-
-    iput v5, v1, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$1;->label:I
-
-    new-instance v5, Lvideo/like/fmm;
-
-    invoke-static {v1}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v6
-
-    invoke-direct {v5, v6}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v6
-
-    if-eqz v6, :cond_3
-
-    sget-object v6, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v3}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v6, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v6, p0, v3, v5}, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v6}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_1
-
-    :cond_3
-    sget-object p0, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance p0, Lvideo/like/wb2$z;
-
-    new-instance v3, Ljava/lang/Exception;
-
-    const-string v6, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes3/com/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lcom/yy/iheima/creatorverify/CreatorVerifyStatusManagerKt$fetchCreatorVerifyStatus$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes3/com/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1.smali
-~~~smali
-    iput-object p2, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1$1;
-
-    iget-object v4, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->$continuation:Lvideo/like/oh2;
-
-    invoke-direct {v3, v1, v4}, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1$1;-><init>(Ljava/lang/String;Lvideo/like/oh2;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
-
-## REFERENCES smali_classes3/com/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1.smali
-~~~smali
-    const-string v1, "welog.user_dbgw/UserDbgwBase/SetUserDressup"
-
-    iput-object v1, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1;->L$0:Ljava/lang/Object;
-
-    iput-object p1, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1;->L$1:Ljava/lang/Object;
-
-    iput v2, p0, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1;->label:I
-
-    new-instance v3, Lkotlinx/coroutines/c;
-
-    invoke-static {p0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v4
-
-    invoke-direct {v3, v4, v2}, Lkotlinx/coroutines/c;-><init>(Lkotlin/coroutines/Continuation;I)V
-
-    invoke-virtual {v3}, Lkotlinx/coroutines/c;->initCancellability()V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v4
-
-    if-eqz v4, :cond_2
-
-    sget-object v4, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {p1}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v4, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;
-
-    invoke-direct {v4, v1, p1, v3}, Lcom/yy/iheima/widget/picture/AvatarFrameInfoVM$trySetUserAvatarFrame$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutineV2$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lvideo/like/oh2;)V
-
-    invoke-interface {v4}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_0
-
-    :cond_2
-    new-instance p1, Lvideo/like/wb2$z;
-
-    new-instance v1, Ljava/lang/Exception;
-
-    const-string v4, "protobuf client not ready yet!!!"
-
-    invoke-direct {v1, v4}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
-~~~
-
-## REFERENCES smali_classes3/com/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1.smali
-~~~smali
-    const-string v3, "$req"
-
-    invoke-static {v1, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
-
-    iput-object p1, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1;->L$0:Ljava/lang/Object;
-
-    iput-object v1, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1;->L$1:Ljava/lang/Object;
-
-    iput v2, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1;->label:I
-
-    new-instance v2, Lvideo/like/fmm;
-
-    invoke-static {p0}, Lkotlin/coroutines/intrinsics/z;->x(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-
-    move-result-object v3
-
-    invoke-direct {v2, v3}, Lvideo/like/fmm;-><init>(Lkotlin/coroutines/Continuation;)V
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v3
-
-    if-eqz v3, :cond_2
-
-    sget-object v3, Lcom/yy/iheima/mock/ProtocolTool;->z:Lcom/yy/iheima/mock/ProtocolTool$Companion;
-
-    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    invoke-static {v1}, Lsg/bigo/kt/common/ProtocalBufferSeqIdDetectorKt;->y(Lcom/google/protobuf/GeneratedMessageLite;)V
-
-    new-instance v3, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;
-
-    invoke-direct {v3, p1, v1, v2}, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;-><init>(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v3}, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-
-    goto :goto_0
-
-    :cond_2
-    sget-object p1, Lkotlin/Result;->Companion:Lkotlin/Result$z;
-
-    new-instance p1, Lvideo/like/wb2$z;
-
-    new-instance v1, Ljava/lang/Exception;
-
-    const-string v3, "protobuf client not ready yet!!!"
-~~~
-
-## REFERENCES smali_classes3/com/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1.smali
-~~~smali
-    iput-object p2, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    iput-object p3, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    const/4 p1, 0x0
-
-    invoke-direct {p0, p1}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final invoke()Ljava/lang/Boolean;
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    .locals 5
-    .annotation build Lorg/jetbrains/annotations/NotNull;
-    .end annotation
-
-    invoke-static {}, Lvideo/like/vbs;->L()Lvideo/like/qtd;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$sUri:Ljava/lang/String;
-
-    iget-object v2, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$request:Lcom/google/protobuf/GeneratedMessageLite;
-
-    new-instance v3, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;
-
-    iget-object v4, p0, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->$continuation:Lkotlin/coroutines/Continuation;
-
-    invoke-direct {v3, v1, v4}, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1$1;-><init>(Ljava/lang/String;Lkotlin/coroutines/Continuation;)V
-
-    invoke-interface {v0, v1, v2, v3}, Lvideo/like/qtd;->t(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)Z
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public bridge synthetic invoke()Ljava/lang/Object;
-    .locals 1
-
-    invoke-virtual {p0}, Lcom/yy/iheima/widget/dialog/interest/RemoteInterestConfig$loadConfig$1$1$invokeSuspend$$inlined$ensureSendProtoBufCoroutine$1;->invoke()Ljava/lang/Boolean;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-~~~
+## REFERENCES smali_classes6/sg/bigo/live/user/profile/repost/RepostsRepositoryKt$fetchRepostVideoList$$inlined$ensureSendProtoBufCorout
