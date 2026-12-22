@@ -45,3 +45,19 @@ The service-token request is dispatched by `jm0.id(callback)` through its inject
 ## Evidence boundary
 
 This is static analysis of the verified APK. It does not demonstrate a live service-token response, current effective MMKV setting, active processType, or successful server video URL response.
+
+
+## 4. App startup supplies processType 3
+
+A complete call-site trace in `video.like.j6n` resolves the previously open process-type input for the normal application Titan bootstrap. During startup, `j6n` creates `tip$z`, configures its collaborators, then invokes:
+
+```smali
+const/4 v4, 0x3
+invoke-virtual/range {v2 .. v7}, Lvideo/like/tip$z;->z(Context, int, g27, ei0, t31) -> tip
+invoke-static {}, Lsg/bigo/titan/w;->e()Lsg/bigo/titan/w;
+invoke-virtual {v3, v2}, Lsg/bigo/titan/w;->g(tip)
+```
+
+Thus the normal `j6n` app-startup path explicitly configures `processType = 3`; it is not guessed from process name. `w.g(tip)` installs that configuration in the Titan singleton subsequently used to obtain `qtd` in the `cas` setup path. On this path, the ProtoX-enabled factory branch is therefore `g2l` when `ProtoXImpl.K()` reports loaded, otherwise fallback `el0`. If ProtoX is disabled by the cached MMKV flag, the selected transport is `el0` regardless.
+
+This resolves process type for the traced normal startup path. It still does not establish the effective runtime value of `v_app_status/use_protox_config` on a particular device; its static default is 0 and it is read from MMKV-backed preferences and cached at class initialization.
