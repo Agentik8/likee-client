@@ -91,3 +91,8 @@ Detailed repository audit and decision: [native signer reuse and service-token g
 The extracted DEX contains the existing-account PIN login call `s23.c(...)` and the email bind path that obtains a service interface via `vbs.A()` before invoking `mba.cd(...)`. The concrete `s23`, `ktd`, `vbs`, and `mba` bridge definitions are absent from the exported source set. This confirms a Binder/service bootstrap dependency, but does not establish whether the missing implementation resides in another DEX, a separately packaged SDK, or a generated/native wrapper.
 
 Detailed evidence: [PCS/LBS Binder bridge boundary audit](pcs-lbs-binder-bridge-boundary-2026-12-22.md). Do not invent Binder component names, transaction codes, or a raw PCS transport. No runtime validation was performed.
+
+
+## Build status recheck — 2026-12-22
+
+The standalone Likee Viewer APK build workflow completed successfully for commit `71dce2a5010fbcc62c9dae235fbcf2ac82a7c89c` (run `50962989869`). This confirms the current Java/DEX/aapt project still compiles and packages. It does **not** mean the native signer was integrated: no JNI bridge, native library packaging, PCS login transport, or `sign2` runtime test is part of this build. The full original-APK manifest/service inventory is being generated separately by trace workflow run `50963053201` and is still in progress.
