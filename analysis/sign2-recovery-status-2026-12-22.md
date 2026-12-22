@@ -75,3 +75,12 @@ A feasibility assessment was added for two alternatives to a from-scratch sign2 
 A second option is the original YY/Linkd transport, which bypasses the HTTP fallback signature but requires the full SDK transport and authentication bootstrap. Neither option removes the service-token blocker. The current REST login reads `data.cookie`; the original PCS/LBS email-login response model has a distinct `serviceToken` field. There is no evidence that these values are interchangeable. Existing PCS/LBS notes identify `PCS_64EmailLoginReq` (URI 1060884) and a response carrying `serviceToken`, but the SDK service binding/transport remains unavailable in this client.
 
 Assessment: pause deep sign2 algorithm reconstruction long enough to test native-library reuse and determine whether PCS/LBS auth can supply the service token. Details: [sign2 bypass feasibility](sign2-bypass-native-library-and-linkd-feasibility-2026-12-22.md).
+
+
+## Repository build and service-token gate recheck
+
+A repository audit confirms that the current custom `javac`/DEX/`aapt` build has no JNI bridge or native-library packaging, and the checked-in tree contains no `libexchangekey.so`, `libc++_shared.so`, or original `assets/libwbtable`. The packaging script could be extended, but the required binaries are not available in the checked-in inputs. The inspected signer is ARM32 only, so 32-bit ABI support is also a runtime constraint.
+
+The authentication boundary is independent and remains decisive: the current client persists the REST `cookie` as `X-Auth-Token`, whereas the internal profile fallback expects the service token returned by the Likee/YY service context. The PCS email-login response model contains a distinct binary `serviceToken`, but the PCS/LBS binder/transport bootstrap is absent. Do not equate the REST cookie with this field.
+
+Detailed repository audit and decision: [native signer reuse and service-token gate](native-signer-reuse-and-service-token-gate-2026-12-22.md). No JNI integration, PCS login transport, or runtime validation has been performed.
