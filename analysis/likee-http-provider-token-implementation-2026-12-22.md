@@ -1,2174 +1,171 @@
-# Focused Likee HTTP provider and YY config token implementation trace\n\nReference APK: Likee 5.52.1, SHA-256 verified.\n\nThis report exports only concrete registration, provider, User-Agent, and config-token implementations.\n\n## video/like/vbs.java\n~~~java\npackage video.like;
+# Focused Likee HTTP provider and YY config token implementation trace\n\nReference APK: Likee 5.52.1, SHA-256 verified.\n\nThis report exports only concrete registration, provider, User-Agent, and config-token implementations.\n\n## video/like/tp9.java\n~~~java\npackage video.like;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.os.SystemClock;
+import android.os.Build;
 import android.text.TextUtils;
-import androidx.annotation.NonNull;
-import com.yy.iheima.MyApplication;
-import com.yy.iheima.mock.ProtocolTool;
-import com.yy.iheima.outlets.LinkdClient;
-import com.yy.iheima.outlets.YYServiceUnboundException;
-import com.yy.sdk.service.YYService;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import m.x.common.utils.Utils;
-import sg.bigo.core.task.AppExecutors;
-import sg.bigo.core.task.TaskType;
-import sg.bigo.live.manager.setting.ISettingManager;
-import sg.bigo.live.manager.statistic.IStatisticManager;
-import sg.bigo.live.room.controllers.micconnect.b;
-import sg.bigo.live.uid.Uid;
-import sg.bigo.protox.api.YYPushCallback;
-import sg.bigo.titan.y;
-import video.like.chb;
-import video.like.h8b;
-import video.like.kcb;
-import video.like.std;
-
-/* loaded from: classes3.dex */
-public final class vbs {
-    private static final hy1 a;
-    private static final ServiceConnection b;
-    private static t6n c;
-    private static final CopyOnWriteArrayList d;
-    private static final CopyOnWriteArrayList e;
-    private static Runnable f;
-    private static LinkdClient g;
-    private static final AtomicBoolean h;
-    private static volatile chb i;
-    private static final HashSet<b> j;
-    private static final HashSet<a> k;
-    private static boolean l;
-
-    /* renamed from: m, reason: collision with root package name */
-    private static yca f19954m;
-    public static final /* synthetic */ int n = 0;
-    private static int u;
-    private static volatile boolean v;
-    private static y.C1237y w;
-
-    /* renamed from: x, reason: collision with root package name */
-    private static boolean f19955x;
-    public static final long y;
-    private static volatile Context z;
-
-    public interface a {
-        void z();
-    }
-
-    public interface b {
-        void x(Uid uid, Uid uid2);
-    }
-
-    public interface c {
-        void onYYServiceBound(boolean z);
-    }
-
-    final class u implements t6n {
-        @Override // video.like.t6n
-        public final IBinder W(String str) {
-            try {
-                return vbs.i.W(str);
-            } catch (Exception unused) {
-                return null;
-            }
-        }
-    }
-
-    final class v implements yca {
-        @Override // video.like.yca
-        public final void report(@NonNull HashMap hashMap) {
-            if (t5o.z(8L)) {
-                w82.y().getClass();
-                w82.u("0501001", hashMap);
-            }
-        }
-    }
-
-    final class w implements c {
-        final /* synthetic */ Runnable z;
-
-        w(Runnable runnable) {
-            this.z = runnable;
-        }
-
-        @Override // video.like.vbs.c
-        public final void onYYServiceBound(boolean z) {
-            vbs.e0(this);
-            this.z.run();
-        }
-    }
-
-    final class x implements Runnable {
-        @Override // java.lang.Runnable
-        public final void run() {
-            synchronized (vbs.class) {
-                vbs.f19955x = false;
-            }
-        }
-    }
-
-    final class y implements c {
-        @Override // video.like.vbs.c
-        public final void onYYServiceBound(boolean z) {
-            int i;
-            try {
-                i = vbs.Q();
-            } catch (YYServiceUnboundException e) {
-                hrp.e("YYGlobals", "getProtoXExpGroup", e);
-                i = -1;
-            }
-            if (i == -1 || vbs.u == i) {
-                return;
-            }
-            vbs.u = i;
-            vbs.l(vbs.u);
-        }
-    }
-
-    final class z extends q6n {
-        @Override // video.like.q6n
-        public final void u() {
-            vbs.i = null;
-            vbs.h();
-            m6n.x().b();
-            if (Utils.S(ptk.z())) {
-                m1b.x().j();
-                ea9.y();
-            }
-            vbs.l = false;
-            vbs.i();
-            zv1.u().d();
-            dt1.x().getClass();
-            u1b.g(j8l.f()).k();
-            u1b.g(j8l.f()).m();
-        }
-
-        @Override // video.like.q6n
-        public final void v(IBinder iBinder) {
-            v5d.z = SystemClock.elapsedRealtime();
-            vbs.i = chb.z.y(iBinder);
-            vbs.h();
-            vbs.a.u(vbs.c);
-            boolean S = Utils.S(ptk.z());
-            if (S) {
-                vbs.k();
-                vbs.o();
-                AppExecutors g = AppExecutors.g();
-                TaskType taskType = TaskType.BACKGROUND;
-                g.a(taskType, new kcs());
-                vbs.p();
-                ea9.x();
-                AppExecutors.g().a(taskType, new lcs());
-            }
-            vbs.j(S);
-            vbs.n();
-            qdp.w(new kbs(0));
-            vbs.g();
-            vbs.f();
-            enh x2 = enh.x();
-            Context w = gn0.w();
-            x2.getClass();
-            guj.a().b(w);
-            m6n x3 = m6n.x();
-            if (x3 != null) {
-                x3.a();
-            }
-        }
-
-        @Override // video.like.q6n
-        public final Handler w() {
-            if (vbs.v) {
-                return rh4.y();
-            }
-            return null;
-        }
-    }
-
-    static {
-        System.currentTimeMillis();
-        y = SystemClock.elapsedRealtime();
-        f19955x = false;
-        u = -1;
-        a = new hy1();
-        b = new z();
-        c = new u();
-        d = new CopyOnWriteArrayList();
-        e = new CopyOnWriteArrayList();
-        f = new x();
-        g = new LinkdClient();
-        h = new AtomicBoolean(false);
-        j = new HashSet<>();
-        k = new HashSet<>();
-        l = false;
-        f19954m = new v();
-    }
-
-    public static mba A() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (mba) a.y(mba.class);
-        }
-        throw new YYServiceUnboundException("appUserManager YYService is not bound!");
-    }
-
-    public static synchronized void B() {
-        boolean z2;
-        synchronized (vbs.class) {
-            if (W()) {
-                return;
-            }
-            if (!Utils.S(ptk.z())) {
-                tjf.x("mark", "avoid binding YYService from service process");
-                return;
-            }
-            if (f19955x) {
-                return;
-            }
-            f19955x = true;
-            try {
-                Intent intent = new Intent(gn0.w(), (Class<?>) YYService.class);
-                intent.putExtra("FromYYGlobal", true);
-                z2 = gn0.w().bindService(intent, b, 65);
-            } catch (Exception e2) {
-                tjf.w("mark", "YYGlobals.bind YYService caught Exception", e2);
-                z2 = false;
-            }
-            if (z2) {
-                qdp.v(f, 20000L);
-            } else {
-                tjf.x("mark", "YYGlobals.bind YYService return false!");
-                f19955x = false;
-            }
-        }
-    }
-
-    public static void C() {
-        if (W()) {
-            return;
-        }
-        B();
-    }
-
-    public static void D(String str) {
-        C();
-        if (i == null) {
-            return;
-        }
-        try {
-            i.M2(str);
-        } catch (RemoteException unused) {
-        }
-    }
-
-    public static chb E() {
-        C();
-        return i;
-    }
-
-    public static uea F() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (uea) a.y(uea.class);
-        }
-        throw new YYServiceUnboundException("IClientInfoManager YYService is not bound yet");
-    }
-
-    public static dhb G() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (dhb) a.y(dhb.class);
-        }
-        throw new YYServiceUnboundException("config YYService is not bound yet");
-    }
-
-    public static void H(boolean z2) {
-        if (i != null) {
-            try {
-                i.I1(z2);
-            } catch (RemoteException | NullPointerException unused) {
-            }
-        }
-    }
-
-    public static rja I() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (rja) a.y(rja.class);
-        }
-        throw new YYServiceUnboundException("fetchServerConfigManager YYService is not bound!");
-    }
-
-    public static yja J() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (yja) a.y(yja.class);
-        }
-        throw new YYServiceUnboundException("IMessageReadManager YYService is not bound yet");
-    }
-
-    public static vpa K() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (vpa) a.y(vpa.class);
-        }
-        throw new YYServiceUnboundException("getSnsManager YYService is not bound yet");
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
-    public static qtd L() {
-        return w;
-    }
-
-    public static int M() {
-        if (i == null) {
-            return 0;
-        }
-        try {
-            return i.f1();
-        } catch (RemoteException unused) {
-            return 0;
-        }
-    }
-
-    public static nsa N() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (nsa) a.y(nsa.class);
-        }
-        throw new YYServiceUnboundException("getLiveAccountManager YYService is not bound yet");
-    }
-
-    public static hua O() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (hua) a.y(hua.class);
-        }
-        throw new YYServiceUnboundException("getLiveShareManager YYService is not bound yet");
-    }
-
-    public static p2b P() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (p2b) a.y(p2b.class);
-        }
-        throw new YYServiceUnboundException("purchaseManager YYService is not bound yet");
-    }
-
-    public static int Q() throws YYServiceUnboundException {
-        C();
-        if (i == null) {
-            throw new YYServiceUnboundException("getProtoXExpGroup YYService is not bound yet");
-        }
-        try {
-            return i.fb();
-        } catch (RemoteException unused) {
-            return 0;
-        }
-    }
-
-    public static a6b R() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (a6b) a.y(a6b.class);
-        }
-        throw new YYServiceUnboundException("purchaseManager YYService is not bound yet");
-    }
-
-    public static ISettingManager S() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (ISettingManager) a.y(ISettingManager.class);
-        }
-        throw new YYServiceUnboundException("getSettingManager YYService is not bound yet");
-    }
-
-    public static ebb T() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (ebb) a.y(ebb.class);
-        }
-        throw new YYServiceUnboundException("snsManager YYService is not bound yet");
-    }
-
-    public static IStatisticManager U() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (IStatisticManager) a.y(IStatisticManager.class);
-        }
-        throw new YYServiceUnboundException("statisticManager YYService is not bound yet");
-    }
-
-    public static void V(String str) {
-        boolean N = Utils.N(str);
-        hy1 hy1Var = a;
-        hy1Var.a(N);
-        int i2 = gn0.u;
-        hy1Var.v(false);
-        hy1Var.w(f19954m);
-        hy1Var.x(hra.class, new mcs());
-        hy1Var.x(zra.class, new ncs());
-        hy1Var.x(ebb.class, new ocs());
-        hy1Var.x(mba.class, new pcs());
-        hy1Var.x(rja.class, new qcs());
-        hy1Var.x(IStatisticManager.class, new rcs());
-        hy1Var.x(sg.bigo.sdk.message.service.z.class, new lbs());
-        hy1Var.x(a6b.class, new mbs());
-        hy1Var.x(p2b.class, new nbs());
-        hy1Var.x(vpa.class, new obs());
-        hy1Var.x(ncb.class, new pbs());
-        hy1Var.x(hua.class, new qbs());
-        hy1Var.x(ISettingManager.class, new rbs());
-        hy1Var.x(nsa.class, new sbs());
-        hy1Var.x(uea.class, new tbs());
-        hy1Var.x(yja.class, new ubs());
-        hy1Var.x(wgb.class, new wbs());
-        hy1Var.x(f8b.class, new xbs());
-        hy1Var.x(gua.class, new ybs());
-        hy1Var.x(dhb.class, new zbs());
-        hy1Var.x(opa.class, new acs());
-        hy1Var.x(npa.class, new bcs());
-        hy1Var.x(b6b.class, new ccs());
-        hy1Var.x(l6b.class, new dcs());
-        hy1Var.x(i9b.class, new ecs());
-        hy1Var.x(com.yy.sdk.multiaccount.z.class, new fcs());
-        if (!N) {
-            if (Utils.S(str)) {
-                hrp.u("YYGlobals", " init addSubBindListener");
-                t(new y());
-                return;
-            }
-            return;
-        }
-        cas casVar = new cas(gn0.w());
-        i = casVar;
-        casVar.b2();
-        hy1Var.u(c);
-        AppExecutors.g().a(TaskType.BACKGROUND, new lcs());
-    }
-
-    public static boolean W() {
-        chb chbVar = i;
-        return chbVar != null && chbVar.asBinder().isBinderAlive() && h.get();
-    }
-
-    public static boolean X() {
-        return v;
-    }
-
-    public static hra Y() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (hra) a.y(hra.class);
-        }
-        throw new YYServiceUnboundException("lbs YYService is not bound yet");
-    }
-
-    public static zra Z() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (zra) a.y(zra.class);
-        }
-        throw new YYServiceUnboundException("linkd YYService is not bound yet");
-    }
-
-    public static LinkdClient a0() {
-        return g;
-    }
-
-    public static gua b0() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (gua) a.y(gua.class);
-        }
-        throw new YYServiceUnboundException("ILiveRoomStickerManager YYService is not bound yet");
-    }
-
-    public static com.yy.sdk.multiaccount.z c0() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (com.yy.sdk.multiaccount.z) a.y(com.yy.sdk.multiaccount.z.class);
-        }
-        throw new YYServiceUnboundException("getIMultiAccount YYService is not bound yet");
-    }
-
-    public static void d0(Runnable runnable) {
-        if (W()) {
-            runnable.run();
-        } else {
-            q(new w(runnable));
-        }
-    }
-
-    @Deprecated
-    public static void e0(c cVar) {
-        if (cVar != null) {
-            d.remove(cVar);
-        }
-    }
-
-    static void f() {
-        IBinder iBinder;
-        IBinder iBinder2 = null;
-        try {
-            chb chbVar = i;
-            int i2 = dt1.w;
-            iBinder = chbVar.W(l6b.class.getName());
-            try {
-                iBinder2 = i.W(i9b.class.getName());
-            } catch (RemoteException unused) {
-            }
-        } catch (RemoteException unused2) {
-            iBinder = null;
-        }
-        if (iBinder == null || iBinder2 == null) {
-            hrp.x("bigo-push", "binder is null, receiveMessageBinder=" + iBinder + ", sendMessageBinder=" + iBinder2);
-            return;
-        }
-        dt1 x2 = dt1.x();
-        Context context = z;
-        x2.getClass();
-        if (j8l.x() == null) {
-            j8l.j(context.getApplicationContext());
-        }
-        u1b.g(j8l.f()).j(iBinder);
-        u1b.g(j8l.f()).l(iBinder2);
-    }
-
-    public static void f0(c cVar) {
-        if (cVar != null) {
-            e.remove(cVar);
-        }
-    }
-
-    static void g() {
-        IBinder iBinder;
-        IBinder iBinder2 = null;
-        try {
-            chb chbVar = i;
-            int i2 = zv1.w;
-            iBinder = chbVar.W(b6b.class.getName());
-            try {
-                iBinder2 = i.W(l6b.class.getName());
-            } catch (RemoteException unused) {
-            }
-        } catch (RemoteException unused2) {
-            iBinder = null;
-        }
-        if (iBinder != null && iBinder2 != null) {
-            zv1.u().c(z, iBinder, iBinder2);
-            return;
-        }
-        hrp.x("bigo-push", "binder is null, pushBinder=" + iBinder + ", receiveMessageBinder=" + iBinder2);
-    }
-
-    public static sg.bigo.sdk.message.service.z g0() throws YYServiceUnboundException {
-        C();
-        if (i != null) {
-            return (sg.bigo.sdk.message.service.z) a.y(sg.bigo.sdk.message.service.z.class);
-        }
-        throw new YYServiceUnboundException("IServiceMessageManager YYService is not bound yet");
-    }
-
-    static void h() {
-        Runnable runnable = f;
-        qdp.x(runnable);
-        ((x) runnable).run();
-    }
-
-    public static void h0(MyApplication myApplication) {
-        z = myApplication.getApplicationContext();
-    }
-
-    static void i() {
-        g.x();
-        h.set(false);
-        if (i != null) {
-            try {
-                i.ug(null);
-            } catch (RemoteException unused) {
-            }
-        }
-        if (i != null) {
-            try {
-                i.Gg(null);
-            } catch (RemoteException unused2) {
-            }
-        }
-    }
-
-    public static void i0(boolean z2) {
-        v = z2;
-    }
-
-    static void j(boolean z2) {
-        dhb dhbVar;
-        if (h.getAndSet(true)) {
-            return;
-        }
-        LinkdClient linkdClient = g;
-        int i2 = gn0.u;
-        linkdClient.w();
-        if (z2) {
-            t9b.w().Q(z.getApplicationContext(), 3);
-            try {
-                sem.v(tem.z());
-            } catch (Exception e2) {
-                tjf.w("RoomSession", "RoomSessionListenerManager.init failed", e2);
-            }
-            t9b.w().H();
-            p5e.z(ddg.a());
-            p5e.z(t9g.a());
-            sg.bigo.live.room.stat.b.B().b0(z);
-            sg.bigo.live.room.stat.z.D().W0(z);
-            xog.a().i(gn0.w());
-        }
-        com.yy.iheima.h.e();
-        String o = Utils.o(gn0.w(), false);
-        if (!TextUtils.isEmpty(o)) {
-            try {
-                dhbVar = G();
-            } catch (YYServiceUnboundException unused) {
-                dhbVar = null;
-            }
-            if (dhbVar != null) {
-                try {
-                    dhbVar.q2(o);
-                } catch (RemoteException unused2) {
-                }
-            }
-        }
-        fbk.N0(true);
-        fbk.T0(pgm.z);
-        zya D = ru3.b().D();
-        if (D != null) {
-            D.a(true);
-        }
-        if (i != null) {
-            try {
-                i.ug(new gcs());
-            } catch (RemoteException e3) {
-                tjf.w("YYGlobals", "registerNotifyListener error", e3);
-            }
-        }
-        if (i != null) {
-            try {
-                i.Gg(new jcs());
-            } catch (RemoteException unused3) {
-            }
-        }
-        if (i != null) {
-            try {
-                i.x7(new ics());
-            } catch (RemoteException unused4) {
-            }
-        }
-        try {
-            i.O5();
-        } catch (RemoteException unused5) {
-        }
-    }
-
-    public static boolean j0(String str) {
-        if (i == null) {
-            return false;
-        }
-        try {
-            i.td(str);
-            return true;
-        } catch (RemoteException unused) {
-            return false;
-        } catch (NullPointerException unused2) {
-            s04.y(new NullPointerException("YYClient is null caused crash"), false, null);
-            return false;
-        }
-    }
-
-    static void k() {
-        String str;
-        try {
-            C();
-        } catch (YYServiceUnboundException e2) {
-            tjf.w("YYGlobals", "get IPCServer when YYService not binded", e2);
-        }
-        if (i == null) {
-            throw new YYServiceUnboundException("getIPCServerHandler YYService is not bound yet");
-        }
-        opa opaVar = (opa) a.y(opa.class);
-        C();
-        if (i == null) {
-            throw new YYServiceUnboundException("getIPCServerLSAddress YYService is not bound yet");
-        }
-        try {
-            str = i.T2();
-        } catch (RemoteException unused) {
-            str = null;
-        }
-        if (opaVar != null) {
-            C();
-            if (i == null) {
-                throw new YYServiceUnboundException("getIPCSeqGenerator YYService is not bound yet");
-            }
-            m1b.f(opaVar, (npa) a.y(npa.class));
-            dl0.b(m1b.x());
-            sg.bigo.titan.w.e().i();
-        } else if (str != null) {
-            C();
-            if (i == null) {
-                throw new YYServiceUnboundException("getIPCSeqGenerator YYService is not bound yet");
-            }
-            m1b.e(str, (npa) a.y(npa.class));
-            dl0.b(m1b.x());
-            sg.bigo.titan.w.e().i();
-        } else {
-            tjf.x("YYGlobals", "IPC Aidl and LS impl both empty!");
-        }
-        int i2 = y2l.z;
-        ProtocolTool.z.getClass();
-        if (i != null) {
-            try {
-                i.Bd(a9l.z);
-            } catch (Exception unused2) {
-                tjf.x("YYGlobals", "failed to register push handler manager");
-            }
-        }
-    }
-
-    public static void k0(String str) {
-        if (i != null) {
-            try {
-                i.j3(str);
-            } catch (RemoteException unused) {
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r14v1, types: [sg.bigo.titan.y$y, video.like.qtd] */
-    /* JADX WARN: Type inference failed for: r14v5, types: [sg.bigo.titan.y$y, video.like.qtd] */
-    static void l(int i2) {
-        bl0 bl0Var = new bl0(13, (short) 4631, null, true, true, 3, true, (short) 256, "video.like.visitor.android", null, new a23(), true);
-        boolean z2 = i2 == 2;
-        hrp.u("YYGlobals", "isEnableProtoX :" + z2 + ", ProtoXExpGroup: " + i2);
-        std.z zVar = new std.z();
-        zVar.y(new jjp());
-        zVar.v = bl0Var;
-        zVar.w = z2;
-        std z3 = zVar.z();
-        kjp.z().w(i2);
-        ?? r14 = w;
-        int c2 = r14 != 0 ? r14.c() : 0;
-        qtd c3 = sg.bigo.titan.w.e().c(z3);
-        w = (y.C1237y) c3;
-        if (c2 == 0 || c2 == c3.c()) {
-            return;
-        }
-        ?? r142 = w;
-        int c4 = r142.c();
-        if (c2 == 1 && c4 == 2) {
-            ConcurrentHashMap v2 = m1b.x().v();
-            ConcurrentHashMap a2 = m1b.x().a();
-            StringBuilder y2 = wq4.y("transferLastLbsLinkdIpcData lastLbsLinkdType:", c2, ", curLbsLinkdType: ", c4, ", connStatListenerMap size: ");
-            y2.append(v2.size());
-            y2.append(", pushCallbackMap size: ");
-            y2.append(a2.size());
-            hrp.u("YYGlobals", y2.toString());
-            Iterator it = v2.values().iterator();
-            while (it.hasNext()) {
-                p5e.z((dsa) it.next());
-            }
-            Iterator it2 = a2.values().iterator();
-            while (it2.hasNext()) {
-                r142.p((l8l) it2.next());
-            }
-            return;
-        }
-        if (c2 == 2 && c4 == 1) {
-            ConcurrentHashMap v3 = sg.bigo.titan.ipc.protox.w.x().v();
-            ConcurrentHashMap a3 = sg.bigo.titan.ipc.protox.w.x().a();
-            StringBuilder y3 = wq4.y("transferLastLbsLinkdIpcData lastLbsLinkdType:", c2, ", curLbsLinkdType: ", c4, ", connStatListenerMap size: ");
-            y3.append(v3.size());
-            y3.append(", pushCallbackMap size: ");
-            y3.append(a3.size());
-            hrp.u("YYGlobals", y3.toString());
-            Iterator it3 = v3.values().iterator();
-            while (it3.hasNext()) {
-                r142.v((gsa) it3.next());
-            }
-            for (YYPushCallback yYPushCallback : a3.values()) {
-                r142.d(yYPushCallback.getResUri(), yYPushCallback);
-            }
-        }
-    }
-
-    static void m() {
-        Iterator it = d.iterator();
-        while (it.hasNext()) {
-            c cVar = (c) it.next();
-            if (cVar != null) {
-                cVar.onYYServiceBound(true);
-            }
-        }
-    }
-
-    static void n() {
-        Iterator it = e.iterator();
-        while (it.hasNext()) {
-            c cVar = (c) it.next();
-            if (cVar != null) {
-                cVar.onYYServiceBound(true);
-            }
-        }
-    }
-
-    static void o() {
-        if (l) {
-            return;
-        }
-        l = true;
-        iaf.w();
-    }
-
-    static void p() {
-        try {
-            C();
-            if (i == null) {
-                throw new YYServiceUnboundException("IRoomService YYService is not bound yet");
-            }
-            f8b f8bVar = (f8b) a.y(f8b.class);
-            int i2 = lem.z;
-            try {
-                dwd.a(h8b.z.z(f8bVar.t5("mgr_room")), b.z.z(f8bVar.t5("mgr_mic")), kcb.z.z(f8bVar.t5("mgr_theme")));
-            } catch (Exception e2) {
-                tjf.w("RoomService", "initIPC failed ==> ", e2);
-            }
-        } catch (YYServiceUnboundException e3) {
-            tjf.w("YYGlobals", "initRoomIPC ", e3);
-        }
-    }
-
-    @Deprecated
-    public static void q(c cVar) {
-        CopyOnWriteArrayList copyOnWriteArrayList = d;
-        if (copyOnWriteArrayList.contains(cVar)) {
-            return;
-        }
-        copyOnWriteArrayList.add(cVar);
-    }
-
-    public static void r(a aVar) {
-        k.add(aVar);
-    }
-
-    public static void s(b bVar) {
-        j.add(bVar);
-    }
-
-    public static void t(c cVar) {
-        CopyOnWriteArrayList copyOnWriteArrayList = e;
-        if (copyOnWriteArrayList.contains(cVar)) {
-            return;
-        }
-        copyOnWriteArrayList.add(cVar);
-    }
-}
-\n~~~\n\n## video/like/hk5.java\n~~~java\npackage video.like;
-
-/* loaded from: classes8.dex */
-public interface hk5 extends p9b {
-    wj5 m(String str);
-}
-\n~~~\n\n## video/like/j6n.java\n~~~java\npackage video.like;
-
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.SystemClock;
-import com.yy.iheima.CrashProtectionModule;
-import com.yy.iheima.PerformanceMonitorInstaller;
-import com.yy.iheima.mock.ProtocolTool;
-import com.yy.sdk.titan.NetworkStatExtraInfoManager;
-import m.x.common.utils.Utils;
-import sg.bigo.core.task.AppExecutors;
-import sg.bigo.core.task.TaskType;
-import sg.bigo.live.config.ABSettingsConsumer;
-import sg.bigo.live.config.LikeeConfigInitHelperKt;
-import sg.bigo.live.manager.live.LiveVideoDispatcher;
-import sg.bigo.live.uid.Uid;
-import sg.bigo.sdk.network.extra.NetworkReceiver;
-import video.like.gip;
-import video.like.tip;
-import video.like.u92;
-import video.like.vbs;
-
-/* loaded from: classes3.dex */
-public final class j6n extends com.yy.iheima.startup.w implements vbs.b {
-
-    final class x implements u92.z {
-        @Override // video.like.u92.z
-        public final boolean z() {
-            return false;
-        }
-    }
-
-    final class y implements Runnable {
-        @Override // java.lang.Runnable
-        public final void run() {
-            Resources.getSystem().flushLayoutCache();
-        }
-    }
-
-    final class z implements s6b {
-        @Override // video.like.s6b
-        public final void z(String str) {
-            vbs.D(str);
-        }
-    }
-
-    @Override // video.like.ln0
-    public final void onConfigurationChanged(Configuration configuration) {
-        v4d.a(this.z, configuration.locale);
-    }
-
-    @Override // video.like.ln0
-    public final void onCreate() {
-        com.yy.iheima.startup.w.a = System.currentTimeMillis();
-        e7e.a = SystemClock.elapsedRealtime();
-        boolean z2 = false;
-        ibs.z = false;
-        w99.z = false;
-        w99.y = true;
-        a5e.y();
-        sg.bigo.live.storage.x.u();
-        com.yy.iheima.startup.w.h();
-        com.yy.iheima.startup.w.b();
-        wh4.v().u();
-        LikeeConfigInitHelperKt.u(this.z);
-        com.yy.iheima.e.w(this.z, this);
-        LiveVideoDispatcher.f(new vxf());
-        zv1.u().z(gn0.w());
-        dt1.x().y(gn0.w());
-        vo2.u(this.z);
-        uc0.w(this.z);
-        ci0.n(new cl0());
-        a(false, true);
-        Context applicationContext = this.z.getApplicationContext();
-        zip zipVar = new zip();
-        tip.z zVar = new tip.z();
-        c23 v = NetworkStatExtraInfoManager.v();
-        zVar.a(new e3m());
-        zVar.u(new zjf());
-        zVar.v(new ydf());
-        zVar.b(kjp.z());
-        zVar.w(zipVar);
-        zVar.x(sip.z(Utils.o(gn0.w(), false)));
-        zVar.y(v);
-        sg.bigo.titan.w.e().g(zVar.z(applicationContext, 3, new g27(), new ei0(), new t31()));
-        s7n.y(sp9.class, new tp9(sg.bigo.titan.w.e().f(), zipVar.z()));
-        gcn.f(new k6n());
-        String str = this.y;
-        f(str);
-        ew1.c(gn0.w());
-        CrashProtectionModule.x();
-        vbs.h0(this.z);
-        this.z.registerActivityLifecycleCallbacks(com.yy.iheima.startup.w.b);
-        PerformanceMonitorInstaller.h(this.z, this);
-        e62.w(this.f5817x, new IntentFilter("android.intent.action.LOCALE_CHANGED"), null, null);
-        zif.e(false);
-        rw7.z();
-        w99.z(this.z);
-        zcs.c().f();
-        th4.v(rh4.x(), rh4.z(), rh4.u());
-        gip.z zVar2 = this.u;
-        zVar2.z("Step1");
-        o3l.c = "socks.like.video";
-        if (vo2.a()) {
-            o3l.d = "";
-            o3l.e = "";
-            o3l.f = "";
-        } else {
-            o3l.d = "182.247.249.113";
-            o3l.e = "36.248.20.21";
-            o3l.f = "112.29.177.248";
-        }
-        i33.b();
-        i33.v();
-        i33.u();
-        i33.a();
-        hi0.z();
-        gnh.x(new rff());
-        knh.z(new z());
-        NetworkReceiver.w().v(this.z);
-        d(str, false);
-        io7.w().x(this.z, false);
-        zVar2.z("Step2");
-        AppExecutors g = AppExecutors.g();
-        TaskType taskType = TaskType.BACKGROUND;
-        g.a(taskType, new y());
-        i(false);
-        vbs.V(str);
-        v4d.b(this.z);
-        com.yy.iheima.startup.w.k();
-        if (ibs.z) {
-            jg0.z();
-        }
-        i20.z().x(new ys4());
-        yrg.y().x(new k0q());
-        yrg.y().z(this.z, str);
-        int i = y2l.z;
-        ProtocolTool.z.getClass();
-        vbs.s(this);
-        AppExecutors.g().d(taskType, 3000L, new o95(z2));
-        hrp.b();
-        u92.u(new x(), ABSettingsConsumer.k3());
-        hrp.u("like-app", "ServiceApplication.onCreate(): finish");
-    }
-
-    @Override // video.like.ln0
-    public final void onTrimMemory(int i) {
-    }
-
-    @Override // video.like.vbs.b
-    public final void x(Uid uid, Uid uid2) {
-        uc0.a();
-    }
-
-    @Override // video.like.ln0
-    public final void y() {
-    }
-
-    @Override // video.like.ln0
-    public final void z(Context context) {
-        PerformanceMonitorInstaller.m(SystemClock.elapsedRealtime());
-        com.yy.iheima.e.d(SystemClock.elapsedRealtime());
-    }
-}
-\n~~~\n\n## video/like/sp9.java\n~~~java\npackage video.like;
-
 import androidx.annotation.NonNull;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import video.like.khg;
+import video.like.l4m;
+import video.like.ol3;
+import video.like.t2i;
 
 /* loaded from: classes8.dex */
-public interface sp9 extends p9b {
-    t2i a();
-
-    void b(@NonNull String str, @NonNull f6h f6hVar, b5i b5iVar);
-
-    t2i d();
-
-    m8m f(@NonNull String str) throws IOException;
-
-    void g(@NonNull String str, @NonNull q4m q4mVar, Map<String, String> map, @NonNull ue2 ue2Var);
-
-    void i(@NonNull String str, b5i b5iVar);
-
-    t2i j();
-
-    t2i l();
-
-    m8m v(@NonNull p4m p4mVar) throws IOException;
-
-    void w(@NonNull String str, @NonNull ue2 ue2Var);
-
-    void x(int i, @NonNull HashMap hashMap);
-
-    m8m y(@NonNull t2i t2iVar, @NonNull String str, @NonNull p4m p4mVar, Map map) throws IOException;
-}
-\n~~~\n\n## video/like/s7n.java\n~~~java\npackage video.like;
-
-import androidx.annotation.UiThread;
-
-/* loaded from: classes8.dex */
-public final class s7n {
-    private static final po0<String, p9b> z = new po0<>();
-
-    @UiThread
-    public static <T extends p9b> void y(Class<T> cls, T t) {
-        String canonicalName = cls.getCanonicalName();
-        po0<String, p9b> po0Var = z;
-        if (po0Var.containsKey(canonicalName)) {
-            return;
-        }
-        po0Var.put(canonicalName, t);
-    }
-
-    public static synchronized <T extends p9b> T z(Class<T> cls) {
-        T t;
-        synchronized (s7n.class) {
-            t = (T) z.getOrDefault(cls.getCanonicalName(), null);
-            t.getClass();
-            if (!t.isReady()) {
-                t.init();
-            }
-        }
-        return t;
-    }
-}
-\n~~~\n\n## video/like/iuj.java\n~~~java\npackage video.like;
-
-import android.os.IBinder;
-import android.os.RemoteException;
-import com.yy.iheima.outlets.YYServiceUnboundException;
-import java.io.UnsupportedEncodingException;
-import java.util.concurrent.atomic.AtomicInteger;
-import video.like.guj;
-
-/* loaded from: classes8.dex */
-final class iuj implements o7b {
-    final /* synthetic */ guj.y z;
-
-    iuj(guj.y yVar) {
-        this.z = yVar;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return null;
-    }
-
-    @Override // video.like.o7b
-    public final void onOpFailed(int i) {
-        AtomicInteger atomicInteger;
-        guj.y yVar = this.z;
-        atomicInteger = yVar.w;
-        int andIncrement = atomicInteger.getAndIncrement();
-        yVar.y = false;
-        guj.y.w(yVar, andIncrement);
-    }
-
-    @Override // video.like.o7b
-    public final void w() throws RemoteException {
-        AtomicInteger atomicInteger;
-        guj.y yVar = this.z;
-        atomicInteger = yVar.w;
-        int andIncrement = atomicInteger.getAndIncrement();
-        yVar.y = false;
-        try {
-            dhb G = vbs.G();
-            if (G == null) {
-                guj.y.w(yVar, andIncrement);
-                return;
-            }
-            byte[] Cf = G.Cf();
-            if (Cf == null) {
-                guj.y.w(yVar, andIncrement);
-            } else {
-                yVar.z = new String(Cf, "utf-8");
-                guj.y.v(yVar);
-            }
-        } catch (YYServiceUnboundException unused) {
-            guj.y.w(yVar, andIncrement);
-        } catch (UnsupportedEncodingException e) {
-            tjf.w("HttpTokenFetch", "token unsupported", e);
-            guj.y.w(yVar, andIncrement);
-        } catch (NullPointerException e2) {
-            tjf.w("HttpTokenFetch", "Config token is null", e2);
-            guj.y.w(yVar, andIncrement);
-        }
-    }
-}
-\n~~~\n\n## video/like/y9q.java\n~~~java\npackage video.like;
-
-import androidx.annotation.NonNull;
-import java.io.File;
-import java.io.FileFilter;
-
-/* loaded from: classes8.dex */
-public interface y9q extends p9b {
-    t2i c();
-
-    void k(@NonNull File file, FileFilter fileFilter, int i, int i2, String str, String str2, long j, String str3, String str4, sdb sdbVar);
-
-    void z(@NonNull File file, int i, int i2, long j, String str, String str2, sdb sdbVar);
-}
-\n~~~\n\n## video/like/x9q.java\n~~~java\npackage video.like;
-
-import androidx.annotation.NonNull;
-import java.io.File;
-
-/* loaded from: classes8.dex */
-public interface x9q extends p9b {
-    void e(int i, int i2, @NonNull File file, rdb rdbVar);
-
-    void h(int i, int i2, @NonNull File file, rdb rdbVar);
-
-    t2i u();
-}
-\n~~~\n\n## video/like/hx4.java\n~~~java\npackage video.like;
-
-/* loaded from: classes8.dex */
-public interface hx4 {
-    public static final String z = "Like-Android/" + fvj.a();
-}
-\n~~~\n\n## video/like/hbs.java\n~~~java\npackage video.like;
-
-import android.content.Context;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import com.ss.android.ttve.common.TEDefine;
-import com.yy.sdk.config.AppUserData;
-import com.yy.sdk.config.AvatarDeckData;
-import com.yy.sdk.config.NetworkData;
-import com.yy.sdk.config.SDKUserData;
-import com.yy.sdk.config.Taillight;
-import com.yy.sdk.config.UserAuthData;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import m.x.common.utils.Utils;
-import org.json.JSONObject;
-import sg.bigo.live.uid.Uid;
-import sg.bigo.sdk.network.proxy.ProxyInfo;
-import video.like.dhb;
-
-/* loaded from: classes3.dex */
-public final class hbs extends dhb.z {
-    public static final /* synthetic */ int d = 0;
-    private dga b;
-    private String c;
-    private d0b u;
-    private String v;
-    private NetworkData w;
+public final class tp9 implements sp9 {
+    private final b4a w;
 
     /* renamed from: x, reason: collision with root package name */
-    private AppUserData f14008x;
-    private SDKUserData y;
-    private Context z;
+    private String f19263x;
+    private volatile t2i z = null;
+    private volatile t2i y = null;
 
-    public hbs(Context context) {
-        this.z = context;
-        boolean N = Utils.N(ptk.z());
-        this.y = SDKUserData.getInstance(context, N);
-        this.f14008x = AppUserData.getInstance(context, N);
-        this.w = NetworkData.getInstance(context, N);
-        this.v = Utils.o(context, false);
+    static {
+        khg.v.getClass();
+        khg.z.y("text/plain; charset=utf-8");
+        khg.z.y("image/jpeg");
     }
 
-    public final void A(int i, int i2) {
-        if (this.u != null) {
-            try {
-                HashMap hashMap = new HashMap();
-                hashMap.put("prev_uid", Uid.from(i).stringValue());
-                hashMap.put("curr_uid", Uid.from(i2).stringValue());
-                this.u.O4(1, hashMap);
-            } catch (RemoteException unused) {
+    public tp9(b4a b4aVar, cpa cpaVar) {
+        this.w = b4aVar;
+    }
+
+    @Override // video.like.sp9
+    public final t2i a() {
+        if (this.z == null) {
+            synchronized (tp9.class) {
+                try {
+                    if (this.z == null) {
+                        t2i d = d();
+                        d.getClass();
+                        t2i.z zVar = new t2i.z(d);
+                        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+                        zVar.Y(300000L, timeUnit);
+                        zVar.d0(45000L, timeUnit);
+                        this.z = new t2i(zVar);
+                    }
+                } finally {
+                }
             }
         }
+        return this.z;
     }
 
-    @Override // video.like.dhb
-    public final String A5() {
-        return sg.bigo.sdk.network.util.y.w(this.z);
+    @Override // video.like.sp9
+    public final void b(@NonNull String str, @NonNull f6h f6hVar, b5i b5iVar) {
+        g(str, f6hVar, null, new zn3(b5iVar));
     }
 
-    @Override // video.like.dhb
-    public final String Ab() {
-        return this.f14008x.vkUrlSwitch;
+    @Override // video.like.sp9
+    public final t2i d() {
+        return ((z5a) this.w).L();
     }
 
-    public final void B(Uid uid, Uid uid2) {
-        d0b d0bVar;
-        if (uid.isInValid() && uid2.isValid() && (d0bVar = this.u) != null) {
-            try {
-                d0bVar.O4(2, null);
-            } catch (RemoteException unused) {
+    @Override // video.like.sp9
+    public final m8m f(@NonNull String str) throws IOException {
+        l4m.z e = new a5m().e(str);
+        e.z("User-Agent", n());
+        return ((z5a) this.w).L().z(e.y()).execute();
+    }
+
+    @Override // video.like.sp9
+    public final void g(@NonNull String str, @NonNull q4m q4mVar, Map<String, String> map, @NonNull ue2 ue2Var) {
+        l4m.z e = new a5m().e(str);
+        e.b(q4mVar);
+        e.z("User-Agent", n());
+        if (map != null && map.size() > 0) {
+            for (Map.Entry<String, String> entry : map.entrySet()) {
+                e.z(entry.getKey(), entry.getValue());
             }
         }
+        a().z(e.y()).h(ue2Var);
     }
 
-    @Override // video.like.dhb
-    public final void B2(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.middleUrl = str;
-        appUserData.save();
+    @Override // video.like.sp9
+    public final void i(@NonNull String str, b5i b5iVar) {
+        w(str, new bo3(b5iVar));
     }
 
-    @Override // video.like.dhb
-    public final String Be() {
-        return this.f14008x.weiboUidName;
+    @Override // video.like.p9b
+    public final void init() {
     }
 
-    public final String C() {
-        int[] iArr = this.y.encryptedPasswordMd5;
-        if (iArr == null) {
-            return null;
-        }
-        int[] iArr2 = Utils.h;
-        if (iArr.length % 2 != 0) {
-            throw new IllegalArgumentException("value length should be even.");
-        }
-        if (iArr2.length != 4) {
-            throw new IllegalArgumentException("key length should be 4.");
-        }
-        int length = iArr.length;
-        int[] iArr3 = new int[length];
-        int i = iArr2[0];
-        int i2 = iArr2[1];
-        int i3 = iArr2[2];
-        int i4 = iArr2[3];
-        for (int i5 = 0; i5 < iArr.length; i5 += 2) {
-            int i6 = iArr[i5];
-            int i7 = i5 + 1;
-            int i8 = iArr[i7];
-            int i9 = -957401312;
-            for (int i10 = 32; i10 > 0; i10--) {
-                i8 -= (((i6 << 4) + i3) ^ (i6 + i9)) ^ ((i6 >>> 5) + i4);
-                i6 -= (((i8 << 4) + i) ^ (i8 + i9)) ^ ((i8 >>> 5) + i2);
-                i9 += 1640531527;
+    @Override // video.like.p9b
+    public final boolean isReady() {
+        return true;
+    }
+
+    @Override // video.like.sp9
+    public final t2i j() {
+        return ((z5a) this.w).J();
+    }
+
+    @Override // video.like.sp9
+    public final t2i l() {
+        if (this.y == null) {
+            synchronized (tp9.class) {
+                try {
+                    if (this.y == null) {
+                        ol3.z zVar = new ol3.z();
+                        zVar.b();
+                        zVar.a();
+                        zVar.y();
+                        zVar.x();
+                        zVar.v();
+                        zVar.u();
+                        t2i.z zVar2 = new t2i.z(((z5a) this.w).M(zVar.z()));
+                        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+                        zVar2.Y(300000L, timeUnit);
+                        zVar2.d0(45000L, timeUnit);
+                        this.y = new t2i(zVar2);
+                    }
+                } finally {
+                }
             }
-            iArr3[i5] = i6;
-            iArr3[i7] = i8;
         }
-        ByteBuffer allocate = ByteBuffer.allocate(length * 4);
-        allocate.order(ByteOrder.LITTLE_ENDIAN);
-        allocate.asIntBuffer().put(iArr3);
-        return Utils.z(allocate.array());
-    }
-
-    @Override // video.like.dhb
-    public final byte[] Cf() {
-        return this.y.token;
-    }
-
-    @Override // video.like.dhb
-    public final int D() {
-        SDKUserData sDKUserData = this.y;
-        int i = sDKUserData.uid;
-        int i2 = sDKUserData.visitorUid;
-        if (i != 0) {
-            return i;
-        }
-        if (i2 != 0) {
-            return i2;
-        }
-        return 0;
-    }
-
-    @Override // video.like.dhb
-    public final int D5() {
-        return this.f14008x.userLevel;
-    }
-
-    @Override // video.like.dhb
-    public final int F1() {
-        return this.y.clientIp;
-    }
-
-    @Override // video.like.dhb
-    public final void F6(int i) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.bindStatus = i;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String G0() throws RemoteException {
-        return this.f14008x.anotherEmail;
-    }
-
-    public final void H(dga dgaVar) {
-        this.b = dgaVar;
-    }
-
-    @Override // video.like.dhb
-    public final void H2(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.fbUrlSwitch = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String H3() {
-        SDKUserData sDKUserData = this.y;
-        return sDKUserData == null ? "" : sDKUserData.loginIMSI;
-    }
-
-    @Override // video.like.dhb
-    public final void H9(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.instagramUrlSwitch = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String Hf() {
-        return this.f14008x.mRegisterTime;
-    }
-
-    @Override // video.like.dhb
-    public final void I3(boolean z) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.isPrivateAccount = z;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String I6() {
-        return this.f14008x.liveMedal;
-    }
-
-    @Override // video.like.dhb
-    public final String Ia() {
-        return this.f14008x.signature;
-    }
-
-    public final void J(d0b d0bVar) {
-        this.u = d0bVar;
-    }
-
-    @Override // video.like.dhb
-    public final byte[] J2() {
-        SDKUserData sDKUserData = this.y;
-        byte[] bArr = sDKUserData.cookie;
-        byte[] bArr2 = sDKUserData.visitorCookie;
-        if (bArr != null && bArr.length > 0) {
-            return bArr;
-        }
-        if (bArr2 == null || bArr2.length <= 0) {
-            return null;
-        }
-        return bArr2;
-    }
-
-    @Override // video.like.dhb
-    public final String J6() {
-        return this.f14008x.big_album;
-    }
-
-    @Override // video.like.dhb
-    public final String J8() {
-        return this.f14008x.gender;
-    }
-
-    @Override // video.like.dhb
-    public final boolean Ja() throws RemoteException {
-        return this.f14008x.showProfileAge;
-    }
-
-    public final void K(boolean z) {
-        SDKUserData sDKUserData = this.y;
-        if (sDKUserData.mIsPending != z) {
-            sDKUserData.mIsPending = z;
-            sDKUserData.save();
-        }
-    }
-
-    @Override // video.like.dhb
-    public final void K4(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.gender = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void Ka(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.fbUidName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final int L2() {
-        return this.f14008x.superFollowStatus;
-    }
-
-    @Override // video.like.dhb
-    public final boolean La() {
-        return J2() != null;
-    }
-
-    @Override // video.like.dhb
-    public final String Ld() {
-        return this.f14008x.fbUidName;
-    }
-
-    public final void M(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.twUidName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void M5(String str) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.mCoverWebpUrl = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String Ma() {
-        return this.f14008x.weiboNickName;
-    }
-
-    @Override // video.like.dhb
-    public final String Me() {
-        return this.f14008x.authInfo;
-    }
-
-    @Override // video.like.dhb
-    public final String Mg() {
-        return this.f14008x.vkUidName;
-    }
-
-    public final void N(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.twUrlSwitch = str;
-        appUserData.save();
-    }
-
-    public final void O(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.vkUidName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void Oa(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.bigUrl = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final boolean Ob() throws RemoteException {
-        return this.f14008x.isPrivateAccount;
-    }
-
-    @Override // video.like.dhb
-    public final int P6() {
-        return this.f14008x.yyUid;
-    }
-
-    public final void Q(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.weiboUidName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void Q3(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.url = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String Qc() {
-        return this.f14008x.birthday;
-    }
-
-    @Override // video.like.dhb
-    public final void Qf(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.mCoverBigUrl = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String Qg() throws RemoteException {
-        return this.f14008x.webp_album;
-    }
-
-    public final void S(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.weiboUrlSwitch = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void S1(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.instagramUidName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void T4(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.signature = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String Ta() {
-        return this.f14008x.youtubeUrlSwitch;
-    }
-
-    public final int U() {
-        return this.y.shortId;
-    }
-
-    @Override // video.like.dhb
-    public final List<String> Ud() throws RemoteException {
-        return this.f14008x.signatureRKNLinks;
-    }
-
-    @Override // video.like.dhb
-    public final int V9() {
-        return this.f14008x.authType;
-    }
-
-    @Override // video.like.dhb
-    public final void W3(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.weiboNickName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final Taillight W8() {
-        return this.f14008x.taillight;
-    }
-
-    @Override // video.like.dhb
-    public final AvatarDeckData Wf() {
-        return this.f14008x.avatarDeckData;
-    }
-
-    public final SDKUserData X() {
         return this.y;
     }
 
-    @Override // video.like.dhb
-    public final void X6(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.youtubeUrlSwitch = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String Y4() {
-        return this.f14008x.qqNickName;
-    }
-
-    @Override // video.like.dhb
-    public final String Y6() {
-        return this.f14008x.small_album;
-    }
-
-    @Override // video.like.dhb
-    public final String Y7() {
-        return this.f14008x.okUidName;
-    }
-
-    @Override // video.like.dhb
-    public final boolean Z1() {
-        SDKUserData sDKUserData = this.y;
-        byte[] bArr = sDKUserData.cookie;
-        return bArr == null || Arrays.equals(bArr, sDKUserData.visitorCookie);
-    }
-
-    @Override // video.like.dhb
-    public final String Z2() {
-        AppUserData appUserData = this.f14008x;
-        if (appUserData != null) {
-            return appUserData.avatarDeck;
+    public final String n() {
+        if (TextUtils.isEmpty(this.f19263x)) {
+            this.f19263x = rrg.x(bi0.z("BigoLive/", s9.y(fvj.b(), ".", String.valueOf(fvj.a())), "(Android,"), Build.VERSION.RELEASE, ")");
         }
-        return null;
+        return this.f19263x;
     }
 
-    @Override // video.like.dhb
-    public final void Zb(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.youtubeUidName = str;
-        appUserData.save();
+    @Override // video.like.sp9
+    public final m8m v(@NonNull p4m p4mVar) throws IOException {
+        l4m.z e = new a5m().e("https://api.like-video.com/likee-bs-flow-client/interestTag/getList");
+        e.b(p4mVar);
+        e.z("User-Agent", n());
+        return a().z(e.y()).execute();
     }
 
-    @Override // video.like.dhb
-    public final String a2() {
-        return this.f14008x.twUidName;
+    @Override // video.like.sp9
+    public final void w(@NonNull String str, @NonNull ue2 ue2Var) {
+        l4m.z e = new a5m().e(str);
+        e.z("User-Agent", n());
+        ((z5a) this.w).L().z(e.y()).h(ue2Var);
     }
 
-    @Override // video.like.dhb
-    public final String a5() {
-        return this.f14008x.twUrlSwitch;
+    @Override // video.like.sp9
+    public final void x(int i, @NonNull HashMap hashMap) {
+        ((z5a) this.w).getClass();
+        c5a.f().b(i, hashMap);
     }
 
-    @Override // video.like.dhb
-    public final void ac(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.small_album = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void b8(long j) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.phoneNo = j;
-        appUserData.save();
-    }
-
-    public final String c0() {
-        return this.f14008x.userType;
-    }
-
-    @Override // video.like.dhb
-    public final String c4() throws RemoteException {
-        return this.f14008x.videoProducerLevel;
-    }
-
-    @Override // video.like.dhb
-    public final String c6() {
-        return this.f14008x.weiboUrlSwitch;
-    }
-
-    @Override // video.like.dhb
-    public final String ce() {
-        return this.f14008x.instagramUidName;
-    }
-
-    @Override // video.like.dhb
-    public final String da() {
-        return this.f14008x.fbUrlSwitch;
-    }
-
-    @Override // video.like.dhb
-    public final String de() {
-        return this.f14008x.bigUrl;
-    }
-
-    @Override // video.like.dhb
-    public final void dg(int i) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.weathLevel = i;
-        appUserData.save();
-    }
-
-    public final void e() {
-        Context context = this.z;
-        if (context != null) {
-            try {
-                o5o.y(0, "stat_sdk_config_version", context);
-                o5o.y(-1, "stat_sdk_step", context);
-                o5o.x(context, "[]");
-                hrp.u("StatClient", "clearStatTcpConfig");
-            } catch (Exception unused) {
+    @Override // video.like.sp9
+    public final m8m y(@NonNull t2i t2iVar, @NonNull String str, @NonNull p4m p4mVar, Map map) throws IOException {
+        l4m.z e = new a5m().e(str);
+        e.b(p4mVar);
+        e.z("User-Agent", n());
+        if (map != null && map.size() > 0) {
+            for (Map.Entry entry : map.entrySet()) {
+                e.z((String) entry.getKey(), (String) entry.getValue());
             }
         }
-    }
-
-    @Override // video.like.dhb
-    public final int e0() {
-        return this.y.visitorUid;
-    }
-
-    @Override // video.like.dhb
-    public final int e2() {
-        return this.f14008x.bindStatus;
-    }
-
-    @Override // video.like.dhb
-    public final void e3(boolean z) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.showProfileGender = z;
-        appUserData.save();
-    }
-
-    public final void f() {
-        this.y.clear();
-    }
-
-    @Override // video.like.dhb
-    public final void fh(String str) {
-        SDKUserData sDKUserData = this.y;
-        sDKUserData.loginIMSI = str;
-        sDKUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void g2(boolean z) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.monetizationSwitch = z;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void g3(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.vkUrlSwitch = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String getCountryCode() {
-        return this.v;
-    }
-
-    public final String h() {
-        return this.y.extInfo;
-    }
-
-    @Override // video.like.dhb
-    public final String h5() {
-        return this.f14008x.instagramUrlSwitch;
-    }
-
-    @Override // video.like.dhb
-    public final void h8(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.qqNickName = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final byte[] h9() {
-        byte[] bArr = this.y.visitorCookie;
-        if (bArr == null || bArr.length <= 0) {
-            return null;
-        }
-        return bArr;
-    }
-
-    @Override // video.like.dhb
-    public final void he(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.mCoverMidUrl = str;
-        appUserData.save();
-    }
-
-    public final long i() {
-        return this.f14008x.getCurPhone();
-    }
-
-    @Override // video.like.dhb
-    public final int ia() {
-        return this.f14008x.interestBirthYear;
-    }
-
-    @Override // video.like.dhb
-    public final void ig(String str) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.webp_album = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String j8() {
-        return this.f14008x.url;
-    }
-
-    @Override // video.like.dhb
-    public final String jc() {
-        return this.f14008x.mCoverMidUrl;
-    }
-
-    public final List<String> k() {
-        return this.f14008x.medal;
-    }
-
-    @Override // video.like.dhb
-    public final String k2() throws RemoteException {
-        return this.f14008x.pendantUrl;
-    }
-
-    @Override // video.like.dhb
-    public final void k6(String str) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.anotherEmail = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final boolean k9() throws RemoteException {
-        return this.f14008x.showProfileGender;
-    }
-
-    @Override // video.like.dhb
-    public final String ka() {
-        return this.f14008x.nickName;
-    }
-
-    @Override // video.like.dhb
-    public final int kf() throws RemoteException {
-        return this.f14008x.weathLevel;
-    }
-
-    public final NetworkData l() {
-        return this.w;
-    }
-
-    @Override // video.like.dhb
-    public final void l4(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.bigoId = str;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final String l7() {
-        return this.f14008x.bigoId;
-    }
-
-    @Override // video.like.dhb
-    public final boolean la() {
-        return this.y.isVisitorServiceValid;
-    }
-
-    @Override // video.like.dhb
-    public final String m5() {
-        return this.f14008x.middleUrl;
-    }
-
-    @Override // video.like.dhb
-    public final boolean n7() throws RemoteException {
-        return this.f14008x.monetizationSwitch;
-    }
-
-    @Override // video.like.dhb
-    public final String na() {
-        return this.f14008x.mChatBubbleJson;
-    }
-
-    @Override // video.like.dhb
-    public final String name() {
-        return this.y.name;
-    }
-
-    public final String o() throws RemoteException {
-        return this.f14008x.mCoverWebpUrl;
-    }
-
-    @Override // video.like.dhb
-    public final UserAuthData o6() {
-        return this.f14008x.userAuthData;
-    }
-
-    @Override // video.like.dhb
-    public final boolean o7() {
-        String str = this.f14008x.christmasInfo;
-        if (str == null) {
-            return false;
-        }
-        try {
-            return new JSONObject(str).optInt("xmas", 0) > 0;
-        } catch (Exception unused) {
-            return false;
-        }
-    }
-
-    @Override // video.like.dhb
-    public final String oa() throws RemoteException {
-        return l95.y(this.z);
-    }
-
-    public final boolean p() {
-        return this.y.mIsPending;
-    }
-
-    @Override // video.like.dhb
-    public final String p8() {
-        return this.f14008x.okUrlSwitch;
-    }
-
-    @Override // video.like.dhb
-    public final void p9(int i) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.interestBirthYear = i;
-        appUserData.save();
-    }
-
-    public final boolean q() throws RemoteException {
-        return this.f14008x.profileAdSwitch;
-    }
-
-    @Override // video.like.dhb
-    public final void q2(String str) {
-        this.v = str;
-        if (this.b != null) {
-            if (TextUtils.isEmpty(this.c)) {
-                if (!TextUtils.isEmpty(str)) {
-                    this.b.z();
-                }
-            } else if (!this.c.equals(this.v)) {
-                this.b.z();
-            }
-        }
-        this.c = this.v;
-    }
-
-    @Override // video.like.dhb
-    public final void q6(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.big_album = str;
-        appUserData.save();
-    }
-
-    public final String s() {
-        return this.f14008x.location;
-    }
-
-    @Override // video.like.dhb
-    public final void s7(boolean z) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.profileAdSwitch = z;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final ProxyInfo sa() throws RemoteException {
-        if (o3l.a().h() || o3l.a().m()) {
-            return o3l.a().e();
-        }
-        return null;
-    }
-
-    @Override // video.like.dhb
-    public final long sc() {
-        return this.f14008x.phoneNo;
-    }
-
-    @Override // video.like.dhb
-    public final void setNickName(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.nickName = str;
-        appUserData.save();
-    }
-
-    public final int t() {
-        return this.y.loginTS;
-    }
-
-    @Override // video.like.dhb
-    public final String t2() {
-        return this.f14008x.mid_album;
-    }
-
-    @Override // video.like.dhb
-    public final void t9(boolean z) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.showProfileAge = z;
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void tg(long j) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.updateCurPhone(j);
-        appUserData.save();
-    }
-
-    @Override // video.like.dhb
-    public final void u5(String str) {
-        AppUserData appUserData = this.f14008x;
-        appUserData.mid_album = str;
-        appUserData.save();
-    }
-
-    public final void v() {
-        this.f14008x.clear();
-    }
-
-    @Override // video.like.dhb
-    public final void v9(String str) {
-        int[] iArr = null;
-        SDKUserData sDKUserData = this.y;
-        if (str == null) {
-            sDKUserData.encryptedPasswordMd5 = null;
-        } else {
-            byte[] G = Utils.G(str);
-            if (G != null) {
-                if (G.length % 4 != 0) {
-                    throw new IllegalArgumentException("byte array length should be a multiple of 4.");
-                }
-                iArr = new int[G.length / 4];
-                ByteBuffer.wrap(G).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(iArr);
-            }
-            int[] iArr2 = Utils.h;
-            if (iArr.length % 2 != 0) {
-                throw new IllegalArgumentException("value length should be even.");
-            }
-            if (iArr2.length != 4) {
-                throw new IllegalArgumentException("key length should be 4.");
-            }
-            int[] iArr3 = new int[iArr.length];
-            int i = iArr2[0];
-            int i2 = iArr2[1];
-            int i3 = iArr2[2];
-            int i4 = iArr2[3];
-            for (int i5 = 0; i5 < iArr.length; i5 += 2) {
-                int i6 = iArr[i5];
-                int i7 = i5 + 1;
-                int i8 = iArr[i7];
-                int i9 = 0;
-                for (int i10 = 32; i10 > 0; i10--) {
-                    i9 -= 1640531527;
-                    i6 += (((i8 << 4) + i) ^ (i8 + i9)) ^ ((i8 >>> 5) + i2);
-                    i8 += (((i6 << 4) + i3) ^ (i6 + i9)) ^ ((i6 >>> 5) + i4);
-                }
-                iArr3[i5] = i6;
-                iArr3[i7] = i8;
-            }
-            sDKUserData.encryptedPasswordMd5 = iArr3;
-        }
-        sDKUserData.save();
-    }
-
-    public final String x() {
-        return this.f14008x.mCoverBigUrl;
-    }
-
-    @Override // video.like.dhb
-    public final byte x1() {
-        return this.y.status;
-    }
-
-    @Override // video.like.dhb
-    public final void xf(ArrayList arrayList) throws RemoteException {
-        AppUserData appUserData = this.f14008x;
-        appUserData.signatureRKNLinks = arrayList;
-        appUserData.save();
-    }
-
-    public final AppUserData y() {
-        return this.f14008x;
-    }
-
-    @Override // video.like.dhb
-    public final String ya() throws RemoteException {
-        try {
-            return (this.w.toString() + "\n\n") + this.y.toString();
-        } catch (Throwable unused) {
-            return TEDefine.FACE_BEAUTY_NULL;
-        }
-    }
-
-    @Override // video.like.dhb
-    public final String z7() {
-        return this.f14008x.youtubeUidName;
-    }
-}
-\n~~~\n\n## video/like/fas.java\n~~~java\npackage video.like;
-
-import android.os.IBinder;
-
-/* loaded from: classes3.dex */
-final class fas implements s6n<IBinder> {
-    final /* synthetic */ cas z;
-
-    fas(cas casVar) {
-        this.z = casVar;
-    }
-
-    @Override // video.like.s6n
-    public final IBinder z() {
-        hbs hbsVar;
-        hbsVar = this.z.z;
-        return hbsVar;
+        return t2iVar.z(e.y()).execute();
     }
 }
 \n~~~\n\n## video/like/cas.java\n~~~java\npackage video.like;
@@ -4057,2010 +2054,937 @@ public final class cas extends chb.z implements dsa, asa.z, r3b, doh {
         return true;
     }
 }
-\n~~~\n\n## video/like/h6a.java\n~~~java\npackage video.like;
+\n~~~\n\n## video/like/vbs.java\n~~~java\npackage video.like;
 
-import android.util.Base64;
-import java.util.HashMap;
-import java.util.Map;
-import m.x.common.utils.Utils;
-import video.like.khg;
-import video.like.l4m;
-import video.like.o8a;
-import video.like.sd8;
-
-/* loaded from: classes8.dex */
-public final class h6a {
-
-    /* renamed from: x, reason: collision with root package name */
-    public static final /* synthetic */ int f13951x = 0;
-    private static qjl y;
-    private static final khg z;
-
-    static {
-        khg.v.getClass();
-        khg.z.y("text/plain; charset=utf-8");
-        z = khg.z.y("application/json");
-        khg.z.y("image/jpeg");
-        khg.z.y("video/mp4");
-        khg.z.y("image/webp");
-        khg.z.y("audio/mpeg3");
-    }
-
-    public static void w(String str, b5i b5iVar) {
-        long currentTimeMillis = System.currentTimeMillis() / 1000;
-        String w = sr4.w("http://data.calldev.bigo.sg/Statistic/statistic.php?signature=", Utils.Y("12da478c-079a-11e7-93ae-92361f002671:MTJkYTQ3OGMtMDc5YS0xMWU3LTkzYWUtOTIzNjFmMDAyNjcx:" + currentTimeMillis));
-        String encodeToString = Base64.encodeToString(("12da478c-079a-11e7-93ae-92361f002671:" + currentTimeMillis).getBytes(), 2);
-        HashMap hashMap = new HashMap(1);
-        hashMap.put("Authorization", encodeToString);
-        ((sp9) s7n.z(sp9.class)).g(w, q4m.create(z, str), hashMap, new g6a(b5iVar));
-    }
-
-    public static void x(HashMap hashMap, b5i b5iVar) {
-        sd8.z zVar = new sd8.z();
-        if (!u7e.x(hashMap)) {
-            for (Map.Entry entry : hashMap.entrySet()) {
-                String str = (String) entry.getValue();
-                String str2 = (String) entry.getKey();
-                if (str == null) {
-                    str = "";
-                }
-                zVar.y(str2, str);
-            }
-        }
-        l4m.z e = new a5m().e("https://likee.video/app/music/submit");
-        e.v("User-Agent", hx4.z);
-        e.b(zVar.x());
-        qjl z2 = ((sp9) s7n.z(sp9.class)).a().z(e.y());
-        y = z2;
-        z2.h(new f6a(b5iVar));
-    }
-
-    public static void y() {
-        qjl qjlVar = y;
-        if (qjlVar == null) {
-            return;
-        }
-        if (qjlVar.p()) {
-            y = null;
-        } else {
-            if (y.isCanceled()) {
-                return;
-            }
-            y.cancel();
-            y = null;
-        }
-    }
-
-    public static l4m z(String str, String str2, o8a.z zVar) {
-        q4m create = q4m.create(z, str2);
-        l4m.z e = new a5m().e(str);
-        e.d(Object.class, zVar);
-        e.v("User-Agent", hx4.z);
-        e.b(create);
-        return e.y();
-    }
-}
-\n~~~\n\n## video/like/zxf.java\n~~~java\npackage video.like;
-
-import android.app.Application;
 import android.content.Context;
-import android.content.IntentFilter;
-import android.content.SharedPreferences;
-import android.content.res.Configuration;
-import android.os.Build;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.RemoteException;
 import android.os.SystemClock;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewStub;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.AppCompatImageView;
-import androidx.appcompat.widget.AppCompatTextView;
-import androidx.appcompat.widget.ContentFrameLayout;
-import androidx.appcompat.widget.FitWindowsLinearLayout;
-import androidx.appcompat.widget.Toolbar;
-import androidx.appcompat.widget.ViewStubCompat;
-import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.legacy.widget.Space;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.viewpager2.widget.ViewPager2;
-import androidx.work.WorkManager;
-import androidx.work.z;
-import com.android.installreferrer.api.InstallReferrerClient;
-import com.google.android.material.appbar.AppBarLayout;
-import com.opensource.svgaplayer.control.BigoSvgaView;
-import com.refresh.MaterialRefreshLayout;
-import com.yy.iheima.CrashProtectionModule;
 import com.yy.iheima.MyApplication;
-import com.yy.iheima.PerformanceMonitorInstaller;
-import com.yy.iheima.ThirdPartAwakeComponent;
-import com.yy.iheima.image.avatar.YYAvatar;
-import com.yy.iheima.lifecycle.LiveAudioPlaybackCycle;
-import com.yy.iheima.local.likecache.VideoLikedCache;
-import com.yy.iheima.widget.DotView;
-import com.yy.iheima.widget.HWSafeTextView;
-import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
-import com.yy.sdk.titan.NetworkStatExtraInfoManager;
-import com.yysdk.mobile.venus.VenusLogCallback;
-import java.io.File;
-import java.io.IOException;
-import java.lang.Thread;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
+import com.yy.iheima.mock.ProtocolTool;
+import com.yy.iheima.outlets.LinkdClient;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.sdk.service.YYService;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.TimeUnit;
-import kotlin.jvm.internal.Intrinsics;
-import m.x.common.task.HandlerDelegate;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 import m.x.common.utils.Utils;
-import m.x.common.utils.deeplink.DeeplinkSource;
-import m.x.common.utils.location.LocationInfo;
-import sg.bigo.abtest.AgeSexSelectLocalAB;
-import sg.bigo.abtest.AutoPlayVideoLocalAB;
-import sg.bigo.abtest.DauPromoteGuideLocalAB;
-import sg.bigo.abtest.DetailUserGuideOptLocalAB;
-import sg.bigo.abtest.InterestExpBangladesh;
-import sg.bigo.abtest.InterestExpMiddleEase;
-import sg.bigo.abtest.PopularUserGuideOptLocalAB;
-import sg.bigo.abtest.ReChooseInterestPortraitAB;
-import sg.bigo.apm.plugins.boot.y;
-import sg.bigo.asyncinflate.AsyncInflateManager;
-import sg.bigo.compress.CompressFactory;
-import sg.bigo.compress.SDKLog;
-import sg.bigo.compress.zip.ZipDecompressor;
-import sg.bigo.compress.zstd.TarZstdDecompressor;
-import sg.bigo.core.apicache.GsonHelper;
-import sg.bigo.core.pref.MultiprocessSharedPreferences;
 import sg.bigo.core.task.AppExecutors;
 import sg.bigo.core.task.TaskType;
-import sg.bigo.live.DeepLinkActivity;
-import sg.bigo.live.albumtools.AllAlbumPicFragment;
-import sg.bigo.live.bigostat.info.shortvideo.LikeRecordStatReporter;
-import sg.bigo.live.community.mediashare.livetab.LiveGlobalButton;
-import sg.bigo.live.community.mediashare.staggeredgridview.view.ScaleImageView;
-import sg.bigo.live.config.ABSettingsConsumer;
-import sg.bigo.live.config.ABSettingsDelegate;
-import sg.bigo.live.config.CloudSettingsDelegate;
-import sg.bigo.live.config.LikeeConfigInitHelperKt;
-import sg.bigo.live.config.SettingGroupHelper;
-import sg.bigo.live.filetransfer.ext.muti.utils.DownloadSwitcher;
-import sg.bigo.live.image.WebpCoverImageView;
-import sg.bigo.live.image.YYImageView;
-import sg.bigo.live.image.YYNormalImageView;
-import sg.bigo.live.manager.live.LiveVideoDispatcher;
-import sg.bigo.live.manager.video.GAIDGetter;
-import sg.bigo.live.model.live.LiveMediaPresetter;
-import sg.bigo.live.model.live.floatwindow.FloatWindowController;
-import sg.bigo.live.model.live.mystical.MysticalManager;
-import sg.bigo.live.model.liveapi.multilineapi.z;
+import sg.bigo.live.manager.setting.ISettingManager;
+import sg.bigo.live.manager.statistic.IStatisticManager;
+import sg.bigo.live.room.controllers.micconnect.b;
 import sg.bigo.live.uid.Uid;
-import sg.bigo.live.utils.VisitorOperationCache;
-import sg.bigo.live.wealthlevel.WealthLevelManager;
-import sg.bigo.live.web.nimbus.NimbusSDKInitHelper;
-import sg.bigo.live.widget.AutoResizeTextView;
-import sg.bigo.live.widget.HackViewPager;
-import sg.bigo.live.widget.HollowTextView;
-import sg.bigo.live.widget.PagerSlidingTabStrip;
-import sg.bigo.mmkv.wrapper.SingleMMKVSharedPreferences;
-import sg.bigo.nerv.ABKey;
-import sg.bigo.nerv.ChanType;
-import sg.bigo.nerv.ConnectionPoolConfig;
-import sg.bigo.sdk.blivestat.GNStatReportWrapper;
-import sg.bigo.sdk.network.extra.NetworkReceiver;
-import sg.bigo.titan.nerv.ConnectionType;
-import sg.bigo.titan.nerv.z;
-import sg.bigo.web.WebViewSDK;
-import video.like.anh.x;
-import video.like.bmb;
-import video.like.csr;
-import video.like.dyj;
-import video.like.gip;
-import video.like.l4m;
-import video.like.rh4;
-import video.like.tip;
-import video.like.vbs;
-import video.like.zxf;
+import sg.bigo.protox.api.YYPushCallback;
+import sg.bigo.titan.y;
+import video.like.chb;
+import video.like.h8b;
+import video.like.kcb;
+import video.like.std;
 
 /* loaded from: classes3.dex */
-public final class zxf extends com.yy.iheima.startup.w implements vbs.b, y.x {
-    private static String h;
-    public static final /* synthetic */ int i = 0;
-    private boolean e = false;
-    private err f = new err(3);
-    private boolean g = false;
+public final class vbs {
+    private static final hy1 a;
+    private static final ServiceConnection b;
+    private static t6n c;
+    private static final CopyOnWriteArrayList d;
+    private static final CopyOnWriteArrayList e;
+    private static Runnable f;
+    private static LinkdClient g;
+    private static final AtomicBoolean h;
+    private static volatile chb i;
+    private static final HashSet<b> j;
+    private static final HashSet<a> k;
+    private static boolean l;
 
-    final class a implements vbs.c {
+    /* renamed from: m, reason: collision with root package name */
+    private static yca f19954m;
+    public static final /* synthetic */ int n = 0;
+    private static int u;
+    private static volatile boolean v;
+    private static y.C1237y w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private static boolean f19955x;
+    public static final long y;
+    private static volatile Context z;
+
+    public interface a {
+        void z();
+    }
+
+    public interface b {
+        void x(Uid uid, Uid uid2);
+    }
+
+    public interface c {
+        void onYYServiceBound(boolean z);
+    }
+
+    final class u implements t6n {
+        @Override // video.like.t6n
+        public final IBinder W(String str) {
+            try {
+                return vbs.i.W(str);
+            } catch (Exception unused) {
+                return null;
+            }
+        }
+    }
+
+    final class v implements yca {
+        @Override // video.like.yca
+        public final void report(@NonNull HashMap hashMap) {
+            if (t5o.z(8L)) {
+                w82.y().getClass();
+                w82.u("0501001", hashMap);
+            }
+        }
+    }
+
+    final class w implements c {
+        final /* synthetic */ Runnable z;
+
+        w(Runnable runnable) {
+            this.z = runnable;
+        }
+
         @Override // video.like.vbs.c
         public final void onYYServiceBound(boolean z) {
+            vbs.e0(this);
+            this.z.run();
+        }
+    }
+
+    final class x implements Runnable {
+        @Override // java.lang.Runnable
+        public final void run() {
+            synchronized (vbs.class) {
+                vbs.f19955x = false;
+            }
+        }
+    }
+
+    final class y implements c {
+        @Override // video.like.vbs.c
+        public final void onYYServiceBound(boolean z) {
+            int i;
             try {
-                chb E = vbs.E();
-                int i = ABSettingsConsumer.n4;
-                E.Kd(ABSettingsDelegate.INSTANCE.isSupportPartial());
-            } catch (Exception unused) {
+                i = vbs.Q();
+            } catch (YYServiceUnboundException e) {
+                hrp.e("YYGlobals", "getProtoXExpGroup", e);
+                i = -1;
             }
+            if (i == -1 || vbs.u == i) {
+                return;
+            }
+            vbs.u = i;
+            vbs.l(vbs.u);
         }
     }
 
-    final class b implements Runnable {
-        final /* synthetic */ Context z;
-
-        b(Context context) {
-            this.z = context;
+    final class z extends q6n {
+        @Override // video.like.q6n
+        public final void u() {
+            vbs.i = null;
+            vbs.h();
+            m6n.x().b();
+            if (Utils.S(ptk.z())) {
+                m1b.x().j();
+                ea9.y();
+            }
+            vbs.l = false;
+            vbs.i();
+            zv1.u().d();
+            dt1.x().getClass();
+            u1b.g(j8l.f()).k();
+            u1b.g(j8l.f()).m();
         }
 
-        @Override // java.lang.Runnable
-        public final void run() {
-            Context context = this.z;
-            zxf.this.getClass();
+        @Override // video.like.q6n
+        public final void v(IBinder iBinder) {
+            v5d.z = SystemClock.elapsedRealtime();
+            vbs.i = chb.z.y(iBinder);
+            vbs.h();
+            vbs.a.u(vbs.c);
+            boolean S = Utils.S(ptk.z());
+            if (S) {
+                vbs.k();
+                vbs.o();
+                AppExecutors g = AppExecutors.g();
+                TaskType taskType = TaskType.BACKGROUND;
+                g.a(taskType, new kcs());
+                vbs.p();
+                ea9.x();
+                AppExecutors.g().a(taskType, new lcs());
+            }
+            vbs.j(S);
+            vbs.n();
+            qdp.w(new kbs(0));
+            vbs.g();
+            vbs.f();
+            enh x2 = enh.x();
+            Context w = gn0.w();
+            x2.getClass();
+            guj.a().b(w);
+            m6n x3 = m6n.x();
+            if (x3 != null) {
+                x3.a();
+            }
+        }
+
+        @Override // video.like.q6n
+        public final Handler w() {
+            if (vbs.v) {
+                return rh4.y();
+            }
+            return null;
+        }
+    }
+
+    static {
+        System.currentTimeMillis();
+        y = SystemClock.elapsedRealtime();
+        f19955x = false;
+        u = -1;
+        a = new hy1();
+        b = new z();
+        c = new u();
+        d = new CopyOnWriteArrayList();
+        e = new CopyOnWriteArrayList();
+        f = new x();
+        g = new LinkdClient();
+        h = new AtomicBoolean(false);
+        j = new HashSet<>();
+        k = new HashSet<>();
+        l = false;
+        f19954m = new v();
+    }
+
+    public static mba A() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (mba) a.y(mba.class);
+        }
+        throw new YYServiceUnboundException("appUserManager YYService is not bound!");
+    }
+
+    public static synchronized void B() {
+        boolean z2;
+        synchronized (vbs.class) {
+            if (W()) {
+                return;
+            }
+            if (!Utils.S(ptk.z())) {
+                tjf.x("mark", "avoid binding YYService from service process");
+                return;
+            }
+            if (f19955x) {
+                return;
+            }
+            f19955x = true;
             try {
-                long[] c = e3o.c();
-                rx7.j(context);
-                e3o.d("FirebaseApp", c);
-                PerformanceMonitorInstaller.i(SystemClock.uptimeMillis() - c[0]);
-            } catch (Exception e) {
-                hrp.w("like-app", "failed to init firebase", e);
+                Intent intent = new Intent(gn0.w(), (Class<?>) YYService.class);
+                intent.putExtra("FromYYGlobal", true);
+                z2 = gn0.w().bindService(intent, b, 65);
+            } catch (Exception e2) {
+                tjf.w("mark", "YYGlobals.bind YYService caught Exception", e2);
+                z2 = false;
             }
-        }
-    }
-
-    final class c implements ue2 {
-        @Override // video.like.ue2
-        public final void onFailure(ge2 ge2Var, IOException iOException) {
-        }
-
-        @Override // video.like.ue2
-        public final void onResponse(ge2 ge2Var, m8m m8mVar) throws IOException {
-        }
-    }
-
-    final class d implements Runnable {
-        final /* synthetic */ Context z;
-
-        d(Context context) {
-            this.z = context;
-        }
-
-        @Override // java.lang.Runnable
-        public final void run() {
-            hrp.u("LOG", "xlog so load");
-            dlh.w0().getClass();
-            fwd.z();
-            boolean w = sg.bigo.asyncinflate.y.w();
-            Context context = this.z;
-            if (w) {
-                sg.bigo.asyncinflate.y.z.getClass();
-                Intrinsics.checkNotNullParameter(context, "context");
-                try {
-                    ts3 ts3Var = new ts3(context, C2433R.style.hb);
-                    new LinearLayout(ts3Var);
-                    new ViewStub(ts3Var);
-                    new FrameLayout(ts3Var);
-                    new FitWindowsLinearLayout(ts3Var);
-                    new ViewStubCompat(ts3Var, null);
-                    new ContentFrameLayout(ts3Var);
-                    new AppCompatTextView(ts3Var);
-                    new HackViewPager(ts3Var);
-                    new View(ts3Var);
-                    new PagerSlidingTabStrip(ts3Var);
-                    new ViewPager2(ts3Var);
-                    new LiveGlobalButton(ts3Var, null, 0, 6, null);
-                    new AppCompatImageView(ts3Var);
-                    new BigoSvgaView(ts3Var);
-                    new DotView(ts3Var);
-                    new AppBarLayout(ts3Var);
-                    new Toolbar(ts3Var);
-                    new RelativeLayout(ts3Var);
-                    new Space(ts3Var);
-                    new MaterialRefreshLayout(ts3Var);
-                    new ConstraintLayout(ts3Var);
-                    new TextView(ts3Var);
-                    new RecyclerView(ts3Var);
-                    new HollowTextView(ts3Var);
-                    new HWSafeTextView(ts3Var);
-                    new ImageView(ts3Var);
-                    new android.widget.Space(ts3Var);
-                    new AutoResizeTextView(ts3Var);
-                } catch (Exception e) {
-                    eva.z(e, "preInitForLaunchView error:", "AsyncInflateBiz");
-                }
+            if (z2) {
+                qdp.v(f, 20000L);
+            } else {
+                tjf.x("mark", "YYGlobals.bind YYService return false!");
+                f19955x = false;
             }
-            nn0.y(context);
-            ezp.x(context);
-        }
-    }
-
-    final class e implements Runnable {
-        e() {
-        }
-
-        @Override // java.lang.Runnable
-        public final void run() {
-            b3o b3oVar = b3o.z;
-            b3o.x("initddHeif", new eq3(zxf.this, 6));
-        }
-    }
-
-    final class f implements Thread.UncaughtExceptionHandler {
-        @Override // java.lang.Thread.UncaughtExceptionHandler
-        public final void uncaughtException(Thread thread, Throwable th) {
-            me0.x();
-            AppExecutors.g().a(TaskType.BACKGROUND, new dyj.v());
-        }
-    }
-
-    final class g implements VisitorOperationCache.y {
-        @Override // sg.bigo.live.utils.VisitorOperationCache.y
-        public final void z(int i, Context context) {
-            sg.bigo.live.login.b.N(i, context);
-        }
-    }
-
-    final class u implements jcn {
-        u() {
-        }
-
-        @Override // video.like.jcn
-        public final void z(ArrayList arrayList) {
-            zxf.p(zxf.this);
-            DownloadSwitcher.x(ABSettingsDelegate.INSTANCE.getDownloadStraegyConfig());
-            p41 p41Var = p41.z;
-            p41.v();
-            p41.a();
-            p41.c(false);
-            uc6.x();
-            jvk.z();
-        }
-    }
-
-    final class v implements Runnable {
-        v() {
-        }
-
-        @Override // java.lang.Runnable
-        public final void run() {
-            Application context = ((com.yy.iheima.startup.w) zxf.this).z;
-            sg.bigo.asyncinflate.y.z.getClass();
-            Intrinsics.checkNotNullParameter(context, "context");
-            try {
-                ts3 ts3Var = new ts3(context, C2433R.style.hb);
-                new WebpCoverImageView(ts3Var);
-                new YYAvatar(ts3Var);
-                new YYNormalImageView(ts3Var);
-                new YYImageView(ts3Var);
-                new ScaleImageView(ts3Var);
-            } catch (Exception e) {
-                eva.z(e, "preInitForFrescoView error:", "AsyncInflateBiz");
-            }
-        }
-    }
-
-    final class w extends wkf {
-        @Override // video.like.wkf
-        public final void y(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
-            tjf.x(str, str2);
-        }
-
-        @Override // video.like.wkf
-        public final void z(@NonNull String str, @NonNull String str2) {
-            tjf.x(str, str2);
-        }
-    }
-
-    final class x implements jcn {
-        @Override // video.like.jcn
-        public final void z(ArrayList arrayList) {
-            sg.bigo.titan.w.e().l();
-        }
-    }
-
-    final class y implements Runnable {
-        @Override // java.lang.Runnable
-        public final void run() {
-            int i = ABSettingsConsumer.n4;
-            vbs.i0(ABSettingsDelegate.INSTANCE.getYYServiceAsyncSwitch() == 1);
-            vbs.B();
-        }
-    }
-
-    final class z extends nx6 {
-        @Override // video.like.nx6
-        protected final void v() {
-            ljp.n().j();
         }
     }
 
     public static void C() {
-        if (DownloadSwitcher.z() != 2) {
+        if (W()) {
             return;
         }
-        String[] strArr = {"https://img.like.video/asia_live/4h2/2wSKgg.png", "https://videosnap.like.video/asia_live/4h2/2wSKgg.png"};
-        for (int i2 = 0; i2 < 2; i2++) {
-            ((sp9) s7n.z(sp9.class)).d().z(new l4m.z().e(strArr[i2]).y()).h(new c());
-        }
+        B();
     }
 
-    public static String E() {
-        return h;
-    }
-
-    private static void N() {
-        HashMap<ABKey, String> hashMap = new HashMap<>();
-        ABKey aBKey = ABKey.SPEED_ESTIMATE_TYPE;
-        StringBuilder sb = new StringBuilder("");
-        ABSettingsDelegate aBSettingsDelegate = ABSettingsDelegate.INSTANCE;
-        sb.append(aBSettingsDelegate.getNervSpdEstimateMode());
-        hashMap.put(aBKey, sb.toString());
-        hashMap.put(ABKey.DOWNLOAD_CONF, "" + aBSettingsDelegate.getNervDownloadConfig());
-        hashMap.put(ABKey.UPLOAD_CONF, "" + aBSettingsDelegate.getNervUploadConfig());
-        hashMap.put(ABKey.CHAN_SPEC_CONF, aBSettingsDelegate.getNervChanSpecConf());
-        hashMap.put(ABKey.CHAN_SPEC_TASKPARAMS, aBSettingsDelegate.getNervChanSpecTaskParams());
-        hashMap.put(ABKey.CACHE_EXPIRE_TS, "" + aBSettingsDelegate.getNervCacheExpireTs());
-        hashMap.put(ABKey.PLAY_CHAN_NUM, "" + aBSettingsDelegate.getNervPlayChanNum());
-        hashMap.put(ABKey.DOWNLOAD_VIDEO_CONF, "" + aBSettingsDelegate.getNervDownloadVideoConfig());
-        hashMap.put(ABKey.UPLOAD_VIDEO_CONF, "" + aBSettingsDelegate.getNervUploadVideoConfig());
-        hashMap.put(ABKey.DOWNLOAD_SMALL_CONF, "" + aBSettingsDelegate.getNervDownloadSmallConfig());
-        hashMap.put(ABKey.UPLOAD_SMALL_CONF, "" + aBSettingsDelegate.getNervUploadSmallConfig());
-        hashMap.put(ABKey.DOWNLOAD_LARGE_CONF, "" + aBSettingsDelegate.getNervDownloadLargeConfig());
-        hashMap.put(ABKey.UPLOAD_LARGE_CONF, "" + aBSettingsDelegate.getNervUploadLargeConfig());
-        hashMap.put(ABKey.THEAD_CONF, "" + aBSettingsDelegate.getNervThreadConfig());
-        hashMap.put(ABKey.IDENTIYY_CONF, aBSettingsDelegate.getNervFilterIdentityConf());
-        hashMap.put(ABKey.ACK_SEND_CONF, "" + aBSettingsDelegate.getAckSendStrategySwitch());
-        hashMap.put(ABKey.BWESAMPLE_REPORT, "" + aBSettingsDelegate.getBwesampleFlag());
-        hashMap.put(ABKey.BWESAMPLE_MODE, "" + aBSettingsDelegate.getBwesampleMode());
-        hashMap.put(ABKey.PIECE_SAMPLE_MODE, "" + aBSettingsDelegate.getPiecesampleMode());
-        hashMap.put(ABKey.VIDEO_COMPATIBILITY_MODE_CONF, "" + aBSettingsDelegate.getVideoModeStrategySwitch());
-        hashMap.put(ABKey.VIDEO_UPLOAD_PRIORITY_CONF, "" + aBSettingsDelegate.getVideoUploadPriorityConf());
-        hashMap.put(ABKey.PLAYING_VIDEO_FLUSH_CONF, "" + aBSettingsDelegate.getPlayingVideoFlushConf());
-        hashMap.put(ABKey.CLEAR_REVBUF_WHEN_CONNECTION_IDEL, "" + aBSettingsDelegate.getNervClearRcvBufConnIdelSwitch());
-        hashMap.put(ABKey.VIDEO_LEVEL_SWITCH_STRATEGY_CONF, "" + ABSettingsConsumer.i1());
-        hashMap.put(ABKey.OVERRIDE_TIMEOUT_IP_THRESHOLD, "" + aBSettingsDelegate.getNervDownOverrideTimeoutIpThreshold());
-        hashMap.put(ABKey.STAT_CHANNEL_CONF, aBSettingsDelegate.getStatChannelConf());
-        hashMap.put(ABKey.ENABLE_REGET_TOKEN_PUSH, aBSettingsDelegate.getNervEnableRegetTokenPush());
-        hashMap.put(ABKey.NEW_DECODE_ESTIMATE, "" + aBSettingsDelegate.newDecodeEstimate());
-        hashMap.put(ABKey.LIKEE_LEVEL_MASK, "" + aBSettingsDelegate.likeeLevelMask());
-        hashMap.put(ABKey.RES_THRESHOLD_CHECK, "" + aBSettingsDelegate.resThresholdCheck());
-        hashMap.put(ABKey.SHORT_VIDEO_ABR, SettingGroupHelper.u());
-        for (Map.Entry<ABKey, String> entry : hashMap.entrySet()) {
-        }
-        dlh.w0().i0(hashMap);
-        String nervDownPingInterval = ABSettingsDelegate.INSTANCE.getNervDownPingInterval();
-        if (!TextUtils.isEmpty(nervDownPingInterval)) {
-            try {
-                dlh.w0().z(ChanType.DOWNLOAD, new ConnectionPoolConfig(5, 90, 10, true, Integer.parseInt(nervDownPingInterval)));
-            } catch (Exception unused) {
-            }
-        }
-        HashMap hashMap2 = new HashMap();
-        ABSettingsDelegate aBSettingsDelegate2 = ABSettingsDelegate.INSTANCE;
-        hashMap2.put("target>filetransfer.entry>ewma.spicklevelmode", Long.valueOf(aBSettingsDelegate2.getPicklevelMode()));
-        hashMap2.put("target>filetransfer.entry>report.speedmode", Long.valueOf(aBSettingsDelegate2.getBwEstimateMode()));
-        hashMap2.put("target>filetransfer.entry>report.bweside", Long.valueOf(aBSettingsDelegate2.getBweSide()));
-        hashMap2.put("target>filetransfer.entry>report.avgspeed", Long.valueOf(aBSettingsDelegate2.getAvgSpeed()));
-        hashMap2.put("target>filetransfer.entry>report.use264", Long.valueOf(aBSettingsDelegate2.getUse264()));
-        hashMap2.put("target>filetransfer.entry>picklevelindependent", Long.valueOf(aBSettingsDelegate2.getPicklevelindependent()));
-        hashMap2.put("target>filetransfer.entry>play.own", Long.valueOf(aBSettingsDelegate2.getPlayOwn()));
-        hashMap2.put("target>filetransfer.entry>decode.mode", Long.valueOf(aBSettingsDelegate2.getDecodeMode()));
-        hashMap2.put("target>filetransfer.entry>report.bwedef", Long.valueOf(aBSettingsDelegate2.getBweDef()));
-        hashMap2.put("target>filetransfer.entry>report.limitlevel", Long.valueOf(aBSettingsDelegate2.getLimitReslevel()));
-        hashMap2.put("target>filetransfer.entry>abrparam", Long.valueOf(aBSettingsDelegate2.getAbrParam()));
-        et7.w(hashMap2);
-        chb E = vbs.E();
-        if (E != null) {
-            try {
-                E.Kd(aBSettingsDelegate2.isSupportPartial());
-            } catch (Exception unused2) {
-            }
-        } else {
-            vbs.t(new a());
-        }
-        ABSettingsDelegate aBSettingsDelegate3 = ABSettingsDelegate.INSTANCE;
-        n1l.w(aBSettingsDelegate3.isSupportPartial());
-        n1l.v(aBSettingsDelegate3.getTraceUriConfig());
-    }
-
-    public static void n(zxf zxfVar) {
-        e62.w(zxfVar.f5817x, new IntentFilter("android.intent.action.LOCALE_CHANGED"), null, null);
-    }
-
-    public static void o(zxf zxfVar, hv9 hv9Var) {
-        if (zxfVar.e) {
-            return;
-        }
-        int v2 = hv9Var.v();
-        if ((v2 & 8) == 8 || (v2 & 4) == 4) {
-            zxfVar.e = true;
-            sg.bigo.sdk.blivestat.u.H().getClass();
-            new GNStatReportWrapper().putData("heif_error", v2 + "").reportDefer("0501073");
-        }
-    }
-
-    static /* bridge */ /* synthetic */ void p(zxf zxfVar) {
-        zxfVar.getClass();
-        N();
-    }
-
-    public final void B() {
-        pcp pcpVar;
-        int i2 = 1;
-        p5e.z(new csr.z());
-        lxd.j().g(DeepLinkActivity.class.getName());
-        lxd.j().h(new fzf());
-        lxd.j().h(new n51());
-        lxd.j().h(new sxh());
-        lxd.j().h(new LiveAudioPlaybackCycle());
-        d6b d6bVar = (d6b) gw1.y(d6b.class);
-        if (d6bVar != null) {
-            d6bVar.b();
-        }
-        c();
-        GsonHelper.w(VideoSimpleItem.class, new VideoSimpleItem.VideoGsonAdapter());
-        com.yy.iheima.h.z(new f());
-        b3o b3oVar = b3o.z;
-        b3o.x("markUIProcessInit", new e7());
-        int i3 = Build.VERSION.SDK_INT;
-        if (i3 == 27) {
-            this.z.registerActivityLifecycleCallbacks(new rxp());
-        }
-        gip.z zVar = this.u;
-        zVar.z("Step3");
-        i(true);
-        com.yy.iheima.startup.w.e();
-        r9q.b();
-        sb2.z();
-        if (ibs.z) {
-            jg0.z();
-        }
-        yrg.y().x(new k0q());
-        yrg.y().z(this.z, this.y);
-        VideoLikedCache videoLikedCache = VideoLikedCache.z;
-        VideoLikedCache.v(true);
-        bo0.z();
-        AppExecutors.g().a(TaskType.BACKGROUND, new f7());
-        VisitorOperationCache.x(new g());
-        s7e.y(new o6e());
-        d6b d6bVar2 = (d6b) gw1.y(d6b.class);
-        if (d6bVar2 != null) {
-            d6bVar2.y();
-            d6bVar2.z();
-        }
-        anh c2 = anh.c();
-        c2.getClass();
-        AppExecutors.g().a(TaskType.BACKGROUND, c2.new x());
-        if (d6bVar2 != null) {
-            qdp.v(new t75(d6bVar2, 3), d6bVar2.d());
-        }
-        zVar.z("create");
-        if (ibs.z && i3 >= 28) {
-            HashSet<Integer> hashSet = Utils.f;
-            try {
-                Class.forName("android.content.pm.PackageParser$Package").getDeclaredConstructor(String.class).setAccessible(true);
-            } catch (Exception unused) {
-            }
-            try {
-                Class<?> cls = Class.forName("android.app.ActivityThread");
-                Method declaredMethod = cls.getDeclaredMethod("currentActivityThread", null);
-                declaredMethod.setAccessible(true);
-                Object invoke = declaredMethod.invoke(null, null);
-                Field declaredField = cls.getDeclaredField("mHiddenApiWarningShown");
-                declaredField.setAccessible(true);
-                declaredField.setBoolean(invoke, true);
-            } catch (Exception unused2) {
-            }
-        }
-        int i4 = fj1.v;
-        int i5 = a8m.z;
-        o04.v(new ys4());
-        le6 le6Var = le6.z;
-        i.f();
-        xkf.w(j.z);
-        this.z.registerActivityLifecycleCallbacks(new z());
-        AppExecutors.g().d(TaskType.IO, 300000L, new d7(i2));
-        if (com.yy.iheima.l.u.z(this.z).a()) {
-            LikeRecordStatReporter.reportWebViewLocked();
-        }
-        int i6 = kj3.f15344x;
-        qzk.v();
-        pv callBack = new pv();
-        Intrinsics.checkParameterIsNotNull(callBack, "callBack");
-        qzk.w(callBack);
-        ys4 callBack2 = new ys4();
-        Intrinsics.checkParameterIsNotNull(callBack2, "callBack");
-        SDKLog.w(callBack2);
-        ZipDecompressor decompress = new ZipDecompressor();
-        Intrinsics.checkParameterIsNotNull(decompress, "decompress");
-        CompressFactory compressFactory = CompressFactory.INSTANCE;
-        compressFactory.addDecompressor(decompress);
-        TarZstdDecompressor decompress2 = new TarZstdDecompressor();
-        Intrinsics.checkParameterIsNotNull(decompress2, "decompress");
-        compressFactory.addDecompressor(decompress2);
-        yu1.z();
-        sg.bigo.live.bigostat.info.stat.b.l().p();
-        ThirdPartAwakeComponent.z.getClass();
-        AppExecutors g2 = AppExecutors.g();
-        TaskType taskType = TaskType.BACKGROUND;
-        pcpVar = ThirdPartAwakeComponent.c;
-        g2.d(taskType, 60000L, pcpVar);
-        sg.bigo.asyncinflate.y.z.getClass();
-        AsyncInflateManager.u.getClass();
-        AsyncInflateManager.y.z().a(new sg.bigo.asyncinflate.z());
-    }
-
-    public final void D() {
-        hrp.u("java_crash_catch", "install ? true");
-        com.yy.iheima.a.y(this.z);
-    }
-
-    public final void F() {
-        bm0.w().v(this.z);
-    }
-
-    public final void G() {
-        vo2.u(this.z);
-        ci0.n(new cl0());
-        new cgq();
-    }
-
-    public final void H() {
-        d(this.y, true);
-        io7.w().x(this.z, true);
-        gyh v2 = gyh.v();
-        xvh xvhVar = xvh.z;
-        v2.a();
-        gyh.v().b();
-        uk0.a(new byf());
-        MyApplication myApplication = this.z;
-        synchronized (com.yy.iheima.startup.w.class) {
-            bmb.z.getClass();
-            if (bmb.z.z() != null) {
-                bmb.z.z().D(myApplication);
-            }
-        }
-        final d6b d6bVar = (d6b) gw1.y(d6b.class);
-        if (d6bVar != null) {
-            rh4.y().post(new Runnable() { // from class: com.yy.iheima.startup.x
-                @Override // java.lang.Runnable
-                public final void run() {
-                    zxf zxfVar = zxf.this;
-                    IntentFilter intentFilter = new IntentFilter();
-                    intentFilter.addAction("android.intent.action.USER_PRESENT");
-                    intentFilter.addAction("android.intent.action.SCREEN_ON");
-                    intentFilter.addAction("android.intent.action.SCREEN_OFF");
-                    zxfVar.z.registerReceiver(new f(d6bVar), intentFilter, null, rh4.y());
-                }
-            });
-            d6bVar.w();
-        }
-    }
-
-    public final void I() {
-        MyApplication myApplication;
-        if (((Boolean) mgn.z("v_app_status", "KEY_APP_INSTALL_REPORT", Boolean.FALSE, 4)).booleanValue() || (myApplication = this.z) == null) {
+    public static void D(String str) {
+        C();
+        if (i == null) {
             return;
         }
         try {
-            InstallReferrerClient build = InstallReferrerClient.newBuilder(myApplication).build();
-            Intrinsics.checkNotNullExpressionValue(build, "build(...)");
-            build.startConnection(new kzb(build));
-            int i2 = o35.f16799x;
-            o35.w(DeeplinkSource.GP_INSTALL_REFER);
-        } catch (Throwable th) {
-            t9.v("getInstallRefferrer exception ", "InstallReferrerHelper", th);
+            i.M2(str);
+        } catch (RemoteException unused) {
         }
     }
 
-    public final void J() {
-        String str = "";
-        rwr.z().getClass();
-        try {
-            WebViewSDK webViewSDK = WebViewSDK.INSTANC;
-            webViewSDK.setDebug(false);
-            webViewSDK.setReporter(new t23());
-            c3m c3mVar = new c3m();
-            String b2 = fvj.b();
-            if (b2 == null) {
-                b2 = "";
-            }
-            c3mVar.f11761x = b2;
-            LocationInfo v2 = zif.v(gn0.w());
-            if (v2 != null) {
-                String str2 = v2.longitude + "," + v2.latitude;
-                if (str2 == null) {
-                    str2 = "";
-                }
-                c3mVar.u = str2;
-            }
-            String str3 = Build.MODEL;
-            if (str3 != null) {
-                str = str3;
-            }
-            c3mVar.v = str;
-            c3mVar.z = "Like";
-            c3mVar.a = new qwr();
-            webViewSDK.setReportConfig(c3mVar);
-            webViewSDK.setWebkitLogger(new qyr());
-            CloudSettingsDelegate cloudSettingsDelegate = CloudSettingsDelegate.INSTANCE;
-            webViewSDK.setEnableStatisticInject(cloudSettingsDelegate.getHtmlInjectEnabled());
-            if (cloudSettingsDelegate.getBigoHttpClientEnabled() && sg.bigo.titan.w.e().f() != null) {
-                int i2 = xxr.y;
-                webViewSDK.setOkHttpClient(xxr.y(((z5a) sg.bigo.titan.w.e().f()).L()));
-            }
-            vnc.u().d();
-            vnc.u().x(cwr.z());
-            vnc.u().y(new pwr());
-        } catch (Exception e2) {
-            hrp.x("WebSDKInitHelper", e2.toString());
-        }
-        NimbusSDKInitHelper.z.x(this.z);
+    public static chb E() {
+        C();
+        return i;
     }
 
-    public final void K(Context context) {
-        long seconds;
-        long j;
-        kjp.z().x(new rip());
-        tip.z zVar = new tip.z();
-        zip zipVar = new zip();
-        c23 v2 = NetworkStatExtraInfoManager.v();
-        zVar.a(new e3m());
-        zVar.u(new zjf());
-        zVar.v(new ydf());
-        zVar.b(kjp.z());
-        zVar.w(zipVar);
-        byte b2 = (byte) 4;
-        File externalCacheDir = this.z.getExternalCacheDir();
-        if (externalCacheDir == null) {
-            externalCacheDir = this.z.getCacheDir();
+    public static uea F() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (uea) a.y(uea.class);
         }
-        String str = externalCacheDir.getAbsolutePath() + "/nerv-cache";
-        h = str;
-        if (m2r.h0(yco.y()) <= 8.0d) {
-            seconds = TimeUnit.HOURS.toSeconds(1L);
-            j = AllAlbumPicFragment.MAX_VIDEO_SIZE;
-        } else {
-            seconds = TimeUnit.HOURS.toSeconds(4L);
-            j = 104857600;
-        }
-        z.C1236z c1236z = new z.C1236z(str, !gn0.b());
-        c1236z.w(b2);
-        c1236z.x(j, seconds);
-        c1236z.y(ConnectionType.DOWNLOAD, new sg.bigo.titan.nerv.y(5));
-        zVar.z.e = c1236z.z();
-        zVar.x(sip.z(Utils.o(gn0.w(), false)));
-        zVar.y(v2);
-        sg.bigo.titan.w.e().g(zVar.z(context, 2, new g27(), new ei0(), new t31()));
-        s7n.y(sp9.class, new tp9(sg.bigo.titan.w.e().f(), zipVar.z()));
-        gcn.f(new x());
+        throw new YYServiceUnboundException("IClientInfoManager YYService is not bound yet");
     }
 
-    public final void L() {
-        try {
-            wkf.w(new w(2));
-            z.C0115z c0115z = new z.C0115z();
-            c0115z.m(new g77(0, 2, 2L, TimeUnit.MINUTES, new LinkedBlockingQueue(), new wxf()));
-            c0115z.n(g77.z(new xxf()));
-            androidx.work.z zVar = new androidx.work.z(c0115z);
-            jxn.z.v(this.z, zVar, this.y);
-            WorkManager.v(this.z, zVar);
-        } catch (Exception e2) {
-            com.yy.iheima.h.c(e2, false, null);
+    public static dhb G() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (dhb) a.y(dhb.class);
         }
+        throw new YYServiceUnboundException("config YYService is not bound yet");
     }
 
-    public final void M() {
-        vbs.h0(this.z);
-        vbs.V(this.y);
-        b3o b3oVar = b3o.z;
-        b3o.x(" YYGlobals.bound", new y());
-    }
-
-    @Override // video.like.ln0
-    public final void onConfigurationChanged(Configuration configuration) {
-        v4d.a(this.z, configuration.locale);
-        if (PerformanceMonitorInstaller.d()) {
-            zl5.i();
-            sg.bigo.live.imchat.videomanager.z.y0();
-            ovh.w();
-            eei.k();
-        }
-    }
-
-    @Override // video.like.ln0
-    public final void onCreate() {
-        gip.x().v();
-        gip.z zVar = this.u;
-        zVar.z("Step0");
-        long currentTimeMillis = System.currentTimeMillis();
-        com.yy.iheima.startup.w.a = currentTimeMillis;
-        e7e.h = currentTimeMillis;
-        e7e.a = SystemClock.elapsedRealtime();
-        ibs.z = false;
-        boolean z2 = true;
-        w99.z = true;
-        w99.y = false;
-        a5e.y();
-        sg.bigo.live.pref.x.z();
-        s5d s5dVar = s5d.z;
-        s5dVar.x();
-        s5dVar.w();
-        s5dVar.z(new fbn());
-        s5dVar.z(new od3());
-        s5dVar.z(new n());
-        s5d.v();
-        h3o.x(this.z, this);
-        h3o.w();
-        if (Utils.S(this.y)) {
-            WealthLevelManager wealthLevelManager = WealthLevelManager.z;
-            wealthLevelManager.getClass();
-            ea9.z(wealthLevelManager);
-            MysticalManager mysticalManager = MysticalManager.z;
-            mysticalManager.getClass();
-            ea9.z(mysticalManager);
-        }
-        von.y().v(new ayf());
-        CrashProtectionModule.x();
-        this.z.registerActivityLifecycleCallbacks(com.yy.iheima.startup.w.b);
-        this.z.registerActivityLifecycleCallbacks(new sg.bigo.live.monitor.y());
-        if ("Huawei".equalsIgnoreCase(Build.MANUFACTURER)) {
-            qef.z(this.z);
-        }
-        b3o b3oVar = b3o.z;
-        b3o.x("register-local-change-receiver", new m03(this, 3));
-        SystemClock.elapsedRealtime();
-        ru3.c(new FloatWindowController());
-        yar yarVar = new yar();
-        i72 i72Var = new i72();
-        int i2 = lem.z;
-        boolean z3 = ibs.z;
-        cwd.y = 48;
-        cwd.z = z3;
-        cwd.f12088x = "";
-        dwd.c(ru3.x(), new a2q(yarVar, i72Var));
-        LiveMediaPresetter.b();
-        aef.z = new cyf(this);
-        VenusLogCallback.setVenusLogCallback(new dyf());
-        zdf.z = new eyf();
-        zcs.c().f();
-        zVar.z("Step1");
-        o3l.c = "socks.like.video";
-        if (vo2.a()) {
-            o3l.d = "";
-            o3l.e = "";
-            o3l.f = "";
-        } else {
-            o3l.d = "182.247.249.113";
-            o3l.e = "36.248.20.21";
-            o3l.f = "112.29.177.248";
-        }
-        i33.b();
-        i33.v();
-        i33.u();
-        i33.a();
-        hi0.z();
-        gnh.x(new rff());
-        knh.z(null);
-        NetworkReceiver.w().v(this.z);
-        zVar.z("Step2");
-        this.w.z(vcs.w());
-        com.yy.iheima.startup.w.j(new e());
-        b3o.x("FinalizeDaemonOptimize-init", new qw7());
-        vbs.s(this);
-        vbs.t(new vbs.c() { // from class: video.like.uxf
-            @Override // video.like.vbs.c
-            public final void onYYServiceBound(boolean z4) {
-                zxf.this.getClass();
-                n9i.y();
-                LikeeConfigInitHelperKt.c();
-                gcn.g();
-            }
-        });
-        AppExecutors.g().d(TaskType.BACKGROUND, 3000L, new o95(z2));
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.f.x();
-        h3o.v();
-        PerformanceMonitorInstaller.l(SystemClock.elapsedRealtime() - elapsedRealtime);
-        PerformanceMonitorInstaller.k();
-        zVar.z("finish");
-        hrp.u("like-app", "MainApplication.onCreate(): finish");
-    }
-
-    @Override // video.like.ln0
-    public final void onTrimMemory(int i2) {
-        if (PerformanceMonitorInstaller.d() && !this.g) {
-            this.g = true;
-            qdp.v(new q75(this, 3), 15000L);
-            this.w.y(i2);
-            if (t9b.c().isValid()) {
-                fbk.V0(i2);
-                zya h2 = z.C1011z.h();
-                if (h2 == null || !z.C1011z.b()) {
-                    return;
-                }
-                h2.o(i2);
-            }
-        }
-    }
-
-    public final void q() {
-        try {
-            long[] c2 = e3o.c();
-            com.facebook.nativeload.y.y(this.z, ryl.y);
-            e3o.d("NativeLoader", c2);
-            long[] c3 = e3o.c();
-            MyApplication myApplication = this.z;
-            mm8.x(myApplication, eqb.y(myApplication, this.w));
-            PerformanceMonitorInstaller.j(SystemClock.uptimeMillis() - c3[0]);
-            e3o.d("Fresco_initialize", c3);
-            if (sg.bigo.asyncinflate.y.w()) {
-                rh4.y().post(new v());
-            }
-        } catch (RuntimeException e2) {
-            tjf.x("like-app", "fresco initialize error " + e2);
-        }
-    }
-
-    public final void r() {
-        long[] c2 = e3o.c();
-        ozj.v().u();
-        int i2 = GAIDGetter.v;
-        int i3 = com.yy.iheima.deeplink.s2s.z.y;
-        HandlerDelegate.y().u(new tb9());
-        o35.y();
-        e3o.d("PartialConfigHelper_init", c2);
-        long[] c3 = e3o.c();
-        String b2 = v4d.b(this.z);
-        if (!TextUtils.equals(b2, "") && vl0.z() == 0) {
-            enf.y().u(b2);
-        }
-        e3o.d("setDefaultLanguage", c3);
-    }
-
-    public final void s() {
-        kqd kqdVar;
-        kqd kqdVar2;
-        kqd kqdVar3;
-        kqd kqdVar4;
-        kqd kqdVar5;
-        kqd kqdVar6;
-        e3o.d("LocalABManager", e3o.c());
-        hrp.u("like-app", "initConfigManager");
-        kff w2 = kff.w(gn0.w());
-        ArrayList arrayList = new ArrayList();
-        try {
-            AutoPlayVideoLocalAB.f6710x.getClass();
-            arrayList.add((lff) AutoPlayVideoLocalAB.v.getValue());
-            DauPromoteGuideLocalAB.f6712x.getClass();
-            kqdVar = DauPromoteGuideLocalAB.v;
-            arrayList.add((lff) kqdVar.getValue());
-            PopularUserGuideOptLocalAB.f6718x.getClass();
-            kqdVar2 = PopularUserGuideOptLocalAB.v;
-            arrayList.add((lff) kqdVar2.getValue());
-            DetailUserGuideOptLocalAB.f6713x.getClass();
-            kqdVar3 = DetailUserGuideOptLocalAB.v;
-            arrayList.add((lff) kqdVar3.getValue());
-            AgeSexSelectLocalAB.f6709x.getClass();
-            arrayList.add((lff) AgeSexSelectLocalAB.v.getValue());
-            InterestExpMiddleEase.f6715x.getClass();
-            kqdVar4 = InterestExpMiddleEase.u;
-            arrayList.add((InterestExpMiddleEase) kqdVar4.getValue());
-            InterestExpBangladesh.f6714x.getClass();
-            kqdVar5 = InterestExpBangladesh.u;
-            arrayList.add((InterestExpBangladesh) kqdVar5.getValue());
-            ReChooseInterestPortraitAB.f6719x.getClass();
-            kqdVar6 = ReChooseInterestPortraitAB.u;
-            arrayList.add((ReChooseInterestPortraitAB) kqdVar6.getValue());
-        } catch (Exception e2) {
-            com.facebook.appevents.q.z(e2, "makeLocalModelList error:", "ABTestModule");
-        }
-        w2.a(arrayList);
-        AppExecutors.g().b(TaskType.BACKGROUND, new m(0), new d2m());
-        long[] c2 = e3o.c();
-        LiveVideoDispatcher.f(new vxf());
-        LiveVideoDispatcher.a1(ABSettingsConsumer.Z());
-        N();
-        e3o.d("updateNervConfig", c2);
-        gcn.f(new u());
-    }
-
-    @Override // video.like.vbs.b
-    public final void x(Uid uid, Uid uid2) {
-        SingleMMKVSharedPreferences.w.y("login_sharepref").edit().clear().apply();
-        bmb.z.getClass();
-        if (bmb.z.z() != null) {
-            bmb.z.z().n().reset();
-        }
-        sg.bigo.live.produce.publish.i0.z().clearAllMission();
-        SharedPreferences z2 = MultiprocessSharedPreferences.z("kk_global_pref");
-        z2.edit().putString("key_video_logs_tab_url", "").apply();
-        z2.edit().remove("key_4d_demo_new_version").remove("key_ma_demo_new_version").apply();
-        try {
-            gmm.z();
-        } catch (Exception unused) {
-        }
-        sg.bigo.live.setting.n0.b().v();
-        w73.a().c(2, 10, 18, 27);
-        t9g.a().w();
-        ddg.a().y();
-        sg.bigo.live.pref.z.x().H.x();
-        sg.bigo.live.pref.z.x().H.a(0L);
-        sg.bigo.live.pref.z.x().F.a(false);
-        t9b.u().g();
-        jvk.z();
-        uc0.a();
-        com.yy.iheima.startup.m.z(uid, uid2, new yxf(0));
-    }
-
-    @Override // video.like.ln0
-    public final void y() {
-        this.w.x(vcs.w());
-    }
-
-    @Override // video.like.ln0
-    public final void z(Context context) {
-        this.f.y(new b(context));
-        rh4.y().post(new d(context));
-        sg.bigo.live.pref.z.o(context);
-        com.yy.iheima.l.u.z(context).u();
-        x53.y(true);
-        cj0.y(true);
-        PerformanceMonitorInstaller.m(SystemClock.elapsedRealtime());
-        com.yy.iheima.e.d(SystemClock.elapsedRealtime());
-        sg.bigo.apm.plugins.boot.y.p(this);
-    }
-}
-\n~~~\n\n## video/like/guj.java\n~~~java\npackage video.like;
-
-import android.content.Context;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import com.huawei.hms.support.hianalytics.HiAnalyticsConstant;
-import com.ss.android.ugc.tools.mob.perform.Performance;
-import com.vk.silentauth.SilentAuthInfo;
-import com.yy.iheima.outlets.YYServiceUnboundException;
-import com.yysdk.mobile.vpsdk.utils.RunUtil;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
-import m.x.common.proto.http.PTHttpException;
-import org.json.JSONException;
-import org.json.JSONObject;
-import sg.bigo.sdk.exchangekey.SignUtil;
-import video.like.o8a;
-
-/* loaded from: classes8.dex */
-public final class guj {
-    private static volatile guj w;
-
-    /* renamed from: x, reason: collision with root package name */
-    private Context f13791x;
-    private y z = new y();
-    private f9a y = new f9a();
-
-    private static class w {
-        boolean v;
-        o8a.z w;
-
-        /* renamed from: x, reason: collision with root package name */
-        x f13792x;
-        qqa y;
-        String z;
-
-        public w(String str, qqa qqaVar, o8a.z zVar, x xVar) {
-            this.z = str;
-            this.y = qqaVar;
-            this.w = zVar;
-            this.f13792x = xVar;
-        }
-    }
-
-    public interface x {
-        void onFailure(Exception exc);
-
-        void onSuccess(String str);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    static class y {
-        private boolean y;
-        private String z;
-
-        /* renamed from: x, reason: collision with root package name */
-        private ArrayList f13793x = new ArrayList();
-        private AtomicInteger w = new AtomicInteger();
-
-        y() {
-        }
-
-        static void v(y yVar) {
-            synchronized (yVar) {
-                try {
-                    ArrayList arrayList = new ArrayList(yVar.f13793x);
-                    yVar.f13793x.clear();
-                    Iterator it = arrayList.iterator();
-                    while (it.hasNext()) {
-                        w wVar = (w) it.next();
-                        if (wVar.v) {
-                            o8a.y();
-                            wVar.w.w = true;
-                        }
-                        guj.a().v(wVar);
-                    }
-                } catch (Throwable th) {
-                    throw th;
-                }
-            }
-        }
-
-        static void w(y yVar, int i) {
-            if (i < 2) {
-                if (yVar.y) {
-                    return;
-                }
-                yVar.y = true;
-                try {
-                    iuj iujVar = new iuj(yVar);
-                    mba A = vbs.A();
-                    if (A == null) {
-                        iujVar.onOpFailed(9);
-                    } else {
-                        A.id(new z8m(iujVar));
-                    }
-                    return;
-                } catch (RemoteException | Exception unused) {
-                    return;
-                }
-            }
-            synchronized (yVar) {
-                try {
-                    ArrayList arrayList = new ArrayList(yVar.f13793x);
-                    yVar.f13793x.clear();
-                    Iterator it = arrayList.iterator();
-                    while (it.hasNext()) {
-                        w wVar = (w) it.next();
-                        if (wVar.v) {
-                            o8a.y();
-                            wVar.w.w = true;
-                        }
-                        x xVar = wVar.f13792x;
-                        if (xVar != null) {
-                            xVar.onFailure(new RuntimeException("update token fail"));
-                        }
-                    }
-                } finally {
-                }
-            }
-        }
-
-        public final synchronized void a(w wVar) {
-            this.f13793x.add(wVar);
-            if (!this.y) {
-                this.y = true;
-                try {
-                    iuj iujVar = new iuj(this);
-                    mba A = vbs.A();
-                    if (A == null) {
-                        iujVar.onOpFailed(9);
-                    } else {
-                        A.id(new z8m(iujVar));
-                    }
-                } catch (RemoteException | Exception unused) {
-                }
-            }
-        }
-
-        public final String u() {
-            byte[] Cf;
-            if (TextUtils.isEmpty(this.z)) {
-                try {
-                    dhb G = vbs.G();
-                    if (G != null && (Cf = G.Cf()) != null) {
-                        this.z = new String(Cf);
-                    }
-                } catch (RemoteException | YYServiceUnboundException unused) {
-                }
-            }
-            return this.z;
-        }
-    }
-
-    final class z implements ue2 {
-
-        /* renamed from: x, reason: collision with root package name */
-        final /* synthetic */ x f13794x;
-        final /* synthetic */ w y;
-        final /* synthetic */ int z;
-
-        z(int i, w wVar, x xVar) {
-            this.z = i;
-            this.y = wVar;
-            this.f13794x = xVar;
-        }
-
-        @Override // video.like.ue2
-        public final void onFailure(ge2 ge2Var, IOException iOException) {
-            w wVar = this.y;
-            guj gujVar = guj.this;
-            if (ge2Var != null && !ge2Var.isCanceled()) {
-                tjf.w("LikeHttpRequest", "Http request failed uri=" + this.z, iOException);
-                o8a.y().w(gujVar.f13791x, wVar.w, iOException, false);
-            }
-            guj.w(gujVar, wVar.y.uri());
-            this.f13794x.onFailure(iOException);
-        }
-
-        /* JADX WARN: Removed duplicated region for block: B:16:0x005c A[Catch: Exception -> 0x0088, TRY_ENTER, TryCatch #0 {Exception -> 0x0088, blocks: (B:7:0x0021, B:16:0x005c, B:18:0x0060, B:22:0x008a, B:33:0x00b9, B:35:0x00ca, B:36:0x00da), top: B:6:0x0021 }] */
-        /* JADX WARN: Removed duplicated region for block: B:23:0x009b A[EXC_TOP_SPLITTER, SYNTHETIC] */
-        @Override // video.like.ue2
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-        */
-        public final void onResponse(ge2 ge2Var, m8m m8mVar) {
-            int i;
-            JSONObject jSONObject;
-            guj gujVar = guj.this;
-            boolean l0 = m8mVar.l0();
-            x xVar = this.f13794x;
-            if (!l0) {
-                xVar.onFailure(new PTHttpException(m8mVar.o(), m8mVar.m0()));
-                return;
-            }
+    public static void H(boolean z2) {
+        if (i != null) {
             try {
-                int o = m8mVar.o();
-                String string = m8mVar.x().string();
-                hrp.u("LikeHttpRequest", "response body=" + string);
-                gujVar.getClass();
-                boolean z = false;
-                try {
-                    jSONObject = new JSONObject(string);
-                } catch (Exception unused) {
-                }
-                if (jSONObject.has(Performance.TOOL_PERFORMANCE_CODE)) {
-                    i = jSONObject.getInt(Performance.TOOL_PERFORMANCE_CODE);
-                    w wVar = this.y;
-                    if (i == 403) {
-                        try {
-                            JSONObject jSONObject2 = new JSONObject(string);
-                            if (jSONObject2.has("error") && jSONObject2.has(Performance.TOOL_PERFORMANCE_CODE)) {
-                                if (jSONObject2.has("result")) {
-                                    z = true;
-                                }
-                            }
-                        } catch (Exception unused2) {
-                        }
-                        o8a.y().v(gujVar.f13791x, wVar.w, o, i, !z);
-                        if (z) {
-                            xVar.onSuccess(string);
-                        } else {
-                            guj.w(gujVar, this.z);
-                            xVar.onFailure(new PTHttpException(o, "response content invalid"));
-                        }
-                    } else if (wVar.v) {
-                        o8a.y().u(gujVar.f13791x, wVar.w);
-                        xVar.onFailure(new PTHttpException(o, "token invalid seqId=" + wVar.y.seq()));
-                    } else {
-                        o8a.y();
-                        wVar.w.f16857x = true;
-                        wVar.v = true;
-                        gujVar.z.a(wVar);
-                    }
-                }
-                i = 0;
-                w wVar2 = this.y;
-                if (i == 403) {
-                }
-            } catch (Exception e) {
-                xVar.onFailure(e);
+                i.I1(z2);
+            } catch (RemoteException | NullPointerException unused) {
             }
         }
     }
 
-    private guj() {
+    public static rja I() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (rja) a.y(rja.class);
+        }
+        throw new YYServiceUnboundException("fetchServerConfigManager YYService is not bound!");
     }
 
-    public static guj a() {
-        if (w == null) {
-            synchronized (guj.class) {
-                try {
-                    if (w == null) {
-                        w = new guj();
-                    }
-                } finally {
-                }
-            }
+    public static yja J() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (yja) a.y(yja.class);
         }
+        throw new YYServiceUnboundException("IMessageReadManager YYService is not bound yet");
+    }
+
+    public static vpa K() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (vpa) a.y(vpa.class);
+        }
+        throw new YYServiceUnboundException("getSnsManager YYService is not bound yet");
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public static qtd L() {
         return w;
     }
 
-    private static String u(long j, String str, String str2) {
-        try {
-            String str3 = str + str2 + j;
-            byte[] bytes = str3.getBytes("utf-8");
-            int i = mnq.u;
-            mnq.y(bytes.length, bytes);
-            byte[][] bArr = {null};
-            RunUtil.safelyRun(new huj(bArr, str3));
-            byte[] bArr2 = bArr[0];
-            return bArr2 == null ? "" : mnq.y(bArr2.length, bArr2);
-        } catch (UnsupportedEncodingException unused) {
-            return "";
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void v(w wVar) {
-        JSONObject jSONObject;
-        wVar.y.setSeq(s1l.v().u());
-        qqa qqaVar = wVar.y;
-        int uri = qqaVar.uri();
-        if (wVar.w == null) {
-            o8a.y();
-            wVar.w = o8a.z(uri == 1537821 ? 1 : uri == 834333 ? 2 : uri == 514583 ? 3 : uri == 518685 ? 4 : uri == 1280541 ? 9 : uri == 1282077 ? 8 : uri == 1792797 ? 10 : uri == 1793309 ? 11 : -1);
-        }
-        y yVar = this.z;
-        String u = yVar.u();
-        if (TextUtils.isEmpty(u)) {
-            yVar.a(wVar);
-            return;
+    public static int M() {
+        if (i == null) {
+            return 0;
         }
         try {
-            jSONObject = new JSONObject();
-            String u2 = yVar.u();
-            String jSONObject2 = qqaVar.marshallJson().toString();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            jSONObject.put("body", jSONObject2);
-            jSONObject.put("fromUid", "" + (yk3.A() & 4294967295L));
-            jSONObject.put(SilentAuthInfo.KEY_TOKEN, u2);
-            jSONObject.put("token_ext", "");
-            jSONObject.put("uri", azc.z(qqaVar.uri()));
-            jSONObject.put("ts", String.valueOf(elapsedRealtime));
-            jSONObject.put("sign_ver", String.valueOf(SignUtil.getSignVersion()));
-            jSONObject.put("sign", u(elapsedRealtime, jSONObject2, u2));
-        } catch (YYServiceUnboundException | JSONException unused) {
-            jSONObject = null;
-        }
-        x xVar = wVar.f13792x;
-        if (jSONObject == null) {
-            xVar.onFailure(new NullPointerException("request can't be null"));
-            return;
-        }
-        StringBuilder sb = new StringBuilder("url=");
-        String str = wVar.z;
-        sb.append(str);
-        sb.append("\nuri=");
-        sb.append(qqaVar.uri());
-        sb.append("\nseqId=");
-        sb.append(qqaVar.seq());
-        sb.append("\ntoken=");
-        sb.append(u);
-        hrp.u("LikeHttpRequest", sb.toString());
-        ((sp9) s7n.z(sp9.class)).d().z(h6a.z(str, jSONObject.toString(), wVar.w)).h(new z(uri, wVar, xVar));
-    }
-
-    static void w(guj gujVar, int i) {
-        gujVar.y.w(i);
-    }
-
-    public final void b(Context context) {
-        this.f13791x = context;
-        this.y.z();
-    }
-
-    public final boolean c(int i) {
-        return this.y.y(i);
-    }
-
-    public final void d(qqa qqaVar, x xVar) {
-        if (this.f13791x == null && gn0.w() != null) {
-            b(gn0.w());
-        }
-        if (this.f13791x == null) {
-            xVar.onFailure(new NullPointerException("context is null"));
-        } else {
-            v(new w("https://welogapi.bigo.sg/welog_http2yy_ex", qqaVar, null, xVar));
+            return i.f1();
+        } catch (RemoteException unused) {
+            return 0;
         }
     }
 
-    public final void e(ArrayList arrayList) {
-        if (ibs.z) {
-            StringBuffer stringBuffer = new StringBuffer();
-            Iterator it = arrayList.iterator();
-            while (it.hasNext()) {
-                stringBuffer.append((Integer) it.next());
-                stringBuffer.append(HiAnalyticsConstant.REPORT_VAL_SEPARATOR);
-            }
+    public static nsa N() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (nsa) a.y(nsa.class);
         }
-        this.y.v(arrayList);
+        throw new YYServiceUnboundException("getLiveAccountManager YYService is not bound yet");
     }
-}
-\n~~~\n\n## video/like/z5a.java\n~~~java\npackage video.like;
 
-import android.content.Context;
-import android.util.Pair;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import com.yysdk.mobile.vpsdk.VPSDKCommon;
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
-import sg.bigo.live.produce.record.RecorderInputFragment;
-import sg.bigo.proxy.HttpClient;
-import sg.bigo.proxy.Proxy;
-import sg.bigo.titan.antiban.OwUrl;
-import sg.bigo.titan.y;
-import video.like.fk3;
-import video.like.hk3;
-import video.like.k3c;
-import video.like.t2i;
-import video.like.t99;
-import video.like.voa;
-
-/* loaded from: classes6.dex */
-public final class z5a extends y.C1237y implements b4a, hk3.z {
-
-    @NonNull
-    private final uip a;
-
-    @NonNull
-    private final hjp b;
-
-    @NonNull
-    private final f27 c;
-
-    @NonNull
-    di0 d;
-    boolean u;
-    private k3c v;
-    private f3l w;
-
-    /* renamed from: x, reason: collision with root package name */
-    private final v f21626x;
-    private final w y = new w();
-    private final u4a z;
-
-    private static class v {
-        private final u4a y;
-        private volatile ojp z = null;
-
-        public v(u4a u4aVar) {
-            this.y = u4aVar;
+    public static hua O() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (hua) a.y(hua.class);
         }
+        throw new YYServiceUnboundException("getLiveShareManager YYService is not bound yet");
+    }
 
-        static ojp z(v vVar) {
-            if (vVar.z == null) {
-                synchronized (vVar) {
-                    try {
-                        if (vVar.z == null) {
-                            ((zip) vVar.y).getClass();
-                            vVar.z = new ojp(ptk.x(ptk.z()) ? sg.bigo.live.monitor.z.x().w() : null);
-                        }
-                    } finally {
-                    }
-                }
-            }
-            return vVar.z;
+    public static p2b P() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (p2b) a.y(p2b.class);
+        }
+        throw new YYServiceUnboundException("purchaseManager YYService is not bound yet");
+    }
+
+    public static int Q() throws YYServiceUnboundException {
+        C();
+        if (i == null) {
+            throw new YYServiceUnboundException("getProtoXExpGroup YYService is not bound yet");
+        }
+        try {
+            return i.fb();
+        } catch (RemoteException unused) {
+            return 0;
         }
     }
 
-    private final class w {
-        private t2i b;
-        private t2i d;
-        private String z = "";
-        boolean y = false;
-
-        /* renamed from: x, reason: collision with root package name */
-        int f21627x = 5;
-        int w = 5;
-        qm3 v = null;
-        final ml5 u = new ml5();
-        private final Object a = new Object();
-        private final Object c = new Object();
-
-        w() {
+    public static a6b R() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (a6b) a.y(a6b.class);
         }
+        throw new YYServiceUnboundException("purchaseManager YYService is not bound yet");
+    }
 
-        /* JADX WARN: Removed duplicated region for block: B:23:0x0048 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
-        /* JADX WARN: Removed duplicated region for block: B:30:0x0062 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
-        /* JADX WARN: Removed duplicated region for block: B:33:0x0069 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
-        /* JADX WARN: Removed duplicated region for block: B:36:0x0071 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
-        /* JADX WARN: Removed duplicated region for block: B:40:0x0086 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
-        /* JADX WARN: Removed duplicated region for block: B:64:? A[RETURN, SYNTHETIC] */
-        /* JADX WARN: Removed duplicated region for block: B:66:0x005c  */
-        /*
-            Code decompiled incorrectly, please refer to instructions dump.
-        */
-        public final void w(String str) {
-            boolean z;
-            String[] split;
-            int i;
-            if (this.z.equals(str)) {
+    public static ISettingManager S() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (ISettingManager) a.y(ISettingManager.class);
+        }
+        throw new YYServiceUnboundException("getSettingManager YYService is not bound yet");
+    }
+
+    public static ebb T() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (ebb) a.y(ebb.class);
+        }
+        throw new YYServiceUnboundException("snsManager YYService is not bound yet");
+    }
+
+    public static IStatisticManager U() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (IStatisticManager) a.y(IStatisticManager.class);
+        }
+        throw new YYServiceUnboundException("statisticManager YYService is not bound yet");
+    }
+
+    public static void V(String str) {
+        boolean N = Utils.N(str);
+        hy1 hy1Var = a;
+        hy1Var.a(N);
+        int i2 = gn0.u;
+        hy1Var.v(false);
+        hy1Var.w(f19954m);
+        hy1Var.x(hra.class, new mcs());
+        hy1Var.x(zra.class, new ncs());
+        hy1Var.x(ebb.class, new ocs());
+        hy1Var.x(mba.class, new pcs());
+        hy1Var.x(rja.class, new qcs());
+        hy1Var.x(IStatisticManager.class, new rcs());
+        hy1Var.x(sg.bigo.sdk.message.service.z.class, new lbs());
+        hy1Var.x(a6b.class, new mbs());
+        hy1Var.x(p2b.class, new nbs());
+        hy1Var.x(vpa.class, new obs());
+        hy1Var.x(ncb.class, new pbs());
+        hy1Var.x(hua.class, new qbs());
+        hy1Var.x(ISettingManager.class, new rbs());
+        hy1Var.x(nsa.class, new sbs());
+        hy1Var.x(uea.class, new tbs());
+        hy1Var.x(yja.class, new ubs());
+        hy1Var.x(wgb.class, new wbs());
+        hy1Var.x(f8b.class, new xbs());
+        hy1Var.x(gua.class, new ybs());
+        hy1Var.x(dhb.class, new zbs());
+        hy1Var.x(opa.class, new acs());
+        hy1Var.x(npa.class, new bcs());
+        hy1Var.x(b6b.class, new ccs());
+        hy1Var.x(l6b.class, new dcs());
+        hy1Var.x(i9b.class, new ecs());
+        hy1Var.x(com.yy.sdk.multiaccount.z.class, new fcs());
+        if (!N) {
+            if (Utils.S(str)) {
+                hrp.u("YYGlobals", " init addSubBindListener");
+                t(new y());
                 return;
             }
-            this.z = str;
-            try {
-                String[] split2 = str.split("\\|");
-                int i2 = 0;
-                boolean z2 = true;
-                if (split2.length > 0 && !split2[0].isEmpty()) {
-                    boolean z3 = Integer.parseInt(split2[0]) != 0;
-                    if (this.y != z3) {
-                        this.y = z3;
-                        z = true;
-                        if (split2.length > 1 && !split2[1].isEmpty()) {
-                            split = split2[1].split(",");
-                            if (split.length <= 1) {
-                                int parseInt = Integer.parseInt(split[0]);
-                                i = Integer.parseInt(split[1]);
-                                if (parseInt >= 0) {
-                                    i2 = parseInt;
-                                }
-                                if (i <= 0) {
-                                    i = 1;
-                                }
-                            } else {
-                                i = 5;
-                                i2 = 5;
-                            }
-                            if (this.f21627x != i2) {
-                                this.f21627x = i2;
-                                z = true;
-                            }
-                            if (this.w != i) {
-                                this.w = i;
-                                if (split2.length > 2 && !split2[2].isEmpty()) {
-                                    this.u.j(Integer.parseInt(split2[2]));
-                                }
-                                if (z2) {
-                                    if (this.y) {
-                                        this.v = new qm3(this.f21627x, this.w, TimeUnit.SECONDS);
-                                    } else {
-                                        this.v = null;
-                                    }
-                                    synchronized (this.a) {
-                                        this.b = null;
-                                    }
-                                    synchronized (this.c) {
-                                        this.d = null;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        z2 = z;
-                        if (split2.length > 2) {
-                            this.u.j(Integer.parseInt(split2[2]));
-                        }
-                        if (z2) {
-                        }
-                    }
-                }
-                z = false;
-                if (split2.length > 1) {
-                    split = split2[1].split(",");
-                    if (split.length <= 1) {
-                    }
-                    if (this.f21627x != i2) {
-                    }
-                    if (this.w != i) {
-                    }
-                }
-                z2 = z;
-                if (split2.length > 2) {
-                }
-                if (z2) {
-                }
-            } catch (Throwable unused) {
-                sg.bigo.titan.x.u().e("HttpImpl", "parse http config fail: " + str);
-            }
-        }
-
-        public final t2i x(fk3 fk3Var, boolean z) {
-            LinkedList linkedList;
-            t2i.z x2 = ot1.x(fk3Var);
-            z5a z5aVar = z5a.this;
-            if (z) {
-                ((zip) z5aVar.z).getClass();
-                linkedList = new LinkedList();
-                linkedList.add(new c4a());
-                linkedList.add(new d6a());
-            } else {
-                ((zip) z5aVar.z).getClass();
-                linkedList = new LinkedList();
-                linkedList.add(new d6a());
-                linkedList.add(new c4a());
-                linkedList.add(new e9a());
-            }
-            ((zip) z5aVar.z).getClass();
-            LinkedList linkedList2 = new LinkedList();
-            linkedList2.add(new z7a());
-            if (linkedList.size() > 0) {
-                Iterator it = linkedList.iterator();
-                while (it.hasNext()) {
-                    x2.z((k3c) it.next());
-                }
-            }
-            if (z5aVar.u && z5aVar.v != null) {
-                x2.z(z5aVar.v);
-            }
-            if (linkedList2.size() > 0) {
-                Iterator it2 = linkedList2.iterator();
-                while (it2.hasNext()) {
-                    x2.y((k3c) it2.next());
-                }
-            }
-            ((sg.bigo.titan.z) z5aVar.c).getClass();
-            int i = gn0.u;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            x2.u(20000L, timeUnit);
-            x2.Y(20000L, timeUnit);
-            x2.d0(20000L, timeUnit);
-            x2.c(this.u);
-            qm3 qm3Var = this.v;
-            if (qm3Var != null) {
-                x2.a(qm3Var);
-            }
-            return new t2i(x2);
-        }
-
-        public final t2i y() {
-            t2i t2iVar;
-            synchronized (this.a) {
-                try {
-                    if (this.b == null) {
-                        fk3.z zVar = new fk3.z();
-                        zVar.c();
-                        zVar.b();
-                        zVar.x();
-                        zVar.w();
-                        zVar.u();
-                        this.b = x(zVar.z(), false);
-                    }
-                    t2iVar = this.b;
-                } catch (Throwable th) {
-                    throw th;
-                }
-            }
-            return t2iVar;
-        }
-
-        public final t2i z() {
-            t2i t2iVar;
-            synchronized (this.c) {
-                try {
-                    if (this.d == null) {
-                        this.d = x(new fk3(), true);
-                    }
-                    t2iVar = this.d;
-                } catch (Throwable th) {
-                    throw th;
-                }
-            }
-            return t2iVar;
-        }
-    }
-
-    final class x implements gsa {
-        x() {
-        }
-
-        @Override // video.like.gsa
-        public final void onStateChange(int i) {
-            if (i == 1) {
-                int D = ((ijp) z5a.this.b).D();
-                sg.bigo.titan.x.u().d("HttpImpl", "HttpDnsCache linkdStatChange, ip: " + D);
-                c5a.f().h(D);
-            }
-        }
-    }
-
-    final class y implements k3c {
-        y() {
-        }
-
-        @Override // video.like.k3c
-        public final m8m intercept(k3c.z zVar) throws IOException {
-            ed0 z = ((vip) z5a.this.a).z();
-            return z != null ? z.b().intercept(zVar) : zVar.proceed(zVar.request());
-        }
-    }
-
-    final class z implements n5b {
-        z() {
-        }
-
-        @Override // video.like.n5b
-        public final int A1() {
-            z5a z5aVar = z5a.this;
-            if (z5aVar.w == null) {
-                return 0;
-            }
-            ((k3l) z5aVar.w).getClass();
-            return u3l.f().b();
-        }
-
-        @Override // video.like.n5b
-        @Nullable
-        public final Pair<m8m, IOException> B1(@NonNull HashMap<String, String> hashMap, @NonNull l4m l4mVar, k3c.z zVar, @Nullable r57 r57Var) {
-            HttpClient createHttpClient;
-            z5a z5aVar = z5a.this;
-            if (z5aVar.w == null) {
-                return null;
-            }
-            ((k3l) z5aVar.w).getClass();
-            u3l f = u3l.f();
-            f.getClass();
-            String str = hashMap.get("__cfg_ext_type");
-            String str2 = "1".equals(str) ? "1" : "2";
-            IOException iOException = null;
-            if (ewd.y()) {
-                synchronized (f.w) {
-                    try {
-                        if (f.w.containsKey(str2)) {
-                            createHttpClient = f.w.get(str2);
-                        } else {
-                            createHttpClient = Proxy.createHttpClient(0, new HashMap(), "", RecorderInputFragment.RECORD_DURATION_30, 20);
-                            synchronized (f.w) {
-                                f.w.put(str2, createHttpClient);
-                            }
-                        }
-                    } finally {
-                    }
-                }
-            } else {
-                createHttpClient = null;
-            }
-            if (createHttpClient == null) {
-                u3l.d.LogE("PR-ProxyWrapper", "get client fail");
-                return null;
-            }
-            String str3 = "1";
-            if ("22".equals(str)) {
-                str3 = "2";
-            } else if ("23".equals(str)) {
-                str3 = "3";
-            }
-            hashMap.put("__cfg_http_ver", str3);
-            n8m f2 = new g3l(createHttpClient, hashMap, l4mVar, 30, zVar, r57Var).f();
-            m8m m8mVar = f2.y;
-            IOException iOException2 = f2.f16468x;
-            if (iOException2 != null) {
-                iOException = iOException2;
-            } else {
-                int i = f2.z;
-                if (i == 1) {
-                    iOException = new SocketTimeoutException("proxy req timeout! when");
-                } else if (i != 0) {
-                    iOException = new InterruptedIOException("proxy req fail!");
-                }
-            }
-            return new Pair<>(m8mVar, iOException);
-        }
-
-        @Override // video.like.n5b
-        public final boolean C1(String str) {
-            z5a z5aVar = z5a.this;
-            return z5aVar.w != null && ((k3l) z5aVar.w).b(str);
-        }
-
-        @Override // video.like.n5b
-        public final q3l D1(String str) {
-            z5a z5aVar = z5a.this;
-            if (z5aVar.w != null) {
-                return ((k3l) z5aVar.w).d(str);
-            }
-            return null;
-        }
-
-        @Override // video.like.n5b
-        public final boolean isEnable() {
-            z5a z5aVar = z5a.this;
-            if (z5aVar.w != null) {
-                ((k3l) z5aVar.w).getClass();
-                if (u3l.f().h()) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        @Override // video.like.n5b
-        @NonNull
-        public final String j() {
-            z5a z5aVar = z5a.this;
-            if (z5aVar.w == null) {
-                return "";
-            }
-            ((k3l) z5aVar.w).getClass();
-            return u3l.f().u();
-        }
-
-        @Override // video.like.n5b
-        public final ArrayList z(String str) {
-            z5a z5aVar = z5a.this;
-            if (z5aVar.w != null) {
-                return ((k3l) z5aVar.w).c(str);
-            }
-            return null;
-        }
-    }
-
-    public z5a(@NonNull uip uipVar, @NonNull di0 di0Var, @NonNull u4a u4aVar, @NonNull f27 f27Var, @NonNull d3m d3mVar, @NonNull Context context, @NonNull sg.bigo.titan.y yVar, @NonNull hjp hjpVar, boolean z2) {
-        ed0 z3;
-        z zVar = null;
-        this.w = null;
-        this.v = null;
-        this.z = u4aVar;
-        this.d = di0Var;
-        this.c = f27Var;
-        this.a = uipVar;
-        this.b = hjpVar;
-        this.u = z2;
-        yVar.P1(this);
-        v vVar = new v(u4aVar);
-        this.f21626x = vVar;
-        t99.z zVar2 = new t99.z();
-        ((sg.bigo.titan.z) f27Var).getClass();
-        int i = gn0.u;
-        zVar2.z.f19048x = !false;
-        zip zipVar = (zip) u4aVar;
-        new s36(zipVar.z());
-        zVar2.z.getClass();
-        gx4 gx4Var = new gx4();
-        l0a l0aVar = new l0a(zipVar.z());
-        t99 t99Var = zVar2.z;
-        t99Var.b = gx4Var;
-        t99Var.c = l0aVar;
-        qjf.v(new ikf());
-        k36 k36Var = new k36(u4aVar, f27Var);
-        l36 l36Var = new l36(u4aVar);
-        t99 t99Var2 = zVar2.z;
-        t99Var2.d = k36Var;
-        t99Var2.f = l36Var;
-        t99Var2.e = k36Var.z();
-        zipVar.getClass();
-        zVar2.z.y = hx4.z;
-        u4aVar.getClass();
-        jln jlnVar = new jln();
-        if (z2) {
-            zVar = new z();
-            this.v = new y();
-        }
-        pt1 pt1Var = new pt1(u4aVar, d3mVar, uipVar);
-        zVar2.z.a = pt1Var;
-        zVar2.z.g = pt1Var;
-        zVar2.z.v = c9a.x();
-        zVar2.z.u = jlnVar;
-        zVar2.z.w = new yc3(f27Var);
-        zVar2.z.i = b6a.x();
-        zVar2.z.j = zVar;
-        zVar2.z.h = pt1Var;
-        zVar2.z.k = v.z(vVar);
-        Context applicationContext = context.getApplicationContext();
-        t99 t99Var3 = zVar2.z;
-        t99Var3.z = applicationContext;
-        ot1.y(t99Var3);
-        if (!z2 || (z3 = ((vip) uipVar).z()) == null) {
             return;
         }
-        this.w = z3.j();
-        hk3 config = z3.config();
-        di0Var.getClass();
-        config.N1(48, this);
+        cas casVar = new cas(gn0.w());
+        i = casVar;
+        casVar.b2();
+        hy1Var.u(c);
+        AppExecutors.g().a(TaskType.BACKGROUND, new lcs());
     }
 
-    public final t2i J() {
-        return this.y.z();
+    public static boolean W() {
+        chb chbVar = i;
+        return chbVar != null && chbVar.asBinder().isBinderAlive() && h.get();
     }
 
-    public final void K() {
-        this.z.getClass();
+    public static boolean X() {
+        return v;
     }
 
-    public final t2i L() {
-        return this.y.y();
+    public static hra Y() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (hra) a.y(hra.class);
+        }
+        throw new YYServiceUnboundException("lbs YYService is not bound yet");
     }
 
-    public final t2i M(@NonNull ol3 ol3Var) {
-        fk3.z zVar = new fk3.z();
-        ol3Var.getClass();
-        zVar.e(null);
-        if (!ol3Var.d()) {
-            zVar.w();
+    public static zra Z() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (zra) a.y(zra.class);
         }
-        if (!ol3Var.j()) {
-            zVar.c();
-        }
-        if (!ol3Var.c()) {
-            zVar.x();
-        }
-        if (!ol3Var.h()) {
-            zVar.b();
-        }
-        if (!ol3Var.g()) {
-            zVar.a();
-        }
-        if (!ol3Var.f()) {
-            zVar.u();
-        }
-        if (!ol3Var.i()) {
-            zVar.z.e = false;
-        }
-        if (!ol3Var.e()) {
-            zVar.z.f = false;
-        }
-        return this.y.x(zVar.z(), false);
+        throw new YYServiceUnboundException("linkd YYService is not bound yet");
     }
 
-    @Override // sg.bigo.titan.y.C1237y, sg.bigo.titan.y.z
-    public final void a(@Nullable ubn ubnVar) {
-        if (ubnVar != null) {
-            this.y.w(((kjp) ubnVar).y(VPSDKCommon.KEY_VPSDK_ANDROID_CONFIG_MEDIACODEC));
+    public static LinkdClient a0() {
+        return g;
+    }
+
+    public static gua b0() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (gua) a.y(gua.class);
+        }
+        throw new YYServiceUnboundException("ILiveRoomStickerManager YYService is not bound yet");
+    }
+
+    public static com.yy.sdk.multiaccount.z c0() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (com.yy.sdk.multiaccount.z) a.y(com.yy.sdk.multiaccount.z.class);
+        }
+        throw new YYServiceUnboundException("getIMultiAccount YYService is not bound yet");
+    }
+
+    public static void d0(Runnable runnable) {
+        if (W()) {
+            runnable.run();
+        } else {
+            q(new w(runnable));
         }
     }
 
-    @Override // video.like.hk3.z
-    public final void n() {
-        ed0 z2 = ((vip) this.a).z();
-        if (z2 != null) {
-            hk3 config = z2.config();
-            this.d.getClass();
-            Map<String, OwUrl> Z = config.Z(48);
-            HashMap hashMap = new HashMap();
-            for (Map.Entry<String, OwUrl> entry : Z.entrySet()) {
-                OwUrl value = entry.getValue();
-                voa.z zVar = new voa.z(value.getUrl(), value.getDfDomain());
-                zVar.f20112x = value.getExternalClient();
-                zVar.w = value.getDfMode();
-                zVar.v = value.getTlsConfName();
-                hashMap.put(entry.getKey(), zVar);
+    @Deprecated
+    public static void e0(c cVar) {
+        if (cVar != null) {
+            d.remove(cVar);
+        }
+    }
+
+    static void f() {
+        IBinder iBinder;
+        IBinder iBinder2 = null;
+        try {
+            chb chbVar = i;
+            int i2 = dt1.w;
+            iBinder = chbVar.W(l6b.class.getName());
+            try {
+                iBinder2 = i.W(i9b.class.getName());
+            } catch (RemoteException unused) {
             }
-            rp9.v(hashMap);
+        } catch (RemoteException unused2) {
+            iBinder = null;
+        }
+        if (iBinder == null || iBinder2 == null) {
+            hrp.x("bigo-push", "binder is null, receiveMessageBinder=" + iBinder + ", sendMessageBinder=" + iBinder2);
+            return;
+        }
+        dt1 x2 = dt1.x();
+        Context context = z;
+        x2.getClass();
+        if (j8l.x() == null) {
+            j8l.j(context.getApplicationContext());
+        }
+        u1b.g(j8l.f()).j(iBinder);
+        u1b.g(j8l.f()).l(iBinder2);
+    }
+
+    public static void f0(c cVar) {
+        if (cVar != null) {
+            e.remove(cVar);
         }
     }
 
-    @Override // sg.bigo.titan.y.C1237y, sg.bigo.titan.y.z
-    public final void q(int i) {
-        ed0 z2;
-        qtd w2;
-        uip uipVar = this.a;
-        if (i == 2 && (w2 = ((vip) uipVar).w()) != null) {
-            w2.v(new x());
+    static void g() {
+        IBinder iBinder;
+        IBinder iBinder2 = null;
+        try {
+            chb chbVar = i;
+            int i2 = zv1.w;
+            iBinder = chbVar.W(b6b.class.getName());
+            try {
+                iBinder2 = i.W(l6b.class.getName());
+            } catch (RemoteException unused) {
+            }
+        } catch (RemoteException unused2) {
+            iBinder = null;
         }
-        if (this.w == null && i == 4 && (z2 = ((vip) uipVar).z()) != null) {
-            this.w = z2.j();
-            hk3 config = z2.config();
-            this.d.getClass();
-            config.N1(48, this);
+        if (iBinder != null && iBinder2 != null) {
+            zv1.u().c(z, iBinder, iBinder2);
+            return;
+        }
+        hrp.x("bigo-push", "binder is null, pushBinder=" + iBinder + ", receiveMessageBinder=" + iBinder2);
+    }
+
+    public static sg.bigo.sdk.message.service.z g0() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (sg.bigo.sdk.message.service.z) a.y(sg.bigo.sdk.message.service.z.class);
+        }
+        throw new YYServiceUnboundException("IServiceMessageManager YYService is not bound yet");
+    }
+
+    static void h() {
+        Runnable runnable = f;
+        qdp.x(runnable);
+        ((x) runnable).run();
+    }
+
+    public static void h0(MyApplication myApplication) {
+        z = myApplication.getApplicationContext();
+    }
+
+    static void i() {
+        g.x();
+        h.set(false);
+        if (i != null) {
+            try {
+                i.ug(null);
+            } catch (RemoteException unused) {
+            }
+        }
+        if (i != null) {
+            try {
+                i.Gg(null);
+            } catch (RemoteException unused2) {
+            }
         }
     }
 
-    @Override // video.like.hk3.z
-    public final void r(int i) {
-        n();
+    public static void i0(boolean z2) {
+        v = z2;
     }
 
-    @Override // sg.bigo.titan.y.C1237y, sg.bigo.titan.y.z
-    public final void s(boolean z2) {
-        sg.bigo.bigohttp.stat.v.z().getClass();
-        sg.bigo.bigohttp.stat.v.u(z2);
+    static void j(boolean z2) {
+        dhb dhbVar;
+        if (h.getAndSet(true)) {
+            return;
+        }
+        LinkdClient linkdClient = g;
+        int i2 = gn0.u;
+        linkdClient.w();
+        if (z2) {
+            t9b.w().Q(z.getApplicationContext(), 3);
+            try {
+                sem.v(tem.z());
+            } catch (Exception e2) {
+                tjf.w("RoomSession", "RoomSessionListenerManager.init failed", e2);
+            }
+            t9b.w().H();
+            p5e.z(ddg.a());
+            p5e.z(t9g.a());
+            sg.bigo.live.room.stat.b.B().b0(z);
+            sg.bigo.live.room.stat.z.D().W0(z);
+            xog.a().i(gn0.w());
+        }
+        com.yy.iheima.h.e();
+        String o = Utils.o(gn0.w(), false);
+        if (!TextUtils.isEmpty(o)) {
+            try {
+                dhbVar = G();
+            } catch (YYServiceUnboundException unused) {
+                dhbVar = null;
+            }
+            if (dhbVar != null) {
+                try {
+                    dhbVar.q2(o);
+                } catch (RemoteException unused2) {
+                }
+            }
+        }
+        fbk.N0(true);
+        fbk.T0(pgm.z);
+        zya D = ru3.b().D();
+        if (D != null) {
+            D.a(true);
+        }
+        if (i != null) {
+            try {
+                i.ug(new gcs());
+            } catch (RemoteException e3) {
+                tjf.w("YYGlobals", "registerNotifyListener error", e3);
+            }
+        }
+        if (i != null) {
+            try {
+                i.Gg(new jcs());
+            } catch (RemoteException unused3) {
+            }
+        }
+        if (i != null) {
+            try {
+                i.x7(new ics());
+            } catch (RemoteException unused4) {
+            }
+        }
+        try {
+            i.O5();
+        } catch (RemoteException unused5) {
+        }
     }
 
-    public final Object s0() {
-        return v.z(this.f21626x).z();
+    public static boolean j0(String str) {
+        if (i == null) {
+            return false;
+        }
+        try {
+            i.td(str);
+            return true;
+        } catch (RemoteException unused) {
+            return false;
+        } catch (NullPointerException unused2) {
+            s04.y(new NullPointerException("YYClient is null caused crash"), false, null);
+            return false;
+        }
+    }
+
+    static void k() {
+        String str;
+        try {
+            C();
+        } catch (YYServiceUnboundException e2) {
+            tjf.w("YYGlobals", "get IPCServer when YYService not binded", e2);
+        }
+        if (i == null) {
+            throw new YYServiceUnboundException("getIPCServerHandler YYService is not bound yet");
+        }
+        opa opaVar = (opa) a.y(opa.class);
+        C();
+        if (i == null) {
+            throw new YYServiceUnboundException("getIPCServerLSAddress YYService is not bound yet");
+        }
+        try {
+            str = i.T2();
+        } catch (RemoteException unused) {
+            str = null;
+        }
+        if (opaVar != null) {
+            C();
+            if (i == null) {
+                throw new YYServiceUnboundException("getIPCSeqGenerator YYService is not bound yet");
+            }
+            m1b.f(opaVar, (npa) a.y(npa.class));
+            dl0.b(m1b.x());
+            sg.bigo.titan.w.e().i();
+        } else if (str != null) {
+            C();
+            if (i == null) {
+                throw new YYServiceUnboundException("getIPCSeqGenerator YYService is not bound yet");
+            }
+            m1b.e(str, (npa) a.y(npa.class));
+            dl0.b(m1b.x());
+            sg.bigo.titan.w.e().i();
+        } else {
+            tjf.x("YYGlobals", "IPC Aidl and LS impl both empty!");
+        }
+        int i2 = y2l.z;
+        ProtocolTool.z.getClass();
+        if (i != null) {
+            try {
+                i.Bd(a9l.z);
+            } catch (Exception unused2) {
+                tjf.x("YYGlobals", "failed to register push handler manager");
+            }
+        }
+    }
+
+    public static void k0(String str) {
+        if (i != null) {
+            try {
+                i.j3(str);
+            } catch (RemoteException unused) {
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v1, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    /* JADX WARN: Type inference failed for: r14v5, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    static void l(int i2) {
+        bl0 bl0Var = new bl0(13, (short) 4631, null, true, true, 3, true, (short) 256, "video.like.visitor.android", null, new a23(), true);
+        boolean z2 = i2 == 2;
+        hrp.u("YYGlobals", "isEnableProtoX :" + z2 + ", ProtoXExpGroup: " + i2);
+        std.z zVar = new std.z();
+        zVar.y(new jjp());
+        zVar.v = bl0Var;
+        zVar.w = z2;
+        std z3 = zVar.z();
+        kjp.z().w(i2);
+        ?? r14 = w;
+        int c2 = r14 != 0 ? r14.c() : 0;
+        qtd c3 = sg.bigo.titan.w.e().c(z3);
+        w = (y.C1237y) c3;
+        if (c2 == 0 || c2 == c3.c()) {
+            return;
+        }
+        ?? r142 = w;
+        int c4 = r142.c();
+        if (c2 == 1 && c4 == 2) {
+            ConcurrentHashMap v2 = m1b.x().v();
+            ConcurrentHashMap a2 = m1b.x().a();
+            StringBuilder y2 = wq4.y("transferLastLbsLinkdIpcData lastLbsLinkdType:", c2, ", curLbsLinkdType: ", c4, ", connStatListenerMap size: ");
+            y2.append(v2.size());
+            y2.append(", pushCallbackMap size: ");
+            y2.append(a2.size());
+            hrp.u("YYGlobals", y2.toString());
+            Iterator it = v2.values().iterator();
+            while (it.hasNext()) {
+                p5e.z((dsa) it.next());
+            }
+            Iterator it2 = a2.values().iterator();
+            while (it2.hasNext()) {
+                r142.p((l8l) it2.next());
+            }
+            return;
+        }
+        if (c2 == 2 && c4 == 1) {
+            ConcurrentHashMap v3 = sg.bigo.titan.ipc.protox.w.x().v();
+            ConcurrentHashMap a3 = sg.bigo.titan.ipc.protox.w.x().a();
+            StringBuilder y3 = wq4.y("transferLastLbsLinkdIpcData lastLbsLinkdType:", c2, ", curLbsLinkdType: ", c4, ", connStatListenerMap size: ");
+            y3.append(v3.size());
+            y3.append(", pushCallbackMap size: ");
+            y3.append(a3.size());
+            hrp.u("YYGlobals", y3.toString());
+            Iterator it3 = v3.values().iterator();
+            while (it3.hasNext()) {
+                r142.v((gsa) it3.next());
+            }
+            for (YYPushCallback yYPushCallback : a3.values()) {
+                r142.d(yYPushCallback.getResUri(), yYPushCallback);
+            }
+        }
+    }
+
+    static void m() {
+        Iterator it = d.iterator();
+        while (it.hasNext()) {
+            c cVar = (c) it.next();
+            if (cVar != null) {
+                cVar.onYYServiceBound(true);
+            }
+        }
+    }
+
+    static void n() {
+        Iterator it = e.iterator();
+        while (it.hasNext()) {
+            c cVar = (c) it.next();
+            if (cVar != null) {
+                cVar.onYYServiceBound(true);
+            }
+        }
+    }
+
+    static void o() {
+        if (l) {
+            return;
+        }
+        l = true;
+        iaf.w();
+    }
+
+    static void p() {
+        try {
+            C();
+            if (i == null) {
+                throw new YYServiceUnboundException("IRoomService YYService is not bound yet");
+            }
+            f8b f8bVar = (f8b) a.y(f8b.class);
+            int i2 = lem.z;
+            try {
+                dwd.a(h8b.z.z(f8bVar.t5("mgr_room")), b.z.z(f8bVar.t5("mgr_mic")), kcb.z.z(f8bVar.t5("mgr_theme")));
+            } catch (Exception e2) {
+                tjf.w("RoomService", "initIPC failed ==> ", e2);
+            }
+        } catch (YYServiceUnboundException e3) {
+            tjf.w("YYGlobals", "initRoomIPC ", e3);
+        }
+    }
+
+    @Deprecated
+    public static void q(c cVar) {
+        CopyOnWriteArrayList copyOnWriteArrayList = d;
+        if (copyOnWriteArrayList.contains(cVar)) {
+            return;
+        }
+        copyOnWriteArrayList.add(cVar);
+    }
+
+    public static void r(a aVar) {
+        k.add(aVar);
+    }
+
+    public static void s(b bVar) {
+        j.add(bVar);
+    }
+
+    public static void t(c cVar) {
+        CopyOnWriteArrayList copyOnWriteArrayList = e;
+        if (copyOnWriteArrayList.contains(cVar)) {
+            return;
+        }
+        copyOnWriteArrayList.add(cVar);
+    }
+}
+\n~~~\n\n## video/like/hk5.java\n~~~java\npackage video.like;
+
+/* loaded from: classes8.dex */
+public interface hk5 extends p9b {
+    wj5 m(String str);
+}
+\n~~~\n\n## video/like/y9q.java\n~~~java\npackage video.like;
+
+import androidx.annotation.NonNull;
+import java.io.File;
+import java.io.FileFilter;
+
+/* loaded from: classes8.dex */
+public interface y9q extends p9b {
+    t2i c();
+
+    void k(@NonNull File file, FileFilter fileFilter, int i, int i2, String str, String str2, long j, String str3, String str4, sdb sdbVar);
+
+    void z(@NonNull File file, int i, int i2, long j, String str, String str2, sdb sdbVar);
+}
+\n~~~\n\n## video/like/s7n.java\n~~~java\npackage video.like;
+
+import androidx.annotation.UiThread;
+
+/* loaded from: classes8.dex */
+public final class s7n {
+    private static final po0<String, p9b> z = new po0<>();
+
+    @UiThread
+    public static <T extends p9b> void y(Class<T> cls, T t) {
+        String canonicalName = cls.getCanonicalName();
+        po0<String, p9b> po0Var = z;
+        if (po0Var.containsKey(canonicalName)) {
+            return;
+        }
+        po0Var.put(canonicalName, t);
+    }
+
+    public static synchronized <T extends p9b> T z(Class<T> cls) {
+        T t;
+        synchronized (s7n.class) {
+            t = (T) z.getOrDefault(cls.getCanonicalName(), null);
+            t.getClass();
+            if (!t.isReady()) {
+                t.init();
+            }
+        }
+        return t;
     }
 }
 \n~~~\n\n## video/like/dhb.java\n~~~java\npackage video.like;
@@ -8570,433 +5494,3251 @@ public interface dhb extends IInterface {
 
     String z7() throws RemoteException;
 }
-\n~~~\n\n## video/like/tp9.java\n~~~java\npackage video.like;
+\n~~~\n\n## video/like/sp9.java\n~~~java\npackage video.like;
 
-import android.os.Build;
-import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
-import video.like.khg;
-import video.like.l4m;
-import video.like.ol3;
-import video.like.t2i;
 
 /* loaded from: classes8.dex */
-public final class tp9 implements sp9 {
-    private final b4a w;
+public interface sp9 extends p9b {
+    t2i a();
+
+    void b(@NonNull String str, @NonNull f6h f6hVar, b5i b5iVar);
+
+    t2i d();
+
+    m8m f(@NonNull String str) throws IOException;
+
+    void g(@NonNull String str, @NonNull q4m q4mVar, Map<String, String> map, @NonNull ue2 ue2Var);
+
+    void i(@NonNull String str, b5i b5iVar);
+
+    t2i j();
+
+    t2i l();
+
+    m8m v(@NonNull p4m p4mVar) throws IOException;
+
+    void w(@NonNull String str, @NonNull ue2 ue2Var);
+
+    void x(int i, @NonNull HashMap hashMap);
+
+    m8m y(@NonNull t2i t2iVar, @NonNull String str, @NonNull p4m p4mVar, Map map) throws IOException;
+}
+\n~~~\n\n## video/like/guj.java\n~~~java\npackage video.like;
+
+import android.content.Context;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import com.huawei.hms.support.hianalytics.HiAnalyticsConstant;
+import com.ss.android.ugc.tools.mob.perform.Performance;
+import com.vk.silentauth.SilentAuthInfo;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yysdk.mobile.vpsdk.utils.RunUtil;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
+import m.x.common.proto.http.PTHttpException;
+import org.json.JSONException;
+import org.json.JSONObject;
+import sg.bigo.sdk.exchangekey.SignUtil;
+import video.like.o8a;
+
+/* loaded from: classes8.dex */
+public final class guj {
+    private static volatile guj w;
 
     /* renamed from: x, reason: collision with root package name */
-    private String f19263x;
-    private volatile t2i z = null;
-    private volatile t2i y = null;
+    private Context f13791x;
+    private y z = new y();
+    private f9a y = new f9a();
+
+    private static class w {
+        boolean v;
+        o8a.z w;
+
+        /* renamed from: x, reason: collision with root package name */
+        x f13792x;
+        qqa y;
+        String z;
+
+        public w(String str, qqa qqaVar, o8a.z zVar, x xVar) {
+            this.z = str;
+            this.y = qqaVar;
+            this.w = zVar;
+            this.f13792x = xVar;
+        }
+    }
+
+    public interface x {
+        void onFailure(Exception exc);
+
+        void onSuccess(String str);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    static class y {
+        private boolean y;
+        private String z;
+
+        /* renamed from: x, reason: collision with root package name */
+        private ArrayList f13793x = new ArrayList();
+        private AtomicInteger w = new AtomicInteger();
+
+        y() {
+        }
+
+        static void v(y yVar) {
+            synchronized (yVar) {
+                try {
+                    ArrayList arrayList = new ArrayList(yVar.f13793x);
+                    yVar.f13793x.clear();
+                    Iterator it = arrayList.iterator();
+                    while (it.hasNext()) {
+                        w wVar = (w) it.next();
+                        if (wVar.v) {
+                            o8a.y();
+                            wVar.w.w = true;
+                        }
+                        guj.a().v(wVar);
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+
+        static void w(y yVar, int i) {
+            if (i < 2) {
+                if (yVar.y) {
+                    return;
+                }
+                yVar.y = true;
+                try {
+                    iuj iujVar = new iuj(yVar);
+                    mba A = vbs.A();
+                    if (A == null) {
+                        iujVar.onOpFailed(9);
+                    } else {
+                        A.id(new z8m(iujVar));
+                    }
+                    return;
+                } catch (RemoteException | Exception unused) {
+                    return;
+                }
+            }
+            synchronized (yVar) {
+                try {
+                    ArrayList arrayList = new ArrayList(yVar.f13793x);
+                    yVar.f13793x.clear();
+                    Iterator it = arrayList.iterator();
+                    while (it.hasNext()) {
+                        w wVar = (w) it.next();
+                        if (wVar.v) {
+                            o8a.y();
+                            wVar.w.w = true;
+                        }
+                        x xVar = wVar.f13792x;
+                        if (xVar != null) {
+                            xVar.onFailure(new RuntimeException("update token fail"));
+                        }
+                    }
+                } finally {
+                }
+            }
+        }
+
+        public final synchronized void a(w wVar) {
+            this.f13793x.add(wVar);
+            if (!this.y) {
+                this.y = true;
+                try {
+                    iuj iujVar = new iuj(this);
+                    mba A = vbs.A();
+                    if (A == null) {
+                        iujVar.onOpFailed(9);
+                    } else {
+                        A.id(new z8m(iujVar));
+                    }
+                } catch (RemoteException | Exception unused) {
+                }
+            }
+        }
+
+        public final String u() {
+            byte[] Cf;
+            if (TextUtils.isEmpty(this.z)) {
+                try {
+                    dhb G = vbs.G();
+                    if (G != null && (Cf = G.Cf()) != null) {
+                        this.z = new String(Cf);
+                    }
+                } catch (RemoteException | YYServiceUnboundException unused) {
+                }
+            }
+            return this.z;
+        }
+    }
+
+    final class z implements ue2 {
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ x f13794x;
+        final /* synthetic */ w y;
+        final /* synthetic */ int z;
+
+        z(int i, w wVar, x xVar) {
+            this.z = i;
+            this.y = wVar;
+            this.f13794x = xVar;
+        }
+
+        @Override // video.like.ue2
+        public final void onFailure(ge2 ge2Var, IOException iOException) {
+            w wVar = this.y;
+            guj gujVar = guj.this;
+            if (ge2Var != null && !ge2Var.isCanceled()) {
+                tjf.w("LikeHttpRequest", "Http request failed uri=" + this.z, iOException);
+                o8a.y().w(gujVar.f13791x, wVar.w, iOException, false);
+            }
+            guj.w(gujVar, wVar.y.uri());
+            this.f13794x.onFailure(iOException);
+        }
+
+        /* JADX WARN: Removed duplicated region for block: B:16:0x005c A[Catch: Exception -> 0x0088, TRY_ENTER, TryCatch #0 {Exception -> 0x0088, blocks: (B:7:0x0021, B:16:0x005c, B:18:0x0060, B:22:0x008a, B:33:0x00b9, B:35:0x00ca, B:36:0x00da), top: B:6:0x0021 }] */
+        /* JADX WARN: Removed duplicated region for block: B:23:0x009b A[EXC_TOP_SPLITTER, SYNTHETIC] */
+        @Override // video.like.ue2
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+        */
+        public final void onResponse(ge2 ge2Var, m8m m8mVar) {
+            int i;
+            JSONObject jSONObject;
+            guj gujVar = guj.this;
+            boolean l0 = m8mVar.l0();
+            x xVar = this.f13794x;
+            if (!l0) {
+                xVar.onFailure(new PTHttpException(m8mVar.o(), m8mVar.m0()));
+                return;
+            }
+            try {
+                int o = m8mVar.o();
+                String string = m8mVar.x().string();
+                hrp.u("LikeHttpRequest", "response body=" + string);
+                gujVar.getClass();
+                boolean z = false;
+                try {
+                    jSONObject = new JSONObject(string);
+                } catch (Exception unused) {
+                }
+                if (jSONObject.has(Performance.TOOL_PERFORMANCE_CODE)) {
+                    i = jSONObject.getInt(Performance.TOOL_PERFORMANCE_CODE);
+                    w wVar = this.y;
+                    if (i == 403) {
+                        try {
+                            JSONObject jSONObject2 = new JSONObject(string);
+                            if (jSONObject2.has("error") && jSONObject2.has(Performance.TOOL_PERFORMANCE_CODE)) {
+                                if (jSONObject2.has("result")) {
+                                    z = true;
+                                }
+                            }
+                        } catch (Exception unused2) {
+                        }
+                        o8a.y().v(gujVar.f13791x, wVar.w, o, i, !z);
+                        if (z) {
+                            xVar.onSuccess(string);
+                        } else {
+                            guj.w(gujVar, this.z);
+                            xVar.onFailure(new PTHttpException(o, "response content invalid"));
+                        }
+                    } else if (wVar.v) {
+                        o8a.y().u(gujVar.f13791x, wVar.w);
+                        xVar.onFailure(new PTHttpException(o, "token invalid seqId=" + wVar.y.seq()));
+                    } else {
+                        o8a.y();
+                        wVar.w.f16857x = true;
+                        wVar.v = true;
+                        gujVar.z.a(wVar);
+                    }
+                }
+                i = 0;
+                w wVar2 = this.y;
+                if (i == 403) {
+                }
+            } catch (Exception e) {
+                xVar.onFailure(e);
+            }
+        }
+    }
+
+    private guj() {
+    }
+
+    public static guj a() {
+        if (w == null) {
+            synchronized (guj.class) {
+                try {
+                    if (w == null) {
+                        w = new guj();
+                    }
+                } finally {
+                }
+            }
+        }
+        return w;
+    }
+
+    private static String u(long j, String str, String str2) {
+        try {
+            String str3 = str + str2 + j;
+            byte[] bytes = str3.getBytes("utf-8");
+            int i = mnq.u;
+            mnq.y(bytes.length, bytes);
+            byte[][] bArr = {null};
+            RunUtil.safelyRun(new huj(bArr, str3));
+            byte[] bArr2 = bArr[0];
+            return bArr2 == null ? "" : mnq.y(bArr2.length, bArr2);
+        } catch (UnsupportedEncodingException unused) {
+            return "";
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void v(w wVar) {
+        JSONObject jSONObject;
+        wVar.y.setSeq(s1l.v().u());
+        qqa qqaVar = wVar.y;
+        int uri = qqaVar.uri();
+        if (wVar.w == null) {
+            o8a.y();
+            wVar.w = o8a.z(uri == 1537821 ? 1 : uri == 834333 ? 2 : uri == 514583 ? 3 : uri == 518685 ? 4 : uri == 1280541 ? 9 : uri == 1282077 ? 8 : uri == 1792797 ? 10 : uri == 1793309 ? 11 : -1);
+        }
+        y yVar = this.z;
+        String u = yVar.u();
+        if (TextUtils.isEmpty(u)) {
+            yVar.a(wVar);
+            return;
+        }
+        try {
+            jSONObject = new JSONObject();
+            String u2 = yVar.u();
+            String jSONObject2 = qqaVar.marshallJson().toString();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            jSONObject.put("body", jSONObject2);
+            jSONObject.put("fromUid", "" + (yk3.A() & 4294967295L));
+            jSONObject.put(SilentAuthInfo.KEY_TOKEN, u2);
+            jSONObject.put("token_ext", "");
+            jSONObject.put("uri", azc.z(qqaVar.uri()));
+            jSONObject.put("ts", String.valueOf(elapsedRealtime));
+            jSONObject.put("sign_ver", String.valueOf(SignUtil.getSignVersion()));
+            jSONObject.put("sign", u(elapsedRealtime, jSONObject2, u2));
+        } catch (YYServiceUnboundException | JSONException unused) {
+            jSONObject = null;
+        }
+        x xVar = wVar.f13792x;
+        if (jSONObject == null) {
+            xVar.onFailure(new NullPointerException("request can't be null"));
+            return;
+        }
+        StringBuilder sb = new StringBuilder("url=");
+        String str = wVar.z;
+        sb.append(str);
+        sb.append("\nuri=");
+        sb.append(qqaVar.uri());
+        sb.append("\nseqId=");
+        sb.append(qqaVar.seq());
+        sb.append("\ntoken=");
+        sb.append(u);
+        hrp.u("LikeHttpRequest", sb.toString());
+        ((sp9) s7n.z(sp9.class)).d().z(h6a.z(str, jSONObject.toString(), wVar.w)).h(new z(uri, wVar, xVar));
+    }
+
+    static void w(guj gujVar, int i) {
+        gujVar.y.w(i);
+    }
+
+    public final void b(Context context) {
+        this.f13791x = context;
+        this.y.z();
+    }
+
+    public final boolean c(int i) {
+        return this.y.y(i);
+    }
+
+    public final void d(qqa qqaVar, x xVar) {
+        if (this.f13791x == null && gn0.w() != null) {
+            b(gn0.w());
+        }
+        if (this.f13791x == null) {
+            xVar.onFailure(new NullPointerException("context is null"));
+        } else {
+            v(new w("https://welogapi.bigo.sg/welog_http2yy_ex", qqaVar, null, xVar));
+        }
+    }
+
+    public final void e(ArrayList arrayList) {
+        if (ibs.z) {
+            StringBuffer stringBuffer = new StringBuffer();
+            Iterator it = arrayList.iterator();
+            while (it.hasNext()) {
+                stringBuffer.append((Integer) it.next());
+                stringBuffer.append(HiAnalyticsConstant.REPORT_VAL_SEPARATOR);
+            }
+        }
+        this.y.v(arrayList);
+    }
+}
+\n~~~\n\n## video/like/h6a.java\n~~~java\npackage video.like;
+
+import android.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+import m.x.common.utils.Utils;
+import video.like.khg;
+import video.like.l4m;
+import video.like.o8a;
+import video.like.sd8;
+
+/* loaded from: classes8.dex */
+public final class h6a {
+
+    /* renamed from: x, reason: collision with root package name */
+    public static final /* synthetic */ int f13951x = 0;
+    private static qjl y;
+    private static final khg z;
 
     static {
         khg.v.getClass();
         khg.z.y("text/plain; charset=utf-8");
+        z = khg.z.y("application/json");
         khg.z.y("image/jpeg");
+        khg.z.y("video/mp4");
+        khg.z.y("image/webp");
+        khg.z.y("audio/mpeg3");
     }
 
-    public tp9(b4a b4aVar, cpa cpaVar) {
-        this.w = b4aVar;
+    public static void w(String str, b5i b5iVar) {
+        long currentTimeMillis = System.currentTimeMillis() / 1000;
+        String w = sr4.w("http://data.calldev.bigo.sg/Statistic/statistic.php?signature=", Utils.Y("12da478c-079a-11e7-93ae-92361f002671:MTJkYTQ3OGMtMDc5YS0xMWU3LTkzYWUtOTIzNjFmMDAyNjcx:" + currentTimeMillis));
+        String encodeToString = Base64.encodeToString(("12da478c-079a-11e7-93ae-92361f002671:" + currentTimeMillis).getBytes(), 2);
+        HashMap hashMap = new HashMap(1);
+        hashMap.put("Authorization", encodeToString);
+        ((sp9) s7n.z(sp9.class)).g(w, q4m.create(z, str), hashMap, new g6a(b5iVar));
     }
 
-    @Override // video.like.sp9
-    public final t2i a() {
-        if (this.z == null) {
-            synchronized (tp9.class) {
-                try {
-                    if (this.z == null) {
-                        t2i d = d();
-                        d.getClass();
-                        t2i.z zVar = new t2i.z(d);
-                        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-                        zVar.Y(300000L, timeUnit);
-                        zVar.d0(45000L, timeUnit);
-                        this.z = new t2i(zVar);
-                    }
-                } finally {
+    public static void x(HashMap hashMap, b5i b5iVar) {
+        sd8.z zVar = new sd8.z();
+        if (!u7e.x(hashMap)) {
+            for (Map.Entry entry : hashMap.entrySet()) {
+                String str = (String) entry.getValue();
+                String str2 = (String) entry.getKey();
+                if (str == null) {
+                    str = "";
                 }
+                zVar.y(str2, str);
             }
         }
-        return this.z;
+        l4m.z e = new a5m().e("https://likee.video/app/music/submit");
+        e.v("User-Agent", hx4.z);
+        e.b(zVar.x());
+        qjl z2 = ((sp9) s7n.z(sp9.class)).a().z(e.y());
+        y = z2;
+        z2.h(new f6a(b5iVar));
     }
 
-    @Override // video.like.sp9
-    public final void b(@NonNull String str, @NonNull f6h f6hVar, b5i b5iVar) {
-        g(str, f6hVar, null, new zn3(b5iVar));
+    public static void y() {
+        qjl qjlVar = y;
+        if (qjlVar == null) {
+            return;
+        }
+        if (qjlVar.p()) {
+            y = null;
+        } else {
+            if (y.isCanceled()) {
+                return;
+            }
+            y.cancel();
+            y = null;
+        }
     }
 
-    @Override // video.like.sp9
-    public final t2i d() {
-        return ((z5a) this.w).L();
-    }
-
-    @Override // video.like.sp9
-    public final m8m f(@NonNull String str) throws IOException {
+    public static l4m z(String str, String str2, o8a.z zVar) {
+        q4m create = q4m.create(z, str2);
         l4m.z e = new a5m().e(str);
-        e.z("User-Agent", n());
-        return ((z5a) this.w).L().z(e.y()).execute();
+        e.d(Object.class, zVar);
+        e.v("User-Agent", hx4.z);
+        e.b(create);
+        return e.y();
+    }
+}
+\n~~~\n\n## video/like/fas.java\n~~~java\npackage video.like;
+
+import android.os.IBinder;
+
+/* loaded from: classes3.dex */
+final class fas implements s6n<IBinder> {
+    final /* synthetic */ cas z;
+
+    fas(cas casVar) {
+        this.z = casVar;
     }
 
-    @Override // video.like.sp9
-    public final void g(@NonNull String str, @NonNull q4m q4mVar, Map<String, String> map, @NonNull ue2 ue2Var) {
-        l4m.z e = new a5m().e(str);
-        e.b(q4mVar);
-        e.z("User-Agent", n());
-        if (map != null && map.size() > 0) {
-            for (Map.Entry<String, String> entry : map.entrySet()) {
-                e.z(entry.getKey(), entry.getValue());
+    @Override // video.like.s6n
+    public final IBinder z() {
+        hbs hbsVar;
+        hbsVar = this.z.z;
+        return hbsVar;
+    }
+}
+\n~~~\n\n## video/like/hx4.java\n~~~java\npackage video.like;
+
+/* loaded from: classes8.dex */
+public interface hx4 {
+    public static final String z = "Like-Android/" + fvj.a();
+}
+\n~~~\n\n## video/like/j6n.java\n~~~java\npackage video.like;
+
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.os.SystemClock;
+import com.yy.iheima.CrashProtectionModule;
+import com.yy.iheima.PerformanceMonitorInstaller;
+import com.yy.iheima.mock.ProtocolTool;
+import com.yy.sdk.titan.NetworkStatExtraInfoManager;
+import m.x.common.utils.Utils;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import sg.bigo.live.config.ABSettingsConsumer;
+import sg.bigo.live.config.LikeeConfigInitHelperKt;
+import sg.bigo.live.manager.live.LiveVideoDispatcher;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.sdk.network.extra.NetworkReceiver;
+import video.like.gip;
+import video.like.tip;
+import video.like.u92;
+import video.like.vbs;
+
+/* loaded from: classes3.dex */
+public final class j6n extends com.yy.iheima.startup.w implements vbs.b {
+
+    final class x implements u92.z {
+        @Override // video.like.u92.z
+        public final boolean z() {
+            return false;
+        }
+    }
+
+    final class y implements Runnable {
+        @Override // java.lang.Runnable
+        public final void run() {
+            Resources.getSystem().flushLayoutCache();
+        }
+    }
+
+    final class z implements s6b {
+        @Override // video.like.s6b
+        public final void z(String str) {
+            vbs.D(str);
+        }
+    }
+
+    @Override // video.like.ln0
+    public final void onConfigurationChanged(Configuration configuration) {
+        v4d.a(this.z, configuration.locale);
+    }
+
+    @Override // video.like.ln0
+    public final void onCreate() {
+        com.yy.iheima.startup.w.a = System.currentTimeMillis();
+        e7e.a = SystemClock.elapsedRealtime();
+        boolean z2 = false;
+        ibs.z = false;
+        w99.z = false;
+        w99.y = true;
+        a5e.y();
+        sg.bigo.live.storage.x.u();
+        com.yy.iheima.startup.w.h();
+        com.yy.iheima.startup.w.b();
+        wh4.v().u();
+        LikeeConfigInitHelperKt.u(this.z);
+        com.yy.iheima.e.w(this.z, this);
+        LiveVideoDispatcher.f(new vxf());
+        zv1.u().z(gn0.w());
+        dt1.x().y(gn0.w());
+        vo2.u(this.z);
+        uc0.w(this.z);
+        ci0.n(new cl0());
+        a(false, true);
+        Context applicationContext = this.z.getApplicationContext();
+        zip zipVar = new zip();
+        tip.z zVar = new tip.z();
+        c23 v = NetworkStatExtraInfoManager.v();
+        zVar.a(new e3m());
+        zVar.u(new zjf());
+        zVar.v(new ydf());
+        zVar.b(kjp.z());
+        zVar.w(zipVar);
+        zVar.x(sip.z(Utils.o(gn0.w(), false)));
+        zVar.y(v);
+        sg.bigo.titan.w.e().g(zVar.z(applicationContext, 3, new g27(), new ei0(), new t31()));
+        s7n.y(sp9.class, new tp9(sg.bigo.titan.w.e().f(), zipVar.z()));
+        gcn.f(new k6n());
+        String str = this.y;
+        f(str);
+        ew1.c(gn0.w());
+        CrashProtectionModule.x();
+        vbs.h0(this.z);
+        this.z.registerActivityLifecycleCallbacks(com.yy.iheima.startup.w.b);
+        PerformanceMonitorInstaller.h(this.z, this);
+        e62.w(this.f5817x, new IntentFilter("android.intent.action.LOCALE_CHANGED"), null, null);
+        zif.e(false);
+        rw7.z();
+        w99.z(this.z);
+        zcs.c().f();
+        th4.v(rh4.x(), rh4.z(), rh4.u());
+        gip.z zVar2 = this.u;
+        zVar2.z("Step1");
+        o3l.c = "socks.like.video";
+        if (vo2.a()) {
+            o3l.d = "";
+            o3l.e = "";
+            o3l.f = "";
+        } else {
+            o3l.d = "182.247.249.113";
+            o3l.e = "36.248.20.21";
+            o3l.f = "112.29.177.248";
+        }
+        i33.b();
+        i33.v();
+        i33.u();
+        i33.a();
+        hi0.z();
+        gnh.x(new rff());
+        knh.z(new z());
+        NetworkReceiver.w().v(this.z);
+        d(str, false);
+        io7.w().x(this.z, false);
+        zVar2.z("Step2");
+        AppExecutors g = AppExecutors.g();
+        TaskType taskType = TaskType.BACKGROUND;
+        g.a(taskType, new y());
+        i(false);
+        vbs.V(str);
+        v4d.b(this.z);
+        com.yy.iheima.startup.w.k();
+        if (ibs.z) {
+            jg0.z();
+        }
+        i20.z().x(new ys4());
+        yrg.y().x(new k0q());
+        yrg.y().z(this.z, str);
+        int i = y2l.z;
+        ProtocolTool.z.getClass();
+        vbs.s(this);
+        AppExecutors.g().d(taskType, 3000L, new o95(z2));
+        hrp.b();
+        u92.u(new x(), ABSettingsConsumer.k3());
+        hrp.u("like-app", "ServiceApplication.onCreate(): finish");
+    }
+
+    @Override // video.like.ln0
+    public final void onTrimMemory(int i) {
+    }
+
+    @Override // video.like.vbs.b
+    public final void x(Uid uid, Uid uid2) {
+        uc0.a();
+    }
+
+    @Override // video.like.ln0
+    public final void y() {
+    }
+
+    @Override // video.like.ln0
+    public final void z(Context context) {
+        PerformanceMonitorInstaller.m(SystemClock.elapsedRealtime());
+        com.yy.iheima.e.d(SystemClock.elapsedRealtime());
+    }
+}
+\n~~~\n\n## video/like/hbs.java\n~~~java\npackage video.like;
+
+import android.content.Context;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import com.ss.android.ttve.common.TEDefine;
+import com.yy.sdk.config.AppUserData;
+import com.yy.sdk.config.AvatarDeckData;
+import com.yy.sdk.config.NetworkData;
+import com.yy.sdk.config.SDKUserData;
+import com.yy.sdk.config.Taillight;
+import com.yy.sdk.config.UserAuthData;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import m.x.common.utils.Utils;
+import org.json.JSONObject;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.sdk.network.proxy.ProxyInfo;
+import video.like.dhb;
+
+/* loaded from: classes3.dex */
+public final class hbs extends dhb.z {
+    public static final /* synthetic */ int d = 0;
+    private dga b;
+    private String c;
+    private d0b u;
+    private String v;
+    private NetworkData w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private AppUserData f14008x;
+    private SDKUserData y;
+    private Context z;
+
+    public hbs(Context context) {
+        this.z = context;
+        boolean N = Utils.N(ptk.z());
+        this.y = SDKUserData.getInstance(context, N);
+        this.f14008x = AppUserData.getInstance(context, N);
+        this.w = NetworkData.getInstance(context, N);
+        this.v = Utils.o(context, false);
+    }
+
+    public final void A(int i, int i2) {
+        if (this.u != null) {
+            try {
+                HashMap hashMap = new HashMap();
+                hashMap.put("prev_uid", Uid.from(i).stringValue());
+                hashMap.put("curr_uid", Uid.from(i2).stringValue());
+                this.u.O4(1, hashMap);
+            } catch (RemoteException unused) {
             }
         }
-        a().z(e.y()).h(ue2Var);
     }
 
-    @Override // video.like.sp9
-    public final void i(@NonNull String str, b5i b5iVar) {
-        w(str, new bo3(b5iVar));
+    @Override // video.like.dhb
+    public final String A5() {
+        return sg.bigo.sdk.network.util.y.w(this.z);
     }
 
-    @Override // video.like.p9b
-    public final void init() {
+    @Override // video.like.dhb
+    public final String Ab() {
+        return this.f14008x.vkUrlSwitch;
     }
 
-    @Override // video.like.p9b
-    public final boolean isReady() {
-        return true;
-    }
-
-    @Override // video.like.sp9
-    public final t2i j() {
-        return ((z5a) this.w).J();
-    }
-
-    @Override // video.like.sp9
-    public final t2i l() {
-        if (this.y == null) {
-            synchronized (tp9.class) {
-                try {
-                    if (this.y == null) {
-                        ol3.z zVar = new ol3.z();
-                        zVar.b();
-                        zVar.a();
-                        zVar.y();
-                        zVar.x();
-                        zVar.v();
-                        zVar.u();
-                        t2i.z zVar2 = new t2i.z(((z5a) this.w).M(zVar.z()));
-                        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-                        zVar2.Y(300000L, timeUnit);
-                        zVar2.d0(45000L, timeUnit);
-                        this.y = new t2i(zVar2);
-                    }
-                } finally {
-                }
+    public final void B(Uid uid, Uid uid2) {
+        d0b d0bVar;
+        if (uid.isInValid() && uid2.isValid() && (d0bVar = this.u) != null) {
+            try {
+                d0bVar.O4(2, null);
+            } catch (RemoteException unused) {
             }
         }
+    }
+
+    @Override // video.like.dhb
+    public final void B2(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.middleUrl = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String Be() {
+        return this.f14008x.weiboUidName;
+    }
+
+    public final String C() {
+        int[] iArr = this.y.encryptedPasswordMd5;
+        if (iArr == null) {
+            return null;
+        }
+        int[] iArr2 = Utils.h;
+        if (iArr.length % 2 != 0) {
+            throw new IllegalArgumentException("value length should be even.");
+        }
+        if (iArr2.length != 4) {
+            throw new IllegalArgumentException("key length should be 4.");
+        }
+        int length = iArr.length;
+        int[] iArr3 = new int[length];
+        int i = iArr2[0];
+        int i2 = iArr2[1];
+        int i3 = iArr2[2];
+        int i4 = iArr2[3];
+        for (int i5 = 0; i5 < iArr.length; i5 += 2) {
+            int i6 = iArr[i5];
+            int i7 = i5 + 1;
+            int i8 = iArr[i7];
+            int i9 = -957401312;
+            for (int i10 = 32; i10 > 0; i10--) {
+                i8 -= (((i6 << 4) + i3) ^ (i6 + i9)) ^ ((i6 >>> 5) + i4);
+                i6 -= (((i8 << 4) + i) ^ (i8 + i9)) ^ ((i8 >>> 5) + i2);
+                i9 += 1640531527;
+            }
+            iArr3[i5] = i6;
+            iArr3[i7] = i8;
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(length * 4);
+        allocate.order(ByteOrder.LITTLE_ENDIAN);
+        allocate.asIntBuffer().put(iArr3);
+        return Utils.z(allocate.array());
+    }
+
+    @Override // video.like.dhb
+    public final byte[] Cf() {
+        return this.y.token;
+    }
+
+    @Override // video.like.dhb
+    public final int D() {
+        SDKUserData sDKUserData = this.y;
+        int i = sDKUserData.uid;
+        int i2 = sDKUserData.visitorUid;
+        if (i != 0) {
+            return i;
+        }
+        if (i2 != 0) {
+            return i2;
+        }
+        return 0;
+    }
+
+    @Override // video.like.dhb
+    public final int D5() {
+        return this.f14008x.userLevel;
+    }
+
+    @Override // video.like.dhb
+    public final int F1() {
+        return this.y.clientIp;
+    }
+
+    @Override // video.like.dhb
+    public final void F6(int i) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.bindStatus = i;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String G0() throws RemoteException {
+        return this.f14008x.anotherEmail;
+    }
+
+    public final void H(dga dgaVar) {
+        this.b = dgaVar;
+    }
+
+    @Override // video.like.dhb
+    public final void H2(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.fbUrlSwitch = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String H3() {
+        SDKUserData sDKUserData = this.y;
+        return sDKUserData == null ? "" : sDKUserData.loginIMSI;
+    }
+
+    @Override // video.like.dhb
+    public final void H9(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.instagramUrlSwitch = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String Hf() {
+        return this.f14008x.mRegisterTime;
+    }
+
+    @Override // video.like.dhb
+    public final void I3(boolean z) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.isPrivateAccount = z;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String I6() {
+        return this.f14008x.liveMedal;
+    }
+
+    @Override // video.like.dhb
+    public final String Ia() {
+        return this.f14008x.signature;
+    }
+
+    public final void J(d0b d0bVar) {
+        this.u = d0bVar;
+    }
+
+    @Override // video.like.dhb
+    public final byte[] J2() {
+        SDKUserData sDKUserData = this.y;
+        byte[] bArr = sDKUserData.cookie;
+        byte[] bArr2 = sDKUserData.visitorCookie;
+        if (bArr != null && bArr.length > 0) {
+            return bArr;
+        }
+        if (bArr2 == null || bArr2.length <= 0) {
+            return null;
+        }
+        return bArr2;
+    }
+
+    @Override // video.like.dhb
+    public final String J6() {
+        return this.f14008x.big_album;
+    }
+
+    @Override // video.like.dhb
+    public final String J8() {
+        return this.f14008x.gender;
+    }
+
+    @Override // video.like.dhb
+    public final boolean Ja() throws RemoteException {
+        return this.f14008x.showProfileAge;
+    }
+
+    public final void K(boolean z) {
+        SDKUserData sDKUserData = this.y;
+        if (sDKUserData.mIsPending != z) {
+            sDKUserData.mIsPending = z;
+            sDKUserData.save();
+        }
+    }
+
+    @Override // video.like.dhb
+    public final void K4(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.gender = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void Ka(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.fbUidName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final int L2() {
+        return this.f14008x.superFollowStatus;
+    }
+
+    @Override // video.like.dhb
+    public final boolean La() {
+        return J2() != null;
+    }
+
+    @Override // video.like.dhb
+    public final String Ld() {
+        return this.f14008x.fbUidName;
+    }
+
+    public final void M(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.twUidName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void M5(String str) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.mCoverWebpUrl = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String Ma() {
+        return this.f14008x.weiboNickName;
+    }
+
+    @Override // video.like.dhb
+    public final String Me() {
+        return this.f14008x.authInfo;
+    }
+
+    @Override // video.like.dhb
+    public final String Mg() {
+        return this.f14008x.vkUidName;
+    }
+
+    public final void N(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.twUrlSwitch = str;
+        appUserData.save();
+    }
+
+    public final void O(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.vkUidName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void Oa(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.bigUrl = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final boolean Ob() throws RemoteException {
+        return this.f14008x.isPrivateAccount;
+    }
+
+    @Override // video.like.dhb
+    public final int P6() {
+        return this.f14008x.yyUid;
+    }
+
+    public final void Q(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.weiboUidName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void Q3(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.url = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String Qc() {
+        return this.f14008x.birthday;
+    }
+
+    @Override // video.like.dhb
+    public final void Qf(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.mCoverBigUrl = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String Qg() throws RemoteException {
+        return this.f14008x.webp_album;
+    }
+
+    public final void S(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.weiboUrlSwitch = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void S1(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.instagramUidName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void T4(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.signature = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String Ta() {
+        return this.f14008x.youtubeUrlSwitch;
+    }
+
+    public final int U() {
+        return this.y.shortId;
+    }
+
+    @Override // video.like.dhb
+    public final List<String> Ud() throws RemoteException {
+        return this.f14008x.signatureRKNLinks;
+    }
+
+    @Override // video.like.dhb
+    public final int V9() {
+        return this.f14008x.authType;
+    }
+
+    @Override // video.like.dhb
+    public final void W3(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.weiboNickName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final Taillight W8() {
+        return this.f14008x.taillight;
+    }
+
+    @Override // video.like.dhb
+    public final AvatarDeckData Wf() {
+        return this.f14008x.avatarDeckData;
+    }
+
+    public final SDKUserData X() {
         return this.y;
     }
 
-    public final String n() {
-        if (TextUtils.isEmpty(this.f19263x)) {
-            this.f19263x = rrg.x(bi0.z("BigoLive/", s9.y(fvj.b(), ".", String.valueOf(fvj.a())), "(Android,"), Build.VERSION.RELEASE, ")");
-        }
-        return this.f19263x;
+    @Override // video.like.dhb
+    public final void X6(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.youtubeUrlSwitch = str;
+        appUserData.save();
     }
 
-    @Override // video.like.sp9
-    public final m8m v(@NonNull p4m p4mVar) throws IOException {
-        l4m.z e = new a5m().e("https://api.like-video.com/likee-bs-flow-client/interestTag/getList");
-        e.b(p4mVar);
-        e.z("User-Agent", n());
-        return a().z(e.y()).execute();
+    @Override // video.like.dhb
+    public final String Y4() {
+        return this.f14008x.qqNickName;
     }
 
-    @Override // video.like.sp9
-    public final void w(@NonNull String str, @NonNull ue2 ue2Var) {
-        l4m.z e = new a5m().e(str);
-        e.z("User-Agent", n());
-        ((z5a) this.w).L().z(e.y()).h(ue2Var);
+    @Override // video.like.dhb
+    public final String Y6() {
+        return this.f14008x.small_album;
     }
 
-    @Override // video.like.sp9
-    public final void x(int i, @NonNull HashMap hashMap) {
-        ((z5a) this.w).getClass();
-        c5a.f().b(i, hashMap);
+    @Override // video.like.dhb
+    public final String Y7() {
+        return this.f14008x.okUidName;
     }
 
-    @Override // video.like.sp9
-    public final m8m y(@NonNull t2i t2iVar, @NonNull String str, @NonNull p4m p4mVar, Map map) throws IOException {
-        l4m.z e = new a5m().e(str);
-        e.b(p4mVar);
-        e.z("User-Agent", n());
-        if (map != null && map.size() > 0) {
-            for (Map.Entry entry : map.entrySet()) {
-                e.z((String) entry.getKey(), (String) entry.getValue());
-            }
-        }
-        return t2iVar.z(e.y()).execute();
-    }
-}
-\n~~~\n\n## com/yy/iheima/PerformanceMonitorInstaller$buildCrashConfig$1.java\n~~~java\npackage com.yy.iheima;
-
-import android.app.Application;
-import android.os.Build;
-import com.ss.android.ttve.mediacodec.TEMediaCodecDecoder;
-import com.yy.iheima.util.FeedbackManagerKt;
-import com.yy.iheima.util.FeedbackType;
-import com.yysdk.mobile.vpsdk.VPSDKCommon;
-import java.util.HashMap;
-import java.util.Map;
-import kotlin.Metadata;
-import kotlin.Unit;
-import kotlin.collections.r;
-import kotlin.jvm.functions.Function1;
-import kotlin.jvm.internal.Intrinsics;
-import kotlin.jvm.internal.Lambda;
-import kotlin.jvm.internal.SourceDebugExtension;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import sg.bigo.apm.plugins.crash.data.JavaCrash;
-import video.like.az3;
-import video.like.ez3;
-import video.like.hx4;
-import video.like.jz3;
-import video.like.k35;
-import video.like.lkf;
-import video.like.nc0;
-import video.like.oc0;
-import video.like.r9q;
-import video.like.s7n;
-import video.like.t2i;
-import video.like.uc0;
-import video.like.vjh;
-import video.like.w99;
-import video.like.x9q;
-import video.like.y9q;
-
-/* JADX INFO: Access modifiers changed from: package-private */
-@Metadata
-@SourceDebugExtension({"SMAP\nPerformanceMonitorInstaller.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PerformanceMonitorInstaller.kt\ncom/yy/iheima/PerformanceMonitorInstaller$buildCrashConfig$1\n+ 2 ArrayIntrinsics.kt\nkotlin/ArrayIntrinsicsKt\n*L\n1#1,878:1\n26#2:879\n*S KotlinDebug\n*F\n+ 1 PerformanceMonitorInstaller.kt\ncom/yy/iheima/PerformanceMonitorInstaller$buildCrashConfig$1\n*L\n380#1:879\n*E\n"})
-/* loaded from: classes3.dex */
-public final class PerformanceMonitorInstaller$buildCrashConfig$1 extends Lambda implements Function1<ez3.z, Unit> {
-    final /* synthetic */ Application $app;
-
-    public static final class y implements k35 {
-        @Override // video.like.k35
-        @Nullable
-        public final t2i getOkHttpClient() {
-            return (r9q.a() == 0 && r9q.u()) ? ((x9q) s7n.z(x9q.class)).u() : (r9q.a() == 0 || !r9q.v()) ? ((x9q) s7n.z(x9q.class)).u() : ((y9q) s7n.z(y9q.class)).c();
-        }
-
-        @Override // video.like.k35
-        public final long getUid() {
-            return lkf.y().x();
-        }
-
-        @Override // video.like.k35
-        @Nullable
-        public final n w() {
-            if (sg.bigo.live.pref.z.x().E8.v() == 0) {
-                return null;
-            }
-            return new n();
-        }
-
-        @Override // video.like.k35
-        @Nullable
-        public final Boolean x() {
-            try {
-                return uc0.y();
-            } catch (Throwable unused) {
-                return null;
-            }
-        }
-
-        @Override // video.like.k35
-        @NotNull
-        public final Map<String, String> y() {
-            return r.w();
-        }
-
-        @Override // video.like.k35
-        @Nullable
-        public final byte[] z() {
-            return lkf.y().z();
-        }
+    @Override // video.like.dhb
+    public final boolean Z1() {
+        SDKUserData sDKUserData = this.y;
+        byte[] bArr = sDKUserData.cookie;
+        return bArr == null || Arrays.equals(bArr, sDKUserData.visitorCookie);
     }
 
-    public static final class z implements az3 {
-        @Override // video.like.az3
-        public final void x(@NotNull sg.bigo.apm.plugins.crash.data.z crash) {
-            Intrinsics.checkNotNullParameter(crash, "crash");
-            e.a(crash);
-            Map<String, String> a = crash.a();
-            String crashThreadName = crash.f();
-            HashMap map = (HashMap) a;
-            Intrinsics.checkNotNullParameter(map, "map");
-            Intrinsics.checkNotNullParameter(crashThreadName, "crashThreadName");
-            if (w99.z) {
-                FeedbackManagerKt.x(FeedbackType.CRASH);
-            }
+    @Override // video.like.dhb
+    public final String Z2() {
+        AppUserData appUserData = this.f14008x;
+        if (appUserData != null) {
+            return appUserData.avatarDeck;
         }
-
-        @Override // video.like.az3
-        public final void y(@NotNull oc0 info) {
-            Intrinsics.checkNotNullParameter(info, "info");
-            FeedbackManagerKt.x(FeedbackType.ANR);
-        }
-
-        @Override // video.like.az3
-        public final void z(@NotNull JavaCrash crash) {
-            Intrinsics.checkNotNullParameter(crash, "crash");
-            e.a(crash);
-            Thread thread = crash.g();
-            if (thread == null) {
-                thread = Thread.currentThread();
-            }
-            Intrinsics.checkNotNull(thread);
-            Throwable throwable = crash.h();
-            Intrinsics.checkNotNullParameter(thread, "thread");
-            Intrinsics.checkNotNullParameter(throwable, "throwable");
-            if (w99.z) {
-                FeedbackManagerKt.x(FeedbackType.CRASH);
-            }
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    PerformanceMonitorInstaller$buildCrashConfig$1(Application application) {
-        super(1);
-        this.$app = application;
-    }
-
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ Unit invoke(ez3.z zVar) {
-        invoke2(zVar);
-        return Unit.z;
-    }
-
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
-    public final void invoke2(@NotNull ez3.z build) {
-        long j;
-        Intrinsics.checkNotNullParameter(build, "$this$build");
-        int v = sg.bigo.live.pref.z.h().v().v();
-        int i = Build.VERSION.SDK_INT;
-        boolean z2 = i < 29 || sg.bigo.live.pref.z.h().w().v();
-        build.a(h.w());
-        build.x();
-        String USER_AGENT = hx4.z;
-        Intrinsics.checkNotNullExpressionValue(USER_AGENT, "USER_AGENT");
-        Intrinsics.checkNotNullParameter(USER_AGENT, "<set-?>");
-        build.y = USER_AGENT;
-        Intrinsics.checkNotNullParameter("https://crash.bigo.sg/logs/upload_log.php?", "<set-?>");
-        build.f12960x = "https://crash.bigo.sg/logs/upload_log.php?";
-        String valueOf = String.valueOf(VPSDKCommon.VIDEO_FILTER_WAVE);
-        Intrinsics.checkNotNullParameter(valueOf, "<set-?>");
-        build.w = valueOf;
-        j = PerformanceMonitorInstaller.z;
-        build.w(j);
-        build.y(new nc0(true, i != 29, z2, (v & 1) == 1, (v & 2) == 2, z2, 0, false, false, 448, null));
-        build.u(new vjh(true, 10, new String[]{".*libmediasdk.*"}, 0, h.v(), false, new String[0], 0, TEMediaCodecDecoder.TEMediaCodecType.TECODEC_VP9, null));
-        build.v(new jz3(20, 259200000L, 60000L));
-        z zVar = new z();
-        Intrinsics.checkNotNullParameter(zVar, "<set-?>");
-        build.f = zVar;
-        y yVar = new y();
-        Intrinsics.checkNotNullParameter(yVar, "<set-?>");
-        build.g = yVar;
-    }
-}
-\n~~~\n\n## com/yy/iheima/BaseApplication.java\n~~~java\npackage com.yy.iheima;
-
-import android.app.Application;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.os.Handler;
-import sg.bigo.core.task.AppExecutors;
-import video.like.d62;
-import video.like.e62;
-import video.like.gn0;
-import video.like.hk5;
-import video.like.pel;
-import video.like.s7n;
-import video.like.wqf;
-import video.like.x7k;
-import video.like.xg0;
-
-/* loaded from: classes3.dex */
-public abstract class BaseApplication extends Application {
-    private boolean z = false;
-
-    @Override // android.content.ContextWrapper
-    protected void attachBaseContext(Context context) {
-        super.attachBaseContext(context);
-        gn0.d(context);
-        String[] strArr = {"video.like", "com.yy.iheima", "sg.bigo", "stat_sdk", "video.like"};
-        int i = e62.f12605x;
-        synchronized (e62.class) {
-            d62.x(strArr);
-        }
-    }
-
-    @Override // android.app.Application
-    public void onCreate() {
-        super.onCreate();
-        gn0.a(this);
-        pel.z();
-        AppExecutors.h();
-        z();
-        s7n.y(hk5.class, new wqf(this));
-    }
-
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
-        if (this.z || broadcastReceiver == null || !broadcastReceiver.getClass().getName().startsWith("rcalc") || !intentFilter.hasAction("android.intent.action.BATTERY_CHANGED")) {
-            return e62.w(broadcastReceiver, intentFilter, null, null);
-        }
-        this.z = true;
         return null;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, String str, Handler handler) {
-        return e62.w(broadcastReceiver, intentFilter, str, handler);
+    @Override // video.like.dhb
+    public final void Zb(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.youtubeUidName = str;
+        appUserData.save();
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final void sendBroadcast(Intent intent) {
-        if (Build.VERSION.SDK_INT < 30 || !x7k.y()) {
-            e62.u(intent);
+    @Override // video.like.dhb
+    public final String a2() {
+        return this.f14008x.twUidName;
+    }
+
+    @Override // video.like.dhb
+    public final String a5() {
+        return this.f14008x.twUrlSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final void ac(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.small_album = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void b8(long j) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.phoneNo = j;
+        appUserData.save();
+    }
+
+    public final String c0() {
+        return this.f14008x.userType;
+    }
+
+    @Override // video.like.dhb
+    public final String c4() throws RemoteException {
+        return this.f14008x.videoProducerLevel;
+    }
+
+    @Override // video.like.dhb
+    public final String c6() {
+        return this.f14008x.weiboUrlSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final String ce() {
+        return this.f14008x.instagramUidName;
+    }
+
+    @Override // video.like.dhb
+    public final String da() {
+        return this.f14008x.fbUrlSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final String de() {
+        return this.f14008x.bigUrl;
+    }
+
+    @Override // video.like.dhb
+    public final void dg(int i) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.weathLevel = i;
+        appUserData.save();
+    }
+
+    public final void e() {
+        Context context = this.z;
+        if (context != null) {
+            try {
+                o5o.y(0, "stat_sdk_config_version", context);
+                o5o.y(-1, "stat_sdk_step", context);
+                o5o.x(context, "[]");
+                hrp.u("StatClient", "clearStatTcpConfig");
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override // video.like.dhb
+    public final int e0() {
+        return this.y.visitorUid;
+    }
+
+    @Override // video.like.dhb
+    public final int e2() {
+        return this.f14008x.bindStatus;
+    }
+
+    @Override // video.like.dhb
+    public final void e3(boolean z) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.showProfileGender = z;
+        appUserData.save();
+    }
+
+    public final void f() {
+        this.y.clear();
+    }
+
+    @Override // video.like.dhb
+    public final void fh(String str) {
+        SDKUserData sDKUserData = this.y;
+        sDKUserData.loginIMSI = str;
+        sDKUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void g2(boolean z) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.monetizationSwitch = z;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void g3(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.vkUrlSwitch = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String getCountryCode() {
+        return this.v;
+    }
+
+    public final String h() {
+        return this.y.extInfo;
+    }
+
+    @Override // video.like.dhb
+    public final String h5() {
+        return this.f14008x.instagramUrlSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final void h8(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.qqNickName = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final byte[] h9() {
+        byte[] bArr = this.y.visitorCookie;
+        if (bArr == null || bArr.length <= 0) {
+            return null;
+        }
+        return bArr;
+    }
+
+    @Override // video.like.dhb
+    public final void he(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.mCoverMidUrl = str;
+        appUserData.save();
+    }
+
+    public final long i() {
+        return this.f14008x.getCurPhone();
+    }
+
+    @Override // video.like.dhb
+    public final int ia() {
+        return this.f14008x.interestBirthYear;
+    }
+
+    @Override // video.like.dhb
+    public final void ig(String str) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.webp_album = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String j8() {
+        return this.f14008x.url;
+    }
+
+    @Override // video.like.dhb
+    public final String jc() {
+        return this.f14008x.mCoverMidUrl;
+    }
+
+    public final List<String> k() {
+        return this.f14008x.medal;
+    }
+
+    @Override // video.like.dhb
+    public final String k2() throws RemoteException {
+        return this.f14008x.pendantUrl;
+    }
+
+    @Override // video.like.dhb
+    public final void k6(String str) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.anotherEmail = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final boolean k9() throws RemoteException {
+        return this.f14008x.showProfileGender;
+    }
+
+    @Override // video.like.dhb
+    public final String ka() {
+        return this.f14008x.nickName;
+    }
+
+    @Override // video.like.dhb
+    public final int kf() throws RemoteException {
+        return this.f14008x.weathLevel;
+    }
+
+    public final NetworkData l() {
+        return this.w;
+    }
+
+    @Override // video.like.dhb
+    public final void l4(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.bigoId = str;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final String l7() {
+        return this.f14008x.bigoId;
+    }
+
+    @Override // video.like.dhb
+    public final boolean la() {
+        return this.y.isVisitorServiceValid;
+    }
+
+    @Override // video.like.dhb
+    public final String m5() {
+        return this.f14008x.middleUrl;
+    }
+
+    @Override // video.like.dhb
+    public final boolean n7() throws RemoteException {
+        return this.f14008x.monetizationSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final String na() {
+        return this.f14008x.mChatBubbleJson;
+    }
+
+    @Override // video.like.dhb
+    public final String name() {
+        return this.y.name;
+    }
+
+    public final String o() throws RemoteException {
+        return this.f14008x.mCoverWebpUrl;
+    }
+
+    @Override // video.like.dhb
+    public final UserAuthData o6() {
+        return this.f14008x.userAuthData;
+    }
+
+    @Override // video.like.dhb
+    public final boolean o7() {
+        String str = this.f14008x.christmasInfo;
+        if (str == null) {
+            return false;
+        }
+        try {
+            return new JSONObject(str).optInt("xmas", 0) > 0;
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+
+    @Override // video.like.dhb
+    public final String oa() throws RemoteException {
+        return l95.y(this.z);
+    }
+
+    public final boolean p() {
+        return this.y.mIsPending;
+    }
+
+    @Override // video.like.dhb
+    public final String p8() {
+        return this.f14008x.okUrlSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final void p9(int i) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.interestBirthYear = i;
+        appUserData.save();
+    }
+
+    public final boolean q() throws RemoteException {
+        return this.f14008x.profileAdSwitch;
+    }
+
+    @Override // video.like.dhb
+    public final void q2(String str) {
+        this.v = str;
+        if (this.b != null) {
+            if (TextUtils.isEmpty(this.c)) {
+                if (!TextUtils.isEmpty(str)) {
+                    this.b.z();
+                }
+            } else if (!this.c.equals(this.v)) {
+                this.b.z();
+            }
+        }
+        this.c = this.v;
+    }
+
+    @Override // video.like.dhb
+    public final void q6(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.big_album = str;
+        appUserData.save();
+    }
+
+    public final String s() {
+        return this.f14008x.location;
+    }
+
+    @Override // video.like.dhb
+    public final void s7(boolean z) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.profileAdSwitch = z;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final ProxyInfo sa() throws RemoteException {
+        if (o3l.a().h() || o3l.a().m()) {
+            return o3l.a().e();
+        }
+        return null;
+    }
+
+    @Override // video.like.dhb
+    public final long sc() {
+        return this.f14008x.phoneNo;
+    }
+
+    @Override // video.like.dhb
+    public final void setNickName(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.nickName = str;
+        appUserData.save();
+    }
+
+    public final int t() {
+        return this.y.loginTS;
+    }
+
+    @Override // video.like.dhb
+    public final String t2() {
+        return this.f14008x.mid_album;
+    }
+
+    @Override // video.like.dhb
+    public final void t9(boolean z) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.showProfileAge = z;
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void tg(long j) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.updateCurPhone(j);
+        appUserData.save();
+    }
+
+    @Override // video.like.dhb
+    public final void u5(String str) {
+        AppUserData appUserData = this.f14008x;
+        appUserData.mid_album = str;
+        appUserData.save();
+    }
+
+    public final void v() {
+        this.f14008x.clear();
+    }
+
+    @Override // video.like.dhb
+    public final void v9(String str) {
+        int[] iArr = null;
+        SDKUserData sDKUserData = this.y;
+        if (str == null) {
+            sDKUserData.encryptedPasswordMd5 = null;
+        } else {
+            byte[] G = Utils.G(str);
+            if (G != null) {
+                if (G.length % 4 != 0) {
+                    throw new IllegalArgumentException("byte array length should be a multiple of 4.");
+                }
+                iArr = new int[G.length / 4];
+                ByteBuffer.wrap(G).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().get(iArr);
+            }
+            int[] iArr2 = Utils.h;
+            if (iArr.length % 2 != 0) {
+                throw new IllegalArgumentException("value length should be even.");
+            }
+            if (iArr2.length != 4) {
+                throw new IllegalArgumentException("key length should be 4.");
+            }
+            int[] iArr3 = new int[iArr.length];
+            int i = iArr2[0];
+            int i2 = iArr2[1];
+            int i3 = iArr2[2];
+            int i4 = iArr2[3];
+            for (int i5 = 0; i5 < iArr.length; i5 += 2) {
+                int i6 = iArr[i5];
+                int i7 = i5 + 1;
+                int i8 = iArr[i7];
+                int i9 = 0;
+                for (int i10 = 32; i10 > 0; i10--) {
+                    i9 -= 1640531527;
+                    i6 += (((i8 << 4) + i) ^ (i8 + i9)) ^ ((i8 >>> 5) + i2);
+                    i8 += (((i6 << 4) + i3) ^ (i6 + i9)) ^ ((i6 >>> 5) + i4);
+                }
+                iArr3[i5] = i6;
+                iArr3[i7] = i8;
+            }
+            sDKUserData.encryptedPasswordMd5 = iArr3;
+        }
+        sDKUserData.save();
+    }
+
+    public final String x() {
+        return this.f14008x.mCoverBigUrl;
+    }
+
+    @Override // video.like.dhb
+    public final byte x1() {
+        return this.y.status;
+    }
+
+    @Override // video.like.dhb
+    public final void xf(ArrayList arrayList) throws RemoteException {
+        AppUserData appUserData = this.f14008x;
+        appUserData.signatureRKNLinks = arrayList;
+        appUserData.save();
+    }
+
+    public final AppUserData y() {
+        return this.f14008x;
+    }
+
+    @Override // video.like.dhb
+    public final String ya() throws RemoteException {
+        try {
+            return (this.w.toString() + "\n\n") + this.y.toString();
+        } catch (Throwable unused) {
+            return TEDefine.FACE_BEAUTY_NULL;
+        }
+    }
+
+    @Override // video.like.dhb
+    public final String z7() {
+        return this.f14008x.youtubeUidName;
+    }
+}
+\n~~~\n\n## video/like/z5a.java\n~~~java\npackage video.like;
+
+import android.content.Context;
+import android.util.Pair;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.yysdk.mobile.vpsdk.VPSDKCommon;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import sg.bigo.live.produce.record.RecorderInputFragment;
+import sg.bigo.proxy.HttpClient;
+import sg.bigo.proxy.Proxy;
+import sg.bigo.titan.antiban.OwUrl;
+import sg.bigo.titan.y;
+import video.like.fk3;
+import video.like.hk3;
+import video.like.k3c;
+import video.like.t2i;
+import video.like.t99;
+import video.like.voa;
+
+/* loaded from: classes6.dex */
+public final class z5a extends y.C1237y implements b4a, hk3.z {
+
+    @NonNull
+    private final uip a;
+
+    @NonNull
+    private final hjp b;
+
+    @NonNull
+    private final f27 c;
+
+    @NonNull
+    di0 d;
+    boolean u;
+    private k3c v;
+    private f3l w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private final v f21626x;
+    private final w y = new w();
+    private final u4a z;
+
+    private static class v {
+        private final u4a y;
+        private volatile ojp z = null;
+
+        public v(u4a u4aVar) {
+            this.y = u4aVar;
+        }
+
+        static ojp z(v vVar) {
+            if (vVar.z == null) {
+                synchronized (vVar) {
+                    try {
+                        if (vVar.z == null) {
+                            ((zip) vVar.y).getClass();
+                            vVar.z = new ojp(ptk.x(ptk.z()) ? sg.bigo.live.monitor.z.x().w() : null);
+                        }
+                    } finally {
+                    }
+                }
+            }
+            return vVar.z;
+        }
+    }
+
+    private final class w {
+        private t2i b;
+        private t2i d;
+        private String z = "";
+        boolean y = false;
+
+        /* renamed from: x, reason: collision with root package name */
+        int f21627x = 5;
+        int w = 5;
+        qm3 v = null;
+        final ml5 u = new ml5();
+        private final Object a = new Object();
+        private final Object c = new Object();
+
+        w() {
+        }
+
+        /* JADX WARN: Removed duplicated region for block: B:23:0x0048 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
+        /* JADX WARN: Removed duplicated region for block: B:30:0x0062 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
+        /* JADX WARN: Removed duplicated region for block: B:33:0x0069 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
+        /* JADX WARN: Removed duplicated region for block: B:36:0x0071 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
+        /* JADX WARN: Removed duplicated region for block: B:40:0x0086 A[Catch: all -> 0x00af, TryCatch #2 {all -> 0x00af, blocks: (B:7:0x000b, B:9:0x0016, B:11:0x001e, B:14:0x0029, B:16:0x002d, B:17:0x0032, B:19:0x0035, B:21:0x003d, B:23:0x0048, B:28:0x005e, B:30:0x0062, B:31:0x0065, B:33:0x0069, B:34:0x006d, B:36:0x0071, B:38:0x0079, B:40:0x0086, B:42:0x008b, B:43:0x009c, B:44:0x009e, B:48:0x00a2, B:49:0x00a4, B:58:0x00ab, B:62:0x00ae, B:63:0x009a, B:51:0x00a5, B:52:0x00a7, B:46:0x009f, B:47:0x00a1), top: B:6:0x000b, inners: #0, #1 }] */
+        /* JADX WARN: Removed duplicated region for block: B:64:? A[RETURN, SYNTHETIC] */
+        /* JADX WARN: Removed duplicated region for block: B:66:0x005c  */
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+        */
+        public final void w(String str) {
+            boolean z;
+            String[] split;
+            int i;
+            if (this.z.equals(str)) {
+                return;
+            }
+            this.z = str;
+            try {
+                String[] split2 = str.split("\\|");
+                int i2 = 0;
+                boolean z2 = true;
+                if (split2.length > 0 && !split2[0].isEmpty()) {
+                    boolean z3 = Integer.parseInt(split2[0]) != 0;
+                    if (this.y != z3) {
+                        this.y = z3;
+                        z = true;
+                        if (split2.length > 1 && !split2[1].isEmpty()) {
+                            split = split2[1].split(",");
+                            if (split.length <= 1) {
+                                int parseInt = Integer.parseInt(split[0]);
+                                i = Integer.parseInt(split[1]);
+                                if (parseInt >= 0) {
+                                    i2 = parseInt;
+                                }
+                                if (i <= 0) {
+                                    i = 1;
+                                }
+                            } else {
+                                i = 5;
+                                i2 = 5;
+                            }
+                            if (this.f21627x != i2) {
+                                this.f21627x = i2;
+                                z = true;
+                            }
+                            if (this.w != i) {
+                                this.w = i;
+                                if (split2.length > 2 && !split2[2].isEmpty()) {
+                                    this.u.j(Integer.parseInt(split2[2]));
+                                }
+                                if (z2) {
+                                    if (this.y) {
+                                        this.v = new qm3(this.f21627x, this.w, TimeUnit.SECONDS);
+                                    } else {
+                                        this.v = null;
+                                    }
+                                    synchronized (this.a) {
+                                        this.b = null;
+                                    }
+                                    synchronized (this.c) {
+                                        this.d = null;
+                                    }
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        z2 = z;
+                        if (split2.length > 2) {
+                            this.u.j(Integer.parseInt(split2[2]));
+                        }
+                        if (z2) {
+                        }
+                    }
+                }
+                z = false;
+                if (split2.length > 1) {
+                    split = split2[1].split(",");
+                    if (split.length <= 1) {
+                    }
+                    if (this.f21627x != i2) {
+                    }
+                    if (this.w != i) {
+                    }
+                }
+                z2 = z;
+                if (split2.length > 2) {
+                }
+                if (z2) {
+                }
+            } catch (Throwable unused) {
+                sg.bigo.titan.x.u().e("HttpImpl", "parse http config fail: " + str);
+            }
+        }
+
+        public final t2i x(fk3 fk3Var, boolean z) {
+            LinkedList linkedList;
+            t2i.z x2 = ot1.x(fk3Var);
+            z5a z5aVar = z5a.this;
+            if (z) {
+                ((zip) z5aVar.z).getClass();
+                linkedList = new LinkedList();
+                linkedList.add(new c4a());
+                linkedList.add(new d6a());
+            } else {
+                ((zip) z5aVar.z).getClass();
+                linkedList = new LinkedList();
+                linkedList.add(new d6a());
+                linkedList.add(new c4a());
+                linkedList.add(new e9a());
+            }
+            ((zip) z5aVar.z).getClass();
+            LinkedList linkedList2 = new LinkedList();
+            linkedList2.add(new z7a());
+            if (linkedList.size() > 0) {
+                Iterator it = linkedList.iterator();
+                while (it.hasNext()) {
+                    x2.z((k3c) it.next());
+                }
+            }
+            if (z5aVar.u && z5aVar.v != null) {
+                x2.z(z5aVar.v);
+            }
+            if (linkedList2.size() > 0) {
+                Iterator it2 = linkedList2.iterator();
+                while (it2.hasNext()) {
+                    x2.y((k3c) it2.next());
+                }
+            }
+            ((sg.bigo.titan.z) z5aVar.c).getClass();
+            int i = gn0.u;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            x2.u(20000L, timeUnit);
+            x2.Y(20000L, timeUnit);
+            x2.d0(20000L, timeUnit);
+            x2.c(this.u);
+            qm3 qm3Var = this.v;
+            if (qm3Var != null) {
+                x2.a(qm3Var);
+            }
+            return new t2i(x2);
+        }
+
+        public final t2i y() {
+            t2i t2iVar;
+            synchronized (this.a) {
+                try {
+                    if (this.b == null) {
+                        fk3.z zVar = new fk3.z();
+                        zVar.c();
+                        zVar.b();
+                        zVar.x();
+                        zVar.w();
+                        zVar.u();
+                        this.b = x(zVar.z(), false);
+                    }
+                    t2iVar = this.b;
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+            return t2iVar;
+        }
+
+        public final t2i z() {
+            t2i t2iVar;
+            synchronized (this.c) {
+                try {
+                    if (this.d == null) {
+                        this.d = x(new fk3(), true);
+                    }
+                    t2iVar = this.d;
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+            return t2iVar;
+        }
+    }
+
+    final class x implements gsa {
+        x() {
+        }
+
+        @Override // video.like.gsa
+        public final void onStateChange(int i) {
+            if (i == 1) {
+                int D = ((ijp) z5a.this.b).D();
+                sg.bigo.titan.x.u().d("HttpImpl", "HttpDnsCache linkdStatChange, ip: " + D);
+                c5a.f().h(D);
+            }
+        }
+    }
+
+    final class y implements k3c {
+        y() {
+        }
+
+        @Override // video.like.k3c
+        public final m8m intercept(k3c.z zVar) throws IOException {
+            ed0 z = ((vip) z5a.this.a).z();
+            return z != null ? z.b().intercept(zVar) : zVar.proceed(zVar.request());
+        }
+    }
+
+    final class z implements n5b {
+        z() {
+        }
+
+        @Override // video.like.n5b
+        public final int A1() {
+            z5a z5aVar = z5a.this;
+            if (z5aVar.w == null) {
+                return 0;
+            }
+            ((k3l) z5aVar.w).getClass();
+            return u3l.f().b();
+        }
+
+        @Override // video.like.n5b
+        @Nullable
+        public final Pair<m8m, IOException> B1(@NonNull HashMap<String, String> hashMap, @NonNull l4m l4mVar, k3c.z zVar, @Nullable r57 r57Var) {
+            HttpClient createHttpClient;
+            z5a z5aVar = z5a.this;
+            if (z5aVar.w == null) {
+                return null;
+            }
+            ((k3l) z5aVar.w).getClass();
+            u3l f = u3l.f();
+            f.getClass();
+            String str = hashMap.get("__cfg_ext_type");
+            String str2 = "1".equals(str) ? "1" : "2";
+            IOException iOException = null;
+            if (ewd.y()) {
+                synchronized (f.w) {
+                    try {
+                        if (f.w.containsKey(str2)) {
+                            createHttpClient = f.w.get(str2);
+                        } else {
+                            createHttpClient = Proxy.createHttpClient(0, new HashMap(), "", RecorderInputFragment.RECORD_DURATION_30, 20);
+                            synchronized (f.w) {
+                                f.w.put(str2, createHttpClient);
+                            }
+                        }
+                    } finally {
+                    }
+                }
+            } else {
+                createHttpClient = null;
+            }
+            if (createHttpClient == null) {
+                u3l.d.LogE("PR-ProxyWrapper", "get client fail");
+                return null;
+            }
+            String str3 = "1";
+            if ("22".equals(str)) {
+                str3 = "2";
+            } else if ("23".equals(str)) {
+                str3 = "3";
+            }
+            hashMap.put("__cfg_http_ver", str3);
+            n8m f2 = new g3l(createHttpClient, hashMap, l4mVar, 30, zVar, r57Var).f();
+            m8m m8mVar = f2.y;
+            IOException iOException2 = f2.f16468x;
+            if (iOException2 != null) {
+                iOException = iOException2;
+            } else {
+                int i = f2.z;
+                if (i == 1) {
+                    iOException = new SocketTimeoutException("proxy req timeout! when");
+                } else if (i != 0) {
+                    iOException = new InterruptedIOException("proxy req fail!");
+                }
+            }
+            return new Pair<>(m8mVar, iOException);
+        }
+
+        @Override // video.like.n5b
+        public final boolean C1(String str) {
+            z5a z5aVar = z5a.this;
+            return z5aVar.w != null && ((k3l) z5aVar.w).b(str);
+        }
+
+        @Override // video.like.n5b
+        public final q3l D1(String str) {
+            z5a z5aVar = z5a.this;
+            if (z5aVar.w != null) {
+                return ((k3l) z5aVar.w).d(str);
+            }
+            return null;
+        }
+
+        @Override // video.like.n5b
+        public final boolean isEnable() {
+            z5a z5aVar = z5a.this;
+            if (z5aVar.w != null) {
+                ((k3l) z5aVar.w).getClass();
+                if (u3l.f().h()) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override // video.like.n5b
+        @NonNull
+        public final String j() {
+            z5a z5aVar = z5a.this;
+            if (z5aVar.w == null) {
+                return "";
+            }
+            ((k3l) z5aVar.w).getClass();
+            return u3l.f().u();
+        }
+
+        @Override // video.like.n5b
+        public final ArrayList z(String str) {
+            z5a z5aVar = z5a.this;
+            if (z5aVar.w != null) {
+                return ((k3l) z5aVar.w).c(str);
+            }
+            return null;
+        }
+    }
+
+    public z5a(@NonNull uip uipVar, @NonNull di0 di0Var, @NonNull u4a u4aVar, @NonNull f27 f27Var, @NonNull d3m d3mVar, @NonNull Context context, @NonNull sg.bigo.titan.y yVar, @NonNull hjp hjpVar, boolean z2) {
+        ed0 z3;
+        z zVar = null;
+        this.w = null;
+        this.v = null;
+        this.z = u4aVar;
+        this.d = di0Var;
+        this.c = f27Var;
+        this.a = uipVar;
+        this.b = hjpVar;
+        this.u = z2;
+        yVar.P1(this);
+        v vVar = new v(u4aVar);
+        this.f21626x = vVar;
+        t99.z zVar2 = new t99.z();
+        ((sg.bigo.titan.z) f27Var).getClass();
+        int i = gn0.u;
+        zVar2.z.f19048x = !false;
+        zip zipVar = (zip) u4aVar;
+        new s36(zipVar.z());
+        zVar2.z.getClass();
+        gx4 gx4Var = new gx4();
+        l0a l0aVar = new l0a(zipVar.z());
+        t99 t99Var = zVar2.z;
+        t99Var.b = gx4Var;
+        t99Var.c = l0aVar;
+        qjf.v(new ikf());
+        k36 k36Var = new k36(u4aVar, f27Var);
+        l36 l36Var = new l36(u4aVar);
+        t99 t99Var2 = zVar2.z;
+        t99Var2.d = k36Var;
+        t99Var2.f = l36Var;
+        t99Var2.e = k36Var.z();
+        zipVar.getClass();
+        zVar2.z.y = hx4.z;
+        u4aVar.getClass();
+        jln jlnVar = new jln();
+        if (z2) {
+            zVar = new z();
+            this.v = new y();
+        }
+        pt1 pt1Var = new pt1(u4aVar, d3mVar, uipVar);
+        zVar2.z.a = pt1Var;
+        zVar2.z.g = pt1Var;
+        zVar2.z.v = c9a.x();
+        zVar2.z.u = jlnVar;
+        zVar2.z.w = new yc3(f27Var);
+        zVar2.z.i = b6a.x();
+        zVar2.z.j = zVar;
+        zVar2.z.h = pt1Var;
+        zVar2.z.k = v.z(vVar);
+        Context applicationContext = context.getApplicationContext();
+        t99 t99Var3 = zVar2.z;
+        t99Var3.z = applicationContext;
+        ot1.y(t99Var3);
+        if (!z2 || (z3 = ((vip) uipVar).z()) == null) {
+            return;
+        }
+        this.w = z3.j();
+        hk3 config = z3.config();
+        di0Var.getClass();
+        config.N1(48, this);
+    }
+
+    public final t2i J() {
+        return this.y.z();
+    }
+
+    public final void K() {
+        this.z.getClass();
+    }
+
+    public final t2i L() {
+        return this.y.y();
+    }
+
+    public final t2i M(@NonNull ol3 ol3Var) {
+        fk3.z zVar = new fk3.z();
+        ol3Var.getClass();
+        zVar.e(null);
+        if (!ol3Var.d()) {
+            zVar.w();
+        }
+        if (!ol3Var.j()) {
+            zVar.c();
+        }
+        if (!ol3Var.c()) {
+            zVar.x();
+        }
+        if (!ol3Var.h()) {
+            zVar.b();
+        }
+        if (!ol3Var.g()) {
+            zVar.a();
+        }
+        if (!ol3Var.f()) {
+            zVar.u();
+        }
+        if (!ol3Var.i()) {
+            zVar.z.e = false;
+        }
+        if (!ol3Var.e()) {
+            zVar.z.f = false;
+        }
+        return this.y.x(zVar.z(), false);
+    }
+
+    @Override // sg.bigo.titan.y.C1237y, sg.bigo.titan.y.z
+    public final void a(@Nullable ubn ubnVar) {
+        if (ubnVar != null) {
+            this.y.w(((kjp) ubnVar).y(VPSDKCommon.KEY_VPSDK_ANDROID_CONFIG_MEDIACODEC));
+        }
+    }
+
+    @Override // video.like.hk3.z
+    public final void n() {
+        ed0 z2 = ((vip) this.a).z();
+        if (z2 != null) {
+            hk3 config = z2.config();
+            this.d.getClass();
+            Map<String, OwUrl> Z = config.Z(48);
+            HashMap hashMap = new HashMap();
+            for (Map.Entry<String, OwUrl> entry : Z.entrySet()) {
+                OwUrl value = entry.getValue();
+                voa.z zVar = new voa.z(value.getUrl(), value.getDfDomain());
+                zVar.f20112x = value.getExternalClient();
+                zVar.w = value.getDfMode();
+                zVar.v = value.getTlsConfName();
+                hashMap.put(entry.getKey(), zVar);
+            }
+            rp9.v(hashMap);
+        }
+    }
+
+    @Override // sg.bigo.titan.y.C1237y, sg.bigo.titan.y.z
+    public final void q(int i) {
+        ed0 z2;
+        qtd w2;
+        uip uipVar = this.a;
+        if (i == 2 && (w2 = ((vip) uipVar).w()) != null) {
+            w2.v(new x());
+        }
+        if (this.w == null && i == 4 && (z2 = ((vip) uipVar).z()) != null) {
+            this.w = z2.j();
+            hk3 config = z2.config();
+            this.d.getClass();
+            config.N1(48, this);
+        }
+    }
+
+    @Override // video.like.hk3.z
+    public final void r(int i) {
+        n();
+    }
+
+    @Override // sg.bigo.titan.y.C1237y, sg.bigo.titan.y.z
+    public final void s(boolean z2) {
+        sg.bigo.bigohttp.stat.v.z().getClass();
+        sg.bigo.bigohttp.stat.v.u(z2);
+    }
+
+    public final Object s0() {
+        return v.z(this.f21626x).z();
+    }
+}
+\n~~~\n\n## video/like/iuj.java\n~~~java\npackage video.like;
+
+import android.os.IBinder;
+import android.os.RemoteException;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import java.io.UnsupportedEncodingException;
+import java.util.concurrent.atomic.AtomicInteger;
+import video.like.guj;
+
+/* loaded from: classes8.dex */
+final class iuj implements o7b {
+    final /* synthetic */ guj.y z;
+
+    iuj(guj.y yVar) {
+        this.z = yVar;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return null;
+    }
+
+    @Override // video.like.o7b
+    public final void onOpFailed(int i) {
+        AtomicInteger atomicInteger;
+        guj.y yVar = this.z;
+        atomicInteger = yVar.w;
+        int andIncrement = atomicInteger.getAndIncrement();
+        yVar.y = false;
+        guj.y.w(yVar, andIncrement);
+    }
+
+    @Override // video.like.o7b
+    public final void w() throws RemoteException {
+        AtomicInteger atomicInteger;
+        guj.y yVar = this.z;
+        atomicInteger = yVar.w;
+        int andIncrement = atomicInteger.getAndIncrement();
+        yVar.y = false;
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                guj.y.w(yVar, andIncrement);
+                return;
+            }
+            byte[] Cf = G.Cf();
+            if (Cf == null) {
+                guj.y.w(yVar, andIncrement);
+            } else {
+                yVar.z = new String(Cf, "utf-8");
+                guj.y.v(yVar);
+            }
+        } catch (YYServiceUnboundException unused) {
+            guj.y.w(yVar, andIncrement);
+        } catch (UnsupportedEncodingException e) {
+            tjf.w("HttpTokenFetch", "token unsupported", e);
+            guj.y.w(yVar, andIncrement);
+        } catch (NullPointerException e2) {
+            tjf.w("HttpTokenFetch", "Config token is null", e2);
+            guj.y.w(yVar, andIncrement);
+        }
+    }
+}
+\n~~~\n\n## video/like/zxf.java\n~~~java\npackage video.like;
+
+import android.app.Application;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewStub;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.appcompat.widget.AppCompatImageView;
+import androidx.appcompat.widget.AppCompatTextView;
+import androidx.appcompat.widget.ContentFrameLayout;
+import androidx.appcompat.widget.FitWindowsLinearLayout;
+import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.ViewStubCompat;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.legacy.widget.Space;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
+import androidx.work.WorkManager;
+import androidx.work.z;
+import com.android.installreferrer.api.InstallReferrerClient;
+import com.google.android.material.appbar.AppBarLayout;
+import com.opensource.svgaplayer.control.BigoSvgaView;
+import com.refresh.MaterialRefreshLayout;
+import com.yy.iheima.CrashProtectionModule;
+import com.yy.iheima.MyApplication;
+import com.yy.iheima.PerformanceMonitorInstaller;
+import com.yy.iheima.ThirdPartAwakeComponent;
+import com.yy.iheima.image.avatar.YYAvatar;
+import com.yy.iheima.lifecycle.LiveAudioPlaybackCycle;
+import com.yy.iheima.local.likecache.VideoLikedCache;
+import com.yy.iheima.widget.DotView;
+import com.yy.iheima.widget.HWSafeTextView;
+import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
+import com.yy.sdk.titan.NetworkStatExtraInfoManager;
+import com.yysdk.mobile.venus.VenusLogCallback;
+import java.io.File;
+import java.io.IOException;
+import java.lang.Thread;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import kotlin.jvm.internal.Intrinsics;
+import m.x.common.task.HandlerDelegate;
+import m.x.common.utils.Utils;
+import m.x.common.utils.deeplink.DeeplinkSource;
+import m.x.common.utils.location.LocationInfo;
+import sg.bigo.abtest.AgeSexSelectLocalAB;
+import sg.bigo.abtest.AutoPlayVideoLocalAB;
+import sg.bigo.abtest.DauPromoteGuideLocalAB;
+import sg.bigo.abtest.DetailUserGuideOptLocalAB;
+import sg.bigo.abtest.InterestExpBangladesh;
+import sg.bigo.abtest.InterestExpMiddleEase;
+import sg.bigo.abtest.PopularUserGuideOptLocalAB;
+import sg.bigo.abtest.ReChooseInterestPortraitAB;
+import sg.bigo.apm.plugins.boot.y;
+import sg.bigo.asyncinflate.AsyncInflateManager;
+import sg.bigo.compress.CompressFactory;
+import sg.bigo.compress.SDKLog;
+import sg.bigo.compress.zip.ZipDecompressor;
+import sg.bigo.compress.zstd.TarZstdDecompressor;
+import sg.bigo.core.apicache.GsonHelper;
+import sg.bigo.core.pref.MultiprocessSharedPreferences;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import sg.bigo.live.DeepLinkActivity;
+import sg.bigo.live.albumtools.AllAlbumPicFragment;
+import sg.bigo.live.bigostat.info.shortvideo.LikeRecordStatReporter;
+import sg.bigo.live.community.mediashare.livetab.LiveGlobalButton;
+import sg.bigo.live.community.mediashare.staggeredgridview.view.ScaleImageView;
+import sg.bigo.live.config.ABSettingsConsumer;
+import sg.bigo.live.config.ABSettingsDelegate;
+import sg.bigo.live.config.CloudSettingsDelegate;
+import sg.bigo.live.config.LikeeConfigInitHelperKt;
+import sg.bigo.live.config.SettingGroupHelper;
+import sg.bigo.live.filetransfer.ext.muti.utils.DownloadSwitcher;
+import sg.bigo.live.image.WebpCoverImageView;
+import sg.bigo.live.image.YYImageView;
+import sg.bigo.live.image.YYNormalImageView;
+import sg.bigo.live.manager.live.LiveVideoDispatcher;
+import sg.bigo.live.manager.video.GAIDGetter;
+import sg.bigo.live.model.live.LiveMediaPresetter;
+import sg.bigo.live.model.live.floatwindow.FloatWindowController;
+import sg.bigo.live.model.live.mystical.MysticalManager;
+import sg.bigo.live.model.liveapi.multilineapi.z;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.live.utils.VisitorOperationCache;
+import sg.bigo.live.wealthlevel.WealthLevelManager;
+import sg.bigo.live.web.nimbus.NimbusSDKInitHelper;
+import sg.bigo.live.widget.AutoResizeTextView;
+import sg.bigo.live.widget.HackViewPager;
+import sg.bigo.live.widget.HollowTextView;
+import sg.bigo.live.widget.PagerSlidingTabStrip;
+import sg.bigo.mmkv.wrapper.SingleMMKVSharedPreferences;
+import sg.bigo.nerv.ABKey;
+import sg.bigo.nerv.ChanType;
+import sg.bigo.nerv.ConnectionPoolConfig;
+import sg.bigo.sdk.blivestat.GNStatReportWrapper;
+import sg.bigo.sdk.network.extra.NetworkReceiver;
+import sg.bigo.titan.nerv.ConnectionType;
+import sg.bigo.titan.nerv.z;
+import sg.bigo.web.WebViewSDK;
+import video.like.anh.x;
+import video.like.bmb;
+import video.like.csr;
+import video.like.dyj;
+import video.like.gip;
+import video.like.l4m;
+import video.like.rh4;
+import video.like.tip;
+import video.like.vbs;
+import video.like.zxf;
+
+/* loaded from: classes3.dex */
+public final class zxf extends com.yy.iheima.startup.w implements vbs.b, y.x {
+    private static String h;
+    public static final /* synthetic */ int i = 0;
+    private boolean e = false;
+    private err f = new err(3);
+    private boolean g = false;
+
+    final class a implements vbs.c {
+        @Override // video.like.vbs.c
+        public final void onYYServiceBound(boolean z) {
+            try {
+                chb E = vbs.E();
+                int i = ABSettingsConsumer.n4;
+                E.Kd(ABSettingsDelegate.INSTANCE.isSupportPartial());
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    final class b implements Runnable {
+        final /* synthetic */ Context z;
+
+        b(Context context) {
+            this.z = context;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            Context context = this.z;
+            zxf.this.getClass();
+            try {
+                long[] c = e3o.c();
+                rx7.j(context);
+                e3o.d("FirebaseApp", c);
+                PerformanceMonitorInstaller.i(SystemClock.uptimeMillis() - c[0]);
+            } catch (Exception e) {
+                hrp.w("like-app", "failed to init firebase", e);
+            }
+        }
+    }
+
+    final class c implements ue2 {
+        @Override // video.like.ue2
+        public final void onFailure(ge2 ge2Var, IOException iOException) {
+        }
+
+        @Override // video.like.ue2
+        public final void onResponse(ge2 ge2Var, m8m m8mVar) throws IOException {
+        }
+    }
+
+    final class d implements Runnable {
+        final /* synthetic */ Context z;
+
+        d(Context context) {
+            this.z = context;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            hrp.u("LOG", "xlog so load");
+            dlh.w0().getClass();
+            fwd.z();
+            boolean w = sg.bigo.asyncinflate.y.w();
+            Context context = this.z;
+            if (w) {
+                sg.bigo.asyncinflate.y.z.getClass();
+                Intrinsics.checkNotNullParameter(context, "context");
+                try {
+                    ts3 ts3Var = new ts3(context, C2433R.style.hb);
+                    new LinearLayout(ts3Var);
+                    new ViewStub(ts3Var);
+                    new FrameLayout(ts3Var);
+                    new FitWindowsLinearLayout(ts3Var);
+                    new ViewStubCompat(ts3Var, null);
+                    new ContentFrameLayout(ts3Var);
+                    new AppCompatTextView(ts3Var);
+                    new HackViewPager(ts3Var);
+                    new View(ts3Var);
+                    new PagerSlidingTabStrip(ts3Var);
+                    new ViewPager2(ts3Var);
+                    new LiveGlobalButton(ts3Var, null, 0, 6, null);
+                    new AppCompatImageView(ts3Var);
+                    new BigoSvgaView(ts3Var);
+                    new DotView(ts3Var);
+                    new AppBarLayout(ts3Var);
+                    new Toolbar(ts3Var);
+                    new RelativeLayout(ts3Var);
+                    new Space(ts3Var);
+                    new MaterialRefreshLayout(ts3Var);
+                    new ConstraintLayout(ts3Var);
+                    new TextView(ts3Var);
+                    new RecyclerView(ts3Var);
+                    new HollowTextView(ts3Var);
+                    new HWSafeTextView(ts3Var);
+                    new ImageView(ts3Var);
+                    new android.widget.Space(ts3Var);
+                    new AutoResizeTextView(ts3Var);
+                } catch (Exception e) {
+                    eva.z(e, "preInitForLaunchView error:", "AsyncInflateBiz");
+                }
+            }
+            nn0.y(context);
+            ezp.x(context);
+        }
+    }
+
+    final class e implements Runnable {
+        e() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            b3o b3oVar = b3o.z;
+            b3o.x("initddHeif", new eq3(zxf.this, 6));
+        }
+    }
+
+    final class f implements Thread.UncaughtExceptionHandler {
+        @Override // java.lang.Thread.UncaughtExceptionHandler
+        public final void uncaughtException(Thread thread, Throwable th) {
+            me0.x();
+            AppExecutors.g().a(TaskType.BACKGROUND, new dyj.v());
+        }
+    }
+
+    final class g implements VisitorOperationCache.y {
+        @Override // sg.bigo.live.utils.VisitorOperationCache.y
+        public final void z(int i, Context context) {
+            sg.bigo.live.login.b.N(i, context);
+        }
+    }
+
+    final class u implements jcn {
+        u() {
+        }
+
+        @Override // video.like.jcn
+        public final void z(ArrayList arrayList) {
+            zxf.p(zxf.this);
+            DownloadSwitcher.x(ABSettingsDelegate.INSTANCE.getDownloadStraegyConfig());
+            p41 p41Var = p41.z;
+            p41.v();
+            p41.a();
+            p41.c(false);
+            uc6.x();
+            jvk.z();
+        }
+    }
+
+    final class v implements Runnable {
+        v() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            Application context = ((com.yy.iheima.startup.w) zxf.this).z;
+            sg.bigo.asyncinflate.y.z.getClass();
+            Intrinsics.checkNotNullParameter(context, "context");
+            try {
+                ts3 ts3Var = new ts3(context, C2433R.style.hb);
+                new WebpCoverImageView(ts3Var);
+                new YYAvatar(ts3Var);
+                new YYNormalImageView(ts3Var);
+                new YYImageView(ts3Var);
+                new ScaleImageView(ts3Var);
+            } catch (Exception e) {
+                eva.z(e, "preInitForFrescoView error:", "AsyncInflateBiz");
+            }
+        }
+    }
+
+    final class w extends wkf {
+        @Override // video.like.wkf
+        public final void y(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+            tjf.x(str, str2);
+        }
+
+        @Override // video.like.wkf
+        public final void z(@NonNull String str, @NonNull String str2) {
+            tjf.x(str, str2);
+        }
+    }
+
+    final class x implements jcn {
+        @Override // video.like.jcn
+        public final void z(ArrayList arrayList) {
+            sg.bigo.titan.w.e().l();
+        }
+    }
+
+    final class y implements Runnable {
+        @Override // java.lang.Runnable
+        public final void run() {
+            int i = ABSettingsConsumer.n4;
+            vbs.i0(ABSettingsDelegate.INSTANCE.getYYServiceAsyncSwitch() == 1);
+            vbs.B();
+        }
+    }
+
+    final class z extends nx6 {
+        @Override // video.like.nx6
+        protected final void v() {
+            ljp.n().j();
+        }
+    }
+
+    public static void C() {
+        if (DownloadSwitcher.z() != 2) {
+            return;
+        }
+        String[] strArr = {"https://img.like.video/asia_live/4h2/2wSKgg.png", "https://videosnap.like.video/asia_live/4h2/2wSKgg.png"};
+        for (int i2 = 0; i2 < 2; i2++) {
+            ((sp9) s7n.z(sp9.class)).d().z(new l4m.z().e(strArr[i2]).y()).h(new c());
+        }
+    }
+
+    public static String E() {
+        return h;
+    }
+
+    private static void N() {
+        HashMap<ABKey, String> hashMap = new HashMap<>();
+        ABKey aBKey = ABKey.SPEED_ESTIMATE_TYPE;
+        StringBuilder sb = new StringBuilder("");
+        ABSettingsDelegate aBSettingsDelegate = ABSettingsDelegate.INSTANCE;
+        sb.append(aBSettingsDelegate.getNervSpdEstimateMode());
+        hashMap.put(aBKey, sb.toString());
+        hashMap.put(ABKey.DOWNLOAD_CONF, "" + aBSettingsDelegate.getNervDownloadConfig());
+        hashMap.put(ABKey.UPLOAD_CONF, "" + aBSettingsDelegate.getNervUploadConfig());
+        hashMap.put(ABKey.CHAN_SPEC_CONF, aBSettingsDelegate.getNervChanSpecConf());
+        hashMap.put(ABKey.CHAN_SPEC_TASKPARAMS, aBSettingsDelegate.getNervChanSpecTaskParams());
+        hashMap.put(ABKey.CACHE_EXPIRE_TS, "" + aBSettingsDelegate.getNervCacheExpireTs());
+        hashMap.put(ABKey.PLAY_CHAN_NUM, "" + aBSettingsDelegate.getNervPlayChanNum());
+        hashMap.put(ABKey.DOWNLOAD_VIDEO_CONF, "" + aBSettingsDelegate.getNervDownloadVideoConfig());
+        hashMap.put(ABKey.UPLOAD_VIDEO_CONF, "" + aBSettingsDelegate.getNervUploadVideoConfig());
+        hashMap.put(ABKey.DOWNLOAD_SMALL_CONF, "" + aBSettingsDelegate.getNervDownloadSmallConfig());
+        hashMap.put(ABKey.UPLOAD_SMALL_CONF, "" + aBSettingsDelegate.getNervUploadSmallConfig());
+        hashMap.put(ABKey.DOWNLOAD_LARGE_CONF, "" + aBSettingsDelegate.getNervDownloadLargeConfig());
+        hashMap.put(ABKey.UPLOAD_LARGE_CONF, "" + aBSettingsDelegate.getNervUploadLargeConfig());
+        hashMap.put(ABKey.THEAD_CONF, "" + aBSettingsDelegate.getNervThreadConfig());
+        hashMap.put(ABKey.IDENTIYY_CONF, aBSettingsDelegate.getNervFilterIdentityConf());
+        hashMap.put(ABKey.ACK_SEND_CONF, "" + aBSettingsDelegate.getAckSendStrategySwitch());
+        hashMap.put(ABKey.BWESAMPLE_REPORT, "" + aBSettingsDelegate.getBwesampleFlag());
+        hashMap.put(ABKey.BWESAMPLE_MODE, "" + aBSettingsDelegate.getBwesampleMode());
+        hashMap.put(ABKey.PIECE_SAMPLE_MODE, "" + aBSettingsDelegate.getPiecesampleMode());
+        hashMap.put(ABKey.VIDEO_COMPATIBILITY_MODE_CONF, "" + aBSettingsDelegate.getVideoModeStrategySwitch());
+        hashMap.put(ABKey.VIDEO_UPLOAD_PRIORITY_CONF, "" + aBSettingsDelegate.getVideoUploadPriorityConf());
+        hashMap.put(ABKey.PLAYING_VIDEO_FLUSH_CONF, "" + aBSettingsDelegate.getPlayingVideoFlushConf());
+        hashMap.put(ABKey.CLEAR_REVBUF_WHEN_CONNECTION_IDEL, "" + aBSettingsDelegate.getNervClearRcvBufConnIdelSwitch());
+        hashMap.put(ABKey.VIDEO_LEVEL_SWITCH_STRATEGY_CONF, "" + ABSettingsConsumer.i1());
+        hashMap.put(ABKey.OVERRIDE_TIMEOUT_IP_THRESHOLD, "" + aBSettingsDelegate.getNervDownOverrideTimeoutIpThreshold());
+        hashMap.put(ABKey.STAT_CHANNEL_CONF, aBSettingsDelegate.getStatChannelConf());
+        hashMap.put(ABKey.ENABLE_REGET_TOKEN_PUSH, aBSettingsDelegate.getNervEnableRegetTokenPush());
+        hashMap.put(ABKey.NEW_DECODE_ESTIMATE, "" + aBSettingsDelegate.newDecodeEstimate());
+        hashMap.put(ABKey.LIKEE_LEVEL_MASK, "" + aBSettingsDelegate.likeeLevelMask());
+        hashMap.put(ABKey.RES_THRESHOLD_CHECK, "" + aBSettingsDelegate.resThresholdCheck());
+        hashMap.put(ABKey.SHORT_VIDEO_ABR, SettingGroupHelper.u());
+        for (Map.Entry<ABKey, String> entry : hashMap.entrySet()) {
+        }
+        dlh.w0().i0(hashMap);
+        String nervDownPingInterval = ABSettingsDelegate.INSTANCE.getNervDownPingInterval();
+        if (!TextUtils.isEmpty(nervDownPingInterval)) {
+            try {
+                dlh.w0().z(ChanType.DOWNLOAD, new ConnectionPoolConfig(5, 90, 10, true, Integer.parseInt(nervDownPingInterval)));
+            } catch (Exception unused) {
+            }
+        }
+        HashMap hashMap2 = new HashMap();
+        ABSettingsDelegate aBSettingsDelegate2 = ABSettingsDelegate.INSTANCE;
+        hashMap2.put("target>filetransfer.entry>ewma.spicklevelmode", Long.valueOf(aBSettingsDelegate2.getPicklevelMode()));
+        hashMap2.put("target>filetransfer.entry>report.speedmode", Long.valueOf(aBSettingsDelegate2.getBwEstimateMode()));
+        hashMap2.put("target>filetransfer.entry>report.bweside", Long.valueOf(aBSettingsDelegate2.getBweSide()));
+        hashMap2.put("target>filetransfer.entry>report.avgspeed", Long.valueOf(aBSettingsDelegate2.getAvgSpeed()));
+        hashMap2.put("target>filetransfer.entry>report.use264", Long.valueOf(aBSettingsDelegate2.getUse264()));
+        hashMap2.put("target>filetransfer.entry>picklevelindependent", Long.valueOf(aBSettingsDelegate2.getPicklevelindependent()));
+        hashMap2.put("target>filetransfer.entry>play.own", Long.valueOf(aBSettingsDelegate2.getPlayOwn()));
+        hashMap2.put("target>filetransfer.entry>decode.mode", Long.valueOf(aBSettingsDelegate2.getDecodeMode()));
+        hashMap2.put("target>filetransfer.entry>report.bwedef", Long.valueOf(aBSettingsDelegate2.getBweDef()));
+        hashMap2.put("target>filetransfer.entry>report.limitlevel", Long.valueOf(aBSettingsDelegate2.getLimitReslevel()));
+        hashMap2.put("target>filetransfer.entry>abrparam", Long.valueOf(aBSettingsDelegate2.getAbrParam()));
+        et7.w(hashMap2);
+        chb E = vbs.E();
+        if (E != null) {
+            try {
+                E.Kd(aBSettingsDelegate2.isSupportPartial());
+            } catch (Exception unused2) {
+            }
+        } else {
+            vbs.t(new a());
+        }
+        ABSettingsDelegate aBSettingsDelegate3 = ABSettingsDelegate.INSTANCE;
+        n1l.w(aBSettingsDelegate3.isSupportPartial());
+        n1l.v(aBSettingsDelegate3.getTraceUriConfig());
+    }
+
+    public static void n(zxf zxfVar) {
+        e62.w(zxfVar.f5817x, new IntentFilter("android.intent.action.LOCALE_CHANGED"), null, null);
+    }
+
+    public static void o(zxf zxfVar, hv9 hv9Var) {
+        if (zxfVar.e) {
+            return;
+        }
+        int v2 = hv9Var.v();
+        if ((v2 & 8) == 8 || (v2 & 4) == 4) {
+            zxfVar.e = true;
+            sg.bigo.sdk.blivestat.u.H().getClass();
+            new GNStatReportWrapper().putData("heif_error", v2 + "").reportDefer("0501073");
+        }
+    }
+
+    static /* bridge */ /* synthetic */ void p(zxf zxfVar) {
+        zxfVar.getClass();
+        N();
+    }
+
+    public final void B() {
+        pcp pcpVar;
+        int i2 = 1;
+        p5e.z(new csr.z());
+        lxd.j().g(DeepLinkActivity.class.getName());
+        lxd.j().h(new fzf());
+        lxd.j().h(new n51());
+        lxd.j().h(new sxh());
+        lxd.j().h(new LiveAudioPlaybackCycle());
+        d6b d6bVar = (d6b) gw1.y(d6b.class);
+        if (d6bVar != null) {
+            d6bVar.b();
+        }
+        c();
+        GsonHelper.w(VideoSimpleItem.class, new VideoSimpleItem.VideoGsonAdapter());
+        com.yy.iheima.h.z(new f());
+        b3o b3oVar = b3o.z;
+        b3o.x("markUIProcessInit", new e7());
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 == 27) {
+            this.z.registerActivityLifecycleCallbacks(new rxp());
+        }
+        gip.z zVar = this.u;
+        zVar.z("Step3");
+        i(true);
+        com.yy.iheima.startup.w.e();
+        r9q.b();
+        sb2.z();
+        if (ibs.z) {
+            jg0.z();
+        }
+        yrg.y().x(new k0q());
+        yrg.y().z(this.z, this.y);
+        VideoLikedCache videoLikedCache = VideoLikedCache.z;
+        VideoLikedCache.v(true);
+        bo0.z();
+        AppExecutors.g().a(TaskType.BACKGROUND, new f7());
+        VisitorOperationCache.x(new g());
+        s7e.y(new o6e());
+        d6b d6bVar2 = (d6b) gw1.y(d6b.class);
+        if (d6bVar2 != null) {
+            d6bVar2.y();
+            d6bVar2.z();
+        }
+        anh c2 = anh.c();
+        c2.getClass();
+        AppExecutors.g().a(TaskType.BACKGROUND, c2.new x());
+        if (d6bVar2 != null) {
+            qdp.v(new t75(d6bVar2, 3), d6bVar2.d());
+        }
+        zVar.z("create");
+        if (ibs.z && i3 >= 28) {
+            HashSet<Integer> hashSet = Utils.f;
+            try {
+                Class.forName("android.content.pm.PackageParser$Package").getDeclaredConstructor(String.class).setAccessible(true);
+            } catch (Exception unused) {
+            }
+            try {
+                Class<?> cls = Class.forName("android.app.ActivityThread");
+                Method declaredMethod = cls.getDeclaredMethod("currentActivityThread", null);
+                declaredMethod.setAccessible(true);
+                Object invoke = declaredMethod.invoke(null, null);
+                Field declaredField = cls.getDeclaredField("mHiddenApiWarningShown");
+                declaredField.setAccessible(true);
+                declaredField.setBoolean(invoke, true);
+            } catch (Exception unused2) {
+            }
+        }
+        int i4 = fj1.v;
+        int i5 = a8m.z;
+        o04.v(new ys4());
+        le6 le6Var = le6.z;
+        i.f();
+        xkf.w(j.z);
+        this.z.registerActivityLifecycleCallbacks(new z());
+        AppExecutors.g().d(TaskType.IO, 300000L, new d7(i2));
+        if (com.yy.iheima.l.u.z(this.z).a()) {
+            LikeRecordStatReporter.reportWebViewLocked();
+        }
+        int i6 = kj3.f15344x;
+        qzk.v();
+        pv callBack = new pv();
+        Intrinsics.checkParameterIsNotNull(callBack, "callBack");
+        qzk.w(callBack);
+        ys4 callBack2 = new ys4();
+        Intrinsics.checkParameterIsNotNull(callBack2, "callBack");
+        SDKLog.w(callBack2);
+        ZipDecompressor decompress = new ZipDecompressor();
+        Intrinsics.checkParameterIsNotNull(decompress, "decompress");
+        CompressFactory compressFactory = CompressFactory.INSTANCE;
+        compressFactory.addDecompressor(decompress);
+        TarZstdDecompressor decompress2 = new TarZstdDecompressor();
+        Intrinsics.checkParameterIsNotNull(decompress2, "decompress");
+        compressFactory.addDecompressor(decompress2);
+        yu1.z();
+        sg.bigo.live.bigostat.info.stat.b.l().p();
+        ThirdPartAwakeComponent.z.getClass();
+        AppExecutors g2 = AppExecutors.g();
+        TaskType taskType = TaskType.BACKGROUND;
+        pcpVar = ThirdPartAwakeComponent.c;
+        g2.d(taskType, 60000L, pcpVar);
+        sg.bigo.asyncinflate.y.z.getClass();
+        AsyncInflateManager.u.getClass();
+        AsyncInflateManager.y.z().a(new sg.bigo.asyncinflate.z());
+    }
+
+    public final void D() {
+        hrp.u("java_crash_catch", "install ? true");
+        com.yy.iheima.a.y(this.z);
+    }
+
+    public final void F() {
+        bm0.w().v(this.z);
+    }
+
+    public final void G() {
+        vo2.u(this.z);
+        ci0.n(new cl0());
+        new cgq();
+    }
+
+    public final void H() {
+        d(this.y, true);
+        io7.w().x(this.z, true);
+        gyh v2 = gyh.v();
+        xvh xvhVar = xvh.z;
+        v2.a();
+        gyh.v().b();
+        uk0.a(new byf());
+        MyApplication myApplication = this.z;
+        synchronized (com.yy.iheima.startup.w.class) {
+            bmb.z.getClass();
+            if (bmb.z.z() != null) {
+                bmb.z.z().D(myApplication);
+            }
+        }
+        final d6b d6bVar = (d6b) gw1.y(d6b.class);
+        if (d6bVar != null) {
+            rh4.y().post(new Runnable() { // from class: com.yy.iheima.startup.x
+                @Override // java.lang.Runnable
+                public final void run() {
+                    zxf zxfVar = zxf.this;
+                    IntentFilter intentFilter = new IntentFilter();
+                    intentFilter.addAction("android.intent.action.USER_PRESENT");
+                    intentFilter.addAction("android.intent.action.SCREEN_ON");
+                    intentFilter.addAction("android.intent.action.SCREEN_OFF");
+                    zxfVar.z.registerReceiver(new f(d6bVar), intentFilter, null, rh4.y());
+                }
+            });
+            d6bVar.w();
+        }
+    }
+
+    public final void I() {
+        MyApplication myApplication;
+        if (((Boolean) mgn.z("v_app_status", "KEY_APP_INSTALL_REPORT", Boolean.FALSE, 4)).booleanValue() || (myApplication = this.z) == null) {
             return;
         }
         try {
-            e62.u(intent);
-        } catch (Exception e) {
-            if (sg.bigo.live.pref.z.b().u().v()) {
-                return;
-            }
-            sg.bigo.live.pref.z.b().u().a(true);
-            h.c(e, false, null);
+            InstallReferrerClient build = InstallReferrerClient.newBuilder(myApplication).build();
+            Intrinsics.checkNotNullExpressionValue(build, "build(...)");
+            build.startConnection(new kzb(build));
+            int i2 = o35.f16799x;
+            o35.w(DeeplinkSource.GP_INSTALL_REFER);
+        } catch (Throwable th) {
+            t9.v("getInstallRefferrer exception ", "InstallReferrerHelper", th);
         }
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final void sendBroadcast(Intent intent, String str) {
-        e62.a(intent, str);
+    public final void J() {
+        String str = "";
+        rwr.z().getClass();
+        try {
+            WebViewSDK webViewSDK = WebViewSDK.INSTANC;
+            webViewSDK.setDebug(false);
+            webViewSDK.setReporter(new t23());
+            c3m c3mVar = new c3m();
+            String b2 = fvj.b();
+            if (b2 == null) {
+                b2 = "";
+            }
+            c3mVar.f11761x = b2;
+            LocationInfo v2 = zif.v(gn0.w());
+            if (v2 != null) {
+                String str2 = v2.longitude + "," + v2.latitude;
+                if (str2 == null) {
+                    str2 = "";
+                }
+                c3mVar.u = str2;
+            }
+            String str3 = Build.MODEL;
+            if (str3 != null) {
+                str = str3;
+            }
+            c3mVar.v = str;
+            c3mVar.z = "Like";
+            c3mVar.a = new qwr();
+            webViewSDK.setReportConfig(c3mVar);
+            webViewSDK.setWebkitLogger(new qyr());
+            CloudSettingsDelegate cloudSettingsDelegate = CloudSettingsDelegate.INSTANCE;
+            webViewSDK.setEnableStatisticInject(cloudSettingsDelegate.getHtmlInjectEnabled());
+            if (cloudSettingsDelegate.getBigoHttpClientEnabled() && sg.bigo.titan.w.e().f() != null) {
+                int i2 = xxr.y;
+                webViewSDK.setOkHttpClient(xxr.y(((z5a) sg.bigo.titan.w.e().f()).L()));
+            }
+            vnc.u().d();
+            vnc.u().x(cwr.z());
+            vnc.u().y(new pwr());
+        } catch (Exception e2) {
+            hrp.x("WebSDKInitHelper", e2.toString());
+        }
+        NimbusSDKInitHelper.z.x(this.z);
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
-    public final void unregisterReceiver(BroadcastReceiver broadcastReceiver) {
-        e62.b(broadcastReceiver);
+    public final void K(Context context) {
+        long seconds;
+        long j;
+        kjp.z().x(new rip());
+        tip.z zVar = new tip.z();
+        zip zipVar = new zip();
+        c23 v2 = NetworkStatExtraInfoManager.v();
+        zVar.a(new e3m());
+        zVar.u(new zjf());
+        zVar.v(new ydf());
+        zVar.b(kjp.z());
+        zVar.w(zipVar);
+        byte b2 = (byte) 4;
+        File externalCacheDir = this.z.getExternalCacheDir();
+        if (externalCacheDir == null) {
+            externalCacheDir = this.z.getCacheDir();
+        }
+        String str = externalCacheDir.getAbsolutePath() + "/nerv-cache";
+        h = str;
+        if (m2r.h0(yco.y()) <= 8.0d) {
+            seconds = TimeUnit.HOURS.toSeconds(1L);
+            j = AllAlbumPicFragment.MAX_VIDEO_SIZE;
+        } else {
+            seconds = TimeUnit.HOURS.toSeconds(4L);
+            j = 104857600;
+        }
+        z.C1236z c1236z = new z.C1236z(str, !gn0.b());
+        c1236z.w(b2);
+        c1236z.x(j, seconds);
+        c1236z.y(ConnectionType.DOWNLOAD, new sg.bigo.titan.nerv.y(5));
+        zVar.z.e = c1236z.z();
+        zVar.x(sip.z(Utils.o(gn0.w(), false)));
+        zVar.y(v2);
+        sg.bigo.titan.w.e().g(zVar.z(context, 2, new g27(), new ei0(), new t31()));
+        s7n.y(sp9.class, new tp9(sg.bigo.titan.w.e().f(), zipVar.z()));
+        gcn.f(new x());
     }
 
-    public abstract xg0 z();
+    public final void L() {
+        try {
+            wkf.w(new w(2));
+            z.C0115z c0115z = new z.C0115z();
+            c0115z.m(new g77(0, 2, 2L, TimeUnit.MINUTES, new LinkedBlockingQueue(), new wxf()));
+            c0115z.n(g77.z(new xxf()));
+            androidx.work.z zVar = new androidx.work.z(c0115z);
+            jxn.z.v(this.z, zVar, this.y);
+            WorkManager.v(this.z, zVar);
+        } catch (Exception e2) {
+            com.yy.iheima.h.c(e2, false, null);
+        }
+    }
+
+    public final void M() {
+        vbs.h0(this.z);
+        vbs.V(this.y);
+        b3o b3oVar = b3o.z;
+        b3o.x(" YYGlobals.bound", new y());
+    }
+
+    @Override // video.like.ln0
+    public final void onConfigurationChanged(Configuration configuration) {
+        v4d.a(this.z, configuration.locale);
+        if (PerformanceMonitorInstaller.d()) {
+            zl5.i();
+            sg.bigo.live.imchat.videomanager.z.y0();
+            ovh.w();
+            eei.k();
+        }
+    }
+
+    @Override // video.like.ln0
+    public final void onCreate() {
+        gip.x().v();
+        gip.z zVar = this.u;
+        zVar.z("Step0");
+        long currentTimeMillis = System.currentTimeMillis();
+        com.yy.iheima.startup.w.a = currentTimeMillis;
+        e7e.h = currentTimeMillis;
+        e7e.a = SystemClock.elapsedRealtime();
+        ibs.z = false;
+        boolean z2 = true;
+        w99.z = true;
+        w99.y = false;
+        a5e.y();
+        sg.bigo.live.pref.x.z();
+        s5d s5dVar = s5d.z;
+        s5dVar.x();
+        s5dVar.w();
+        s5dVar.z(new fbn());
+        s5dVar.z(new od3());
+        s5dVar.z(new n());
+        s5d.v();
+        h3o.x(this.z, this);
+        h3o.w();
+        if (Utils.S(this.y)) {
+            WealthLevelManager wealthLevelManager = WealthLevelManager.z;
+            wealthLevelManager.getClass();
+            ea9.z(wealthLevelManager);
+            MysticalManager mysticalManager = MysticalManager.z;
+            mysticalManager.getClass();
+            ea9.z(mysticalManager);
+        }
+        von.y().v(new ayf());
+        CrashProtectionModule.x();
+        this.z.registerActivityLifecycleCallbacks(com.yy.iheima.startup.w.b);
+        this.z.registerActivityLifecycleCallbacks(new sg.bigo.live.monitor.y());
+        if ("Huawei".equalsIgnoreCase(Build.MANUFACTURER)) {
+            qef.z(this.z);
+        }
+        b3o b3oVar = b3o.z;
+        b3o.x("register-local-change-receiver", new m03(this, 3));
+        SystemClock.elapsedRealtime();
+        ru3.c(new FloatWindowController());
+        yar yarVar = new yar();
+        i72 i72Var = new i72();
+        int i2 = lem.z;
+        boolean z3 = ibs.z;
+        cwd.y = 48;
+        cwd.z = z3;
+        cwd.f12088x = "";
+        dwd.c(ru3.x(), new a2q(yarVar, i72Var));
+        LiveMediaPresetter.b();
+        aef.z = new cyf(this);
+        VenusLogCallback.setVenusLogCallback(new dyf());
+        zdf.z = new eyf();
+        zcs.c().f();
+        zVar.z("Step1");
+        o3l.c = "socks.like.video";
+        if (vo2.a()) {
+            o3l.d = "";
+            o3l.e = "";
+            o3l.f = "";
+        } else {
+            o3l.d = "182.247.249.113";
+            o3l.e = "36.248.20.21";
+            o3l.f = "112.29.177.248";
+        }
+        i33.b();
+        i33.v();
+        i33.u();
+        i33.a();
+        hi0.z();
+        gnh.x(new rff());
+        knh.z(null);
+        NetworkReceiver.w().v(this.z);
+        zVar.z("Step2");
+        this.w.z(vcs.w());
+        com.yy.iheima.startup.w.j(new e());
+        b3o.x("FinalizeDaemonOptimize-init", new qw7());
+        vbs.s(this);
+        vbs.t(new vbs.c() { // from class: video.like.uxf
+            @Override // video.like.vbs.c
+            public final void onYYServiceBound(boolean z4) {
+                zxf.this.getClass();
+                n9i.y();
+                LikeeConfigInitHelperKt.c();
+                gcn.g();
+            }
+        });
+        AppExecutors.g().d(TaskType.BACKGROUND, 3000L, new o95(z2));
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.f.x();
+        h3o.v();
+        PerformanceMonitorInstaller.l(SystemClock.elapsedRealtime() - elapsedRealtime);
+        PerformanceMonitorInstaller.k();
+        zVar.z("finish");
+        hrp.u("like-app", "MainApplication.onCreate(): finish");
+    }
+
+    @Override // video.like.ln0
+    public final void onTrimMemory(int i2) {
+        if (PerformanceMonitorInstaller.d() && !this.g) {
+            this.g = true;
+            qdp.v(new q75(this, 3), 15000L);
+            this.w.y(i2);
+            if (t9b.c().isValid()) {
+                fbk.V0(i2);
+                zya h2 = z.C1011z.h();
+                if (h2 == null || !z.C1011z.b()) {
+                    return;
+                }
+                h2.o(i2);
+            }
+        }
+    }
+
+    public final void q() {
+        try {
+            long[] c2 = e3o.c();
+            com.facebook.nativeload.y.y(this.z, ryl.y);
+            e3o.d("NativeLoader", c2);
+            long[] c3 = e3o.c();
+            MyApplication myApplication = this.z;
+            mm8.x(myApplication, eqb.y(myApplication, this.w));
+            PerformanceMonitorInstaller.j(SystemClock.uptimeMillis() - c3[0]);
+            e3o.d("Fresco_initialize", c3);
+            if (sg.bigo.asyncinflate.y.w()) {
+                rh4.y().post(new v());
+            }
+        } catch (RuntimeException e2) {
+            tjf.x("like-app", "fresco initialize error " + e2);
+        }
+    }
+
+    public final void r() {
+        long[] c2 = e3o.c();
+        ozj.v().u();
+        int i2 = GAIDGetter.v;
+        int i3 = com.yy.iheima.deeplink.s2s.z.y;
+        HandlerDelegate.y().u(new tb9());
+        o35.y();
+        e3o.d("PartialConfigHelper_init", c2);
+        long[] c3 = e3o.c();
+        String b2 = v4d.b(this.z);
+        if (!TextUtils.equals(b2, "") && vl0.z() == 0) {
+            enf.y().u(b2);
+        }
+        e3o.d("setDefaultLanguage", c3);
+    }
+
+    public final void s() {
+        kqd kqdVar;
+        kqd kqdVar2;
+        kqd kqdVar3;
+        kqd kqdVar4;
+        kqd kqdVar5;
+        kqd kqdVar6;
+        e3o.d("LocalABManager", e3o.c());
+        hrp.u("like-app", "initConfigManager");
+        kff w2 = kff.w(gn0.w());
+        ArrayList arrayList = new ArrayList();
+        try {
+            AutoPlayVideoLocalAB.f6710x.getClass();
+            arrayList.add((lff) AutoPlayVideoLocalAB.v.getValue());
+            DauPromoteGuideLocalAB.f6712x.getClass();
+            kqdVar = DauPromoteGuideLocalAB.v;
+            arrayList.add((lff) kqdVar.getValue());
+            PopularUserGuideOptLocalAB.f6718x.getClass();
+            kqdVar2 = PopularUserGuideOptLocalAB.v;
+            arrayList.add((lff) kqdVar2.getValue());
+            DetailUserGuideOptLocalAB.f6713x.getClass();
+            kqdVar3 = DetailUserGuideOptLocalAB.v;
+            arrayList.add((lff) kqdVar3.getValue());
+            AgeSexSelectLocalAB.f6709x.getClass();
+            arrayList.add((lff) AgeSexSelectLocalAB.v.getValue());
+            InterestExpMiddleEase.f6715x.getClass();
+            kqdVar4 = InterestExpMiddleEase.u;
+            arrayList.add((InterestExpMiddleEase) kqdVar4.getValue());
+            InterestExpBangladesh.f6714x.getClass();
+            kqdVar5 = InterestExpBangladesh.u;
+            arrayList.add((InterestExpBangladesh) kqdVar5.getValue());
+            ReChooseInterestPortraitAB.f6719x.getClass();
+            kqdVar6 = ReChooseInterestPortraitAB.u;
+            arrayList.add((ReChooseInterestPortraitAB) kqdVar6.getValue());
+        } catch (Exception e2) {
+            com.facebook.appevents.q.z(e2, "makeLocalModelList error:", "ABTestModule");
+        }
+        w2.a(arrayList);
+        AppExecutors.g().b(TaskType.BACKGROUND, new m(0), new d2m());
+        long[] c2 = e3o.c();
+        LiveVideoDispatcher.f(new vxf());
+        LiveVideoDispatcher.a1(ABSettingsConsumer.Z());
+        N();
+        e3o.d("updateNervConfig", c2);
+        gcn.f(new u());
+    }
+
+    @Override // video.like.vbs.b
+    public final void x(Uid uid, Uid uid2) {
+        SingleMMKVSharedPreferences.w.y("login_sharepref").edit().clear().apply();
+        bmb.z.getClass();
+        if (bmb.z.z() != null) {
+            bmb.z.z().n().reset();
+        }
+        sg.bigo.live.produce.publish.i0.z().clearAllMission();
+        SharedPreferences z2 = MultiprocessSharedPreferences.z("kk_global_pref");
+        z2.edit().putString("key_video_logs_tab_url", "").apply();
+        z2.edit().remove("key_4d_demo_new_version").remove("key_ma_demo_new_version").apply();
+        try {
+            gmm.z();
+        } catch (Exception unused) {
+        }
+        sg.bigo.live.setting.n0.b().v();
+        w73.a().c(2, 10, 18, 27);
+        t9g.a().w();
+        ddg.a().y();
+        sg.bigo.live.pref.z.x().H.x();
+        sg.bigo.live.pref.z.x().H.a(0L);
+        sg.bigo.live.pref.z.x().F.a(false);
+        t9b.u().g();
+        jvk.z();
+        uc0.a();
+        com.yy.iheima.startup.m.z(uid, uid2, new yxf(0));
+    }
+
+    @Override // video.like.ln0
+    public final void y() {
+        this.w.x(vcs.w());
+    }
+
+    @Override // video.like.ln0
+    public final void z(Context context) {
+        this.f.y(new b(context));
+        rh4.y().post(new d(context));
+        sg.bigo.live.pref.z.o(context);
+        com.yy.iheima.l.u.z(context).u();
+        x53.y(true);
+        cj0.y(true);
+        PerformanceMonitorInstaller.m(SystemClock.elapsedRealtime());
+        com.yy.iheima.e.d(SystemClock.elapsedRealtime());
+        sg.bigo.apm.plugins.boot.y.p(this);
+    }
+}
+\n~~~\n\n## video/like/x9q.java\n~~~java\npackage video.like;
+
+import androidx.annotation.NonNull;
+import java.io.File;
+
+/* loaded from: classes8.dex */
+public interface x9q extends p9b {
+    void e(int i, int i2, @NonNull File file, rdb rdbVar);
+
+    void h(int i, int i2, @NonNull File file, rdb rdbVar);
+
+    t2i u();
 }
 \n~~~\n\n## com/yy/iheima/e.java\n~~~java\npackage com.yy.iheima;
 
@@ -9591,6 +9333,264 @@ public final class e {
         }
     }
 }
+\n~~~\n\n## com/yy/iheima/PerformanceMonitorInstaller$buildCrashConfig$1.java\n~~~java\npackage com.yy.iheima;
+
+import android.app.Application;
+import android.os.Build;
+import com.ss.android.ttve.mediacodec.TEMediaCodecDecoder;
+import com.yy.iheima.util.FeedbackManagerKt;
+import com.yy.iheima.util.FeedbackType;
+import com.yysdk.mobile.vpsdk.VPSDKCommon;
+import java.util.HashMap;
+import java.util.Map;
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.collections.r;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import kotlin.jvm.internal.SourceDebugExtension;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.apm.plugins.crash.data.JavaCrash;
+import video.like.az3;
+import video.like.ez3;
+import video.like.hx4;
+import video.like.jz3;
+import video.like.k35;
+import video.like.lkf;
+import video.like.nc0;
+import video.like.oc0;
+import video.like.r9q;
+import video.like.s7n;
+import video.like.t2i;
+import video.like.uc0;
+import video.like.vjh;
+import video.like.w99;
+import video.like.x9q;
+import video.like.y9q;
+
+/* JADX INFO: Access modifiers changed from: package-private */
+@Metadata
+@SourceDebugExtension({"SMAP\nPerformanceMonitorInstaller.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PerformanceMonitorInstaller.kt\ncom/yy/iheima/PerformanceMonitorInstaller$buildCrashConfig$1\n+ 2 ArrayIntrinsics.kt\nkotlin/ArrayIntrinsicsKt\n*L\n1#1,878:1\n26#2:879\n*S KotlinDebug\n*F\n+ 1 PerformanceMonitorInstaller.kt\ncom/yy/iheima/PerformanceMonitorInstaller$buildCrashConfig$1\n*L\n380#1:879\n*E\n"})
+/* loaded from: classes3.dex */
+public final class PerformanceMonitorInstaller$buildCrashConfig$1 extends Lambda implements Function1<ez3.z, Unit> {
+    final /* synthetic */ Application $app;
+
+    public static final class y implements k35 {
+        @Override // video.like.k35
+        @Nullable
+        public final t2i getOkHttpClient() {
+            return (r9q.a() == 0 && r9q.u()) ? ((x9q) s7n.z(x9q.class)).u() : (r9q.a() == 0 || !r9q.v()) ? ((x9q) s7n.z(x9q.class)).u() : ((y9q) s7n.z(y9q.class)).c();
+        }
+
+        @Override // video.like.k35
+        public final long getUid() {
+            return lkf.y().x();
+        }
+
+        @Override // video.like.k35
+        @Nullable
+        public final n w() {
+            if (sg.bigo.live.pref.z.x().E8.v() == 0) {
+                return null;
+            }
+            return new n();
+        }
+
+        @Override // video.like.k35
+        @Nullable
+        public final Boolean x() {
+            try {
+                return uc0.y();
+            } catch (Throwable unused) {
+                return null;
+            }
+        }
+
+        @Override // video.like.k35
+        @NotNull
+        public final Map<String, String> y() {
+            return r.w();
+        }
+
+        @Override // video.like.k35
+        @Nullable
+        public final byte[] z() {
+            return lkf.y().z();
+        }
+    }
+
+    public static final class z implements az3 {
+        @Override // video.like.az3
+        public final void x(@NotNull sg.bigo.apm.plugins.crash.data.z crash) {
+            Intrinsics.checkNotNullParameter(crash, "crash");
+            e.a(crash);
+            Map<String, String> a = crash.a();
+            String crashThreadName = crash.f();
+            HashMap map = (HashMap) a;
+            Intrinsics.checkNotNullParameter(map, "map");
+            Intrinsics.checkNotNullParameter(crashThreadName, "crashThreadName");
+            if (w99.z) {
+                FeedbackManagerKt.x(FeedbackType.CRASH);
+            }
+        }
+
+        @Override // video.like.az3
+        public final void y(@NotNull oc0 info) {
+            Intrinsics.checkNotNullParameter(info, "info");
+            FeedbackManagerKt.x(FeedbackType.ANR);
+        }
+
+        @Override // video.like.az3
+        public final void z(@NotNull JavaCrash crash) {
+            Intrinsics.checkNotNullParameter(crash, "crash");
+            e.a(crash);
+            Thread thread = crash.g();
+            if (thread == null) {
+                thread = Thread.currentThread();
+            }
+            Intrinsics.checkNotNull(thread);
+            Throwable throwable = crash.h();
+            Intrinsics.checkNotNullParameter(thread, "thread");
+            Intrinsics.checkNotNullParameter(throwable, "throwable");
+            if (w99.z) {
+                FeedbackManagerKt.x(FeedbackType.CRASH);
+            }
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    PerformanceMonitorInstaller$buildCrashConfig$1(Application application) {
+        super(1);
+        this.$app = application;
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public /* bridge */ /* synthetic */ Unit invoke(ez3.z zVar) {
+        invoke2(zVar);
+        return Unit.z;
+    }
+
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    public final void invoke2(@NotNull ez3.z build) {
+        long j;
+        Intrinsics.checkNotNullParameter(build, "$this$build");
+        int v = sg.bigo.live.pref.z.h().v().v();
+        int i = Build.VERSION.SDK_INT;
+        boolean z2 = i < 29 || sg.bigo.live.pref.z.h().w().v();
+        build.a(h.w());
+        build.x();
+        String USER_AGENT = hx4.z;
+        Intrinsics.checkNotNullExpressionValue(USER_AGENT, "USER_AGENT");
+        Intrinsics.checkNotNullParameter(USER_AGENT, "<set-?>");
+        build.y = USER_AGENT;
+        Intrinsics.checkNotNullParameter("https://crash.bigo.sg/logs/upload_log.php?", "<set-?>");
+        build.f12960x = "https://crash.bigo.sg/logs/upload_log.php?";
+        String valueOf = String.valueOf(VPSDKCommon.VIDEO_FILTER_WAVE);
+        Intrinsics.checkNotNullParameter(valueOf, "<set-?>");
+        build.w = valueOf;
+        j = PerformanceMonitorInstaller.z;
+        build.w(j);
+        build.y(new nc0(true, i != 29, z2, (v & 1) == 1, (v & 2) == 2, z2, 0, false, false, 448, null));
+        build.u(new vjh(true, 10, new String[]{".*libmediasdk.*"}, 0, h.v(), false, new String[0], 0, TEMediaCodecDecoder.TEMediaCodecType.TECODEC_VP9, null));
+        build.v(new jz3(20, 259200000L, 60000L));
+        z zVar = new z();
+        Intrinsics.checkNotNullParameter(zVar, "<set-?>");
+        build.f = zVar;
+        y yVar = new y();
+        Intrinsics.checkNotNullParameter(yVar, "<set-?>");
+        build.g = yVar;
+    }
+}
+\n~~~\n\n## com/yy/iheima/BaseApplication.java\n~~~java\npackage com.yy.iheima;
+
+import android.app.Application;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.os.Handler;
+import sg.bigo.core.task.AppExecutors;
+import video.like.d62;
+import video.like.e62;
+import video.like.gn0;
+import video.like.hk5;
+import video.like.pel;
+import video.like.s7n;
+import video.like.wqf;
+import video.like.x7k;
+import video.like.xg0;
+
+/* loaded from: classes3.dex */
+public abstract class BaseApplication extends Application {
+    private boolean z = false;
+
+    @Override // android.content.ContextWrapper
+    protected void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
+        gn0.d(context);
+        String[] strArr = {"video.like", "com.yy.iheima", "sg.bigo", "stat_sdk", "video.like"};
+        int i = e62.f12605x;
+        synchronized (e62.class) {
+            d62.x(strArr);
+        }
+    }
+
+    @Override // android.app.Application
+    public void onCreate() {
+        super.onCreate();
+        gn0.a(this);
+        pel.z();
+        AppExecutors.h();
+        z();
+        s7n.y(hk5.class, new wqf(this));
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
+        if (this.z || broadcastReceiver == null || !broadcastReceiver.getClass().getName().startsWith("rcalc") || !intentFilter.hasAction("android.intent.action.BATTERY_CHANGED")) {
+            return e62.w(broadcastReceiver, intentFilter, null, null);
+        }
+        this.z = true;
+        return null;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, String str, Handler handler) {
+        return e62.w(broadcastReceiver, intentFilter, str, handler);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void sendBroadcast(Intent intent) {
+        if (Build.VERSION.SDK_INT < 30 || !x7k.y()) {
+            e62.u(intent);
+            return;
+        }
+        try {
+            e62.u(intent);
+        } catch (Exception e) {
+            if (sg.bigo.live.pref.z.b().u().v()) {
+                return;
+            }
+            sg.bigo.live.pref.z.b().u().a(true);
+            h.c(e, false, null);
+        }
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void sendBroadcast(Intent intent, String str) {
+        e62.a(intent, str);
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void unregisterReceiver(BroadcastReceiver broadcastReceiver) {
+        e62.b(broadcastReceiver);
+    }
+
+    public abstract xg0 z();
+}
 \n~~~\n\n## com/yy/iheima/MyApplication.java\n~~~java\npackage com.yy.iheima;
 
 import android.app.Application;
@@ -9775,53 +9775,7 @@ public class MyApplication extends BaseApplication implements ps1 {
         return new xg0();
     }
 }
-\n~~~\n\n## Matching smali definitions\n\n### smali_classes3/video/like/fas.smali\n~~~smali\n.class final Lvideo/like/fas;
-.super Ljava/lang/Object;
-
-# interfaces
-.implements Lvideo/like/s6n;
-
-
-# annotations
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Lvideo/like/s6n<",
-        "Landroid/os/IBinder;",
-        ">;"
-    }
-.end annotation
-
-
-# instance fields
-.field final synthetic z:Lvideo/like/cas;
-
-
-# direct methods
-.method constructor <init>(Lvideo/like/cas;)V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lvideo/like/fas;->z:Lvideo/like/cas;
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final z()Ljava/lang/Object;
-    .locals 1
-
-    iget-object v0, p0, Lvideo/like/fas;->z:Lvideo/like/cas;
-
-    invoke-static {v0}, Lvideo/like/cas;->f(Lvideo/like/cas;)Lvideo/like/hbs;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-\n~~~\n\n### smali_classes3/video/like/hbs.smali\n~~~smali\n.class public final Lvideo/like/hbs;
+\n~~~\n\n## Matching smali definitions\n\n### smali_classes3/video/like/hbs.smali\n~~~smali\n.class public final Lvideo/like/hbs;
 .super Lvideo/like/dhb$z;
 
 
@@ -12142,6 +12096,52 @@ public class MyApplication extends BaseApplication implements ps1 {
     iget-object v0, p0, Lvideo/like/hbs;->x:Lcom/yy/sdk/config/AppUserData;
 
     iget-object v0, v0, Lcom/yy/sdk/config/AppUserData;->youtubeUidName:Ljava/lang/String;
+
+    return-object v0
+.end method
+\n~~~\n\n### smali_classes3/video/like/fas.smali\n~~~smali\n.class final Lvideo/like/fas;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lvideo/like/s6n;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lvideo/like/s6n<",
+        "Landroid/os/IBinder;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic z:Lvideo/like/cas;
+
+
+# direct methods
+.method constructor <init>(Lvideo/like/cas;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lvideo/like/fas;->z:Lvideo/like/cas;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final z()Ljava/lang/Object;
+    .locals 1
+
+    iget-object v0, p0, Lvideo/like/fas;->z:Lvideo/like/cas;
+
+    invoke-static {v0}, Lvideo/like/cas;->f(Lvideo/like/cas;)Lvideo/like/hbs;
+
+    move-result-object v0
 
     return-object v0
 .end method
