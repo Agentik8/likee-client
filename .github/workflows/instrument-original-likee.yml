@@ -80,12 +80,27 @@ jobs:
           javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/helper-classes instrumentation/src/video/like/LikeeDiagTrace.java
           jar cf out/helper.jar -C out/helper-classes .
           "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 24 --lib "$SDK" --output out/helper-dex out/helper.jar
-          cp out/helper-dex/classes.dex out/decoded/classes2.dex
       - name: Build, align and sign instrumented APK
         shell: bash
         run: |
           set -euo pipefail
           apktool b out/decoded -o out/Likee-5.52.1-Instrumented-unsigned.apk
+          maxdex=$(unzip -Z1 out/Likee-5.52.1-Instrumented-unsigned.apk | grep -E '^classes([0-9]+)?\\.dex          keytool -genkeypair -keystore out/instrumented-debug.jks -storepass android -keypass android -alias likeediag -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Instrumented Diagnostics"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks out/instrumented-debug.jks --ks-pass pass:android --out out/Likee-5.52.1-Instrumented.apk out/Likee-5.52.1-Instrumented-aligned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose out/Likee-5.52.1-Instrumented.apk
+          sha256sum out/Likee-5.52.1-Instrumented.apk | tee out/SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging out/Likee-5.52.1-Instrumented.apk | head -n 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Likee-5.52.1-Instrumented
+          path: |
+            out/Likee-5.52.1-Instrumented.apk
+            out/SHA256SUMS.txt
+          retention-days: 30
+ | sed -E 's/^classes([0-9]*)\\.dex$/\\1/' | awk 'BEGIN{m=1} {n=$0==""?1:$0+0; if(n>m)m=n} END{print m}')
+          nextdex=$((maxdex+1))
+          cp out/helper-dex/classes.dex "out/classes${nextdex}.dex"
+          (cd out && zip -q Likee-5.52.1-Instrumented-unsigned.apk "classes${nextdex}.dex")
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 out/Likee-5.52.1-Instrumented-unsigned.apk out/Likee-5.52.1-Instrumented-aligned.apk
           keytool -genkeypair -keystore out/instrumented-debug.jks -storepass android -keypass android -alias likeediag -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Instrumented Diagnostics"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks out/instrumented-debug.jks --ks-pass pass:android --out out/Likee-5.52.1-Instrumented.apk out/Likee-5.52.1-Instrumented-aligned.apk
