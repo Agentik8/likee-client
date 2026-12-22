@@ -6389,6 +6389,472 @@ public interface dhb extends IInterface {
 
 ~~~
 
+## video/like/enh.java
+~~~java
+package video.like;
+
+import android.os.RemoteException;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import org.json.JSONObject;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import video.like.guj;
+import video.like.n1l;
+
+/* loaded from: classes8.dex */
+public final class enh {
+    private static volatile enh y;
+    private a35 z;
+
+    private static class w<P extends qqa> {
+        int a;
+        int b;
+        byte c;
+        boolean d;
+        int e;
+        boolean f;
+        boolean g;
+        HashMap h;
+        boolean u;
+        boolean v;
+        boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        int f12824x;
+        int y;
+        P z;
+    }
+
+    final class x implements guj.x {
+        final /* synthetic */ w y;
+        final /* synthetic */ u4m z;
+
+        x(u4m u4mVar, w wVar) {
+            this.z = u4mVar;
+            this.y = wVar;
+        }
+
+        @Override // video.like.guj.x
+        public final void onFailure(Exception exc) {
+            StringBuilder sb = new StringBuilder("http failure uri=");
+            w wVar = this.y;
+            sb.append(m1l.z(wVar.z.uri()));
+            hrp.w("NetworkClient", sb.toString(), exc);
+            enh.z(enh.this, wVar, exc, 1, this.z);
+        }
+
+        @Override // video.like.guj.x
+        public final void onSuccess(String str) {
+            u4m u4mVar = this.z;
+            try {
+                JSONObject jSONObject = new JSONObject(str);
+                E newInstance = u4mVar.getNewInstance();
+                if (newInstance instanceof cyc) {
+                    ((cyc) newInstance).unMarshallJson(jSONObject);
+                }
+                u4mVar.onResponse(newInstance);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    final class y implements Runnable {
+        final /* synthetic */ u4m y;
+        final /* synthetic */ String z;
+
+        y(String str, u4m u4mVar) {
+            this.z = str;
+            this.y = u4mVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            hrp.d("NetworkClient", "ensureSend call onError " + this.z);
+            this.y.onFail(new IllegalStateException("ensureSend return false"), 1001);
+        }
+    }
+
+    final class z extends t4m {
+        final /* synthetic */ u4m val$callback;
+        final /* synthetic */ w val$requestModel;
+
+        z(u4m u4mVar, w wVar) {
+            this.val$callback = u4mVar;
+            this.val$requestModel = wVar;
+        }
+
+        /* JADX WARN: Incorrect return type in method signature: ()TV; */
+        /* JADX WARN: Type inference failed for: r0v1, types: [video.like.k5b] */
+        @Override // video.like.u2l
+        public k5b createNewInstance() {
+            return this.val$callback.getNewInstance();
+        }
+
+        @Override // video.like.t4m
+        public void onError(int i) {
+            this.val$callback.putExtras(getExtras());
+            enh.z(enh.this, this.val$requestModel, new IOException("linkd not support"), i + 300, this.val$callback);
+        }
+
+        @Override // video.like.t4m
+        public void onPartialResponse(byte b, ByteBuffer byteBuffer, int i, boolean z) {
+            this.val$callback.putExtras(getExtras());
+            this.val$callback.onPartialResponse(b, byteBuffer, i, z);
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(k5b k5bVar) {
+            this.val$callback.putExtras(getExtras());
+            this.val$callback.onResponse(k5bVar);
+        }
+
+        @Override // video.like.t4m
+        public void onTimeout() {
+            this.val$callback.putExtras(getExtras());
+            enh.z(enh.this, this.val$requestModel, new IOException("linkd request failed"), 13, this.val$callback);
+        }
+    }
+
+    private enh() {
+        new k9a();
+        this.z = new a35();
+    }
+
+    private <P extends qqa, V extends k5b> void a(w<P> wVar, u4m<V> u4mVar) {
+        P p;
+        if (wVar == null || (p = wVar.z) == null) {
+            throw new NullPointerException("request can not be null");
+        }
+        int y2 = y(wVar.y, p);
+        wVar.f12824x = y2;
+        if (y2 != 1) {
+            if (y2 == 2) {
+                guj a = guj.a();
+                this.z.getClass();
+                a.d(wVar.z, new x(u4mVar, wVar));
+                return;
+            } else {
+                if (y2 != 3) {
+                    throw new IllegalStateException("client only support YY and HTTP");
+                }
+                u4mVar.onFail(new RuntimeException("linkd or http not available"), 1);
+                return;
+            }
+        }
+        z zVar = new z(u4mVar, wVar);
+        zVar.timePoints = u4mVar.timePoints;
+        int i = wVar.a;
+        if (i <= 5000) {
+            i = p1l.w(wVar.v);
+        }
+        int i2 = wVar.b;
+        if (i2 <= 0) {
+            i2 = p1l.x(false);
+        }
+        n1l.z zVar2 = new n1l.z();
+        zVar2.v(0);
+        zVar2.e(i);
+        zVar2.d(i2);
+        zVar2.w(false);
+        zVar2.c(wVar.u);
+        zVar2.f(wVar.c);
+        zVar2.b(wVar.d);
+        zVar2.x(wVar.e);
+        zVar2.y(wVar.f);
+        zVar2.u(wVar.h);
+        zVar2.a(wVar.g);
+        if (s1l.v().w(wVar.z, zVar, zVar2.z())) {
+            return;
+        }
+        String z2 = m1l.z(wVar.z.uri());
+        hrp.d("NetworkClient", "ensureSend failed" + z2);
+        AppExecutors.g().a(TaskType.NETWORK, new y(z2, u4mVar));
+    }
+
+    public static enh x() {
+        if (y == null) {
+            synchronized (enh.class) {
+                try {
+                    if (y == null) {
+                        y = new enh();
+                    }
+                } finally {
+                }
+            }
+        }
+        return y;
+    }
+
+    private static int y(int i, qqa qqaVar) {
+        boolean z2 = false;
+        if (i != 2) {
+            if (i == 3) {
+                if (!guj.a().c(qqaVar.uri())) {
+                    return 3;
+                }
+            } else if (i == 0) {
+                try {
+                    zra Z = vbs.Z();
+                    if (Z != null) {
+                        z2 = Z.isConnected();
+                    }
+                } catch (RemoteException | YYServiceUnboundException unused) {
+                }
+                if (!z2 && guj.a().c(qqaVar.uri())) {
+                }
+            } else if (i != 1 || !guj.a().c(qqaVar.uri())) {
+            }
+            return 2;
+        }
+        try {
+            zra Z2 = vbs.Z();
+            if (Z2 != null) {
+                z2 = Z2.isConnected();
+            }
+        } catch (RemoteException | YYServiceUnboundException unused2) {
+        }
+        if (!z2) {
+            return 3;
+        }
+        return 1;
+    }
+
+    static void z(enh enhVar, w wVar, Exception exc, int i, u4m u4mVar) {
+        int i2;
+        enhVar.getClass();
+        if (!wVar.w && ((1 == (i2 = wVar.y) && 2 == wVar.f12824x) || (i2 == 0 && 1 == wVar.f12824x))) {
+            wVar.w = true;
+            if (i2 == 1) {
+                wVar.y = 2;
+            }
+            if (wVar.y == 0) {
+                wVar.y = 3;
+            }
+            if (y(wVar.y, wVar.z) != 3) {
+                enhVar.a(wVar, u4mVar);
+                return;
+            }
+        }
+        u4mVar.onFail(exc, i);
+    }
+
+    public final <P extends qqa, V extends k5b> void u(int i, P p, boolean z2, boolean z3, u4m<V> u4mVar) {
+        int i2 = n1l.j;
+        v(i, p, z2, z3, 0, 0, (byte) -1, false, 0, false, false, u4mVar);
+    }
+
+    public final <P extends qqa, V extends k5b> void v(int i, P p, boolean z2, boolean z3, int i2, int i3, byte b, boolean z4, int i4, boolean z5, boolean z6, u4m<V> u4mVar) {
+        w<P> wVar = new w<>();
+        wVar.z = p;
+        wVar.y = i;
+        wVar.v = z2;
+        wVar.u = z3;
+        wVar.a = i2;
+        wVar.b = i3;
+        wVar.c = b;
+        wVar.d = z4;
+        wVar.e = i4;
+        wVar.f = z5;
+        wVar.g = z6;
+        int z7 = f7e.z(p);
+        if (z7 > 0) {
+            int i5 = (z7 << 8) | 29;
+            if (wVar.h == null) {
+                wVar.h = new HashMap();
+            }
+            HashMap hashMap = wVar.h;
+            int i6 = n1l.j;
+            hashMap.put((short) 1, String.valueOf(i5));
+        }
+        a(wVar, u4mVar);
+    }
+
+    public final <P extends qqa, V extends k5b> void w(int i, P p, u4m<V> u4mVar) {
+        u(i, p, false, false, u4mVar);
+    }
+}
+
+~~~
+
+## video/like/s1l.java
+~~~java
+package video.like;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import sg.bigo.titan.y;
+import video.like.n1l;
+
+@Deprecated
+/* loaded from: classes6.dex */
+public final class s1l {
+    private static volatile s1l w;
+    private y.C1237y z;
+    private CopyOnWriteArrayList<l8l> y = new CopyOnWriteArrayList<>();
+
+    /* renamed from: x, reason: collision with root package name */
+    private CopyOnWriteArrayList<l8l> f18504x = new CopyOnWriteArrayList<>();
+
+    final class z implements Runnable {
+        final /* synthetic */ ArrayList y;
+        final /* synthetic */ ArrayList z;
+
+        z(ArrayList arrayList, ArrayList arrayList2) {
+            this.z = arrayList;
+            this.y = arrayList2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            s1l s1lVar;
+            Iterator it = this.z.iterator();
+            while (true) {
+                boolean hasNext = it.hasNext();
+                s1lVar = s1l.this;
+                if (!hasNext) {
+                    break;
+                }
+                s1lVar.z.p((l8l) it.next());
+            }
+            Iterator it2 = this.y.iterator();
+            while (it2.hasNext()) {
+                s1lVar.z.e((l8l) it2.next());
+            }
+        }
+    }
+
+    private s1l() {
+    }
+
+    public static s1l v() {
+        if (w == null) {
+            synchronized (s1l.class) {
+                try {
+                    if (w == null) {
+                        w = new s1l();
+                    }
+                } finally {
+                }
+            }
+        }
+        return w;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(qtd qtdVar, l91 l91Var) {
+        this.z = (y.C1237y) qtdVar;
+        CopyOnWriteArrayList<l8l> copyOnWriteArrayList = this.y;
+        int size = copyOnWriteArrayList.size();
+        CopyOnWriteArrayList<l8l> copyOnWriteArrayList2 = this.f18504x;
+        if (size > 0 || copyOnWriteArrayList2.size() > 0) {
+            ArrayList arrayList = new ArrayList(copyOnWriteArrayList);
+            ArrayList arrayList2 = new ArrayList(copyOnWriteArrayList2);
+            copyOnWriteArrayList.clear();
+            copyOnWriteArrayList2.clear();
+            ((m91) l91Var).z(new z(arrayList, arrayList2));
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r1v4, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final void b(q9j q9jVar, t4m t4mVar) {
+        n1l.z zVar = new n1l.z();
+        zVar.v(5);
+        zVar.e(bds.z(false));
+        zVar.d(2);
+        n1l z2 = zVar.z();
+        ?? r1 = this.z;
+        if (r1 != 0) {
+            r1.m(q9jVar, t4mVar, z2);
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final void c(l8l l8lVar) {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            r0.p(l8lVar);
+        } else {
+            this.y.add(l8lVar);
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final void d() {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            r0.i(1604125);
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final void e(int i, int i2) {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            r0.f(i, i2);
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final void f(k5b k5bVar) {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            r0.C(k5bVar, null);
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final void g(l8l l8lVar) {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            r0.e(l8lVar);
+        } else {
+            this.f18504x.add(l8lVar);
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final int u() {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            return r0.g();
+        }
+        return 0;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public final <E extends k5b> boolean w(k5b k5bVar, t4m<E> t4mVar, n1l n1lVar) {
+        ?? r0 = this.z;
+        if (r0 != 0) {
+            return r0.m(k5bVar, t4mVar, n1lVar);
+        }
+        return false;
+    }
+
+    @Deprecated
+    public final boolean x(k5b k5bVar, t4m t4mVar, int i, int i2, boolean z2) {
+        int i3 = n1l.j;
+        n1l.z zVar = new n1l.z();
+        zVar.v(0);
+        zVar.e(i);
+        zVar.d(i2);
+        zVar.w(false);
+        zVar.c(z2);
+        zVar.f((byte) -1);
+        return w(k5bVar, t4mVar, zVar.z());
+    }
+
+    @Deprecated
+    public final <E extends k5b> boolean y(k5b k5bVar, t4m<E> t4mVar) {
+        return x(k5bVar, t4mVar, bds.z(false), 2, false);
+    }
+}
+
+~~~
+
 ## video/like/t9j.java
 ~~~java
 package video.like;
@@ -6907,6 +7373,162 @@ public final class i0 extends j<VideoPost> {
 
     @Override // sg.bigo.live.community.mediashare.puller.s0
     public final void h0() {
+    }
+}
+
+~~~
+
+## sg/bigo/live/community/mediashare/puller/e0.java
+~~~java
+package sg.bigo.live.community.mediashare.puller;
+
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import m.x.common.pdata.VideoPost;
+import org.jetbrains.annotations.NotNull;
+import sg.bigo.live.community.mediashare.personalpage.UserLikeVideosListFragment;
+import sg.bigo.live.community.mediashare.puller.l;
+import sg.bigo.live.community.mediashare.puller.s0;
+import sg.bigo.live.config.ABSettingsConsumer;
+import sg.bigo.live.uid.Uid;
+import video.like.b0d;
+import video.like.gh6;
+import video.like.hrp;
+import video.like.oeg;
+import video.like.vy7;
+
+/* loaded from: classes7.dex */
+public final class e0 extends j<VideoPost> implements l.z<VideoPost> {
+    public static final /* synthetic */ int n = 0;
+    private long j;
+
+    @NonNull
+    private Uid k = Uid.invalidUid();
+    private oeg l;
+
+    /* renamed from: m, reason: collision with root package name */
+    @Nullable
+    private l<VideoPost> f7676m;
+
+    public interface y {
+    }
+
+    final class z implements b0d {
+        final /* synthetic */ s0.b y;
+        final /* synthetic */ boolean z;
+
+        z(boolean z, s0.b bVar) {
+            this.z = z;
+            this.y = bVar;
+        }
+
+        @Override // video.like.b0d
+        public final void y(int i) {
+            e0.this.P(i, this.y, this.z);
+        }
+
+        /* JADX WARN: Removed duplicated region for block: B:18:0x004c  */
+        @Override // video.like.b0d
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+        */
+        public final void z(byte b, ArrayList arrayList, HashMap hashMap) {
+            byte b2;
+            byte b3;
+            e0 e0Var;
+            if (hashMap != null && !hashMap.isEmpty()) {
+                boolean z = false;
+                try {
+                    String str = (String) hashMap.get("likelist_mode");
+                    b3 = !TextUtils.isEmpty(str) ? Byte.parseByte(str) : (byte) 0;
+                    try {
+                        String str2 = (String) hashMap.get("has_like_video");
+                        if (!TextUtils.isEmpty(str2)) {
+                            if (Byte.parseByte(str2) != 0) {
+                                z = true;
+                            }
+                        }
+                    } catch (NumberFormatException e) {
+                        b2 = b3;
+                        e = e;
+                        int i = e0.n;
+                        hrp.w("e0", "onKKBatchGetVideoPostSucceed", e);
+                        b3 = b2;
+                        e0Var = e0.this;
+                        if (e0Var.l != null) {
+                        }
+                        e0.u0(e0.this, arrayList, hashMap, ABSettingsConsumer.C1(), this.z, this.y);
+                    }
+                } catch (NumberFormatException e2) {
+                    e = e2;
+                    b2 = 0;
+                }
+                e0Var = e0.this;
+                if (e0Var.l != null) {
+                    UserLikeVideosListFragment.initPuller$lambda$0((UserLikeVideosListFragment) ((oeg) e0Var.l).y, b3, z);
+                }
+            }
+            e0.u0(e0.this, arrayList, hashMap, ABSettingsConsumer.C1(), this.z, this.y);
+        }
+    }
+
+    static void u0(e0 e0Var, ArrayList arrayList, HashMap hashMap, int i, boolean z2, s0.b bVar) {
+        if (e0Var.f7676m == null) {
+            e0Var.f7676m = new l<>(e0Var, 15, i);
+        }
+        e0Var.f7676m.v(arrayList, hashMap, z2, bVar, new f0(e0Var, new AtomicBoolean(z2), bVar));
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void A() {
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    protected final <R> void c(boolean z2, R r2, @Nullable s0.b bVar) {
+        throw new UnsupportedOperationException("Not implemented!");
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    protected final void d(boolean z2, @Nullable s0.b bVar) {
+        if (z2) {
+            this.j = 0L;
+        }
+        vy7.z.getClass();
+        vy7.z.u();
+        v0(z2, bVar, this.j, new z(z2, bVar));
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.j, sg.bigo.live.community.mediashare.puller.s0
+    protected final void g0() {
+        super.g0();
+        this.j = 0L;
+        this.k = Uid.invalidUid();
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void h0() {
+    }
+
+    public final void v0(boolean z2, @Nullable s0.b bVar, long j, @Nullable b0d b0dVar) {
+        try {
+            sg.bigo.live.manager.video.x.W(false, this.k, (byte) 1, false, 30, j, null, null, null, b0dVar);
+        } catch (YYServiceUnboundException unused) {
+            P(9, bVar, z2);
+        }
+    }
+
+    public final void w0(oeg oegVar) {
+        this.l = oegVar;
+    }
+
+    public final void x0(@NotNull Uid uid) {
+        gh6.f(uid, "uid can not be null");
+        this.k = uid;
     }
 }
 
