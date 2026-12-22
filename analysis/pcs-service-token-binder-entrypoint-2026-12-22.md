@@ -96,3 +96,15 @@ The full body of `sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y` confirms 
 This method signature matches the `e5b.x(b3j, jm0$o)` call in `jm0.id()`. The wrapper therefore provides a concrete implementation capable of carrying the service-token request through ProtoX Linkd. Its sibling `A(k5b,t4m)` and `H(k5b,t4m,boolean)` methods also dispatch via `sg.bigo.protox.y.p(...)`, with different send-parameter settings.
 
 Important boundary: this establishes the concrete sender implementation and its behavior, but not yet that the Titan factory selected this exact class for `qtd.o()` in the observed startup configuration. The factory-selection trace is still running (workflow `51003926191`). Do not treat ProtoX selection as runtime-confirmed until the factory's `o()` implementation and branch condition are traced.
+
+
+## Factory trace refinement: two distinct Linkd-capable implementations
+
+The concrete-class export reveals a second, app-side Linkd implementation that must be distinguished from the direct ProtoX wrapper:
+
+- `video.like.q5e` is a concrete class extending abstract `video.like.mh1`, which implements `asa` and `e5b`.
+- Its inherited `mh1.x(k5b,t4m)` builds request options and calls `mh1.e(k5b,t4m,n1l)`; that path serializes the protocol message and hands it to the `e17` transport layer.
+- `video.like.lh1` is an abstract delegating adapter around a `q5e` instance.
+- Separately, `sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y` directly implements `asa` and sends through `sg.bigo.protox.y.p(...)`.
+
+Therefore, the earlier statement that the ProtoX wrapper is a concrete compatible sender remains true, but it does not establish that it is the selected sender. The Titan factory `ttd.F(...)` must be inspected to distinguish direct ProtoX wrapper from the app-side `q5e/lh1` path. The second focused factory export is run `51004284726`.
