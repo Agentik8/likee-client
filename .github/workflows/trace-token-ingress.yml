@@ -110,6 +110,46 @@ jobs:
           Path('analysis/pcs-token-wire-helper-disassembly-2026-12-22.md').write_text('\n'.join(out))
           print('Wrote focused helper report, chars:',sum(map(len,out)))
           PY
+      - name: Trace DFData device ID and ProtoX runtime gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          roots=sorted(Path('out/apktool').glob('smali*'))
+          files={}
+          refs=[]
+          needles=('devId','DFData;','ProtoXImpl;->K()','ProtoXImpl;->')
+          for base in roots:
+            for p in base.rglob('*.smali'):
+              try: s=p.read_text(errors='replace')
+              except OSError: continue
+              rel=f'{base.name}/{p.relative_to(base)}'
+              if 'DFData' in p.name or 'ProtoXImpl' in p.name or 'g2l' in p.name or 'e2l' in p.name or 'mgn' in p.name:
+                files[rel]=s
+              lines=s.splitlines()
+              hits=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
+              if hits:
+                refs.append((rel,lines,hits))
+          out=['# DFData device-ID producer and ProtoX runtime gate audit','',
+               'Source: SHA-256 verified Likee 5.52.1 APK.','',
+               f'Focused classes found: {len(files)}','']
+          for rel,s in sorted(files.items()):
+            out += [f'## CLASS {rel}','~~~smali',s[:100000],'~~~','']
+          out += ['## Cross-references to DFData.devId and ProtoXImpl','']
+          for rel,lines,hits in refs:
+            out += [f'### {rel}','~~~smali']
+            keep=set()
+            for i in hits: keep.update(range(max(0,i-18),min(len(lines),i+26)))
+            last=-2
+            for i in sorted(keep):
+              if i>last+1: out.append('...')
+              out.append(lines[i]); last=i
+            out += ['~~~','']
+          Path('analysis/dfdata-device-id-and-protox-runtime-gate-2026-12-22.md').write_text('\\n'.join(out)[:1800000])
+          print('Focused classes:',len(files),'reference files:',len(refs))
+          PY
       - name: Commit token ingress trace
         run: |
           git config user.name "github-actions[bot]"
