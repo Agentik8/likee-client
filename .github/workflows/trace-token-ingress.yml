@@ -39,7 +39,7 @@ jobs:
           from pathlib import Path
           import re
           root=Path('out/jadx/sources')
-          targets={'jm0.java','c3j.java','pl3.java','hbs.java','SDKUserData.java','h1l.java','b1l.java'}
+          targets={'jm0.java','c3j.java','pl3.java','hbs.java','SDKUserData.java','h1l.java','b1l.java','y.java'}
           files={}
           for p in root.rglob('*.java'):
             try: s=p.read_text(errors='replace')
@@ -71,7 +71,7 @@ jobs:
                 out += ['~~~','']
           # Add exact request model and Titan builder definitions, which are Smali-only in this APK export.
           for base in sorted(Path('out/apktool').glob('smali*')):
-            for rel in ('video/like/b3j.smali','video/like/c3j.smali','video/like/jm0.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali','video/like/h1l.smali','video/like/b1l.smali'):
+            for rel in ('video/like/b3j.smali','video/like/c3j.smali','video/like/jm0.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali','video/like/h1l.smali','video/like/b1l.smali','sg/bigo/sdk/network/util/y.smali'):
               p=base/rel
               if p.exists():
                 out += [f'## CLASS {base.name}/{rel}','~~~smali',p.read_text(errors='replace')[:100000],'~~~','']
