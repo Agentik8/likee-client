@@ -1,0 +1,10067 @@
+# Original Likee 5.52.1: exact YYService and profile PCS source extracts
+
+Generated from the SHA-256-verified reference APK by JADX 1.5.1.
+
+The extracts are static source evidence. They do not establish runtime success.
+
+## video/like/vbs.java
+~~~java
+package video.like;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import com.yy.iheima.MyApplication;
+import com.yy.iheima.mock.ProtocolTool;
+import com.yy.iheima.outlets.LinkdClient;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.sdk.service.YYService;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import m.x.common.utils.Utils;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import sg.bigo.live.manager.setting.ISettingManager;
+import sg.bigo.live.manager.statistic.IStatisticManager;
+import sg.bigo.live.room.controllers.micconnect.b;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.protox.api.YYPushCallback;
+import sg.bigo.titan.y;
+import video.like.chb;
+import video.like.h8b;
+import video.like.kcb;
+import video.like.std;
+
+/* loaded from: classes3.dex */
+public final class vbs {
+    private static final hy1 a;
+    private static final ServiceConnection b;
+    private static t6n c;
+    private static final CopyOnWriteArrayList d;
+    private static final CopyOnWriteArrayList e;
+    private static Runnable f;
+    private static LinkdClient g;
+    private static final AtomicBoolean h;
+    private static volatile chb i;
+    private static final HashSet<b> j;
+    private static final HashSet<a> k;
+    private static boolean l;
+
+    /* renamed from: m, reason: collision with root package name */
+    private static yca f19954m;
+    public static final /* synthetic */ int n = 0;
+    private static int u;
+    private static volatile boolean v;
+    private static y.C1237y w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private static boolean f19955x;
+    public static final long y;
+    private static volatile Context z;
+
+    public interface a {
+        void z();
+    }
+
+    public interface b {
+        void x(Uid uid, Uid uid2);
+    }
+
+    public interface c {
+        void onYYServiceBound(boolean z);
+    }
+
+    final class u implements t6n {
+        @Override // video.like.t6n
+        public final IBinder W(String str) {
+            try {
+                return vbs.i.W(str);
+            } catch (Exception unused) {
+                return null;
+            }
+        }
+    }
+
+    final class v implements yca {
+        @Override // video.like.yca
+        public final void report(@NonNull HashMap hashMap) {
+            if (t5o.z(8L)) {
+                w82.y().getClass();
+                w82.u("0501001", hashMap);
+            }
+        }
+    }
+
+    final class w implements c {
+        final /* synthetic */ Runnable z;
+
+        w(Runnable runnable) {
+            this.z = runnable;
+        }
+
+        @Override // video.like.vbs.c
+        public final void onYYServiceBound(boolean z) {
+            vbs.e0(this);
+            this.z.run();
+        }
+    }
+
+    final class x implements Runnable {
+        @Override // java.lang.Runnable
+        public final void run() {
+            synchronized (vbs.class) {
+                vbs.f19955x = false;
+            }
+        }
+    }
+
+    final class y implements c {
+        @Override // video.like.vbs.c
+        public final void onYYServiceBound(boolean z) {
+            int i;
+            try {
+                i = vbs.Q();
+            } catch (YYServiceUnboundException e) {
+                hrp.e("YYGlobals", "getProtoXExpGroup", e);
+                i = -1;
+            }
+            if (i == -1 || vbs.u == i) {
+                return;
+            }
+            vbs.u = i;
+            vbs.l(vbs.u);
+        }
+    }
+
+    final class z extends q6n {
+        @Override // video.like.q6n
+        public final void u() {
+            vbs.i = null;
+            vbs.h();
+            m6n.x().b();
+            if (Utils.S(ptk.z())) {
+                m1b.x().j();
+                ea9.y();
+            }
+            vbs.l = false;
+            vbs.i();
+            zv1.u().d();
+            dt1.x().getClass();
+            u1b.g(j8l.f()).k();
+            u1b.g(j8l.f()).m();
+        }
+
+        @Override // video.like.q6n
+        public final void v(IBinder iBinder) {
+            v5d.z = SystemClock.elapsedRealtime();
+            vbs.i = chb.z.y(iBinder);
+            vbs.h();
+            vbs.a.u(vbs.c);
+            boolean S = Utils.S(ptk.z());
+            if (S) {
+                vbs.k();
+                vbs.o();
+                AppExecutors g = AppExecutors.g();
+                TaskType taskType = TaskType.BACKGROUND;
+                g.a(taskType, new kcs());
+                vbs.p();
+                ea9.x();
+                AppExecutors.g().a(taskType, new lcs());
+            }
+            vbs.j(S);
+            vbs.n();
+            qdp.w(new kbs(0));
+            vbs.g();
+            vbs.f();
+            enh x2 = enh.x();
+            Context w = gn0.w();
+            x2.getClass();
+            guj.a().b(w);
+            m6n x3 = m6n.x();
+            if (x3 != null) {
+                x3.a();
+            }
+        }
+
+        @Override // video.like.q6n
+        public final Handler w() {
+            if (vbs.v) {
+                return rh4.y();
+            }
+            return null;
+        }
+    }
+
+    static {
+        System.currentTimeMillis();
+        y = SystemClock.elapsedRealtime();
+        f19955x = false;
+        u = -1;
+        a = new hy1();
+        b = new z();
+        c = new u();
+        d = new CopyOnWriteArrayList();
+        e = new CopyOnWriteArrayList();
+        f = new x();
+        g = new LinkdClient();
+        h = new AtomicBoolean(false);
+        j = new HashSet<>();
+        k = new HashSet<>();
+        l = false;
+        f19954m = new v();
+    }
+
+    public static mba A() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (mba) a.y(mba.class);
+        }
+        throw new YYServiceUnboundException("appUserManager YYService is not bound!");
+    }
+
+    public static synchronized void B() {
+        boolean z2;
+        synchronized (vbs.class) {
+            if (W()) {
+                return;
+            }
+            if (!Utils.S(ptk.z())) {
+                tjf.x("mark", "avoid binding YYService from service process");
+                return;
+            }
+            if (f19955x) {
+                return;
+            }
+            f19955x = true;
+            try {
+                Intent intent = new Intent(gn0.w(), (Class<?>) YYService.class);
+                intent.putExtra("FromYYGlobal", true);
+                z2 = gn0.w().bindService(intent, b, 65);
+            } catch (Exception e2) {
+                tjf.w("mark", "YYGlobals.bind YYService caught Exception", e2);
+                z2 = false;
+            }
+            if (z2) {
+                qdp.v(f, 20000L);
+            } else {
+                tjf.x("mark", "YYGlobals.bind YYService return false!");
+                f19955x = false;
+            }
+        }
+    }
+
+    public static void C() {
+        if (W()) {
+            return;
+        }
+        B();
+    }
+
+    public static void D(String str) {
+        C();
+        if (i == null) {
+            return;
+        }
+        try {
+            i.M2(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static chb E() {
+        C();
+        return i;
+    }
+
+    public static uea F() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (uea) a.y(uea.class);
+        }
+        throw new YYServiceUnboundException("IClientInfoManager YYService is not bound yet");
+    }
+
+    public static dhb G() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (dhb) a.y(dhb.class);
+        }
+        throw new YYServiceUnboundException("config YYService is not bound yet");
+    }
+
+    public static void H(boolean z2) {
+        if (i != null) {
+            try {
+                i.I1(z2);
+            } catch (RemoteException | NullPointerException unused) {
+            }
+        }
+    }
+
+    public static rja I() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (rja) a.y(rja.class);
+        }
+        throw new YYServiceUnboundException("fetchServerConfigManager YYService is not bound!");
+    }
+
+    public static yja J() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (yja) a.y(yja.class);
+        }
+        throw new YYServiceUnboundException("IMessageReadManager YYService is not bound yet");
+    }
+
+    public static vpa K() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (vpa) a.y(vpa.class);
+        }
+        throw new YYServiceUnboundException("getSnsManager YYService is not bound yet");
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    public static qtd L() {
+        return w;
+    }
+
+    public static int M() {
+        if (i == null) {
+            return 0;
+        }
+        try {
+            return i.f1();
+        } catch (RemoteException unused) {
+            return 0;
+        }
+    }
+
+    public static nsa N() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (nsa) a.y(nsa.class);
+        }
+        throw new YYServiceUnboundException("getLiveAccountManager YYService is not bound yet");
+    }
+
+    public static hua O() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (hua) a.y(hua.class);
+        }
+        throw new YYServiceUnboundException("getLiveShareManager YYService is not bound yet");
+    }
+
+    public static p2b P() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (p2b) a.y(p2b.class);
+        }
+        throw new YYServiceUnboundException("purchaseManager YYService is not bound yet");
+    }
+
+    public static int Q() throws YYServiceUnboundException {
+        C();
+        if (i == null) {
+            throw new YYServiceUnboundException("getProtoXExpGroup YYService is not bound yet");
+        }
+        try {
+            return i.fb();
+        } catch (RemoteException unused) {
+            return 0;
+        }
+    }
+
+    public static a6b R() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (a6b) a.y(a6b.class);
+        }
+        throw new YYServiceUnboundException("purchaseManager YYService is not bound yet");
+    }
+
+    public static ISettingManager S() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (ISettingManager) a.y(ISettingManager.class);
+        }
+        throw new YYServiceUnboundException("getSettingManager YYService is not bound yet");
+    }
+
+    public static ebb T() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (ebb) a.y(ebb.class);
+        }
+        throw new YYServiceUnboundException("snsManager YYService is not bound yet");
+    }
+
+    public static IStatisticManager U() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (IStatisticManager) a.y(IStatisticManager.class);
+        }
+        throw new YYServiceUnboundException("statisticManager YYService is not bound yet");
+    }
+
+    public static void V(String str) {
+        boolean N = Utils.N(str);
+        hy1 hy1Var = a;
+        hy1Var.a(N);
+        int i2 = gn0.u;
+        hy1Var.v(false);
+        hy1Var.w(f19954m);
+        hy1Var.x(hra.class, new mcs());
+        hy1Var.x(zra.class, new ncs());
+        hy1Var.x(ebb.class, new ocs());
+        hy1Var.x(mba.class, new pcs());
+        hy1Var.x(rja.class, new qcs());
+        hy1Var.x(IStatisticManager.class, new rcs());
+        hy1Var.x(sg.bigo.sdk.message.service.z.class, new lbs());
+        hy1Var.x(a6b.class, new mbs());
+        hy1Var.x(p2b.class, new nbs());
+        hy1Var.x(vpa.class, new obs());
+        hy1Var.x(ncb.class, new pbs());
+        hy1Var.x(hua.class, new qbs());
+        hy1Var.x(ISettingManager.class, new rbs());
+        hy1Var.x(nsa.class, new sbs());
+        hy1Var.x(uea.class, new tbs());
+        hy1Var.x(yja.class, new ubs());
+        hy1Var.x(wgb.class, new wbs());
+        hy1Var.x(f8b.class, new xbs());
+        hy1Var.x(gua.class, new ybs());
+        hy1Var.x(dhb.class, new zbs());
+        hy1Var.x(opa.class, new acs());
+        hy1Var.x(npa.class, new bcs());
+        hy1Var.x(b6b.class, new ccs());
+        hy1Var.x(l6b.class, new dcs());
+        hy1Var.x(i9b.class, new ecs());
+        hy1Var.x(com.yy.sdk.multiaccount.z.class, new fcs());
+        if (!N) {
+            if (Utils.S(str)) {
+                hrp.u("YYGlobals", " init addSubBindListener");
+                t(new y());
+                return;
+            }
+            return;
+        }
+        cas casVar = new cas(gn0.w());
+        i = casVar;
+        casVar.b2();
+        hy1Var.u(c);
+        AppExecutors.g().a(TaskType.BACKGROUND, new lcs());
+    }
+
+    public static boolean W() {
+        chb chbVar = i;
+        return chbVar != null && chbVar.asBinder().isBinderAlive() && h.get();
+    }
+
+    public static boolean X() {
+        return v;
+    }
+
+    public static hra Y() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (hra) a.y(hra.class);
+        }
+        throw new YYServiceUnboundException("lbs YYService is not bound yet");
+    }
+
+    public static zra Z() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (zra) a.y(zra.class);
+        }
+        throw new YYServiceUnboundException("linkd YYService is not bound yet");
+    }
+
+    public static LinkdClient a0() {
+        return g;
+    }
+
+    public static gua b0() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (gua) a.y(gua.class);
+        }
+        throw new YYServiceUnboundException("ILiveRoomStickerManager YYService is not bound yet");
+    }
+
+    public static com.yy.sdk.multiaccount.z c0() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (com.yy.sdk.multiaccount.z) a.y(com.yy.sdk.multiaccount.z.class);
+        }
+        throw new YYServiceUnboundException("getIMultiAccount YYService is not bound yet");
+    }
+
+    public static void d0(Runnable runnable) {
+        if (W()) {
+            runnable.run();
+        } else {
+            q(new w(runnable));
+        }
+    }
+
+    @Deprecated
+    public static void e0(c cVar) {
+        if (cVar != null) {
+            d.remove(cVar);
+        }
+    }
+
+    static void f() {
+        IBinder iBinder;
+        IBinder iBinder2 = null;
+        try {
+            chb chbVar = i;
+            int i2 = dt1.w;
+            iBinder = chbVar.W(l6b.class.getName());
+            try {
+                iBinder2 = i.W(i9b.class.getName());
+            } catch (RemoteException unused) {
+            }
+        } catch (RemoteException unused2) {
+            iBinder = null;
+        }
+        if (iBinder == null || iBinder2 == null) {
+            hrp.x("bigo-push", "binder is null, receiveMessageBinder=" + iBinder + ", sendMessageBinder=" + iBinder2);
+            return;
+        }
+        dt1 x2 = dt1.x();
+        Context context = z;
+        x2.getClass();
+        if (j8l.x() == null) {
+            j8l.j(context.getApplicationContext());
+        }
+        u1b.g(j8l.f()).j(iBinder);
+        u1b.g(j8l.f()).l(iBinder2);
+    }
+
+    public static void f0(c cVar) {
+        if (cVar != null) {
+            e.remove(cVar);
+        }
+    }
+
+    static void g() {
+        IBinder iBinder;
+        IBinder iBinder2 = null;
+        try {
+            chb chbVar = i;
+            int i2 = zv1.w;
+            iBinder = chbVar.W(b6b.class.getName());
+            try {
+                iBinder2 = i.W(l6b.class.getName());
+            } catch (RemoteException unused) {
+            }
+        } catch (RemoteException unused2) {
+            iBinder = null;
+        }
+        if (iBinder != null && iBinder2 != null) {
+            zv1.u().c(z, iBinder, iBinder2);
+            return;
+        }
+        hrp.x("bigo-push", "binder is null, pushBinder=" + iBinder + ", receiveMessageBinder=" + iBinder2);
+    }
+
+    public static sg.bigo.sdk.message.service.z g0() throws YYServiceUnboundException {
+        C();
+        if (i != null) {
+            return (sg.bigo.sdk.message.service.z) a.y(sg.bigo.sdk.message.service.z.class);
+        }
+        throw new YYServiceUnboundException("IServiceMessageManager YYService is not bound yet");
+    }
+
+    static void h() {
+        Runnable runnable = f;
+        qdp.x(runnable);
+        ((x) runnable).run();
+    }
+
+    public static void h0(MyApplication myApplication) {
+        z = myApplication.getApplicationContext();
+    }
+
+    static void i() {
+        g.x();
+        h.set(false);
+        if (i != null) {
+            try {
+                i.ug(null);
+            } catch (RemoteException unused) {
+            }
+        }
+        if (i != null) {
+            try {
+                i.Gg(null);
+            } catch (RemoteException unused2) {
+            }
+        }
+    }
+
+    public static void i0(boolean z2) {
+        v = z2;
+    }
+
+    static void j(boolean z2) {
+        dhb dhbVar;
+        if (h.getAndSet(true)) {
+            return;
+        }
+        LinkdClient linkdClient = g;
+        int i2 = gn0.u;
+        linkdClient.w();
+        if (z2) {
+            t9b.w().Q(z.getApplicationContext(), 3);
+            try {
+                sem.v(tem.z());
+            } catch (Exception e2) {
+                tjf.w("RoomSession", "RoomSessionListenerManager.init failed", e2);
+            }
+            t9b.w().H();
+            p5e.z(ddg.a());
+            p5e.z(t9g.a());
+            sg.bigo.live.room.stat.b.B().b0(z);
+            sg.bigo.live.room.stat.z.D().W0(z);
+            xog.a().i(gn0.w());
+        }
+        com.yy.iheima.h.e();
+        String o = Utils.o(gn0.w(), false);
+        if (!TextUtils.isEmpty(o)) {
+            try {
+                dhbVar = G();
+            } catch (YYServiceUnboundException unused) {
+                dhbVar = null;
+            }
+            if (dhbVar != null) {
+                try {
+                    dhbVar.q2(o);
+                } catch (RemoteException unused2) {
+                }
+            }
+        }
+        fbk.N0(true);
+        fbk.T0(pgm.z);
+        zya D = ru3.b().D();
+        if (D != null) {
+            D.a(true);
+        }
+        if (i != null) {
+            try {
+                i.ug(new gcs());
+            } catch (RemoteException e3) {
+                tjf.w("YYGlobals", "registerNotifyListener error", e3);
+            }
+        }
+        if (i != null) {
+            try {
+                i.Gg(new jcs());
+            } catch (RemoteException unused3) {
+            }
+        }
+        if (i != null) {
+            try {
+                i.x7(new ics());
+            } catch (RemoteException unused4) {
+            }
+        }
+        try {
+            i.O5();
+        } catch (RemoteException unused5) {
+        }
+    }
+
+    public static boolean j0(String str) {
+        if (i == null) {
+            return false;
+        }
+        try {
+            i.td(str);
+            return true;
+        } catch (RemoteException unused) {
+            return false;
+        } catch (NullPointerException unused2) {
+            s04.y(new NullPointerException("YYClient is null caused crash"), false, null);
+            return false;
+        }
+    }
+
+    static void k() {
+        String str;
+        try {
+            C();
+        } catch (YYServiceUnboundException e2) {
+            tjf.w("YYGlobals", "get IPCServer when YYService not binded", e2);
+        }
+        if (i == null) {
+            throw new YYServiceUnboundException("getIPCServerHandler YYService is not bound yet");
+        }
+        opa opaVar = (opa) a.y(opa.class);
+        C();
+        if (i == null) {
+            throw new YYServiceUnboundException("getIPCServerLSAddress YYService is not bound yet");
+        }
+        try {
+            str = i.T2();
+        } catch (RemoteException unused) {
+            str = null;
+        }
+        if (opaVar != null) {
+            C();
+            if (i == null) {
+                throw new YYServiceUnboundException("getIPCSeqGenerator YYService is not bound yet");
+            }
+            m1b.f(opaVar, (npa) a.y(npa.class));
+            dl0.b(m1b.x());
+            sg.bigo.titan.w.e().i();
+        } else if (str != null) {
+            C();
+            if (i == null) {
+                throw new YYServiceUnboundException("getIPCSeqGenerator YYService is not bound yet");
+            }
+            m1b.e(str, (npa) a.y(npa.class));
+            dl0.b(m1b.x());
+            sg.bigo.titan.w.e().i();
+        } else {
+            tjf.x("YYGlobals", "IPC Aidl and LS impl both empty!");
+        }
+        int i2 = y2l.z;
+        ProtocolTool.z.getClass();
+        if (i != null) {
+            try {
+                i.Bd(a9l.z);
+            } catch (Exception unused2) {
+                tjf.x("YYGlobals", "failed to register push handler manager");
+            }
+        }
+    }
+
+    public static void k0(String str) {
+        if (i != null) {
+            try {
+                i.j3(str);
+            } catch (RemoteException unused) {
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v1, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    /* JADX WARN: Type inference failed for: r14v5, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    static void l(int i2) {
+        bl0 bl0Var = new bl0(13, (short) 4631, null, true, true, 3, true, (short) 256, "video.like.visitor.android", null, new a23(), true);
+        boolean z2 = i2 == 2;
+        hrp.u("YYGlobals", "isEnableProtoX :" + z2 + ", ProtoXExpGroup: " + i2);
+        std.z zVar = new std.z();
+        zVar.y(new jjp());
+        zVar.v = bl0Var;
+        zVar.w = z2;
+        std z3 = zVar.z();
+        kjp.z().w(i2);
+        ?? r14 = w;
+        int c2 = r14 != 0 ? r14.c() : 0;
+        qtd c3 = sg.bigo.titan.w.e().c(z3);
+        w = (y.C1237y) c3;
+        if (c2 == 0 || c2 == c3.c()) {
+            return;
+        }
+        ?? r142 = w;
+        int c4 = r142.c();
+        if (c2 == 1 && c4 == 2) {
+            ConcurrentHashMap v2 = m1b.x().v();
+            ConcurrentHashMap a2 = m1b.x().a();
+            StringBuilder y2 = wq4.y("transferLastLbsLinkdIpcData lastLbsLinkdType:", c2, ", curLbsLinkdType: ", c4, ", connStatListenerMap size: ");
+            y2.append(v2.size());
+            y2.append(", pushCallbackMap size: ");
+            y2.append(a2.size());
+            hrp.u("YYGlobals", y2.toString());
+            Iterator it = v2.values().iterator();
+            while (it.hasNext()) {
+                p5e.z((dsa) it.next());
+            }
+            Iterator it2 = a2.values().iterator();
+            while (it2.hasNext()) {
+                r142.p((l8l) it2.next());
+            }
+            return;
+        }
+        if (c2 == 2 && c4 == 1) {
+            ConcurrentHashMap v3 = sg.bigo.titan.ipc.protox.w.x().v();
+            ConcurrentHashMap a3 = sg.bigo.titan.ipc.protox.w.x().a();
+            StringBuilder y3 = wq4.y("transferLastLbsLinkdIpcData lastLbsLinkdType:", c2, ", curLbsLinkdType: ", c4, ", connStatListenerMap size: ");
+            y3.append(v3.size());
+            y3.append(", pushCallbackMap size: ");
+            y3.append(a3.size());
+            hrp.u("YYGlobals", y3.toString());
+            Iterator it3 = v3.values().iterator();
+            while (it3.hasNext()) {
+                r142.v((gsa) it3.next());
+            }
+            for (YYPushCallback yYPushCallback : a3.values()) {
+                r142.d(yYPushCallback.getResUri(), yYPushCallback);
+            }
+        }
+    }
+
+    static void m() {
+        Iterator it = d.iterator();
+        while (it.hasNext()) {
+            c cVar = (c) it.next();
+            if (cVar != null) {
+                cVar.onYYServiceBound(true);
+            }
+        }
+    }
+
+    static void n() {
+        Iterator it = e.iterator();
+        while (it.hasNext()) {
+            c cVar = (c) it.next();
+            if (cVar != null) {
+                cVar.onYYServiceBound(true);
+            }
+        }
+    }
+
+    static void o() {
+        if (l) {
+            return;
+        }
+        l = true;
+        iaf.w();
+    }
+
+    static void p() {
+        try {
+            C();
+            if (i == null) {
+                throw new YYServiceUnboundException("IRoomService YYService is not bound yet");
+            }
+            f8b f8bVar = (f8b) a.y(f8b.class);
+            int i2 = lem.z;
+            try {
+                dwd.a(h8b.z.z(f8bVar.t5("mgr_room")), b.z.z(f8bVar.t5("mgr_mic")), kcb.z.z(f8bVar.t5("mgr_theme")));
+            } catch (Exception e2) {
+                tjf.w("RoomService", "initIPC failed ==> ", e2);
+            }
+        } catch (YYServiceUnboundException e3) {
+            tjf.w("YYGlobals", "initRoomIPC ", e3);
+        }
+    }
+
+    @Deprecated
+    public static void q(c cVar) {
+        CopyOnWriteArrayList copyOnWriteArrayList = d;
+        if (copyOnWriteArrayList.contains(cVar)) {
+            return;
+        }
+        copyOnWriteArrayList.add(cVar);
+    }
+
+    public static void r(a aVar) {
+        k.add(aVar);
+    }
+
+    public static void s(b bVar) {
+        j.add(bVar);
+    }
+
+    public static void t(c cVar) {
+        CopyOnWriteArrayList copyOnWriteArrayList = e;
+        if (copyOnWriteArrayList.contains(cVar)) {
+            return;
+        }
+        copyOnWriteArrayList.add(cVar);
+    }
+}
+
+~~~
+
+## video/like/chb.java
+~~~java
+package video.like;
+
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.HashMap;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import video.like.ada;
+import video.like.c6b;
+import video.like.d0b;
+import video.like.kca;
+import video.like.o7b;
+import video.like.oja;
+import video.like.s7b;
+import video.like.zua;
+
+/* loaded from: classes3.dex */
+public interface chb extends IInterface {
+
+    public static abstract class z extends Binder implements chb {
+
+        /* renamed from: video.like.chb$z$z, reason: collision with other inner class name */
+        private static class C1273z implements chb {
+            private IBinder z;
+
+            C1273z(IBinder iBinder) {
+                this.z = iBinder;
+            }
+
+            @Override // video.like.chb
+            public final void Bd(c6b c6bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(c6bVar);
+                    this.z.transact(61, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Cd(HashMap hashMap) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeMap(hashMap);
+                    this.z.transact(59, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Ce(long j, String str, zua zuaVar, byte[] bArr) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeLong(j);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(7, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void D0(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(26, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void D2(long j, byte[] bArr, byte b, int i, int i2, byte b2, int i3, boolean z, boolean z2, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeLong(j);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeByte(b);
+                    obtain.writeInt(i);
+                    obtain.writeInt(i2);
+                    obtain.writeByte(b2);
+                    obtain.writeInt(i3);
+                    obtain.writeInt(z ? 1 : 0);
+                    obtain.writeInt(z2 ? 1 : 0);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(20, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void D9(int i, byte[] bArr, int i2, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(i);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeInt(i2);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(13, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Dd() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(15, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void E(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(23, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void E2(String str, int i, String str2, int i2, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeInt(i);
+                    obtain.writeString(str2);
+                    obtain.writeInt(i2);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(63, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Eg(int i, byte[] bArr, int i2, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(i);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeInt(i2);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(12, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Gg(kca kcaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(kcaVar);
+                    this.z.transact(33, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void I1(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(53, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final long Ib() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(39, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readLong();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Kd(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(56, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void M2(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    this.z.transact(3, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Mb() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(38, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final long O5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(2, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readLong();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final String T2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(30, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Td() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(22, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void U6(zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(11, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void U8(o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(16, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Va(ada adaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(adaVar);
+                    this.z.transact(44, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final IBinder W(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    this.z.transact(37, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readStrongBinder();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void W5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(21, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void Xg(boolean z, s7b s7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeInt(z ? 1 : 0);
+                    obtain.writeStrongInterface(s7bVar);
+                    this.z.transact(29, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // android.os.IInterface
+            public final IBinder asBinder() {
+                return this.z;
+            }
+
+            @Override // video.like.chb
+            public final int f1() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(42, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void f5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(19, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final int fb() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(66, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final long ha() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(40, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readLong();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final long i4() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(34, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readLong();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void j3(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    this.z.transact(51, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void j5(String str, int i, String str2, String str3, int i2, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeInt(i);
+                    obtain.writeString(str2);
+                    obtain.writeString(str3);
+                    obtain.writeInt(i2);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(64, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void j9(long j, byte[] bArr, boolean z, int i, int i2, byte b, int i3, boolean z2, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeLong(j);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeInt(0);
+                    obtain.writeInt(i);
+                    obtain.writeInt(i2);
+                    obtain.writeByte(b);
+                    obtain.writeInt(i3);
+                    obtain.writeInt(z2 ? 1 : 0);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(5, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void jd(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    this.z.transact(57, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void lh(long j, byte[] bArr, boolean z, zua zuaVar, String[] strArr, String[] strArr2, String str, int i, byte b, int i2) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeLong(j);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeInt(z ? 1 : 0);
+                    obtain.writeStrongInterface(zuaVar);
+                    obtain.writeStringArray(strArr);
+                    obtain.writeStringArray(strArr2);
+                    obtain.writeString(str);
+                    obtain.writeInt(i);
+                    obtain.writeByte(b);
+                    obtain.writeInt(i2);
+                    this.z.transact(4, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void m2(String str, String str2, String str3, byte[] bArr, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    obtain.writeString(str3);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(65, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void m6(String str, String str2) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    this.z.transact(32, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void r1(int[] iArr) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeIntArray(iArr);
+                    this.z.transact(24, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void rc(long j, String str, zua zuaVar, byte[] bArr) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeLong(j);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(62, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void rd(String str, String str2, int i, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    obtain.writeInt(i);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(9, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void sf(String str, String str2, int i, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    obtain.writeInt(i);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(6, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void t7(String str, zua zuaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    obtain.writeStrongInterface(zuaVar);
+                    this.z.transact(8, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void td(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeString(str);
+                    this.z.transact(36, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final String u6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void ug(d0b d0bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(d0bVar);
+                    this.z.transact(31, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final void x7(oja ojaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    obtain.writeStrongInterface(ojaVar);
+                    this.z.transact(58, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.chb
+            public final boolean yf() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.client.IYYClient");
+                    this.z.transact(60, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+        }
+
+        public z() {
+            attachInterface(this, "com.yy.sdk.client.IYYClient");
+        }
+
+        public static chb y(IBinder iBinder) {
+            if (iBinder == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.yy.sdk.client.IYYClient");
+            return (queryLocalInterface == null || !(queryLocalInterface instanceof chb)) ? new C1273z(iBinder) : (chb) queryLocalInterface;
+        }
+
+        @Override // android.os.IInterface
+        public final IBinder asBinder() {
+            return this;
+        }
+
+        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+        @Override // android.os.Binder
+        public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
+            d0b c1279z;
+            kca c1388z;
+            ada c1262z;
+            oja c1440z;
+            c6b c1272z;
+            if (i >= 1 && i <= 16777215) {
+                parcel.enforceInterface("com.yy.sdk.client.IYYClient");
+            }
+            if (i == 1598968902) {
+                parcel2.writeString("com.yy.sdk.client.IYYClient");
+                return true;
+            }
+            switch (i) {
+                case 1:
+                    String u6 = ((cas) this).u6();
+                    parcel2.writeNoException();
+                    parcel2.writeString(u6);
+                    return true;
+                case 2:
+                    long j = vbs.y;
+                    parcel2.writeNoException();
+                    parcel2.writeLong(j);
+                    return true;
+                case 3:
+                    ((cas) this).M2(parcel.readString());
+                    return true;
+                case 4:
+                    ((cas) this).lh(parcel.readLong(), parcel.createByteArray(), parcel.readInt() != 0, zua.z.z(parcel.readStrongBinder()), parcel.createStringArray(), parcel.createStringArray(), parcel.readString(), parcel.readInt(), parcel.readByte(), parcel.readInt());
+                    return true;
+                case 5:
+                    ((cas) this).j9(parcel.readLong(), parcel.createByteArray(), parcel.readInt() != 0, parcel.readInt(), parcel.readInt(), parcel.readByte(), parcel.readInt(), parcel.readInt() != 0, zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 6:
+                    ((cas) this).sf(parcel.readString(), parcel.readString(), parcel.readInt(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 7:
+                    ((cas) this).Ce(parcel.readLong(), parcel.readString(), zua.z.z(parcel.readStrongBinder()), parcel.createByteArray());
+                    return true;
+                case 8:
+                    ((cas) this).t7(parcel.readString(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 9:
+                    ((cas) this).rd(parcel.readString(), parcel.readString(), parcel.readInt(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 10:
+                    ((cas) this).v1(parcel.readLong(), parcel.readString(), zua.z.z(parcel.readStrongBinder()), parcel.createByteArray());
+                    return true;
+                case 11:
+                    ((cas) this).U6(zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 12:
+                    ((cas) this).Eg(parcel.readInt(), parcel.createByteArray(), parcel.readInt(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 13:
+                    ((cas) this).D9(parcel.readInt(), parcel.createByteArray(), parcel.readInt(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 14:
+                    AppExecutors.g().a(TaskType.NETWORK, new zas((cas) this, zua.z.z(parcel.readStrongBinder()), parcel.readInt(), parcel.readString()));
+                    return true;
+                case 15:
+                    ((cas) this).Dd();
+                    return true;
+                case 16:
+                    ((cas) this).U8(o7b.y.z(parcel.readStrongBinder()));
+                    return true;
+                case 17:
+                    ((cas) this).i3(parcel.readInt() != 0);
+                    return true;
+                case 18:
+                    ((cas) this).p2(parcel.readInt() != 0);
+                    return true;
+                case 19:
+                    tjf.v();
+                    parcel2.writeNoException();
+                    return true;
+                case 20:
+                    ((cas) this).D2(parcel.readLong(), parcel.createByteArray(), parcel.readByte(), parcel.readInt(), parcel.readInt(), parcel.readByte(), parcel.readInt(), parcel.readInt() != 0, parcel.readInt() != 0, zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 21:
+                    ((cas) this).W5();
+                    parcel2.writeNoException();
+                    return true;
+                case 22:
+                    ((cas) this).Td();
+                    parcel2.writeNoException();
+                    return true;
+                case 23:
+                    ((cas) this).E(parcel.readInt() != 0);
+                    return true;
+                case 24:
+                    ((cas) this).r1(parcel.createIntArray());
+                    return true;
+                case 25:
+                    ((cas) this).R2(parcel.createIntArray());
+                    return true;
+                case 26:
+                    ((cas) this).D0(parcel.readInt() != 0);
+                    return true;
+                case 27:
+                    ((cas) this).j2(parcel.readLong(), parcel.readByte());
+                    return true;
+                case 28:
+                    ((cas) this).n2(parcel.readByte(), parcel.readInt(), parcel.readLong());
+                    return true;
+                case 29:
+                    ((cas) this).Xg(parcel.readInt() != 0, s7b.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 30:
+                    String T2 = ((cas) this).T2();
+                    parcel2.writeNoException();
+                    parcel2.writeString(T2);
+                    return true;
+                case 31:
+                    IBinder readStrongBinder = parcel.readStrongBinder();
+                    if (readStrongBinder == null) {
+                        c1279z = null;
+                    } else {
+                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.yy.sdk.client.INotifyListener");
+                        c1279z = (queryLocalInterface == null || !(queryLocalInterface instanceof d0b)) ? new d0b.z.C1279z(readStrongBinder) : (d0b) queryLocalInterface;
+                    }
+                    ((cas) this).ug(c1279z);
+                    return true;
+                case 32:
+                    ((cas) this).m6(parcel.readString(), parcel.readString());
+                    return true;
+                case 33:
+                    IBinder readStrongBinder2 = parcel.readStrongBinder();
+                    if (readStrongBinder2 == null) {
+                        c1388z = null;
+                    } else {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("sg.bigo.sdk.blivestat.IBLiveStatisSender");
+                        c1388z = (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof kca)) ? new kca.z.C1388z(readStrongBinder2) : (kca) queryLocalInterface2;
+                    }
+                    ((cas) this).Gg(c1388z);
+                    return true;
+                case 34:
+                    long i4 = ((cas) this).i4();
+                    parcel2.writeNoException();
+                    parcel2.writeLong(i4);
+                    return true;
+                case 35:
+                    ci0.d().g = parcel.readInt();
+                    return true;
+                case 36:
+                    r8n.b(parcel.readString());
+                    return true;
+                case 37:
+                    IBinder W = ((cas) this).W(parcel.readString());
+                    parcel2.writeNoException();
+                    parcel2.writeStrongBinder(W);
+                    return true;
+                case 38:
+                case 50:
+                    return true;
+                case 39:
+                    long j2 = cas.B;
+                    parcel2.writeNoException();
+                    parcel2.writeLong(j2);
+                    return true;
+                case 40:
+                    long j3 = cas.C;
+                    parcel2.writeNoException();
+                    parcel2.writeLong(j3);
+                    return true;
+                case 41:
+                    ((cas) this).K2(parcel.readInt());
+                    return true;
+                case 42:
+                    int f1 = ((cas) this).f1();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(f1);
+                    return true;
+                case 43:
+                    ((cas) this).I2(parcel.readInt());
+                    return true;
+                case 44:
+                    IBinder readStrongBinder3 = parcel.readStrongBinder();
+                    if (readStrongBinder3 == null) {
+                        c1262z = null;
+                    } else {
+                        IInterface queryLocalInterface3 = readStrongBinder3.queryLocalInterface("com.yy.sdk.service.IBooleanResultListener");
+                        c1262z = (queryLocalInterface3 == null || !(queryLocalInterface3 instanceof ada)) ? new ada.z.C1262z(readStrongBinder3) : (ada) queryLocalInterface3;
+                    }
+                    ((cas) this).Va(c1262z);
+                    return true;
+                case 45:
+                    sg.bigo.live.storage.w.z().c(parcel.readString());
+                    return true;
+                case 46:
+                    sg.bigo.live.storage.w.z().e(parcel.readInt() != 0);
+                    return true;
+                case 47:
+                    sg.bigo.live.storage.w.z().d(parcel.readInt() != 0);
+                    return true;
+                case 48:
+                    ((cas) this).l3(parcel.readInt() != 0);
+                    return true;
+                case 49:
+                    ((cas) this).v2(parcel.readString());
+                    return true;
+                case 51:
+                    ((cas) this).j3(parcel.readString());
+                    return true;
+                case 52:
+                    int m1 = ((cas) this).m1();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(m1);
+                    return true;
+                case 53:
+                    ((cas) this).I1(parcel.readInt() != 0);
+                    return true;
+                case 54:
+                    boolean q1 = ((cas) this).q1();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(q1 ? 1 : 0);
+                    return true;
+                case 55:
+                    String l1 = ((cas) this).l1();
+                    parcel2.writeNoException();
+                    parcel2.writeString(l1);
+                    return true;
+                case 56:
+                    n1l.w(parcel.readInt() != 0);
+                    return true;
+                case 57:
+                    ((cas) this).jd(parcel.readString());
+                    return true;
+                case 58:
+                    IBinder readStrongBinder4 = parcel.readStrongBinder();
+                    if (readStrongBinder4 == null) {
+                        c1440z = null;
+                    } else {
+                        IInterface queryLocalInterface4 = readStrongBinder4.queryLocalInterface("sg.bigo.sdk.network.ipc.IFcmTokenListener");
+                        c1440z = (queryLocalInterface4 == null || !(queryLocalInterface4 instanceof oja)) ? new oja.z.C1440z(readStrongBinder4) : (oja) queryLocalInterface4;
+                    }
+                    ((cas) this).x7(c1440z);
+                    return true;
+                case 59:
+                    ((cas) this).Cd(parcel.readHashMap(getClass().getClassLoader()));
+                    return true;
+                case 60:
+                    boolean yf = ((cas) this).yf();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(yf ? 1 : 0);
+                    return true;
+                case 61:
+                    IBinder readStrongBinder5 = parcel.readStrongBinder();
+                    if (readStrongBinder5 == null) {
+                        c1272z = null;
+                    } else {
+                        IInterface queryLocalInterface5 = readStrongBinder5.queryLocalInterface("sg.bigo.live.aidl.IPushHandlerManager");
+                        c1272z = (queryLocalInterface5 == null || !(queryLocalInterface5 instanceof c6b)) ? new c6b.z.C1272z(readStrongBinder5) : (c6b) queryLocalInterface5;
+                    }
+                    ((cas) this).Bd(c1272z);
+                    return true;
+                case 62:
+                    ((cas) this).rc(parcel.readLong(), parcel.readString(), zua.z.z(parcel.readStrongBinder()), parcel.createByteArray());
+                    return true;
+                case 63:
+                    ((cas) this).E2(parcel.readString(), parcel.readInt(), parcel.readString(), parcel.readInt(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 64:
+                    ((cas) this).j5(parcel.readString(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readInt(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 65:
+                    ((cas) this).m2(parcel.readString(), parcel.readString(), parcel.readString(), parcel.createByteArray(), zua.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 66:
+                    int fb = ((cas) this).fb();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(fb);
+                    return true;
+                default:
+                    return super.onTransact(i, parcel, parcel2, i2);
+            }
+        }
+    }
+
+    void Bd(c6b c6bVar) throws RemoteException;
+
+    void Cd(HashMap hashMap) throws RemoteException;
+
+    void Ce(long j, String str, zua zuaVar, byte[] bArr) throws RemoteException;
+
+    void D0(boolean z2) throws RemoteException;
+
+    void D2(long j, byte[] bArr, byte b, int i, int i2, byte b2, int i3, boolean z2, boolean z3, zua zuaVar) throws RemoteException;
+
+    void D9(int i, byte[] bArr, int i2, zua zuaVar) throws RemoteException;
+
+    void Dd() throws RemoteException;
+
+    void E(boolean z2) throws RemoteException;
+
+    void E2(String str, int i, String str2, int i2, zua zuaVar) throws RemoteException;
+
+    void Eg(int i, byte[] bArr, int i2, zua zuaVar) throws RemoteException;
+
+    void Gg(kca kcaVar) throws RemoteException;
+
+    void I1(boolean z2) throws RemoteException;
+
+    long Ib() throws RemoteException;
+
+    void Kd(boolean z2) throws RemoteException;
+
+    void M2(String str) throws RemoteException;
+
+    void Mb() throws RemoteException;
+
+    long O5() throws RemoteException;
+
+    String T2() throws RemoteException;
+
+    void Td() throws RemoteException;
+
+    void U6(zua zuaVar) throws RemoteException;
+
+    void U8(o7b o7bVar) throws RemoteException;
+
+    void Va(ada adaVar) throws RemoteException;
+
+    IBinder W(String str) throws RemoteException;
+
+    void W5() throws RemoteException;
+
+    void Xg(boolean z2, s7b s7bVar) throws RemoteException;
+
+    int f1() throws RemoteException;
+
+    void f5() throws RemoteException;
+
+    int fb() throws RemoteException;
+
+    long ha() throws RemoteException;
+
+    long i4() throws RemoteException;
+
+    void j3(String str) throws RemoteException;
+
+    void j5(String str, int i, String str2, String str3, int i2, zua zuaVar) throws RemoteException;
+
+    void j9(long j, byte[] bArr, boolean z2, int i, int i2, byte b, int i3, boolean z3, zua zuaVar) throws RemoteException;
+
+    void jd(String str) throws RemoteException;
+
+    void lh(long j, byte[] bArr, boolean z2, zua zuaVar, String[] strArr, String[] strArr2, String str, int i, byte b, int i2) throws RemoteException;
+
+    void m2(String str, String str2, String str3, byte[] bArr, zua zuaVar) throws RemoteException;
+
+    void m6(String str, String str2) throws RemoteException;
+
+    void r1(int[] iArr) throws RemoteException;
+
+    void rc(long j, String str, zua zuaVar, byte[] bArr) throws RemoteException;
+
+    void rd(String str, String str2, int i, zua zuaVar) throws RemoteException;
+
+    void sf(String str, String str2, int i, zua zuaVar) throws RemoteException;
+
+    void t7(String str, zua zuaVar) throws RemoteException;
+
+    void td(String str) throws RemoteException;
+
+    String u6() throws RemoteException;
+
+    void ug(d0b d0bVar) throws RemoteException;
+
+    void x7(oja ojaVar) throws RemoteException;
+
+    boolean yf() throws RemoteException;
+}
+
+~~~
+
+## video/like/cas.java
+~~~java
+package video.like;
+
+import android.annotation.SuppressLint;
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import com.ss.android.ugc.tools.mob.perform.Performance;
+import com.yy.iheima.outlets.PinCodeType;
+import com.yy.sdk.config.SDKUserData;
+import com.yy.sdk.proto.lbs.LoginLbsAuthType;
+import com.yysdk.mobile.venus.VenusCommonDefined;
+import com.yysdk.mobile.vpsdk.VPSDKCommon;
+import com.yysdk.mobile.vpsdk.render.RenderCollectInfo;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.net.InetSocketAddress;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import m.x.common.utils.Utils;
+import org.json.JSONObject;
+import sg.bigo.core.eventbus.BroadcastBus;
+import sg.bigo.core.pref.MultiprocessSharedPreferences;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import sg.bigo.live.config.CommonSettings;
+import sg.bigo.live.manager.setting.ISettingManager;
+import sg.bigo.live.manager.statistic.IStatisticManager;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.mmkv.wrapper.SingleMMKVSharedPreferences;
+import sg.bigo.sdk.network.extra.NetworkReceiver;
+import sg.bigo.sdk.network.linkd.PushPingJobService;
+import sg.bigo.titan.y;
+import video.like.asa;
+import video.like.chb;
+import video.like.q8n;
+import video.like.qbl;
+import video.like.std;
+import video.like.xto;
+
+/* loaded from: classes3.dex */
+public final class cas extends chb.z implements dsa, asa.z, r3b, doh {
+    private static final long A = TimeUnit.SECONDS.toMillis(5);
+    public static long B = -1;
+    public static long C = -1;
+    private static int D = 3;
+    private static int E = 4;
+    private static long F;
+    private static long G;
+    public static int t;
+    private ira b;
+    private y4o c;
+    private asa d;
+    private k5e f;
+    private w1b g;
+    private final iy1 j;
+    private volatile boolean k;
+    private boolean l;
+
+    /* renamed from: m, reason: collision with root package name */
+    private boolean f11850m;
+    private y.C1237y n;
+    private Runnable o;
+    private Runnable p;
+    private AtomicBoolean q;
+
+    /* renamed from: r, reason: collision with root package name */
+    private Runnable f11851r;
+
+    /* renamed from: s, reason: collision with root package name */
+    private boolean f11852s;
+    private asa u;
+    private u1i w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private Context f11853x;
+    private pl3 y;
+    private hbs z;
+    private Handler v = rh4.v();
+    private boolean h = false;
+    private boolean i = false;
+
+    final class a implements fda {
+        final /* synthetic */ cas u;
+        final /* synthetic */ Map v;
+        final /* synthetic */ String w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ String f11854x;
+        final /* synthetic */ String y;
+        final /* synthetic */ zua z;
+
+        a(String str, String str2, String str3, Map map, zua zuaVar, cas casVar) {
+            this.u = casVar;
+            this.z = zuaVar;
+            this.y = str;
+            this.f11854x = str2;
+            this.w = str3;
+            this.v = map;
+        }
+
+        @Override // video.like.fda
+        public final void onResult(Bundle bundle) {
+            this.u.b1(false, false, !r7.f11850m);
+            try {
+                this.z.z4();
+            } catch (RemoteException unused) {
+            }
+            cas.w0(this.y, this.f11854x, this.w, this.v, this.z, this.u);
+        }
+    }
+
+    final class b implements Runnable {
+        final /* synthetic */ int w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ String f11855x;
+        final /* synthetic */ String y;
+        final /* synthetic */ zua z;
+
+        b(zua zuaVar, String str, String str2, int i) {
+            this.z = zuaVar;
+            this.y = str;
+            this.f11855x = str2;
+            this.w = i;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.c0(cas.this, this.z, this.y, this.f11855x, (short) this.w);
+        }
+    }
+
+    final class c implements Runnable {
+        final /* synthetic */ byte b;
+        final /* synthetic */ int c;
+        final /* synthetic */ boolean d;
+        final /* synthetic */ int u;
+        final /* synthetic */ int v;
+        final /* synthetic */ boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ byte[] f11856x;
+        final /* synthetic */ long y;
+        final /* synthetic */ zua z;
+
+        c(zua zuaVar, long j, byte[] bArr, boolean z, int i, int i2, byte b, int i3, boolean z2) {
+            this.z = zuaVar;
+            this.y = j;
+            this.f11856x = bArr;
+            this.w = z;
+            this.v = i;
+            this.u = i2;
+            this.b = b;
+            this.c = i3;
+            this.d = z2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.X(cas.this, this.z, this.y, this.f11856x, (byte) 2, this.w, false, this.v, this.u, this.b, this.c, this.d);
+        }
+    }
+
+    final class d implements Runnable {
+        final /* synthetic */ int b;
+        final /* synthetic */ byte c;
+        final /* synthetic */ int d;
+        final /* synthetic */ boolean f;
+        final /* synthetic */ int u;
+        final /* synthetic */ boolean v;
+        final /* synthetic */ byte w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ byte[] f11857x;
+        final /* synthetic */ long y;
+        final /* synthetic */ zua z;
+
+        d(zua zuaVar, long j, byte[] bArr, byte b, boolean z, int i, int i2, byte b2, int i3, boolean z2) {
+            this.z = zuaVar;
+            this.y = j;
+            this.f11857x = bArr;
+            this.w = b;
+            this.v = z;
+            this.u = i;
+            this.b = i2;
+            this.c = b2;
+            this.d = i3;
+            this.f = z2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.X(cas.this, this.z, this.y, this.f11857x, this.w, false, this.v, this.u, this.b, this.c, this.d, this.f);
+        }
+    }
+
+    final class e implements Runnable {
+        final /* synthetic */ zua z;
+
+        e(zua zuaVar) {
+            this.z = zuaVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.S(cas.this, this.z);
+        }
+    }
+
+    final class f implements Runnable {
+        final /* synthetic */ int w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ int f11858x;
+        final /* synthetic */ byte[] y;
+        final /* synthetic */ zua z;
+
+        f(zua zuaVar, byte[] bArr, int i, int i2) {
+            this.z = zuaVar;
+            this.y = bArr;
+            this.f11858x = i;
+            this.w = i2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.this.X0(LoginLbsAuthType.IM_PIN, this.z, this.y, 0L, wg3.z(new StringBuilder(), this.f11858x, ""), "", (short) 0, -1, (byte) 8, this.f11858x, this.w, (byte) 0, 0, false);
+        }
+    }
+
+    final class g implements Runnable {
+        final /* synthetic */ int w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ int f11859x;
+        final /* synthetic */ byte[] y;
+        final /* synthetic */ zua z;
+
+        g(zua zuaVar, byte[] bArr, int i, int i2) {
+            this.z = zuaVar;
+            this.y = bArr;
+            this.f11859x = i;
+            this.w = i2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.this.X0(LoginLbsAuthType.SECURITY_VERIFY_PIN_CODE, this.z, this.y, 0L, wg3.z(new StringBuilder(), this.f11859x, ""), "", (short) 0, -1, (byte) 8, this.f11859x, this.w, (byte) 0, 0, false);
+        }
+    }
+
+    final class h implements Runnable {
+        final /* synthetic */ String b;
+        final /* synthetic */ int c;
+        final /* synthetic */ byte d;
+        final /* synthetic */ int f;
+        final /* synthetic */ String[] u;
+        final /* synthetic */ String[] v;
+        final /* synthetic */ boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ long f11860x;
+        final /* synthetic */ byte[] y;
+        final /* synthetic */ zua z;
+
+        h(zua zuaVar, byte[] bArr, long j, boolean z, String[] strArr, String[] strArr2, String str, int i, byte b, int i2) {
+            this.z = zuaVar;
+            this.y = bArr;
+            this.f11860x = j;
+            this.w = z;
+            this.v = strArr;
+            this.u = strArr2;
+            this.b = str;
+            this.c = i;
+            this.d = b;
+            this.f = i2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.r0(cas.this, this.z, this.y, this.f11860x, this.w, this.v, this.u, this.b, this.c, this.d, this.f);
+        }
+    }
+
+    final class i implements Runnable {
+        final /* synthetic */ zua v;
+        final /* synthetic */ byte[] w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ String f11861x;
+        final /* synthetic */ String y;
+        final /* synthetic */ String z;
+
+        i(String str, String str2, String str3, byte[] bArr, zua zuaVar) {
+            this.z = str;
+            this.y = str2;
+            this.f11861x = str3;
+            this.w = bArr;
+            this.v = zuaVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.o0(cas.this, this.z, this.y, this.f11861x, this.w, this.v);
+        }
+    }
+
+    final class j implements Runnable {
+        final /* synthetic */ int w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ String f11862x;
+        final /* synthetic */ String y;
+        final /* synthetic */ zua z;
+
+        j(zua zuaVar, String str, String str2, int i) {
+            this.z = zuaVar;
+            this.y = str;
+            this.f11862x = str2;
+            this.w = i;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.U(cas.this, this.z, this.y, this.f11862x, this.w);
+        }
+    }
+
+    final class k implements fda {
+        final /* synthetic */ String z;
+
+        k(String str) {
+            this.z = str;
+        }
+
+        @Override // video.like.fda
+        public final void onResult(Bundle bundle) {
+            cas.this.q.set(false);
+            lme.d(bundle.getInt("result_code", 12), this.z);
+        }
+    }
+
+    final class l implements Runnable {
+        l() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas casVar = cas.this;
+            if (casVar.y.u().z() || casVar.f11852s) {
+                return;
+            }
+            casVar.u.disconnect();
+        }
+    }
+
+    final class m implements fda {
+        final /* synthetic */ String y;
+        final /* synthetic */ ada z;
+
+        m(ada adaVar, String str) {
+            this.z = adaVar;
+            this.y = str;
+        }
+
+        @Override // video.like.fda
+        public final void onResult(Bundle bundle) {
+            int i = bundle.getInt("result_code", 0);
+            ada adaVar = this.z;
+            try {
+                if (i == 200) {
+                    adaVar.Z7(false);
+                } else if (i != 409) {
+                    adaVar.Ve(i);
+                } else {
+                    adaVar.Z7(true);
+                }
+            } catch (RemoteException unused) {
+            }
+            lme.d(i, this.y);
+        }
+    }
+
+    final class n implements Runnable {
+        final /* synthetic */ zua v;
+        final /* synthetic */ int w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ String f11863x;
+        final /* synthetic */ int y;
+        final /* synthetic */ String z;
+
+        n(String str, int i, String str2, int i2, zua zuaVar) {
+            this.z = str;
+            this.y = i;
+            this.f11863x = str2;
+            this.w = i2;
+            this.v = zuaVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.l0(cas.this, this.z, this.y, this.f11863x, this.w, this.v);
+        }
+    }
+
+    final class o implements Runnable {
+        final /* synthetic */ zua u;
+        final /* synthetic */ int v;
+        final /* synthetic */ String w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ String f11864x;
+        final /* synthetic */ int y;
+        final /* synthetic */ String z;
+
+        o(String str, int i, String str2, String str3, int i2, zua zuaVar) {
+            this.z = str;
+            this.y = i;
+            this.f11864x = str2;
+            this.w = str3;
+            this.v = i2;
+            this.u = zuaVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.i0(cas.this, this.z, this.y, this.f11864x, this.w, this.v, this.u);
+        }
+    }
+
+    final class p implements Runnable {
+        final /* synthetic */ boolean z;
+
+        p(boolean z) {
+            this.z = z;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            Context unused = cas.this.f11853x;
+            MultiprocessSharedPreferences.z("c_w_f_n").edit().putBoolean("key_xcp_enable", this.z).apply();
+        }
+    }
+
+    class q implements Runnable {
+        private zua z;
+
+        public q(zua zuaVar) {
+            this.z = zuaVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas casVar = cas.this;
+            casVar.k = false;
+            casVar.H1(this.z, false, 13, null);
+        }
+    }
+
+    final class u implements Runnable {
+        u() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.this.M2("onConstruct");
+        }
+    }
+
+    final class v implements Runnable {
+        v() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.f0(cas.this);
+        }
+    }
+
+    final class w implements Runnable {
+        final /* synthetic */ o7b z;
+
+        final class z implements fda {
+            z() {
+            }
+
+            @Override // video.like.fda
+            public final void onResult(Bundle bundle) {
+                w wVar = w.this;
+                cas.f0(cas.this);
+                o7b o7bVar = wVar.z;
+                if (o7bVar != null) {
+                    try {
+                        o7bVar.w();
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        w(o7b o7bVar) {
+            this.z = o7bVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas.this.u.T1(new z());
+        }
+    }
+
+    final class x implements Runnable {
+        x() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            cas casVar = cas.this;
+            if (casVar.w != null) {
+                casVar.w.b(null);
+                casVar.w.c();
+            }
+            casVar.i = false;
+        }
+    }
+
+    final class y implements q8n.y {
+        y() {
+        }
+
+        @Override // video.like.q8n.y
+        public final long z() {
+            return cas.this.f.v();
+        }
+    }
+
+    final class z implements q8n.x {
+        @Override // video.like.q8n.x
+        public final String z() {
+            return r8n.v();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public cas(Context context) {
+        iy1 iy1Var = new iy1();
+        this.j = iy1Var;
+        this.k = false;
+        this.l = false;
+        this.f11850m = true;
+        this.o = new x();
+        this.q = new AtomicBoolean(false);
+        this.f11851r = new l();
+        Context applicationContext = context.getApplicationContext();
+        this.f11853x = applicationContext;
+        hbs hbsVar = new hbs(applicationContext);
+        this.z = hbsVar;
+        pl3 pl3Var = new pl3(applicationContext, hbsVar);
+        this.y = pl3Var;
+        t = hbsVar.D();
+        e6b.x(context);
+        bl0 bl0Var = new bl0(13, (short) 4631, null, true, true, 3, true, (short) 256, "video.like.visitor.android", pl3Var, new a23(), true);
+        std.z zVar = new std.z();
+        zVar.y(new jjp());
+        zVar.u = new vtd();
+        zVar.f18851x = new zdk();
+        zVar.y = new yas(this);
+        zVar.v = bl0Var;
+        zVar.w = e2l.y();
+        std z2 = zVar.z();
+        kjp.z().w(e2l.z());
+        hrp.u("YYClient", "initLbsLinkd, isEnableProtoX :" + e2l.y());
+        qtd c2 = sg.bigo.titan.w.e().c(z2);
+        this.n = (y.C1237y) c2;
+        sg.bigo.live.storage.x.e(hbsVar.D());
+        sg.bigo.live.storage.x.i(hbsVar.Z1());
+        int i2 = D;
+        int i3 = E;
+        mja.z = i2;
+        mja.y = i3;
+        o3l.a().g(applicationContext, hbsVar.l());
+        ira h2 = c2.h();
+        this.b = h2;
+        asa o2 = c2.o();
+        this.u = o2;
+        y4o y4oVar = new y4o(applicationContext, o2);
+        this.c = y4oVar;
+        grp.w(y4oVar);
+        o2.Q1(y4oVar);
+        o2.b2(this);
+        o2.U1(this);
+        o2.O1(new int[]{1224}, new int[]{12744, 54924, 2368649, 1010205, 21920, 672, 124320});
+        o2.Y1(new int[]{1537821});
+        o2.W1(true);
+        o2.c2(((sp9) s7n.z(sp9.class)).j());
+        this.d = o2;
+        new u1l(o2);
+        zv1 u2 = zv1.u();
+        Context applicationContext2 = context.getApplicationContext();
+        u2.getClass();
+        aw1.z().x(applicationContext2, o2, o2, pl3Var);
+        k5e k5eVar = new k5e(applicationContext, o2, pl3Var, y4oVar);
+        this.f = k5eVar;
+        o2.V1(k5eVar);
+        q8n.o(applicationContext, y4oVar, new z(), new y());
+        iy1Var.y(hra.class, new fbs(this));
+        iy1Var.y(zra.class, new gbs(this));
+        iy1Var.y(ebb.class, new s9s(this));
+        iy1Var.z(mba.class, new jm0(applicationContext, hbsVar, pl3Var, o2, h2));
+        iy1Var.y(rja.class, new t9s(this));
+        iy1Var.y(IStatisticManager.class, new u9s());
+        sg.bigo.sdk.message.service.i iVar = new sg.bigo.sdk.message.service.i(applicationContext, pl3Var, o2, this, (byte) 1);
+        this.w = new u1i(applicationContext, o2, pl3Var, iVar);
+        iy1Var.z(sg.bigo.sdk.message.service.z.class, iVar);
+        iy1Var.y(a6b.class, new v9s(this));
+        iy1Var.z(p2b.class, new g3k(applicationContext, hbsVar, o2));
+        iy1Var.y(vpa.class, new w9s(this));
+        iy1Var.y(ncb.class, new x9s(this));
+        iy1Var.y(hua.class, new y9s(this));
+        iy1Var.y(ISettingManager.class, new z9s(this));
+        iy1Var.y(nsa.class, new aas(this));
+        iy1Var.y(uea.class, new bas(this));
+        iy1Var.z(yja.class, new vw7(applicationContext, hbsVar, o2));
+        iy1Var.y(wgb.class, new das(this));
+        iy1Var.z(f8b.class, new lem(pl3Var, o2));
+        iy1Var.y(gua.class, new eas(this));
+        zv1.u().getClass();
+        iy1Var.z(b6b.class, aw1.z().y());
+        iy1Var.y(dhb.class, new fas(this));
+        iy1Var.y(opa.class, new gas(this));
+        iy1Var.y(npa.class, new has(this));
+        iy1Var.y(b6b.class, new ias());
+        iy1Var.y(l6b.class, new jas());
+        int i4 = dt1.w;
+        iy1Var.y(i9b.class, new kas());
+        iy1Var.y(com.yy.sdk.multiaccount.z.class, new las());
+        w1l.A().t(applicationContext, pl3Var, o2, y4oVar, rh4.a());
+        w1l.A().M(ibs.w, ibs.v);
+        o2.b2(w1l.A());
+        ibs.x(applicationContext, pl3Var.H(), o2.isConnected());
+        this.g = new w1b(o2, o2);
+        PushPingJobService.f10734x = o2;
+        NetworkReceiver.w().x(this);
+        AppExecutors.g().a(TaskType.IO, new z4o(this, 1));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void C1(String str, String str2, int i2, String str3, byte[] bArr, String str4, Short sh, fda fdaVar) {
+        ira iraVar = this.b;
+        if (iraVar == null || t2.v() == null) {
+            return;
+        }
+        iraVar.k(t2.v().x(str, gn0.w().getApplicationContext(), this.b, fdaVar, this.y, str2, i2, str3, str4, bArr, sh.shortValue(), ""));
+    }
+
+    static void E0(cas casVar) {
+        Context context = casVar.f11853x;
+        casVar.K2(MultiprocessSharedPreferences.z("protocol_partial_config").getInt("protocol_partial_size", 6));
+        casVar.I2(8);
+    }
+
+    static void H0(cas casVar) {
+        Context context = casVar.f11853x;
+        SharedPreferences z2 = MultiprocessSharedPreferences.z("c_w_f_n");
+        int[] iArr = {1537821, 828189, 802077, 1792797, 823069, 1807389, 1824029, 51339, 52363, 745865, 69143};
+        iArr[2] = 827677;
+        StringBuilder sb = new StringBuilder();
+        for (int i2 = 0; i2 < 11; i2++) {
+            int i3 = iArr[i2];
+            if (sb.length() > 0) {
+                sb.append(",");
+            }
+            sb.append("" + i3);
+        }
+        casVar.j3(z2.getString("key_xcp_p0_protos", sb.toString()));
+        casVar.u.I1(z2.getBoolean("key_xcp_enable", false));
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void H1(zua zuaVar, boolean z2, int i2, String str) {
+        N1(zuaVar, z2, i2, str, false, "", null);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void N1(zua zuaVar, boolean z2, int i2, String str, boolean z3, String str2, Map map) {
+        try {
+            if (z2) {
+                zuaVar.f4(map);
+            } else {
+                zuaVar.Wc(i2, z3, str, str2, map);
+            }
+        } catch (RemoteException unused) {
+        } catch (NullPointerException e2) {
+            com.yy.iheima.h.d(this.f11853x, "YYClient_NullPointerException", e2, null, -1L);
+        }
+    }
+
+    static void O(long j2, String str, zua zuaVar, cas casVar, byte[] bArr) {
+        if (casVar.U1(Boolean.FALSE, zuaVar)) {
+            String V = q8n.k().V((byte) 2);
+            casVar.b.p(V, str, j2, bArr, new oas(casVar, V, zuaVar));
+        }
+    }
+
+    static void Q(long j2, String str, zua zuaVar, cas casVar, byte[] bArr) {
+        casVar.getClass();
+        casVar.X0(LoginLbsAuthType.DEVICE_VERIFY, zuaVar, bArr, j2, null, str, (short) 0, -1, (byte) 0, 0, PinCodeType.PIN_CODE.getValue(), (byte) 0, 0, false);
+    }
+
+    static void Q0(cas casVar, zua zuaVar, boolean z2, int i2, String str, String str2) {
+        casVar.N1(zuaVar, z2, i2, str, false, str2, null);
+    }
+
+    static void S(cas casVar, zua zuaVar) {
+        casVar.X0(LoginLbsAuthType.ONE_KEY_REGISTER, zuaVar, null, 0L, "1k_" + l95.y(casVar.f11853x), null, (short) 0, -1, (byte) 0, 0, PinCodeType.PIN_CODE.getValue(), (byte) 0, 0, false);
+    }
+
+    private void S0() {
+        this.y.u().getClass();
+        this.v.removeCallbacks(this.f11851r);
+        if (this.u.isConnected()) {
+            return;
+        }
+        M2("checkLinkDelayClose");
+    }
+
+    static void U(cas casVar, zua zuaVar, String str, String str2, int i2) {
+        casVar.getClass();
+        casVar.X0(LoginLbsAuthType.PASSWD, zuaVar, null, 0L, str, str2, (short) i2, -1, (byte) 2, 0, PinCodeType.PIN_CODE.getValue(), (byte) 0, 0, false);
+    }
+
+    public static void U0(Context context, int i2, String str, long j2) {
+        File file = new File(context.getFilesDir(), "K979I2334C004K234E2546D");
+        try {
+            file.createNewFile();
+            PrintWriter printWriter = new PrintWriter(file);
+            printWriter.println(i2);
+            printWriter.println(j2);
+            printWriter.println(str);
+            printWriter.flush();
+            printWriter.close();
+        } catch (IOException unused) {
+        }
+    }
+
+    private boolean U1(Boolean bool, zua zuaVar) {
+        if (!bool.booleanValue() && !Utils.M()) {
+            hrp.d("like-biz", "[client]login fail due to no network.");
+            H1(zuaVar, false, 2, null);
+            return false;
+        }
+        if (this.u.isConnecting()) {
+            hrp.d("like-biz", "[client]linkd is connecting, wait for the response.");
+            H1(zuaVar, false, 5, null);
+            return false;
+        }
+        Handler handler = this.v;
+        if (handler != null) {
+            handler.removeCallbacks(this.p);
+        }
+        q3(zuaVar);
+        if (this.k) {
+            hrp.d("like-biz", "[client] can not start new login request");
+            H1(zuaVar, false, 1, null);
+            return false;
+        }
+        this.k = true;
+        this.f11850m = this.z.Z1();
+        of.y(new StringBuilder("prepareStartLogin mIsLoginFromVisitor:"), this.f11850m, "YYClient");
+        return true;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void V0(boolean z2, String str, String str2, String str3, Map map, zua zuaVar) {
+        com.facebook.appevents.s.z("doLbsSucceedAccountChanged onOpSuccess, accountChanged=", "like-biz", z2);
+        if (z2) {
+            this.u.T1(new a(str, str2, str3, map, zuaVar, this));
+        } else {
+            this.u.Z1(str, new r9s(str, str3, str2, map, zuaVar, this));
+        }
+    }
+
+    private void V1() {
+        y13 y13Var = (y13) h1(uea.class);
+        if (y13Var != null) {
+            y13Var.reset();
+        }
+        if (((g3k) h1(p2b.class)) != null) {
+            SharedPreferences.Editor edit = SingleMMKVSharedPreferences.w.y("service_payment_pref").edit();
+            edit.clear();
+            edit.apply();
+        }
+        if (((bfp) h1(ncb.class)) != null) {
+            SharedPreferences.Editor edit2 = SingleMMKVSharedPreferences.w.y("service_ticket_pref").edit();
+            edit2.clear();
+            edit2.apply();
+        }
+        sg.bigo.sdk.message.service.i iVar = (sg.bigo.sdk.message.service.i) h1(sg.bigo.sdk.message.service.z.class);
+        if (iVar != null) {
+            iVar.reset();
+        }
+    }
+
+    static void X(cas casVar, zua zuaVar, long j2, byte[] bArr, byte b2, boolean z2, boolean z3, int i2, int i3, byte b3, int i4, boolean z4) {
+        casVar.getClass();
+        if (z3) {
+            casVar.X0(LoginLbsAuthType.PINCODE_RESET, zuaVar, bArr, j2, null, null, (short) i2, -1, b2, 0, i3, b3, i4, z4);
+        } else {
+            casVar.X0(LoginLbsAuthType.PIN_CODE, zuaVar, bArr, j2, null, null, (short) i2, -1, b2, 0, i3, b3, i4, z4);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0093 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0094  */
+    /* JADX WARN: Type inference failed for: r21v0, types: [video.like.p9s] */
+    /* JADX WARN: Type inference failed for: r6v7, types: [video.like.q9s] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void X0(LoginLbsAuthType loginLbsAuthType, final zua zuaVar, final byte[] bArr, final long j2, String str, String str2, short s2, int i2, @SuppressLint({"SupportAnnotationUsage"}) byte b2, int i3, int i4, byte b3, int i5, boolean z2) {
+        boolean z3;
+        String str3 = str2;
+        StringBuilder sb = new StringBuilder("YYClient doLogin,pin:");
+        sb.append(bArr);
+        sb.append(",authType:");
+        sb.append(loginLbsAuthType);
+        sb.append(",phone:");
+        ko4.z(s2, j2, ",registerAgainfalse,extraFlag", sb);
+        b9g.z(b2, i3, ",businessType:", ",securutiUid:", sb);
+        b9g.z(i4, b3, ",pinCodeType:", ",flashCallAnswerFlag:", sb);
+        sb.append(",flashCallAnswerTime:");
+        sb.append(i5);
+        hrp.u("like-biz", sb.toString());
+        this.l = (s2 & 64) > 0;
+        LoginLbsAuthType loginLbsAuthType2 = LoginLbsAuthType.OAUTH;
+        if (loginLbsAuthType == loginLbsAuthType2 && sg.bigo.live.pref.z.x().jb.v() && this.f11850m) {
+            asa asaVar = this.u;
+            if (asaVar.isConnecting()) {
+                hrp.u("like-biz", "stopVisitorLogin");
+                asaVar.disconnect();
+                z3 = true;
+                if (U1(Boolean.valueOf(z2), zuaVar)) {
+                    return;
+                }
+                final String V = q8n.k().V((byte) 2);
+                if (loginLbsAuthType == LoginLbsAuthType.DEVICE_VERIFY) {
+                    hrp.u("like-biz", "YYClient doLogin with device verify");
+                    this.b.R(V, bs4.z(j2, ""), 0, j2, false, new pas(this, str2, V, j2, bArr, i2, zuaVar));
+                    return;
+                }
+                if ((loginLbsAuthType == LoginLbsAuthType.PIN_CODE || loginLbsAuthType == LoginLbsAuthType.PINCODE_RESET) && bArr != null) {
+                    hrp.u("like-biz", "YYClient doLogin with Pin");
+                    boolean z4 = loginLbsAuthType == LoginLbsAuthType.PINCODE_RESET;
+                    s9k.z(z4 ? 8 : 7).with("pincode", (Object) new String(bArr)).report();
+                    final boolean z5 = z4;
+                    this.b.s(V, j2, bArr, z4, b2, s2, i4, b3, i5, new fda() { // from class: video.like.p9s
+                        @Override // video.like.fda
+                        public final void onResult(Bundle bundle) {
+                            cas.x(cas.this, z5, bArr, j2, V, zuaVar, bundle);
+                        }
+                    });
+                    return;
+                }
+                if (loginLbsAuthType == LoginLbsAuthType.PASSWD) {
+                    hrp.u("like-biz", "YYClient doLogin with user:" + str);
+                    s9k.z(6).report();
+                    this.b.R(V, str, 0, j2, false, new qas(this, str2, V, str, b2, s2, zuaVar));
+                    return;
+                }
+                if (loginLbsAuthType == loginLbsAuthType2) {
+                    StringBuilder y2 = ll2.y("YYClient doLogin with OAUTH, userName:", str, " ;passwdMd5:", str3, " ;extraFlag:");
+                    y2.append((int) s2);
+                    y2.append(" ;extraUri:");
+                    y2.append(i2);
+                    hrp.u("like-biz", y2.toString());
+                    if (str3 == null) {
+                        str3 = "";
+                    }
+                    HashMap hashMap = new HashMap();
+                    if (i2 == 147) {
+                        hashMap.put("oauth_token_format", "json");
+                    }
+                    this.b.W(V, str, str3, s2, i2, s1l.v().u(), hashMap, new ras(i2, V, zuaVar, this, z3));
+                    return;
+                }
+                if (loginLbsAuthType == LoginLbsAuthType.ONE_KEY_REGISTER) {
+                    qcp.z("YYClient doLogin with OneKey, newDeviceId:", str, "like-biz");
+                    this.b.y(V, str, new sas(this, V, zuaVar));
+                    return;
+                }
+                if (loginLbsAuthType == LoginLbsAuthType.SECURITY_VERIFY_PIN_CODE) {
+                    hrp.u("like-biz", "YYClient doLogin with SECURITY_VERIFY_PIN_CODE");
+                    s9k.z(10).report();
+                    this.b.Q(V, i3, bArr, b2, new tas(this, V, zuaVar));
+                    return;
+                }
+                if (loginLbsAuthType == LoginLbsAuthType.IM_PIN) {
+                    hrp.u("like-biz", "YYClient doLogin with IM_PIN");
+                    s9k.z(11).report();
+                    this.b.h(V, i3, bArr, b2, i4, new fda() { // from class: video.like.q9s
+                        @Override // video.like.fda
+                        public final void onResult(Bundle bundle) {
+                            cas.b(bundle, V, zuaVar, cas.this);
+                        }
+                    });
+                    return;
+                } else {
+                    if (loginLbsAuthType == LoginLbsAuthType.SECURITY_VERIFY_PAY_PWD) {
+                        hrp.u("like-biz", "YYClient doLogin with SECURITY_VERIFY_PAY_PWD");
+                        this.b.I(V, str, j2, new uas(this, V, i3, str2, b2, zuaVar));
+                        return;
+                    }
+                    hrp.x("like-biz", "YYClient doLogin error: invalid argument!phone:" + j2 + ",auth:" + loginLbsAuthType);
+                    lme.d(103, V);
+                    H1(zuaVar, false, 9, null);
+                    this.k = false;
+                    return;
+                }
+            }
+        }
+        z3 = false;
+        if (U1(Boolean.valueOf(z2), zuaVar)) {
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v1, types: [video.like.o9s] */
+    public static void a(final cas casVar, String str, final zua zuaVar) {
+        if (casVar.U1(Boolean.FALSE, zuaVar)) {
+            final String V = q8n.k().V((byte) 2);
+            casVar.b.i(V, str, new fda() { // from class: video.like.o9s
+                @Override // video.like.fda
+                public final void onResult(Bundle bundle) {
+                    cas.this.n1(bundle, V, zuaVar);
+                }
+            });
+        }
+    }
+
+    public static /* synthetic */ void b(Bundle bundle, String str, zua zuaVar, cas casVar) {
+        String str2;
+        cas casVar2;
+        casVar.getClass();
+        int i2 = bundle.getInt("result_code");
+        String string = bundle.getString("result_data");
+        String string2 = bundle.getString("ext_info", "");
+        Map map = (Map) bundle.getSerializable("ext_infos_map");
+        try {
+            str2 = String.valueOf(bundle.getInt("user_id"));
+        } catch (Exception e2) {
+            com.facebook.appevents.q.z(e2, "YYClient loginWithSecurityVerifyImPin onOpFailed exception:", "like-biz");
+            str2 = "";
+        }
+        if (i2 == 0) {
+            boolean z2 = bundle.getBoolean("account_changed", false);
+            com.facebook.appevents.s.z("YYClient loginWithSecurityVerifyImPin onOpSuccess, accountChanged=", "like-biz", z2);
+            casVar2 = casVar;
+            casVar2.V0(z2, str, string, str2, null, zuaVar);
+        } else {
+            if (i2 == 421) {
+                JSONObject jSONObject = new JSONObject();
+                try {
+                    jSONObject.put("user_id", bundle.getInt("user_id"));
+                    jSONObject.put("result_data", bundle.getString("result_data"));
+                } catch (Exception e3) {
+                    com.facebook.appevents.q.z(e3, "YYClient loginWithSecurityVerifyImPin onOpFailed exception:", "like-biz");
+                }
+                StringBuilder z3 = t23.z(i2, "YYClient loginWithSecurityVerifyImPin onOpFailed:", "data:");
+                z3.append(jSONObject.toString());
+                hrp.u("like-biz", z3.toString());
+                lme.d(i2, str);
+                casVar.N1(zuaVar, false, i2, jSONObject.toString(), false, string2, map);
+            } else {
+                hrp.x("like-biz", "YYClient loginWithSecurityVerifyImPin onOpFailed:" + i2);
+                lme.d(i2, str);
+                casVar.N1(zuaVar, false, i2, string, false, string2, map);
+            }
+            casVar2 = casVar;
+        }
+        casVar2.k = false;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void b1(boolean z2, boolean z3, boolean z4) {
+        of.y(p6c.y("doLogoutLocal autoKickOff:", "  isReset:", z2, z3, "  realLogout:"), z4, "YYClient");
+        if (z3) {
+            this.b.disconnect();
+            this.u.disconnect();
+            hbs hbsVar = this.z;
+            hbsVar.X().clearForLogout(z2);
+            hbsVar.v();
+            hbsVar.e();
+            lbl.v().getClass();
+            aih.w().v();
+            V1();
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("uid", Integer.valueOf(hbsVar.D()));
+            contentValues.put("login_st", (Integer) 0);
+            contentValues.put("is_visitor", Boolean.TRUE);
+            contentValues.put("is_have_related", Boolean.FALSE);
+            sg.bigo.live.storage.y.z(this.f11853x).x(contentValues);
+            t = 0;
+            q95.c();
+            sg.bigo.titan.w.e().m(hbsVar.D());
+        }
+        if (z2) {
+            ((BroadcastBus) sg.bigo.core.eventbus.z.z()).x(null, "video.like.action.KICKOFF");
+        } else if (z4) {
+            ((BroadcastBus) sg.bigo.core.eventbus.z.z()).x(null, "video.like.action.LOCAL_LOGOUT");
+        }
+    }
+
+    static void c0(cas casVar, zua zuaVar, String str, String str2, short s2) {
+        int i2;
+        casVar.getClass();
+        if (!TextUtils.isEmpty(str)) {
+            if (str.startsWith("fb")) {
+                i2 = VPSDKCommon.VIDEO_FILTER_BACKWARD;
+            } else if (str.startsWith("tw_")) {
+                i2 = 146;
+            } else if (!str.startsWith("line_")) {
+                if (str.startsWith("gg_")) {
+                    i2 = VPSDKCommon.VIDEO_FILTER_SPLIT_MIRROR;
+                } else if (str.startsWith("vk_")) {
+                    i2 = 147;
+                } else if (str.startsWith("ig_")) {
+                    i2 = VPSDKCommon.VIDEO_FILTER_MOVENSHAKE;
+                } else if (str.startsWith("wx_")) {
+                    i2 = VPSDKCommon.VIDEO_FILTER_REPEAT;
+                } else if (str.startsWith("qq_")) {
+                    i2 = VPSDKCommon.VIDEO_FILTER_GLITCH;
+                } else if (str.startsWith("sina_")) {
+                    i2 = 151;
+                } else if (str.startsWith("tc_")) {
+                    i2 = 152;
+                } else if (str.startsWith("ok_")) {
+                    i2 = 153;
+                } else if (str.startsWith("imo_")) {
+                    i2 = 155;
+                }
+            }
+            casVar.X0(LoginLbsAuthType.OAUTH, zuaVar, null, 0L, str, str2, s2, i2, (byte) 0, 0, PinCodeType.PIN_CODE.getValue(), (byte) 0, 0, false);
+        }
+        i2 = -1;
+        casVar.X0(LoginLbsAuthType.OAUTH, zuaVar, null, 0L, str, str2, s2, i2, (byte) 0, 0, PinCodeType.PIN_CODE.getValue(), (byte) 0, 0, false);
+    }
+
+    public static void e(cas casVar, String str, zua zuaVar, Map map, String str2, Bundle bundle) {
+        casVar.getClass();
+        hrp.u("like-biz", "doSdkLinkdConnect connect linkd result:" + bundle);
+        int i2 = bundle.getInt("result_code", 12);
+        lme.d(i2, str);
+        if (i2 == 0) {
+            casVar.N1(zuaVar, true, 0, null, true, "", map);
+        } else {
+            casVar.z.X().clearForLogout();
+            casVar.N1(zuaVar, false, i2, str2, true, "", null);
+        }
+    }
+
+    public static void e1(ira iraVar, String str, String str2, byte b2, fda fdaVar) {
+        if (iraVar == null || t2.v() == null) {
+            return;
+        }
+        iraVar.k(t2.v().z(str, gn0.w().getApplicationContext(), iraVar, fdaVar, str2, 2, b2));
+    }
+
+    static void f0(cas casVar) {
+        casVar.getClass();
+        tjf.x("mark", "doLogoutLocal");
+        casVar.b1(false, true, true);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public IBinder h1(Class cls) {
+        try {
+            return this.j.y4(cls.getName());
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    static void i0(cas casVar, String str, int i2, String str2, String str3, int i3, zua zuaVar) {
+        casVar.getClass();
+        casVar.l = (i3 & 64) > 0;
+        if (casVar.U1(Boolean.FALSE, zuaVar)) {
+            s9k.z(6).with("email", (Object) str).report();
+            String V = q8n.k().V((byte) 2);
+            e1(casVar.b, V, str, (byte) 0, new ebs(casVar, str2, V, str, i2, str3, i3, zuaVar));
+        }
+    }
+
+    public static int k1(Context context) {
+        BufferedReader bufferedReader;
+        Throwable th;
+        File file = new File(context.getFilesDir(), "K979I2334C004K234E2546D");
+        BufferedReader bufferedReader2 = null;
+        int i2 = 18;
+        try {
+            try {
+                bufferedReader = new BufferedReader(new FileReader(file));
+            } catch (IOException unused) {
+            }
+        } catch (Exception unused2) {
+        } catch (Throwable th2) {
+            bufferedReader = null;
+            th = th2;
+        }
+        try {
+            String readLine = bufferedReader.readLine();
+            bufferedReader.close();
+            if (readLine != null) {
+                try {
+                    i2 = Integer.parseInt(readLine);
+                } catch (NumberFormatException e2) {
+                    hrp.w("YYClient", "getKickedReason(): 18", e2);
+                }
+            }
+            hrp.u("like-biz", "getKickedReason result = " + i2);
+            bufferedReader.close();
+        } catch (Exception unused3) {
+            bufferedReader2 = bufferedReader;
+            if (bufferedReader2 != null) {
+                bufferedReader2.close();
+            }
+            return i2;
+        } catch (Throwable th3) {
+            th = th3;
+            if (bufferedReader != null) {
+                try {
+                    bufferedReader.close();
+                } catch (IOException unused4) {
+                }
+            }
+            throw th;
+        }
+        return i2;
+    }
+
+    static void l0(cas casVar, String str, int i2, String str2, int i3, zua zuaVar) {
+        casVar.getClass();
+        casVar.l = (i3 & 64) > 0;
+        if (casVar.U1(Boolean.FALSE, zuaVar)) {
+            String V = q8n.k().V((byte) 2);
+            s9k.z(7).with("pincode", (Object) str2).with("email", (Object) str).report();
+            casVar.C1(V, str, i2, str2, new byte[0], "", Short.valueOf((short) i3), new dbs(casVar, str2, str, V, zuaVar));
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void n1(Bundle bundle, String str, zua zuaVar) {
+        int i2 = bundle.getInt("result_code");
+        String string = bundle.getString("result_data");
+        String string2 = bundle.getString("ext_info", "");
+        Map map = (Map) bundle.getSerializable("ext_infos_map");
+        if (i2 == 0) {
+            sg.bigo.live.storage.y.z(this.f11853x).z(this.z.D(), 1);
+            V0(bundle.getBoolean("account_changed", false), str, string, String.valueOf(this.z.D()), null, zuaVar);
+        } else if (i2 == 421) {
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("user_id", bundle.getInt("user_id"));
+                jSONObject.put("result_data", string);
+            } catch (Exception e2) {
+                com.facebook.appevents.q.z(e2, "YYClient handleLoginWithCookieResult onOpFailed exception:", "like-biz");
+            }
+            StringBuilder z2 = t23.z(i2, "YYClient handleLoginWithCookieResult onOpFailed:", "data:");
+            z2.append(jSONObject.toString());
+            hrp.u("like-biz", z2.toString());
+            lme.d(i2, str);
+            N1(zuaVar, false, i2, jSONObject.toString(), false, string2, map);
+        } else {
+            lme.d(i2, str);
+            N1(zuaVar, false, i2, string, false, string2, map);
+        }
+        this.k = false;
+    }
+
+    static void o0(cas casVar, String str, String str2, String str3, byte[] bArr, zua zuaVar) {
+        casVar.getClass();
+        hrp.u("like-biz", "YYClient doRegisterWithPinCodeCookie,pin:" + str2 + ",phone:" + str);
+        asa asaVar = casVar.u;
+        if (asaVar.isConnected() || asaVar.isConnecting()) {
+            hrp.x("like-biz", "[client]register user but linkd is in invalid state.");
+            casVar.z.X().clearForLogout();
+            asaVar.disconnect();
+        }
+        if (!Utils.M()) {
+            hrp.d("like-biz", "[client]login fail due to no network.");
+            casVar.H1(zuaVar, false, 2, null);
+            return;
+        }
+        if (TextUtils.isEmpty(str)) {
+            hrp.d("like-biz", "[client]login fail due to phone is 0");
+            casVar.H1(zuaVar, false, 9, null);
+            return;
+        }
+        String V = q8n.k().V((byte) 1);
+        Handler handler = casVar.v;
+        if (handler != null) {
+            handler.removeCallbacks(casVar.p);
+        }
+        casVar.q3(zuaVar);
+        s9k.z(5).with("email", (Object) str).with("pincodeCookie", (Object) str2).with("forceRegister", (Object) 0).report();
+        was wasVar = new was(casVar, str, str2, V, zuaVar);
+        ira iraVar = casVar.b;
+        if (iraVar == null || t2.v() == null) {
+            return;
+        }
+        iraVar.k(t2.v().v(V, gn0.w().getApplicationContext(), casVar.b, wasVar, casVar.y, str, str2, str3, bArr));
+    }
+
+    public static boolean o1(Context context) {
+        return new File(context.getFilesDir(), "K979I2334C004K234E2546D").exists();
+    }
+
+    private void q3(zua zuaVar) {
+        q qVar = new q(zuaVar);
+        this.p = qVar;
+        this.v.postDelayed(qVar, (bds.x() * 3) + (bds.y() * 2) + 40000);
+    }
+
+    static void r0(cas casVar, zua zuaVar, byte[] bArr, long j2, boolean z2, String[] strArr, String[] strArr2, String str, int i2, byte b2, int i3) {
+        casVar.getClass();
+        hrp.u("like-biz", "YYClient doRegisterWithPinCode,pin:" + new String(bArr) + ",phone:" + j2 + ",registerAgain:" + z2 + ",pinCodeType:" + i2 + ",flashCallAnswerFlag:" + ((int) b2) + ",flashCallAnswerTime:" + i3);
+        asa asaVar = casVar.u;
+        if (asaVar.isConnected() || asaVar.isConnecting()) {
+            hrp.x("like-biz", "[client]register user but linkd is in invalid state.");
+            casVar.z.X().clearForLogout();
+            asaVar.disconnect();
+        }
+        if (!Utils.M()) {
+            hrp.d("like-biz", "[client]login fail due to no network.");
+            casVar.H1(zuaVar, false, 2, null);
+            return;
+        }
+        if (j2 == 0) {
+            hrp.d("like-biz", "[client]login fail due to phone is 0");
+            casVar.H1(zuaVar, false, 9, null);
+            return;
+        }
+        String V = q8n.k().V((byte) 1);
+        Handler handler = casVar.v;
+        if (handler != null) {
+            handler.removeCallbacks(casVar.p);
+        }
+        casVar.q3(zuaVar);
+        s9k.z(5).with("pincode", bArr == null ? 0 : new String(bArr)).with("forceRegister", (Object) Integer.valueOf(z2 ? 1 : 0)).report();
+        casVar.b.r(V, j2, z2, new String(bArr), strArr, strArr2, str, i2, b2, i3, new vas(casVar, z2, bArr, j2, V, zuaVar));
+    }
+
+    static void w0(String str, String str2, String str3, Map map, zua zuaVar, cas casVar) {
+        casVar.getClass();
+        casVar.u.Z1(str, new r9s(str, str3, str2, map, zuaVar, casVar));
+    }
+
+    public static /* synthetic */ void x(cas casVar, boolean z2, byte[] bArr, long j2, String str, zua zuaVar, Bundle bundle) {
+        String str2;
+        casVar.getClass();
+        int i2 = bundle.getInt("result_code");
+        String string = bundle.getString("result_data");
+        String string2 = bundle.getString("ext_info", "");
+        try {
+            str2 = String.valueOf(bundle.getInt("user_id"));
+        } catch (Exception e2) {
+            com.facebook.appevents.q.z(e2, "YYClient loginWithPinCode get uidStr onOpFailed exception:", "like-biz");
+            str2 = "";
+        }
+        Map map = (Map) bundle.getSerializable("ext_infos_map");
+        t9k.z(z2 ? 8 : 7).with(Performance.TOOL_PERFORMANCE_CODE, (Object) Integer.valueOf(i2)).with("pincode", (Object) new String(bArr)).report();
+        if (i2 != 521 && i2 != 453) {
+            c7k.x(j2, z2 ? (byte) 3 : (byte) 2);
+        }
+        if (i2 == 0) {
+            sg.bigo.live.storage.y.z(casVar.f11853x).z(casVar.z.D(), 1);
+            boolean z3 = bundle.getBoolean("account_changed", false);
+            com.facebook.appevents.s.z("loginWithPinCode onOpSuccess, accountChanged=", "like-biz", z3);
+            casVar.V0(z3, str, string, str2, null, zuaVar);
+        } else {
+            hrp.u("like-biz", "loginWithPinCode onOpFailed:" + i2);
+            lme.d(i2, str);
+            casVar.N1(zuaVar, false, i2, string, false, string2, map);
+        }
+        casVar.k = false;
+    }
+
+    static void y0(long j2, String str, zua zuaVar, cas casVar, byte[] bArr) {
+        if (casVar.U1(Boolean.FALSE, zuaVar)) {
+            String V = q8n.k().V((byte) 2);
+            casVar.b.p(V, str, j2, bArr, new cbs(casVar, V, zuaVar));
+        }
+    }
+
+    @Override // video.like.chb
+    public final void Bd(c6b c6bVar) throws RemoteException {
+        ral.y(this.d, c6bVar);
+    }
+
+    @Override // video.like.chb
+    public final void Cd(HashMap hashMap) throws RemoteException {
+        no7.x().a = hashMap;
+        int i2 = sip.z;
+    }
+
+    @Override // video.like.chb
+    public final void Ce(long j2, String str, zua zuaVar, byte[] bArr) throws RemoteException {
+        this.v.post(new abs(j2, str, zuaVar, this, bArr));
+    }
+
+    @Override // video.like.chb
+    public final void D0(boolean z2) {
+        this.f11852s = z2;
+        this.u.D0(z2);
+        S0();
+        sg.bigo.titan.w.e().k(z2);
+    }
+
+    @Override // video.like.chb
+    public final void D2(long j2, byte[] bArr, byte b2, int i2, int i3, byte b3, int i4, boolean z2, boolean z3, zua zuaVar) {
+        this.v.post(new d(zuaVar, j2, bArr, b2, z3, i2, i3, b3, i4, z2));
+    }
+
+    @Override // video.like.chb
+    public final void D9(int i2, byte[] bArr, int i3, zua zuaVar) {
+        AppExecutors.g().a(TaskType.NETWORK, new g(zuaVar, bArr, i2, i3));
+    }
+
+    @Override // video.like.chb
+    public final void Dd() {
+        hrp.u("YYClient", "post logoutLocal");
+        this.v.post(new v());
+    }
+
+    @Override // video.like.chb
+    public final void E(boolean z2) {
+        com.facebook.appevents.s.z("setForeground:", "RoomProXLog", z2);
+        this.y.u().v(z2);
+        this.u.E(z2);
+        sg.bigo.live.manager.setting.v vVar = (sg.bigo.live.manager.setting.v) h1(ISettingManager.class);
+        if (vVar != null) {
+            vVar.b(z2);
+        }
+        w1l.A().K(z2);
+        o8a.y().a(z2);
+        S0();
+        sg.bigo.titan.w.e().j(z2);
+    }
+
+    @Override // video.like.chb
+    public final void E2(String str, int i2, String str2, int i3, zua zuaVar) {
+        this.v.post(new n(str, i2, str2, i3, zuaVar));
+    }
+
+    @Override // video.like.chb
+    public final void Eg(int i2, byte[] bArr, int i3, zua zuaVar) {
+        AppExecutors.g().a(TaskType.NETWORK, new f(zuaVar, bArr, i2, i3));
+    }
+
+    @Override // video.like.chb
+    public final void Gg(kca kcaVar) throws RemoteException {
+        if (kcaVar == null) {
+            return;
+        }
+        y4o y4oVar = this.c;
+        if (y4oVar instanceof y4o) {
+            y4oVar.f(kcaVar);
+        }
+    }
+
+    @Override // video.like.chb
+    public final void I1(boolean z2) {
+        AppExecutors.g().a(TaskType.IO, new p(z2));
+        this.u.I1(z2);
+    }
+
+    public final void I2(int i2) {
+        asa asaVar = this.u;
+        if (asaVar != null) {
+            asaVar.a2(i2);
+        }
+    }
+
+    @Override // video.like.chb
+    public final long Ib() throws RemoteException {
+        return B;
+    }
+
+    public final void K2(int i2) {
+        asa asaVar = this.u;
+        if (asaVar != null) {
+            asaVar.S1(i2);
+        }
+    }
+
+    @Override // video.like.chb
+    public final void Kd(boolean z2) throws RemoteException {
+        n1l.w(z2);
+    }
+
+    @Override // video.like.chb
+    public final void M2(String str) {
+        AtomicBoolean atomicBoolean = this.q;
+        if (atomicBoolean.compareAndSet(false, true)) {
+            boolean M = Utils.M();
+            asa asaVar = this.u;
+            boolean isConnected = asaVar.isConnected();
+            boolean isConnecting = asaVar.isConnecting();
+            hbs hbsVar = this.z;
+            boolean La = hbsVar.La();
+            pl3 pl3Var = this.y;
+            boolean isEmpty = true ^ TextUtils.isEmpty(pl3Var.f());
+            boolean z2 = pl3Var.u().z();
+            boolean c2 = pl3Var.c();
+            hbsVar.Z1();
+            boolean la = hbsVar.la();
+            StringBuilder sb = new StringBuilder("msg:");
+            sb.append(str);
+            sb.append(", network=");
+            sb.append(M);
+            sb.append(", networkJudgment=");
+            com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.e.z(sb, !z2, ", isConnected=", isConnected, ", isConnecting=");
+            com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.e.z(sb, isConnecting, ", hasUserName=", isEmpty, ", foreground=");
+            com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.e.z(sb, z2, ", isPending=", c2, ", isVisitorValid=");
+            of.y(sb, la, "YYClient");
+            if ((!M && !z2) || ((!La && !la) || isConnected || isConnecting || c2)) {
+                atomicBoolean.set(false);
+                return;
+            }
+            SystemClock.elapsedRealtime();
+            String V = q8n.k().V((byte) 3);
+            asaVar.Z1(V, new k(V));
+        }
+    }
+
+    @Override // video.like.chb
+    public final void Mb() throws RemoteException {
+    }
+
+    @Override // video.like.chb
+    public final long O5() {
+        return vbs.y;
+    }
+
+    public final void Q1(int i2, String str) {
+        int i3 = t;
+        if (i2 == 36) {
+            AppExecutors.g().a(TaskType.WORK, new mas(i3));
+            Intent intent = new Intent();
+            intent.setPackage(gn0.w().getPackageName());
+            intent.setAction("delAccKickOut");
+            intent.putExtra("delUid", i3);
+            gn0.w().sendBroadcast(intent);
+        }
+        Context context = this.f11853x;
+        if (i2 == 35) {
+            Intent intent2 = new Intent("video.like.action.WEB_LOGIN");
+            intent2.setPackage("video.like");
+            context.sendBroadcast(intent2);
+            return;
+        }
+        hrp.u("like-biz", "You are Global kicked offf, reason:" + i2 + ", info:" + str);
+        U0(context, i2, str, Uid.from(t).longValue());
+        tjf.x("mark", "doLogoutLocal");
+        b1(true, true, true);
+        int k1 = k1(context);
+        int i4 = C2433R.string.f7t;
+        if (k1 != 18) {
+            if (k1 == 28 || k1 == 30) {
+                return;
+            }
+            if (k1 == 36) {
+                i4 = C2433R.string.a46;
+            } else if (k1 == 44) {
+                i4 = C2433R.string.f7u;
+            }
+        }
+        uk0.w().x();
+        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        if (launchIntentForPackage != null) {
+            launchIntentForPackage.addFlags(268435456);
+            launchIntentForPackage.addFlags(VenusCommonDefined.ST_MOBILE_HAND_HOLDUP);
+            launchIntentForPackage.putExtra("come_from", 1);
+            PendingIntent activity = PendingIntent.getActivity(context, 0, launchIntentForPackage, VPSDKCommon.KEY_VPSDK_ANDROID_CONFIG_DISABLE_EXTRA_HD);
+            String z2 = o6m.z(context, C2433R.string.r2);
+            qbl.z.getClass();
+            int z3 = qbl.z.z();
+            String z4 = o6m.z(context, C2433R.string.f7v);
+            String z5 = o6m.z(context, i4);
+            exh v2 = uk0.w().v(z2);
+            v2.C(z3);
+            v2.e(z4);
+            v2.F(z4);
+            v2.d(z5);
+            v2.c(activity);
+            v2.q(false);
+            v2.v(true);
+            v2.g(-1);
+            v2.n(Color.parseColor("#FFFF00FF"), 1000, 1000);
+            Notification x2 = v2.x();
+            x2.flags |= 1;
+            uyh.z(1, x2);
+            x2.vibrate = uyh.x();
+            uk0.w().u(1000, x2);
+        }
+    }
+
+    public final void R2(int[] iArr) throws RemoteException {
+        this.u.Y1(iArr);
+    }
+
+    @Override // video.like.chb
+    public final String T2() throws RemoteException {
+        return this.g.f();
+    }
+
+    @Override // video.like.chb
+    public final void Td() {
+        this.h = true;
+        if (this.i) {
+            Runnable runnable = this.o;
+            qdp.x(runnable);
+            if (this.h) {
+                qdp.v(runnable, 0L);
+            } else {
+                qdp.v(runnable, A);
+            }
+        }
+    }
+
+    @Override // video.like.chb
+    public final void U6(zua zuaVar) throws RemoteException {
+        this.v.post(new e(zuaVar));
+    }
+
+    @Override // video.like.chb
+    public final void U8(o7b o7bVar) {
+        this.v.post(new w(o7bVar));
+    }
+
+    @Override // video.like.chb
+    public final void Va(ada adaVar) throws RemoteException {
+        if (adaVar == null) {
+            throw new RemoteException("Parameter is null!");
+        }
+        ira iraVar = this.b;
+        if (iraVar != null) {
+            String V = q8n.k().V((byte) 19);
+            iraVar.D(V, "1k_" + l95.y(this.f11853x), new m(adaVar, V));
+        }
+    }
+
+    @Override // video.like.chb
+    public final IBinder W(String str) {
+        try {
+            return this.j.y4(str);
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    @Override // video.like.chb
+    public final void W5() {
+        u1i u1iVar = this.w;
+        if (u1iVar != null) {
+            u1iVar.c();
+        }
+    }
+
+    @Override // video.like.chb
+    public final void Xg(boolean z2, s7b s7bVar) {
+        if (this.w != null) {
+            jm0 jm0Var = (jm0) h1(mba.class);
+            u1i u1iVar = this.w;
+            u1iVar.getClass();
+            jm0Var.l(new v1i(u1iVar, z2, s7bVar));
+        }
+    }
+
+    public final void b2() {
+        this.v.post(new u());
+    }
+
+    @Override // video.like.chb
+    public final int f1() throws RemoteException {
+        asa asaVar = this.u;
+        if (asaVar != null) {
+            return asaVar.f1();
+        }
+        return 0;
+    }
+
+    @Override // video.like.chb
+    public final void f5() {
+        tjf.v();
+    }
+
+    /* JADX WARN: Type inference failed for: r1v0, types: [sg.bigo.titan.y$y, video.like.qtd] */
+    @Override // video.like.chb
+    public final int fb() throws RemoteException {
+        int z2 = e2l.z();
+        ?? r1 = this.n;
+        int c2 = r1 != 0 ? r1.c() : 0;
+        if (z2 != 2 || c2 == 2) {
+            return z2;
+        }
+        return 0;
+    }
+
+    @Override // video.like.chb
+    public final long ha() throws RemoteException {
+        return C;
+    }
+
+    public final asa i2() {
+        return this.u;
+    }
+
+    public final void i3(boolean z2) {
+        this.z.K(z2);
+        if (z2) {
+            this.b.disconnect();
+            this.u.disconnect();
+            lbl.v().getClass();
+            aih.w().v();
+            V1();
+        }
+    }
+
+    @Override // video.like.chb
+    public final long i4() {
+        return this.y.z();
+    }
+
+    public final void j2(long j2, byte b2) {
+        this.y.m(j2, b2);
+    }
+
+    @Override // video.like.chb
+    public final void j3(String str) {
+        String[] split = str.split(",");
+        int[] iArr = new int[split.length];
+        for (int i2 = 0; i2 < split.length; i2++) {
+            try {
+                iArr[i2] = Integer.valueOf(split[i2]).intValue();
+            } catch (Exception unused) {
+            }
+        }
+        this.u.N1(iArr);
+    }
+
+    @Override // video.like.chb
+    public final void j5(String str, int i2, String str2, String str3, int i3, zua zuaVar) {
+        this.v.post(new o(str, i2, str2, str3, i3, zuaVar));
+    }
+
+    @Override // video.like.chb
+    public final void j9(long j2, byte[] bArr, boolean z2, int i2, int i3, byte b2, int i4, boolean z3, zua zuaVar) throws RemoteException {
+        this.v.post(new c(zuaVar, j2, bArr, z2, i2, i3, b2, i4, z3));
+    }
+
+    @Override // video.like.chb
+    public final void jd(String str) throws RemoteException {
+        no7.x().b = str;
+        int i2 = sip.z;
+    }
+
+    public final String l1() {
+        InetSocketAddress d2;
+        asa asaVar = this.u;
+        return (asaVar.F() != 2 || (d2 = asaVar.d2()) == null) ? RenderCollectInfo.INFO_GL_INVALID : d2.toString();
+    }
+
+    public final void l3(boolean z2) throws RemoteException {
+        com.facebook.appevents.s.z("setUseZstd ", "YYClient", z2);
+        this.u.W1(z2);
+    }
+
+    @Override // video.like.chb
+    public final void lh(long j2, byte[] bArr, boolean z2, zua zuaVar, String[] strArr, String[] strArr2, String str, int i2, byte b2, int i3) {
+        StringBuilder y2 = t9.y(j2, "### YYClient register phone with pin code:", ",code:");
+        y2.append(new String(bArr));
+        y2.append(",invitedCode:");
+        y2.append(str);
+        hrp.u("like-app", y2.toString());
+        this.v.post(new h(zuaVar, bArr, j2, z2, strArr, strArr2, str, i2, b2, i3));
+    }
+
+    public final int m1() {
+        return this.u.K1();
+    }
+
+    @Override // video.like.chb
+    public final void m2(String str, String str2, String str3, byte[] bArr, zua zuaVar) {
+        this.v.post(new i(str, str2, str3, bArr, zuaVar));
+    }
+
+    @Override // video.like.chb
+    public final void m6(String str, String str2) {
+        j5d.y(this.f11853x, str, str2);
+    }
+
+    public final void n2(byte b2, int i2, long j2) {
+        this.y.n(b2, i2, j2);
+    }
+
+    @Override // video.like.dsa
+    public final void onLinkdConnCookieChanged(int i2, byte[] bArr) {
+    }
+
+    @Override // video.like.dsa
+    public final void onLinkdConnStat(int i2) {
+        hrp.u("YYClient", "YYClient onLinkdConnStat:" + i2);
+        ((BroadcastBus) sg.bigo.core.eventbus.z.z()).x(null, "video.like.action.LINKD_CONN_CHANGE");
+        Handler handler = this.v;
+        if (handler != null) {
+            handler.removeCallbacks(this.p);
+        }
+        hbs hbsVar = this.z;
+        ibs.x(this.f11853x, hbsVar.D(), this.u.isConnected());
+        sg.bigo.live.manager.setting.v vVar = (sg.bigo.live.manager.setting.v) h1(ISettingManager.class);
+        if (vVar != null) {
+            vVar.e().onLinkdConnStat(i2);
+        }
+        if (i2 != 2) {
+            if (i2 == 0) {
+                if (xto.K) {
+                    xto.K = false;
+                    LinkedList<LinkedList<xto.y>> linkedList = xto.L;
+                    com.yy.iheima.h.d(this.f11853x, "tcp_overflow", null, linkedList.toString(), TimeUnit.DAYS.toMillis(1L));
+                    linkedList.clear();
+                }
+                if (F != 0) {
+                    SystemClock.elapsedRealtime();
+                }
+                F = 0L;
+                return;
+            }
+            return;
+        }
+        t = hbsVar.D();
+        this.i = true;
+        Runnable runnable = this.o;
+        qdp.x(runnable);
+        if (this.h) {
+            qdp.v(runnable, 0L);
+        } else {
+            qdp.v(runnable, A);
+        }
+        CommonSettings x2 = d7s.x();
+        if (x2 != null && !x2.stuckOptLzt202507()) {
+            AppExecutors.g().x().execute(new nas(this));
+        }
+        F = SystemClock.elapsedRealtime();
+        SDKUserData X = hbsVar.X();
+        if (!hbsVar.Z1() || X == null) {
+            return;
+        }
+        X.name = "0";
+    }
+
+    @Override // video.like.doh
+    public final void onNetworkStateChanged(boolean z2) {
+        if (z2) {
+            M2("onNetworkStateChanged");
+            G = SystemClock.elapsedRealtime();
+        } else {
+            if (G != 0) {
+                SystemClock.elapsedRealtime();
+            }
+            G = 0L;
+        }
+    }
+
+    public final void p2(boolean z2) {
+        ibs.z = z2;
+        Context context = this.f11853x;
+        if (z2) {
+            ibs.x(context, this.z.D(), this.u.isConnected());
+        } else {
+            ibs.y();
+        }
+    }
+
+    public final boolean q1() {
+        return this.u.P1();
+    }
+
+    @Override // video.like.chb
+    public final void r1(int[] iArr) {
+        this.u.r1(iArr);
+    }
+
+    @Override // video.like.chb
+    public final void rc(long j2, String str, zua zuaVar, byte[] bArr) throws RemoteException {
+        this.v.post(new bbs(j2, str, zuaVar, this, bArr));
+    }
+
+    @Override // video.like.chb
+    public final void rd(String str, String str2, int i2, zua zuaVar) {
+        this.v.post(new j(zuaVar, str, str2, i2));
+    }
+
+    @Override // video.like.chb
+    public final void sf(String str, String str2, int i2, zua zuaVar) {
+        hrp.u("like-app", "#### YYClient login with password,user:");
+        this.v.post(new b(zuaVar, str, str2, i2));
+    }
+
+    @Override // video.like.chb
+    public final void t7(final String str, final zua zuaVar) throws RemoteException {
+        hrp.u("like-app", "#### YYClient loginWithAuthFree, user:" + str);
+        this.v.post(new Runnable() { // from class: video.like.n9s
+            @Override // java.lang.Runnable
+            public final void run() {
+                cas.a(cas.this, str, zuaVar);
+            }
+        });
+    }
+
+    @Override // video.like.chb
+    public final void td(String str) throws RemoteException {
+        r8n.b(str);
+    }
+
+    @Override // video.like.chb
+    public final String u6() {
+        try {
+            return this.u.d2().getAddress().getHostAddress();
+        } catch (Exception unused) {
+            return "";
+        }
+    }
+
+    @Override // video.like.chb
+    public final void ug(d0b d0bVar) {
+        this.z.J(d0bVar);
+    }
+
+    public final void v1(long j2, String str, zua zuaVar, byte[] bArr) throws RemoteException {
+        this.v.post(new xas(j2, str, zuaVar, this, bArr));
+    }
+
+    public final void v2(String str) throws RemoteException {
+        this.u.J1(str);
+    }
+
+    @Override // video.like.chb
+    public final void x7(oja ojaVar) throws RemoteException {
+        io7.w().v(ojaVar);
+    }
+
+    public final void y2() {
+        w1b w1bVar = this.g;
+        if (w1bVar != null) {
+            w1bVar.reset();
+        }
+    }
+
+    @Override // video.like.chb
+    public final boolean yf() {
+        return this.l;
+    }
+
+    @Override // video.like.r3b
+    public final boolean z() {
+        return true;
+    }
+}
+
+~~~
+
+## video/like/dhb.java
+~~~java
+package video.like;
+
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.yy.sdk.config.AvatarDeckData;
+import com.yy.sdk.config.Taillight;
+import com.yy.sdk.config.UserAuthData;
+import com.yysdk.mobile.vpsdk.VPSDKCommon;
+import java.util.ArrayList;
+import java.util.List;
+import sg.bigo.sdk.network.proxy.ProxyInfo;
+
+/* loaded from: classes3.dex */
+public interface dhb extends IInterface {
+
+    public static class y {
+        static void z(Parcel parcel, Parcelable parcelable) {
+            if (parcelable == null) {
+                parcel.writeInt(0);
+            } else {
+                parcel.writeInt(1);
+                parcelable.writeToParcel(parcel, 1);
+            }
+        }
+    }
+
+    public static abstract class z extends Binder implements dhb {
+
+        /* renamed from: video.like.dhb$z$z, reason: collision with other inner class name */
+        private static class C1284z implements dhb {
+            private IBinder z;
+
+            C1284z(IBinder iBinder) {
+                this.z = iBinder;
+            }
+
+            @Override // video.like.dhb
+            public final String A5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(9, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Ab() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(64, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void B2(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(53, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Be() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(99, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final byte[] Cf() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(6, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.createByteArray();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int D() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int D5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(43, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int F1() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(8, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void F6(int i) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(i);
+                    this.z.transact(30, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String G0() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(111, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void H2(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(57, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String H3() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(21, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void H9(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(96, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Hf() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(102, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void I3(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(127, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String I6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(69, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Ia() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(41, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final byte[] J2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(4, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.createByteArray();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String J6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(78, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String J8() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(33, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean Ja() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(123, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void K4(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(34, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void Ka(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(55, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int L2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(114, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean La() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(14, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Ld() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(54, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void M5(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(89, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Ma() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(104, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Me() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(40, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Mg() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(62, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void Oa(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(49, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean Ob() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(128, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int P6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(38, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void Q3(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(32, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Qc() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(35, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void Qf(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(87, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Qg() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(82, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void S1(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(94, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void T4(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(44, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Ta() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(93, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final List<String> Ud() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(125, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.createStringArrayList();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int V9() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(39, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void W3(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(103, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final Taillight W8() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(70, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0 ? Taillight.CREATOR.createFromParcel(obtain2) : null;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final AvatarDeckData Wf() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(75, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0 ? AvatarDeckData.CREATOR.createFromParcel(obtain2) : null;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void X6(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(92, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Y4() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(106, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Y6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(80, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Y7() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(107, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean Z1() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(15, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String Z2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(71, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void Zb(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(90, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String a2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(58, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String a5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(60, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void ac(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(81, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // android.os.IInterface
+            public final IBinder asBinder() {
+                return this.z;
+            }
+
+            @Override // video.like.dhb
+            public final void b8(long j) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeLong(j);
+                    this.z.transact(20, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String c4() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(113, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String c6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(101, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String ce() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(95, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String da() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(56, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String de() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(48, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void dg(int i) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(i);
+                    this.z.transact(67, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int e0() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(2, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int e2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(29, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void e3(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(122, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void fh(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(22, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void g2(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(120, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void g3(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(65, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String getCountryCode() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(46, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String h5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(97, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void h8(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(105, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final byte[] h9() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(5, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.createByteArray();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void he(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(85, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int ia() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(115, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void ig(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(83, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String j8() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(31, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String jc() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(84, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String k2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(73, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void k6(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(112, obtain, null, 1);
+                } finally {
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean k9() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(121, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String ka() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(25, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final int kf() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(66, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void l4(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(51, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String l7() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(50, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean la() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(16, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String m5() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(52, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean n7() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(119, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String na() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(109, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String name() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(3, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final UserAuthData o6() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(74, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0 ? UserAuthData.CREATOR.createFromParcel(obtain2) : null;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final boolean o7() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(72, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String oa() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(110, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String p8() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(108, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void p9(int i) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(i);
+                    this.z.transact(116, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void q2(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(47, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void q6(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(79, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void s7(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(118, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final ProxyInfo sa() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(36, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readInt() != 0 ? ProxyInfo.CREATOR.createFromParcel(obtain2) : null;
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final long sc() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(19, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readLong();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void setNickName(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(26, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String t2() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(76, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void t9(boolean z) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeInt(z ? 1 : 0);
+                    this.z.transact(124, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void tg(long j) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeLong(j);
+                    this.z.transact(24, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void u5(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(77, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void v9(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeString(str);
+                    this.z.transact(28, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final byte x1() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(11, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readByte();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final void xf(ArrayList arrayList) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    obtain.writeStringList(arrayList);
+                    this.z.transact(126, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String ya() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(37, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.dhb
+            public final String z7() throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.config.IYYConfig");
+                    this.z.transact(91, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return obtain2.readString();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+        }
+
+        public z() {
+            attachInterface(this, "com.yy.sdk.config.IYYConfig");
+        }
+
+        public static dhb z(IBinder iBinder) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.yy.sdk.config.IYYConfig");
+            return (queryLocalInterface == null || !(queryLocalInterface instanceof dhb)) ? new C1284z(iBinder) : (dhb) queryLocalInterface;
+        }
+
+        @Override // android.os.IInterface
+        public final IBinder asBinder() {
+            return this;
+        }
+
+        @Override // android.os.Binder
+        public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
+            if (i >= 1 && i <= 16777215) {
+                parcel.enforceInterface("com.yy.sdk.config.IYYConfig");
+            }
+            if (i == 1598968902) {
+                parcel2.writeString("com.yy.sdk.config.IYYConfig");
+                return true;
+            }
+            switch (i) {
+                case 1:
+                    int D = ((hbs) this).D();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(D);
+                    return true;
+                case 2:
+                    int e0 = ((hbs) this).e0();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(e0);
+                    return true;
+                case 3:
+                    String name = ((hbs) this).name();
+                    parcel2.writeNoException();
+                    parcel2.writeString(name);
+                    return true;
+                case 4:
+                    byte[] J2 = ((hbs) this).J2();
+                    parcel2.writeNoException();
+                    parcel2.writeByteArray(J2);
+                    return true;
+                case 5:
+                    byte[] h9 = ((hbs) this).h9();
+                    parcel2.writeNoException();
+                    parcel2.writeByteArray(h9);
+                    return true;
+                case 6:
+                    byte[] Cf = ((hbs) this).Cf();
+                    parcel2.writeNoException();
+                    parcel2.writeByteArray(Cf);
+                    return true;
+                case 7:
+                    parcel2.writeNoException();
+                    parcel2.writeInt(48);
+                    return true;
+                case 8:
+                    int F1 = ((hbs) this).F1();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(F1);
+                    return true;
+                case 9:
+                    String A5 = ((hbs) this).A5();
+                    parcel2.writeNoException();
+                    parcel2.writeString(A5);
+                    return true;
+                case 10:
+                    int t = ((hbs) this).t();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(t);
+                    return true;
+                case 11:
+                    byte x1 = ((hbs) this).x1();
+                    parcel2.writeNoException();
+                    parcel2.writeByte(x1);
+                    return true;
+                case 12:
+                    int U = ((hbs) this).U();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(U);
+                    return true;
+                case 13:
+                    String h = ((hbs) this).h();
+                    parcel2.writeNoException();
+                    parcel2.writeString(h);
+                    return true;
+                case 14:
+                    boolean La = ((hbs) this).La();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(La ? 1 : 0);
+                    return true;
+                case 15:
+                    boolean Z1 = ((hbs) this).Z1();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(Z1 ? 1 : 0);
+                    return true;
+                case 16:
+                    boolean la = ((hbs) this).la();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(la ? 1 : 0);
+                    return true;
+                case 17:
+                    ((hbs) this).v();
+                    parcel2.writeNoException();
+                    return true;
+                case 18:
+                    ((hbs) this).f();
+                    parcel2.writeNoException();
+                    return true;
+                case 19:
+                    long sc = ((hbs) this).sc();
+                    parcel2.writeNoException();
+                    parcel2.writeLong(sc);
+                    return true;
+                case 20:
+                    ((hbs) this).b8(parcel.readLong());
+                    parcel2.writeNoException();
+                    return true;
+                case 21:
+                    String H3 = ((hbs) this).H3();
+                    parcel2.writeNoException();
+                    parcel2.writeString(H3);
+                    return true;
+                case 22:
+                    ((hbs) this).fh(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 23:
+                    long i3 = ((hbs) this).i();
+                    parcel2.writeNoException();
+                    parcel2.writeLong(i3);
+                    return true;
+                case 24:
+                    ((hbs) this).tg(parcel.readLong());
+                    parcel2.writeNoException();
+                    return true;
+                case 25:
+                    String ka = ((hbs) this).ka();
+                    parcel2.writeNoException();
+                    parcel2.writeString(ka);
+                    return true;
+                case 26:
+                    ((hbs) this).setNickName(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 27:
+                    String C = ((hbs) this).C();
+                    parcel2.writeNoException();
+                    parcel2.writeString(C);
+                    return true;
+                case 28:
+                    ((hbs) this).v9(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 29:
+                    int e2 = ((hbs) this).e2();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(e2);
+                    return true;
+                case 30:
+                    ((hbs) this).F6(parcel.readInt());
+                    parcel2.writeNoException();
+                    return true;
+                case 31:
+                    String j8 = ((hbs) this).j8();
+                    parcel2.writeNoException();
+                    parcel2.writeString(j8);
+                    return true;
+                case 32:
+                    ((hbs) this).Q3(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 33:
+                    String J8 = ((hbs) this).J8();
+                    parcel2.writeNoException();
+                    parcel2.writeString(J8);
+                    return true;
+                case 34:
+                    ((hbs) this).K4(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 35:
+                    String Qc = ((hbs) this).Qc();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Qc);
+                    return true;
+                case 36:
+                    ProxyInfo sa = ((hbs) this).sa();
+                    parcel2.writeNoException();
+                    y.z(parcel2, sa);
+                    return true;
+                case 37:
+                    String ya = ((hbs) this).ya();
+                    parcel2.writeNoException();
+                    parcel2.writeString(ya);
+                    return true;
+                case 38:
+                    int P6 = ((hbs) this).P6();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(P6);
+                    return true;
+                case 39:
+                    int V9 = ((hbs) this).V9();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(V9);
+                    return true;
+                case 40:
+                    String Me = ((hbs) this).Me();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Me);
+                    return true;
+                case 41:
+                    String Ia = ((hbs) this).Ia();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Ia);
+                    return true;
+                case 42:
+                    String s2 = ((hbs) this).s();
+                    parcel2.writeNoException();
+                    parcel2.writeString(s2);
+                    return true;
+                case 43:
+                    int D5 = ((hbs) this).D5();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(D5);
+                    return true;
+                case 44:
+                    ((hbs) this).T4(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 45:
+                    String c0 = ((hbs) this).c0();
+                    parcel2.writeNoException();
+                    parcel2.writeString(c0);
+                    return true;
+                case 46:
+                    String countryCode = ((hbs) this).getCountryCode();
+                    parcel2.writeNoException();
+                    parcel2.writeString(countryCode);
+                    return true;
+                case 47:
+                    ((hbs) this).q2(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 48:
+                    String de = ((hbs) this).de();
+                    parcel2.writeNoException();
+                    parcel2.writeString(de);
+                    return true;
+                case 49:
+                    ((hbs) this).Oa(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 50:
+                    String l7 = ((hbs) this).l7();
+                    parcel2.writeNoException();
+                    parcel2.writeString(l7);
+                    return true;
+                case 51:
+                    ((hbs) this).l4(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 52:
+                    String m5 = ((hbs) this).m5();
+                    parcel2.writeNoException();
+                    parcel2.writeString(m5);
+                    return true;
+                case 53:
+                    ((hbs) this).B2(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 54:
+                    String Ld = ((hbs) this).Ld();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Ld);
+                    return true;
+                case 55:
+                    ((hbs) this).Ka(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 56:
+                    String da = ((hbs) this).da();
+                    parcel2.writeNoException();
+                    parcel2.writeString(da);
+                    return true;
+                case 57:
+                    ((hbs) this).H2(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 58:
+                    String a2 = ((hbs) this).a2();
+                    parcel2.writeNoException();
+                    parcel2.writeString(a2);
+                    return true;
+                case 59:
+                    ((hbs) this).M(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 60:
+                    String a5 = ((hbs) this).a5();
+                    parcel2.writeNoException();
+                    parcel2.writeString(a5);
+                    return true;
+                case 61:
+                    ((hbs) this).N(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 62:
+                    String Mg = ((hbs) this).Mg();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Mg);
+                    return true;
+                case 63:
+                    ((hbs) this).O(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 64:
+                    String Ab = ((hbs) this).Ab();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Ab);
+                    return true;
+                case 65:
+                    ((hbs) this).g3(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 66:
+                    int kf = ((hbs) this).kf();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(kf);
+                    return true;
+                case 67:
+                    ((hbs) this).dg(parcel.readInt());
+                    parcel2.writeNoException();
+                    return true;
+                case 68:
+                    List<String> k = ((hbs) this).k();
+                    parcel2.writeNoException();
+                    parcel2.writeStringList(k);
+                    return true;
+                case 69:
+                    String I6 = ((hbs) this).I6();
+                    parcel2.writeNoException();
+                    parcel2.writeString(I6);
+                    return true;
+                case 70:
+                    Taillight W8 = ((hbs) this).W8();
+                    parcel2.writeNoException();
+                    y.z(parcel2, W8);
+                    return true;
+                case 71:
+                    String Z2 = ((hbs) this).Z2();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Z2);
+                    return true;
+                case 72:
+                    boolean o7 = ((hbs) this).o7();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(o7 ? 1 : 0);
+                    return true;
+                case 73:
+                    String k2 = ((hbs) this).k2();
+                    parcel2.writeNoException();
+                    parcel2.writeString(k2);
+                    return true;
+                case 74:
+                    UserAuthData o6 = ((hbs) this).o6();
+                    parcel2.writeNoException();
+                    y.z(parcel2, o6);
+                    return true;
+                case 75:
+                    AvatarDeckData Wf = ((hbs) this).Wf();
+                    parcel2.writeNoException();
+                    y.z(parcel2, Wf);
+                    return true;
+                case 76:
+                    String t2 = ((hbs) this).t2();
+                    parcel2.writeNoException();
+                    parcel2.writeString(t2);
+                    return true;
+                case 77:
+                    ((hbs) this).u5(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 78:
+                    String J6 = ((hbs) this).J6();
+                    parcel2.writeNoException();
+                    parcel2.writeString(J6);
+                    return true;
+                case 79:
+                    ((hbs) this).q6(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 80:
+                    String Y6 = ((hbs) this).Y6();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Y6);
+                    return true;
+                case 81:
+                    ((hbs) this).ac(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 82:
+                    String Qg = ((hbs) this).Qg();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Qg);
+                    return true;
+                case 83:
+                    ((hbs) this).ig(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 84:
+                    String jc = ((hbs) this).jc();
+                    parcel2.writeNoException();
+                    parcel2.writeString(jc);
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_EDITOR_DECORATION /* 85 */:
+                    ((hbs) this).he(parcel.readString());
+                    return true;
+                case 86:
+                    String x2 = ((hbs) this).x();
+                    parcel2.writeNoException();
+                    parcel2.writeString(x2);
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_EDITOR_ERASE /* 87 */:
+                    ((hbs) this).Qf(parcel.readString());
+                    return true;
+                case 88:
+                    String o = ((hbs) this).o();
+                    parcel2.writeNoException();
+                    parcel2.writeString(o);
+                    return true;
+                case 89:
+                    ((hbs) this).M5(parcel.readString());
+                    return true;
+                case 90:
+                    ((hbs) this).Zb(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 91:
+                    String z7 = ((hbs) this).z7();
+                    parcel2.writeNoException();
+                    parcel2.writeString(z7);
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_WARM_BEACH /* 92 */:
+                    ((hbs) this).X6(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_SWEET_PIXIE /* 93 */:
+                    String Ta = ((hbs) this).Ta();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Ta);
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_SUNNY /* 94 */:
+                    ((hbs) this).S1(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_LOMO /* 95 */:
+                    String ce = ((hbs) this).ce();
+                    parcel2.writeNoException();
+                    parcel2.writeString(ce);
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_FACE_BW /* 96 */:
+                    ((hbs) this).H9(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 97:
+                    String h5 = ((hbs) this).h5();
+                    parcel2.writeNoException();
+                    parcel2.writeString(h5);
+                    return true;
+                case VPSDKCommon.VIDEO_FILTER_BRIGHT /* 98 */:
+                    ((hbs) this).Q(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 99:
+                    String Be = ((hbs) this).Be();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Be);
+                    return true;
+                case 100:
+                    ((hbs) this).S(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 101:
+                    String c6 = ((hbs) this).c6();
+                    parcel2.writeNoException();
+                    parcel2.writeString(c6);
+                    return true;
+                case 102:
+                    String Hf = ((hbs) this).Hf();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Hf);
+                    return true;
+                case 103:
+                    ((hbs) this).W3(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 104:
+                    String Ma = ((hbs) this).Ma();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Ma);
+                    return true;
+                case 105:
+                    ((hbs) this).h8(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 106:
+                    String Y4 = ((hbs) this).Y4();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Y4);
+                    return true;
+                case 107:
+                    String Y7 = ((hbs) this).Y7();
+                    parcel2.writeNoException();
+                    parcel2.writeString(Y7);
+                    return true;
+                case 108:
+                    String p8 = ((hbs) this).p8();
+                    parcel2.writeNoException();
+                    parcel2.writeString(p8);
+                    return true;
+                case 109:
+                    String na = ((hbs) this).na();
+                    parcel2.writeNoException();
+                    parcel2.writeString(na);
+                    return true;
+                case 110:
+                    String oa = ((hbs) this).oa();
+                    parcel2.writeNoException();
+                    parcel2.writeString(oa);
+                    return true;
+                case 111:
+                    String G0 = ((hbs) this).G0();
+                    parcel2.writeNoException();
+                    parcel2.writeString(G0);
+                    return true;
+                case 112:
+                    ((hbs) this).k6(parcel.readString());
+                    return true;
+                case 113:
+                    String c4 = ((hbs) this).c4();
+                    parcel2.writeNoException();
+                    parcel2.writeString(c4);
+                    return true;
+                case 114:
+                    int L2 = ((hbs) this).L2();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(L2);
+                    return true;
+                case 115:
+                    int ia = ((hbs) this).ia();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(ia);
+                    return true;
+                case 116:
+                    ((hbs) this).p9(parcel.readInt());
+                    parcel2.writeNoException();
+                    return true;
+                case 117:
+                    boolean q = ((hbs) this).q();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(q ? 1 : 0);
+                    return true;
+                case 118:
+                    ((hbs) this).s7(parcel.readInt() != 0);
+                    parcel2.writeNoException();
+                    return true;
+                case 119:
+                    boolean n7 = ((hbs) this).n7();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(n7 ? 1 : 0);
+                    return true;
+                case 120:
+                    ((hbs) this).g2(parcel.readInt() != 0);
+                    parcel2.writeNoException();
+                    return true;
+                case 121:
+                    boolean k9 = ((hbs) this).k9();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(k9 ? 1 : 0);
+                    return true;
+                case 122:
+                    ((hbs) this).e3(parcel.readInt() != 0);
+                    parcel2.writeNoException();
+                    return true;
+                case 123:
+                    boolean Ja = ((hbs) this).Ja();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(Ja ? 1 : 0);
+                    return true;
+                case 124:
+                    ((hbs) this).t9(parcel.readInt() != 0);
+                    parcel2.writeNoException();
+                    return true;
+                case 125:
+                    List<String> Ud = ((hbs) this).Ud();
+                    parcel2.writeNoException();
+                    parcel2.writeStringList(Ud);
+                    return true;
+                case 126:
+                    ((hbs) this).xf(parcel.createStringArrayList());
+                    parcel2.writeNoException();
+                    return true;
+                case 127:
+                    ((hbs) this).I3(parcel.readInt() != 0);
+                    parcel2.writeNoException();
+                    return true;
+                case 128:
+                    boolean Ob = ((hbs) this).Ob();
+                    parcel2.writeNoException();
+                    parcel2.writeInt(Ob ? 1 : 0);
+                    return true;
+                default:
+                    return super.onTransact(i, parcel, parcel2, i2);
+            }
+        }
+    }
+
+    String A5() throws RemoteException;
+
+    String Ab() throws RemoteException;
+
+    void B2(String str) throws RemoteException;
+
+    String Be() throws RemoteException;
+
+    byte[] Cf() throws RemoteException;
+
+    int D() throws RemoteException;
+
+    int D5() throws RemoteException;
+
+    int F1() throws RemoteException;
+
+    void F6(int i) throws RemoteException;
+
+    String G0() throws RemoteException;
+
+    void H2(String str) throws RemoteException;
+
+    String H3() throws RemoteException;
+
+    void H9(String str) throws RemoteException;
+
+    String Hf() throws RemoteException;
+
+    void I3(boolean z2) throws RemoteException;
+
+    String I6() throws RemoteException;
+
+    String Ia() throws RemoteException;
+
+    byte[] J2() throws RemoteException;
+
+    String J6() throws RemoteException;
+
+    String J8() throws RemoteException;
+
+    boolean Ja() throws RemoteException;
+
+    void K4(String str) throws RemoteException;
+
+    void Ka(String str) throws RemoteException;
+
+    int L2() throws RemoteException;
+
+    boolean La() throws RemoteException;
+
+    String Ld() throws RemoteException;
+
+    void M5(String str) throws RemoteException;
+
+    String Ma() throws RemoteException;
+
+    String Me() throws RemoteException;
+
+    String Mg() throws RemoteException;
+
+    void Oa(String str) throws RemoteException;
+
+    boolean Ob() throws RemoteException;
+
+    int P6() throws RemoteException;
+
+    void Q3(String str) throws RemoteException;
+
+    String Qc() throws RemoteException;
+
+    void Qf(String str) throws RemoteException;
+
+    String Qg() throws RemoteException;
+
+    void S1(String str) throws RemoteException;
+
+    void T4(String str) throws RemoteException;
+
+    String Ta() throws RemoteException;
+
+    List<String> Ud() throws RemoteException;
+
+    int V9() throws RemoteException;
+
+    void W3(String str) throws RemoteException;
+
+    Taillight W8() throws RemoteException;
+
+    AvatarDeckData Wf() throws RemoteException;
+
+    void X6(String str) throws RemoteException;
+
+    String Y4() throws RemoteException;
+
+    String Y6() throws RemoteException;
+
+    String Y7() throws RemoteException;
+
+    boolean Z1() throws RemoteException;
+
+    String Z2() throws RemoteException;
+
+    void Zb(String str) throws RemoteException;
+
+    String a2() throws RemoteException;
+
+    String a5() throws RemoteException;
+
+    void ac(String str) throws RemoteException;
+
+    void b8(long j) throws RemoteException;
+
+    String c4() throws RemoteException;
+
+    String c6() throws RemoteException;
+
+    String ce() throws RemoteException;
+
+    String da() throws RemoteException;
+
+    String de() throws RemoteException;
+
+    void dg(int i) throws RemoteException;
+
+    int e0() throws RemoteException;
+
+    int e2() throws RemoteException;
+
+    void e3(boolean z2) throws RemoteException;
+
+    void fh(String str) throws RemoteException;
+
+    void g2(boolean z2) throws RemoteException;
+
+    void g3(String str) throws RemoteException;
+
+    String getCountryCode() throws RemoteException;
+
+    String h5() throws RemoteException;
+
+    void h8(String str) throws RemoteException;
+
+    byte[] h9() throws RemoteException;
+
+    void he(String str) throws RemoteException;
+
+    int ia() throws RemoteException;
+
+    void ig(String str) throws RemoteException;
+
+    String j8() throws RemoteException;
+
+    String jc() throws RemoteException;
+
+    String k2() throws RemoteException;
+
+    void k6(String str) throws RemoteException;
+
+    boolean k9() throws RemoteException;
+
+    String ka() throws RemoteException;
+
+    int kf() throws RemoteException;
+
+    void l4(String str) throws RemoteException;
+
+    String l7() throws RemoteException;
+
+    boolean la() throws RemoteException;
+
+    String m5() throws RemoteException;
+
+    boolean n7() throws RemoteException;
+
+    String na() throws RemoteException;
+
+    String name() throws RemoteException;
+
+    UserAuthData o6() throws RemoteException;
+
+    boolean o7() throws RemoteException;
+
+    String oa() throws RemoteException;
+
+    String p8() throws RemoteException;
+
+    void p9(int i) throws RemoteException;
+
+    void q2(String str) throws RemoteException;
+
+    void q6(String str) throws RemoteException;
+
+    void s7(boolean z2) throws RemoteException;
+
+    ProxyInfo sa() throws RemoteException;
+
+    long sc() throws RemoteException;
+
+    void setNickName(String str) throws RemoteException;
+
+    String t2() throws RemoteException;
+
+    void t9(boolean z2) throws RemoteException;
+
+    void tg(long j) throws RemoteException;
+
+    void u5(String str) throws RemoteException;
+
+    void v9(String str) throws RemoteException;
+
+    byte x1() throws RemoteException;
+
+    void xf(ArrayList arrayList) throws RemoteException;
+
+    String ya() throws RemoteException;
+
+    String z7() throws RemoteException;
+}
+
+~~~
+
+## video/like/t9j.java
+~~~java
+package video.like;
+
+import com.ss.android.ugc.tools.mob.perform.Performance;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.json.JSONException;
+import org.json.JSONObject;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: classes3.dex */
+public final class t9j extends i5b implements v8b {
+    public int d;
+    public byte f;
+    public int g;
+    public long h;
+    public Uid c = Uid.invalidUid();
+    public int i = 1;
+    public int j = fvj.a();
+    public HashSet<String> k = new HashSet<>();
+    public HashMap<String, String> l = new HashMap<>();
+
+    @Override // sg.bigo.live.protocol.IProtocolCompat32
+    protected final int L() {
+        return 828189;
+    }
+
+    @Override // video.like.o2g
+    public final ByteBuffer marshall(ByteBuffer byteBuffer) {
+        A(this.c, byteBuffer);
+        byteBuffer.putInt(this.d);
+        byteBuffer.put(this.f);
+        byteBuffer.putInt(this.g);
+        byteBuffer.putLong(this.h);
+        byteBuffer.put((byte) 0);
+        byteBuffer.putInt(this.i);
+        byteBuffer.putInt(this.j);
+        h1l.u(byteBuffer, this.k, String.class);
+        h1l.a(byteBuffer, this.l, String.class);
+        return byteBuffer;
+    }
+
+    @Override // video.like.cyc
+    public final JSONObject marshallJson() throws JSONException {
+        JSONObject jSONObject = new JSONObject();
+        String stringValue = this.c.stringValue();
+        if (stringValue == null) {
+            stringValue = "";
+        }
+        jSONObject.put("uid", stringValue);
+        String valueOf = String.valueOf(this.d & 4294967295L);
+        if (valueOf == null) {
+            valueOf = "";
+        }
+        jSONObject.put("seqId", valueOf);
+        String valueOf2 = String.valueOf((int) this.f);
+        if (valueOf2 == null) {
+            valueOf2 = "";
+        }
+        jSONObject.put("tabType", valueOf2);
+        String valueOf3 = String.valueOf(this.g & 4294967295L);
+        if (valueOf3 == null) {
+            valueOf3 = "";
+        }
+        jSONObject.put(Performance.TOOL_PERFORMANCE_COUNT, valueOf3);
+        String w = xyc.w(this.h);
+        if (w == null) {
+            w = "";
+        }
+        jSONObject.put("last_postId", w);
+        String valueOf4 = String.valueOf(0);
+        if (valueOf4 == null) {
+            valueOf4 = "";
+        }
+        jSONObject.put("reqFrom", valueOf4);
+        String valueOf5 = String.valueOf(this.i & 4294967295L);
+        if (valueOf5 == null) {
+            valueOf5 = "";
+        }
+        jSONObject.put("platform", valueOf5);
+        String valueOf6 = String.valueOf(this.j & 4294967295L);
+        jSONObject.put("clientVersionCode", valueOf6 != null ? valueOf6 : "");
+        xyc.z("otherValue", this.l, jSONObject);
+        return jSONObject;
+    }
+
+    @Override // video.like.k5b
+    public final int seq() {
+        return this.d;
+    }
+
+    @Override // video.like.k5b
+    public final void setSeq(int i) {
+        this.d = i;
+    }
+
+    @Override // sg.bigo.live.protocol.IProtocolCompat32, video.like.o2g
+    public final int size() {
+        return C() + h1l.x(this.l) + h1l.y(this.k) + super.size() + 26;
+    }
+
+    @Override // sg.bigo.live.protocol.IProtocolCompat32
+    public final String toString() {
+        return "PCS_KKBatchGetVideoPost{uid=" + this.c + ", seqId=" + this.d + ", tabType=" + ((int) this.f) + ", count=" + this.g + ", last_postId=" + this.h + ", reqFrom=0, platform=" + this.i + ", clientVersionCode=" + this.j + '}' + super.toString();
+    }
+
+    @Override // video.like.cyc
+    public final void unMarshallJson(JSONObject jSONObject) throws JSONException {
+    }
+
+    @Override // video.like.o2g
+    public final void unmarshall(ByteBuffer byteBuffer) throws InvalidProtocolData {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // video.like.v8b
+    public final String y() {
+        byte b = this.f;
+        return b == 0 ? "USER_POST_VIDEO" : b == 1 ? "USER_LIKE_VIDEO" : "";
+    }
+}
+
+~~~
+
+## video/like/u9j.java
+~~~java
+package video.like;
+
+import com.ss.android.ugc.tools.mob.perform.Performance;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import m.x.common.pdata.VideoPost;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+
+/* loaded from: classes3.dex */
+public final class u9j extends j5b implements n7b, cyc {
+    public int g;
+    public byte h;
+    private int j;
+    public Uid f = Uid.invalidUid();
+    public ArrayList i = new ArrayList();
+    public HashMap<String, String> k = new HashMap<>();
+
+    @Override // sg.bigo.live.protocol.IProtocolCompat32
+    public final int L() {
+        return 828445;
+    }
+
+    @Override // sg.bigo.live.protocol.y, video.like.o2g
+    public final ByteBuffer marshall(ByteBuffer byteBuffer) {
+        super.marshall(byteBuffer);
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // video.like.k5b
+    public final int seq() {
+        return this.g;
+    }
+
+    @Override // video.like.k5b
+    public final void setSeq(int i) {
+        this.g = i;
+    }
+
+    @Override // sg.bigo.live.protocol.y, sg.bigo.live.protocol.IProtocolCompat32, video.like.o2g
+    public final int size() {
+        super.size();
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // sg.bigo.live.protocol.y, sg.bigo.live.protocol.IProtocolCompat32
+    public final String toString() {
+        return "PCS_KKBatchGetVideoPostRes{uid=" + this.f + ", seqId=" + this.g + ", tabType=" + ((int) this.h) + ", posts=" + this.i + ", otherVal=" + this.k + '}' + super.toString();
+    }
+
+    @Override // video.like.cyc
+    public final void unMarshallJson(JSONObject jSONObject) throws JSONException {
+        int optInt = jSONObject.optInt(Performance.TOOL_PERFORMANCE_CODE);
+        this.j = optInt;
+        if (optInt == 0) {
+            JSONObject optJSONObject = jSONObject.optJSONObject("result");
+            if (!optJSONObject.isNull("uid")) {
+                this.f = Uid.from(jSONObject.optLong("uid"));
+            }
+            if (!optJSONObject.isNull("seqId")) {
+                this.g = (int) xyc.b(optJSONObject, "seqId", 0L);
+            }
+            if (!optJSONObject.isNull("tabType")) {
+                this.h = xyc.v(optJSONObject, "tabType", (byte) 0);
+            }
+            if (!optJSONObject.isNull("posts")) {
+                JSONArray optJSONArray = optJSONObject.optJSONArray("posts");
+                int length = optJSONArray.length();
+                for (int i = 0; i < length; i++) {
+                    VideoPost videoPost = new VideoPost();
+                    videoPost.unMarshallJson(optJSONArray.optJSONObject(i));
+                    this.i.add(videoPost);
+                }
+            }
+            if (optJSONObject.isNull("otherVal")) {
+                return;
+            }
+            xyc.c(jSONObject, "otherVal", this.k, String.class, String.class);
+        }
+    }
+
+    @Override // sg.bigo.live.protocol.y, video.like.o2g
+    public final void unmarshall(ByteBuffer byteBuffer) throws InvalidProtocolData {
+        try {
+            super.unmarshall(byteBuffer);
+            this.f = D(byteBuffer);
+            this.g = byteBuffer.getInt();
+            this.h = byteBuffer.get();
+            H(byteBuffer, this.i, VideoPost.class);
+            if (byteBuffer.hasRemaining()) {
+                h1l.i(byteBuffer, this.k, String.class, String.class);
+            }
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    @Override // video.like.n7b
+    public final boolean x() {
+        int i = this.j;
+        return i == 0 || 200 == i;
+    }
+}
+
+~~~
+
+## sg/bigo/live/community/mediashare/puller/i0.java
+~~~java
+package sg.bigo.live.community.mediashare.puller;
+
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import m.x.common.pdata.VideoPost;
+import sg.bigo.live.community.mediashare.puller.s0;
+import sg.bigo.live.config.ABSettingsConsumer;
+import sg.bigo.live.config.ABSettingsDelegate;
+import sg.bigo.live.uid.Uid;
+import video.like.b0d;
+import video.like.gh6;
+import video.like.gpn;
+import video.like.hrp;
+import video.like.khq;
+import video.like.ll2;
+import video.like.qdp;
+import video.like.u7e;
+import video.like.vy7;
+
+/* loaded from: classes7.dex */
+public final class i0 extends j<VideoPost> {
+    public static final /* synthetic */ int A = 0;
+    private long j;
+    private long k;
+    private int n;
+    private String q;
+
+    /* renamed from: r, reason: collision with root package name */
+    private String f7693r;
+
+    /* renamed from: s, reason: collision with root package name */
+    @Nullable
+    private String f7694s;
+
+    @Nullable
+    private VideoPost t;
+    private boolean l = false;
+
+    /* renamed from: m, reason: collision with root package name */
+    @NonNull
+    private Uid f7692m = Uid.invalidUid();
+    private final ArrayList o = new ArrayList();
+    private boolean p = false;
+
+    final class z implements b0d {
+        final /* synthetic */ long v;
+        final /* synthetic */ boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ s0.b f7695x;
+        final /* synthetic */ boolean y;
+        final /* synthetic */ boolean z;
+
+        z(boolean z, boolean z2, s0.b bVar, boolean z3, long j) {
+            this.z = z;
+            this.y = z2;
+            this.f7695x = bVar;
+            this.w = z3;
+            this.v = j;
+        }
+
+        @Override // video.like.b0d
+        public final void y(int i) {
+            i0.this.P(i, this.f7695x, this.y);
+        }
+
+        @Override // video.like.b0d
+        public final void z(byte b, ArrayList arrayList, HashMap hashMap) {
+            boolean z = !"1".equals(hashMap.get("is_end"));
+            i0 i0Var = i0.this;
+            i0Var.b = z;
+            String str = (String) hashMap.get("reserve");
+            boolean z2 = this.z;
+            if (z2 && "list_end".equals(str)) {
+                i0Var.p = true;
+            }
+            boolean z3 = this.y;
+            boolean z4 = !z3 && z2;
+            if (z4 && i0Var.p) {
+                arrayList.addAll(0, i0Var.o);
+            } else if (i0Var.f7694s != null) {
+                i0.E0(i0Var, arrayList);
+            }
+            if (z2) {
+                i0Var.f7693r = str;
+            } else {
+                i0Var.q = str;
+            }
+            String str2 = (String) hashMap.get("constructing_list");
+            if (str2 != null && str2.equals("1")) {
+                qdp.y(new h0());
+            }
+            boolean y = u7e.y(arrayList);
+            s0.b bVar = this.f7695x;
+            if (y) {
+                if (z3 && b == 0) {
+                    i0Var.p0(true, arrayList, false, false);
+                    khq.w().m(i0Var.f7692m, arrayList);
+                }
+                i0Var.U(0, bVar, z3);
+                return;
+            }
+            if (!this.w) {
+                Iterator it = arrayList.iterator();
+                while (it.hasNext()) {
+                    VideoPost videoPost = (VideoPost) it.next();
+                    if (videoPost.e0() && !videoPost.y.isMyself()) {
+                        int i = i0.A;
+                        hrp.u("i0", "filter anonymity post " + videoPost.z);
+                        it.remove();
+                    }
+                }
+            }
+            i0Var.q0(arrayList, z3);
+            String str3 = (String) hashMap.get("next_postid");
+            if (!u7e.y(arrayList)) {
+                if (z2) {
+                    i0Var.k = ((VideoPost) arrayList.get(0)).z;
+                    if (!TextUtils.isEmpty(str3)) {
+                        try {
+                            i0Var.k = Long.parseLong(str3);
+                        } catch (Exception unused) {
+                            int i2 = i0.A;
+                            hrp.x("i0", "parseNextPostId exception!");
+                        }
+                    }
+                    if (i0Var.t != null) {
+                        if (this.v == i0Var.t.z) {
+                            arrayList.add(i0Var.t);
+                        }
+                    }
+                } else {
+                    i0Var.j = ((VideoPost) ll2.z(1, arrayList)).z;
+                    if (!TextUtils.isEmpty(str3)) {
+                        try {
+                            i0Var.j = Long.parseLong(str3);
+                        } catch (Exception unused2) {
+                            int i3 = i0.A;
+                            hrp.x("i0", "parseNextPostId exception!");
+                        }
+                    }
+                }
+                Iterator it2 = arrayList.iterator();
+                while (it2.hasNext()) {
+                    VideoPost videoPost2 = (VideoPost) it2.next();
+                    if (videoPost2.D0()) {
+                        i0Var.o.add(videoPost2);
+                        i0Var.n++;
+                    }
+                }
+            }
+            i0Var.p0(z3, arrayList, false, z4);
+            if (z3 && b == 0) {
+                khq.w().m(i0Var.f7692m, arrayList);
+            }
+            i0Var.U(arrayList.size(), bVar, z3);
+        }
+    }
+
+    static void E0(i0 i0Var, ArrayList arrayList) {
+        i0Var.getClass();
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            VideoPost videoPost = (VideoPost) it.next();
+            if (videoPost != null) {
+                Iterator it2 = i0Var.o.iterator();
+                while (it2.hasNext()) {
+                    if (((VideoPost) it2.next()).z == videoPost.z) {
+                        it.remove();
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void A() {
+    }
+
+    @Nullable
+    public final String F0() {
+        return this.f7694s;
+    }
+
+    public final int G0() {
+        return this.n;
+    }
+
+    public final void H0(List<gpn> list) {
+        ArrayList arrayList = new ArrayList();
+        for (gpn gpnVar : list) {
+            VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+            videoSimpleItem.readFromProto(gpnVar, false);
+            arrayList.add(videoSimpleItem.toVideoPost());
+        }
+        q0(arrayList, true);
+        q(arrayList);
+    }
+
+    public final boolean I0() {
+        return this.p;
+    }
+
+    public final void J0() {
+        this.l = true;
+    }
+
+    public final void K0(@Nullable VideoPost videoPost, String str) {
+        this.f7694s = str;
+        this.t = videoPost;
+        if (videoPost != null) {
+            if ("1".equals(str)) {
+                this.k = videoPost.z;
+            } else {
+                this.j = videoPost.z;
+            }
+        }
+    }
+
+    public final void L0(@NonNull Uid uid) {
+        gh6.f(uid, "uid == null");
+        this.f7692m = uid;
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    protected final <R> void c(boolean z2, R r2, @Nullable s0.b bVar) {
+        d(z2, bVar);
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    protected final void d(boolean z2, @Nullable s0.b bVar) {
+        String str = null;
+        if (z2) {
+            if (this.f7694s == null) {
+                this.j = 0L;
+                this.k = 0L;
+                this.o.clear();
+                this.p = false;
+            }
+            this.n = 0;
+            this.q = null;
+            this.f7693r = null;
+        }
+        try {
+            boolean isMyself = this.f7692m.isMyself();
+            String profileRecommendStrategy = ABSettingsDelegate.INSTANCE.getProfileRecommendStrategy();
+            if (!isMyself && profileRecommendStrategy != null && profileRecommendStrategy.equals("1")) {
+                str = "ab_a";
+            }
+            String str2 = str;
+            vy7.z.getClass();
+            vy7.z.u();
+            boolean equals = "1".equals(this.f7694s);
+            long j = equals ? this.k : this.j;
+            String str3 = equals ? this.f7693r : this.q;
+            sg.bigo.live.manager.video.x.W(z2 && ABSettingsConsumer.L2(), this.f7692m, (byte) 0, this.l, equals ? 12 : 30, j, str2, str3, this.f7694s, new z(equals, z2, bVar, isMyself, j));
+        } catch (Exception unused) {
+            P(9, bVar, z2);
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.j, sg.bigo.live.community.mediashare.puller.s0
+    protected final void g0() {
+        super.g0();
+        this.j = 0L;
+        this.f7692m = Uid.invalidUid();
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void h0() {
+    }
+}
+
+~~~
+
+## sg/bigo/live/manager/video/x.java
+~~~java
+package sg.bigo.live.manager.video;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.facebook.imagepipeline.common.Priority;
+import com.facebook.imagepipeline.request.ImageRequestBuilder;
+import com.fyber.inneractive.sdk.external.InneractiveMediationDefs;
+import com.unity3d.services.ads.gmascar.utils.ScarConstants;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.iheima.push.localcache.LocalPushStats;
+import com.yy.sdk.module.videocommunity.data.LiveSimpleItem;
+import com.yy.sdk.module.videocommunity.data.MSenseArGroup;
+import com.yy.sdk.module.videocommunity.data.MusicMagicGroup;
+import com.yy.sdk.module.videocommunity.data.SMusicTypeInfo;
+import com.yy.sdk.module.videocommunity.data.SVideoEffectInfos;
+import com.yy.sdk.module.videocommunity.data.VideoDistanceItem;
+import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
+import com.yy.sdk.protocol.videocommunity.PublishLinkData;
+import com.yy.sdk.protocol.videocommunity.RecContext;
+import com.yy.sdk.protocol.videocommunity.snsmsg.KKMsgAttriMapInfo;
+import com.yysdk.mobile.vpsdk.VPSDKCommon;
+import java.io.File;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.Vector;
+import kotlin.jvm.internal.Intrinsics;
+import m.x.common.pdata.VideoPost;
+import m.x.common.utils.Utils;
+import m.x.common.utils.text.Extractor;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import sg.bigo.live.aidl.RoomStruct;
+import sg.bigo.live.bigostat.info.shortvideo.LikeBaseReporter;
+import sg.bigo.live.community.mediashare.livesquare.LiveSquareLuckyBoxDialog;
+import sg.bigo.live.community.mediashare.puller.v;
+import sg.bigo.live.database.content.KKProvider;
+import sg.bigo.live.database.content.VideoEffectCacheProviderV2;
+import sg.bigo.live.database.utils.MusicCacheHelper;
+import sg.bigo.live.database.utils.MusicDetailDbUtil;
+import sg.bigo.live.database.utils.SenseArMaterialWrapper;
+import sg.bigo.live.filetransfer.OnMutiUploadListener;
+import sg.bigo.live.filetransfer.ext.muti.utils.DownloadSwitcher;
+import sg.bigo.live.home.newlive.proto.FirstLevelTabInfo;
+import sg.bigo.live.produce.record.RecorderInputFragment;
+import sg.bigo.live.recommend.OptType;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.live.utils.CommonSettingConsumerKt;
+import video.like.a7j;
+import video.like.ajk;
+import video.like.ana;
+import video.like.aqi;
+import video.like.ara;
+import video.like.ari;
+import video.like.b0d;
+import video.like.b6l;
+import video.like.b7j;
+import video.like.bds;
+import video.like.bna;
+import video.like.bqi;
+import video.like.bra;
+import video.like.bri;
+import video.like.c7j;
+import video.like.ckj;
+import video.like.cna;
+import video.like.cqi;
+import video.like.d0d;
+import video.like.d1d;
+import video.like.d2m;
+import video.like.d7j;
+import video.like.daj;
+import video.like.djj;
+import video.like.dkj;
+import video.like.dna;
+import video.like.dqi;
+import video.like.e7e;
+import video.like.e7j;
+import video.like.eaj;
+import video.like.ejj;
+import video.like.ejk;
+import video.like.ekj;
+import video.like.ena;
+import video.like.enh;
+import video.like.eqi;
+import video.like.f7e;
+import video.like.f7j;
+import video.like.faj;
+import video.like.fna;
+import video.like.fpj;
+import video.like.fpn;
+import video.like.fvj;
+import video.like.g7j;
+import video.like.gaj;
+import video.like.gn0;
+import video.like.gri;
+import video.like.gui;
+import video.like.h7j;
+import video.like.h83;
+import video.like.hbs;
+import video.like.hij;
+import video.like.hmk;
+import video.like.hoe;
+import video.like.hrp;
+import video.like.hui;
+import video.like.hxe;
+import video.like.hy8;
+import video.like.iui;
+import video.like.jfm;
+import video.like.jmj;
+import video.like.jpi;
+import video.like.js4;
+import video.like.jui;
+import video.like.kmj;
+import video.like.kn4;
+import video.like.kp0;
+import video.like.kpi;
+import video.like.kqi;
+import video.like.kvd;
+import video.like.kvn;
+import video.like.l5i;
+import video.like.laj;
+import video.like.lvn;
+import video.like.lwa;
+import video.like.m2b;
+import video.like.m7r;
+import video.like.mm8;
+import video.like.mqi;
+import video.like.ms4;
+import video.like.n1l;
+import video.like.naj;
+import video.like.noi;
+import video.like.o1d;
+import video.like.o7b;
+import video.like.ooi;
+import video.like.oqi;
+import video.like.oui;
+import video.like.oyi;
+import video.like.ozj;
+import video.like.p1l;
+import video.like.p3n;
+import video.like.p6c;
+import video.like.pki;
+import video.like.q0i;
+import video.like.qki;
+import video.like.qqi;
+import video.like.r8n;
+import video.like.rli;
+import video.like.s1l;
+import video.like.sio;
+import video.like.sli;
+import video.like.sph;
+import video.like.spi;
+import video.like.sqi;
+import video.like.srm;
+import video.like.st1;
+import video.like.t1l;
+import video.like.t4m;
+import video.like.t9j;
+import video.like.tcf;
+import video.like.tjf;
+import video.like.tpi;
+import video.like.tqa;
+import video.like.tqi;
+import video.like.tx7;
+import video.like.u4m;
+import video.like.u7e;
+import video.like.u9j;
+import video.like.uab;
+import video.like.uji;
+import video.like.ulj;
+import video.like.uob;
+import video.like.upi;
+import video.like.uqa;
+import video.like.uqi;
+import video.like.v4m;
+import video.like.v9j;
+import video.like.vab;
+import video.like.vlj;
+import video.like.vp7;
+import video.like.vqa;
+import video.like.vqi;
+import video.like.w9j;
+import video.like.wjf;
+import video.like.wlo;
+import video.like.wp7;
+import video.like.wpi;
+import video.like.wqa;
+import video.like.wqi;
+import video.like.x29;
+import video.like.xe7;
+import video.like.xkh;
+import video.like.xqa;
+import video.like.xqi;
+import video.like.xtk;
+import video.like.xxe;
+import video.like.y0j;
+import video.like.y1g;
+import video.like.y5m;
+import video.like.y6j;
+import video.like.yk3;
+import video.like.ypi;
+import video.like.yqa;
+import video.like.yzj;
+import video.like.z0j;
+import video.like.zpi;
+
+/* loaded from: classes3.dex */
+public final class x {
+    private static final Handler z = new Handler(Looper.getMainLooper());
+    private static final Context y = gn0.w().getApplicationContext();
+
+    /* renamed from: x, reason: collision with root package name */
+    public static final byte f8351x = 1;
+    public static final byte w = 1;
+    public static int v = 0;
+    public static final String[] u = {"new_user_auto_play_default0", "new_user_auto_play_exp1", "new_user_auto_play_exp2", "new_user_auto_play_exp3", "new_user_auto_play_exp4", "new_user_auto_play_exp5"};
+    public static int a = 1;
+
+    final class a implements q0i.z<List<MusicMagicGroup>> {
+        final /* synthetic */ upi z;
+
+        a(upi upiVar) {
+            this.z = upiVar;
+        }
+
+        @Override // video.like.jh
+        /* renamed from: call */
+        public final void mo616call(Object obj) {
+            enh.x().w(1, this.z, new sg.bigo.live.manager.video.n(this, (sio) obj));
+        }
+    }
+
+    final class a0 extends u4m<z0j> {
+        final /* synthetic */ fna val$listener;
+        final /* synthetic */ y0j val$req;
+        final /* synthetic */ long val$startTs;
+
+        final class z implements Runnable {
+            final /* synthetic */ int z;
+
+            z(int i) {
+                this.z = i;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                fna fnaVar = a0.this.val$listener;
+                if (fnaVar != null) {
+                    try {
+                        fnaVar.G3(this.z);
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        a0(fna fnaVar, y0j y0jVar, long j) {
+            this.val$listener = fnaVar;
+            this.val$req = y0jVar;
+            this.val$startTs = j;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            tjf.w("VideoLetTag", "getNearByVideoPost failed", th);
+            x.z.post(new z(i));
+            f7e.y(this.val$req, null, -1L);
+            String str = this.val$req.i;
+            str.getClass();
+            if (str.equals("WELOG_LATEST")) {
+                if (i == 13) {
+                    e7e.w((byte) 2, this.val$req.c).h();
+                    return;
+                } else {
+                    e7e.w((byte) 2, this.val$req.c).f(i, -1, SystemClock.elapsedRealtime());
+                    return;
+                }
+            }
+            if (str.equals("WELOG_NEARBY")) {
+                if (i == 13) {
+                    e7e.w((byte) 3, this.val$req.c).h();
+                } else {
+                    e7e.w((byte) 3, this.val$req.c).f(i, -1, SystemClock.elapsedRealtime());
+                }
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(z0j z0jVar) {
+            x.f(this.val$listener, z0jVar);
+            f7e.y(this.val$req, z0jVar, SystemClock.elapsedRealtime() - this.val$startTs);
+            String str = this.val$req.i;
+            str.getClass();
+            if (str.equals("WELOG_LATEST")) {
+                e7e.w((byte) 2, this.val$req.c).f(z0jVar.h, z0jVar.j.size(), SystemClock.elapsedRealtime());
+            } else if (str.equals("WELOG_NEARBY")) {
+                e7e.w((byte) 3, this.val$req.c).f(z0jVar.h, z0jVar.j.size(), SystemClock.elapsedRealtime());
+            }
+        }
+    }
+
+    final class b extends u4m<kpi> {
+        final /* synthetic */ u4m val$listener;
+
+        b(u4m u4mVar) {
+            this.val$listener = u4mVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            u4m u4mVar = this.val$listener;
+            if (u4mVar != null) {
+                u4mVar.onFail(th, i);
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(kpi kpiVar) {
+            u4m u4mVar = this.val$listener;
+            if (u4mVar != null) {
+                u4mVar.onResponse(kpiVar);
+            }
+        }
+    }
+
+    public interface b0 {
+        void y(int i);
+
+        void z();
+    }
+
+    final class c extends u4m<tpi> {
+        final /* synthetic */ xqa val$listener;
+        final /* synthetic */ int val$startIndex;
+
+        final class z implements Runnable {
+            final /* synthetic */ int z;
+
+            z(int i) {
+                this.z = i;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                xqa xqaVar = c.this.val$listener;
+                if (xqaVar != null) {
+                    try {
+                        xqaVar.rb(this.z);
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        c(int i, xqa xqaVar) {
+            this.val$startIndex = i;
+            this.val$listener = xqaVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            x.z.post(new z(i));
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(tpi tpiVar) {
+            int i = tpiVar.y;
+            if (i == 0) {
+                x.c(this.val$listener, tpiVar);
+            } else {
+                onFail(null, i);
+            }
+        }
+    }
+
+    public interface c0 {
+        void y();
+
+        void z(jui juiVar);
+    }
+
+    final class d extends u4m<qki> {
+        final /* synthetic */ byte val$action;
+        final /* synthetic */ long val$id;
+        final /* synthetic */ vqa val$listener;
+
+        final class z implements Runnable {
+            z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                vqa vqaVar = d.this.val$listener;
+                if (vqaVar != null) {
+                    try {
+                        vqaVar.d8(1);
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        d(vqa vqaVar, long j, byte b) {
+            this.val$listener = vqaVar;
+            this.val$id = j;
+            this.val$action = b;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            x.z.post(new z());
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(qki qkiVar) {
+            x.g(this.val$id, this.val$action, qkiVar, this.val$listener);
+        }
+    }
+
+    public interface d0 {
+        void R(HashMap hashMap);
+
+        void z();
+    }
+
+    final class e extends u4m<com.yy.sdk.protocol.partial.y> {
+        private com.yy.sdk.protocol.partial.y mWrapper;
+        final /* synthetic */ boolean val$isHotPopular;
+        final /* synthetic */ boolean val$isLiveSingleSlide;
+        final /* synthetic */ m2b val$listener;
+        final /* synthetic */ int val$liveSingleListSlideType;
+        final /* synthetic */ ejk val$params;
+        final /* synthetic */ boolean val$reportVisitor;
+        final /* synthetic */ y0j val$req;
+        final /* synthetic */ long val$startMs;
+
+        final class z implements Runnable {
+            final /* synthetic */ int z;
+
+            z(int i) {
+                this.z = i;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                m2b m2bVar = e.this.val$listener;
+                if (m2bVar != null) {
+                    m2bVar.z(this.z);
+                }
+            }
+        }
+
+        e(ejk ejkVar, m2b m2bVar, y0j y0jVar, int i, long j, boolean z2, boolean z3, boolean z4) {
+            this.val$params = ejkVar;
+            this.val$listener = m2bVar;
+            this.val$req = y0jVar;
+            this.val$liveSingleListSlideType = i;
+            this.val$startMs = j;
+            this.val$reportVisitor = z2;
+            this.val$isHotPopular = z3;
+            this.val$isLiveSingleSlide = z4;
+        }
+
+        @Override // video.like.u2l
+        public com.yy.sdk.protocol.partial.y createNewInstance() {
+            try {
+                boolean z2 = this.val$params.f12761r;
+                if (z2) {
+                    if (this.mWrapper == null) {
+                    }
+                    return this.mWrapper;
+                }
+                if (z2) {
+                    this.mWrapper = new com.yy.sdk.protocol.partial.z();
+                } else {
+                    this.mWrapper = new ajk();
+                }
+                return this.mWrapper;
+            } catch (IllegalAccessException e) {
+                tjf.w("VideoLetTag", "", e);
+                return null;
+            } catch (InstantiationException e2) {
+                tjf.w("VideoLetTag", "", e2);
+                return null;
+            }
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            hrp.w("VideoLetTag", "handleVideoResponse error", th);
+            if (this.val$reportVisitor) {
+                sg.bigo.live.pref.z.x().u0.a(true);
+            }
+            x.z.post(new z(i));
+            f7e.y(this.val$req, null, -1L);
+            boolean equals = "WELOG_FEATURED".equals(this.val$req.i);
+            boolean equals2 = "WELOG_FOLLOW_V2".equals(this.val$req.i);
+            byte b = this.val$isHotPopular ? (byte) 1 : equals ? (byte) 5 : equals2 ? (byte) 7 : this.val$isLiveSingleSlide ? (byte) 9 : (byte) 0;
+            e7e w = e7e.w(b, this.val$req.c);
+            if (b == 1) {
+                String str = (String) this.val$params.d.get("new_maintab_ab");
+                w.n(str);
+                if (str != null && str.equals("1")) {
+                    w.i(Integer.valueOf(this.val$params.c0), "has_custom_video_flow");
+                    w.i(Long.valueOf(this.val$params.d0), "custom_video_flow_before_update_cost");
+                    w.i(Long.valueOf(this.val$params.e0), "custom_video_flow_and_updated_cost");
+                }
+            }
+            w.i(getExtrasJson(), "linkd_detail");
+            if (this.val$isHotPopular || equals || equals2 || this.val$isLiveSingleSlide) {
+                if (i == 13) {
+                    w.h();
+                } else {
+                    w.f(i, -1, SystemClock.elapsedRealtime());
+                }
+            }
+            hoe.z.getClass();
+            LikeBaseReporter likeBaseReporter = LikeBaseReporter.getInstance(0, hoe.class);
+            Intrinsics.checkNotNullExpressionValue(likeBaseReporter, "getInstance(...)");
+            hoe hoeVar = (hoe) likeBaseReporter;
+            if (hxe.z(this.val$params.b) && this.val$params.v == 1 && i == 13) {
+                long elapsedRealtime = SystemClock.elapsedRealtime() - this.val$startMs;
+                String str2 = this.val$req.j.reserve.get(RecContext.RESERVE_KEY_FIRST_LABEL);
+                String str3 = this.val$req.j.reserve.get(RecContext.RESERVE_KEY_SECOND_LABEL);
+                y0j y0jVar = this.val$req;
+                hoeVar.z(0, elapsedRealtime, str2, str3, y0jVar.i, Integer.valueOf(y0jVar.g), this.val$req.j.reserve.get("req_from"), this.val$req.j.reserve.get("refer_from"), this.val$req.j.reserve.get(RecContext.RESERVE_KEY_REQUEST_TYPE), this.val$req.j.reserve.get(RecContext.RESERVE_KEY_DISPLAY_TYPE), false, this.val$params.f12761r, null, 0, i);
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(com.yy.sdk.protocol.partial.y yVar) {
+            x.i(yVar, this.val$listener, this.val$req, this.val$params, getExtrasJson(), this.val$liveSingleListSlideType);
+            markTimePoint("biz.end");
+            int size = yVar.k().size();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.val$startMs;
+            hoe.z.getClass();
+            LikeBaseReporter likeBaseReporter = LikeBaseReporter.getInstance(0, hoe.class);
+            Intrinsics.checkNotNullExpressionValue(likeBaseReporter, "getInstance(...)");
+            hoe hoeVar = (hoe) likeBaseReporter;
+            if (hxe.z(this.val$params.b) && this.val$params.v == 1) {
+                String str = this.val$req.j.reserve.get(RecContext.RESERVE_KEY_FIRST_LABEL);
+                String str2 = this.val$req.j.reserve.get(RecContext.RESERVE_KEY_SECOND_LABEL);
+                y0j y0jVar = this.val$req;
+                hoeVar.z(size, elapsedRealtime, str, str2, y0jVar.i, Integer.valueOf(y0jVar.g), this.val$req.j.reserve.get("req_from"), this.val$req.j.reserve.get("refer_from"), this.val$req.j.reserve.get(RecContext.RESERVE_KEY_REQUEST_TYPE), this.val$req.j.reserve.get(RecContext.RESERVE_KEY_DISPLAY_TYPE), yVar.z(), this.val$params.f12761r, yVar.u(), yVar.i(), yVar.g());
+            }
+        }
+    }
+
+    public interface e0 {
+        void onFail(int i);
+
+        void z(ArrayList arrayList, boolean z);
+    }
+
+    final class f extends u4m<h7j> {
+        final /* synthetic */ dna val$listener;
+
+        final class z implements Runnable {
+            z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                try {
+                    f.this.val$listener.Ad(13);
+                } catch (RemoteException unused) {
+                }
+            }
+        }
+
+        f(dna dnaVar) {
+            this.val$listener = dnaVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            x.z.post(new z());
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(h7j h7jVar) {
+            dna dnaVar = this.val$listener;
+            if (dnaVar != null) {
+                x.u(dnaVar, h7jVar);
+            }
+        }
+    }
+
+    public interface f0 {
+        void y(int i);
+
+        void z();
+    }
+
+    final class g extends u4m<b7j> {
+        final /* synthetic */ bna val$listener;
+
+        final class z implements Runnable {
+            z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                try {
+                    g.this.val$listener.O7(13);
+                } catch (RemoteException unused) {
+                }
+            }
+        }
+
+        g(bna bnaVar) {
+            this.val$listener = bnaVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            x.z.post(new z());
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(b7j b7jVar) {
+            bna bnaVar = this.val$listener;
+            if (bnaVar != null) {
+                x.x(bnaVar, b7jVar);
+            }
+        }
+    }
+
+    final class h extends u4m<f7j> {
+        final /* synthetic */ dna val$listener;
+
+        final class z implements Runnable {
+            z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                try {
+                    h.this.val$listener.Ad(13);
+                } catch (RemoteException unused) {
+                }
+            }
+        }
+
+        h(dna dnaVar) {
+            this.val$listener = dnaVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            x.z.post(new z());
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(f7j f7jVar) {
+            dna dnaVar = this.val$listener;
+            if (dnaVar != null) {
+                x.v(dnaVar, f7jVar);
+            }
+        }
+    }
+
+    final class i extends v4m<eaj> {
+        final /* synthetic */ b0d val$listener;
+
+        i(b0d b0dVar) {
+            this.val$listener = b0dVar;
+        }
+
+        @Override // video.like.t4m
+        public String getTimePoints() {
+            return super.getTimePoints();
+        }
+
+        @Override // video.like.t4m
+        public void markTimePoint(String str) {
+            super.markTimePoint(str);
+        }
+
+        @Override // video.like.t4m
+        public void markTimePoint(String str, long j) {
+            super.markTimePoint(str, j);
+        }
+
+        @Override // video.like.t4m
+        public boolean needRawResponse() {
+            return super.needRawResponse();
+        }
+
+        @Override // video.like.t4m
+        public void onError(int i) {
+            h83.x(i, "onError: ", "VideoLetTag");
+            super.onError(i);
+        }
+
+        @Override // video.like.t4m
+        public void onPartialResponse(byte b, ByteBuffer byteBuffer, int i, boolean z) {
+            super.onPartialResponse(b, byteBuffer, i, z);
+        }
+
+        @Override // video.like.t4m
+        public void onRemoveSend(boolean z) {
+            super.onRemoveSend(z);
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(ByteBuffer byteBuffer, boolean z, int i, int i2, String str) {
+            super.onResponse(byteBuffer, z, i, i2, str);
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(eaj eajVar) {
+            b0d b0dVar = this.val$listener;
+            byte b = x.f8351x;
+            if (b0dVar != null) {
+                ArrayList<VideoPost> arrayList = eajVar.g;
+                if (arrayList != null) {
+                    Iterator<VideoPost> it = arrayList.iterator();
+                    while (it.hasNext()) {
+                        VideoPost next = it.next();
+                        next.J0();
+                        HashMap<Short, Integer> hashMap = next.C;
+                        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 13)) {
+                            next.f6373r = 0;
+                        } else {
+                            Integer num = hashMap.get((short) 13);
+                            next.f6373r = num == null ? 0 : num.intValue();
+                        }
+                        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 34)) {
+                            next.f6374s = 0;
+                        } else {
+                            Integer num2 = hashMap.get((short) 34);
+                            next.f6374s = num2 == null ? 0 : num2.intValue();
+                        }
+                    }
+                }
+                kvd.J(false, b0dVar, (byte) 0, eajVar.g, null);
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onTimeout() {
+            tjf.x("VideoLetTag", "getVideoPostById timeout");
+            kvd.I(this.val$listener, 13);
+        }
+    }
+
+    final class j extends t4m<w9j> {
+        final /* synthetic */ kvn val$wrapper;
+
+        j(kvn kvnVar) {
+            this.val$wrapper = kvnVar;
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(w9j w9jVar) {
+            int i = w9jVar.f;
+            x.h(w9jVar.i, w9jVar.g, this.val$wrapper);
+        }
+
+        @Override // video.like.t4m
+        public void onTimeout() {
+            kvn kvnVar = this.val$wrapper;
+            if (kvnVar != null) {
+                try {
+                    kvnVar.onOpFailed(13);
+                } catch (RemoteException unused) {
+                }
+            }
+        }
+    }
+
+    final class k extends t4m<gaj> {
+        final /* synthetic */ kvn val$wrapper;
+
+        k(kvn kvnVar) {
+            this.val$wrapper = kvnVar;
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(gaj gajVar) {
+            int i = gajVar.f;
+            x.h(gajVar.h, gajVar.g, this.val$wrapper);
+        }
+
+        @Override // video.like.t4m
+        public void onTimeout() {
+            kvn kvnVar = this.val$wrapper;
+            if (kvnVar != null) {
+                try {
+                    kvnVar.onOpFailed(13);
+                } catch (RemoteException unused) {
+                }
+            }
+        }
+    }
+
+    final class l extends u4m<u9j> {
+        final /* synthetic */ b0d val$listener;
+        final /* synthetic */ boolean val$needFastResponse;
+        final /* synthetic */ t9j val$req;
+        final /* synthetic */ long val$startTs;
+
+        l(b0d b0dVar, t9j t9jVar, boolean z, long j) {
+            this.val$listener = b0dVar;
+            this.val$req = t9jVar;
+            this.val$needFastResponse = z;
+            this.val$startTs = j;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            kvd.I(this.val$listener, i);
+            f7e.y(this.val$req, null, -1L);
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(u9j u9jVar) {
+            m7r.f15999x = SystemClock.elapsedRealtime();
+            boolean z = this.val$needFastResponse;
+            b0d b0dVar = this.val$listener;
+            byte b = x.f8351x;
+            if (b0dVar != null) {
+                kvd.J(z, b0dVar, u9jVar.h, u9jVar.i, u9jVar.k);
+            }
+            f7e.y(this.val$req, u9jVar, SystemClock.elapsedRealtime() - this.val$startTs);
+        }
+    }
+
+    final class m extends t4m<vlj> {
+        final /* synthetic */ bra val$listener;
+        final /* synthetic */ o1d val$wrapper;
+
+        final class z implements Runnable {
+            z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                bra braVar = m.this.val$listener;
+                if (braVar != null) {
+                    try {
+                        braVar.ve(13);
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        m(o1d o1dVar, bra braVar) {
+            this.val$wrapper = o1dVar;
+            this.val$listener = braVar;
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(vlj vljVar) {
+            o1d o1dVar = this.val$wrapper;
+            byte b = x.f8351x;
+            if (o1dVar != null) {
+                try {
+                    int i = vljVar.h;
+                    if (i == 0) {
+                        o1dVar.d9(vljVar.f, vljVar.g, vljVar.h().uintValue(), vljVar.h);
+                    } else {
+                        o1dVar.ve(i);
+                    }
+                } catch (Exception unused) {
+                }
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onTimeout() {
+            x.z.post(new z());
+        }
+    }
+
+    final class n extends y5m<wp7> {
+        final /* synthetic */ y5m val$callback;
+
+        n(y5m y5mVar) {
+            this.val$callback = y5mVar;
+        }
+
+        @Override // video.like.y5m
+        public void onUIResponse(wp7 wp7Var) {
+            y5m y5mVar = this.val$callback;
+            if (y5mVar != null) {
+                y5mVar.onUIResponse(wp7Var);
+            }
+        }
+
+        @Override // video.like.y5m
+        public void onUITimeout() {
+            y5m y5mVar = this.val$callback;
+            if (y5mVar != null) {
+                y5mVar.onUITimeout();
+            }
+        }
+    }
+
+    final class o extends u4m<dkj> {
+        final /* synthetic */ yqa val$listener;
+        final /* synthetic */ int val$startIndex;
+
+        final class z implements Runnable {
+            z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                yqa yqaVar = o.this.val$listener;
+                if (yqaVar != null) {
+                    try {
+                        yqaVar.W2();
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        o(yqa yqaVar, int i) {
+            this.val$listener = yqaVar;
+            this.val$startIndex = i;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            x.z.post(new z());
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(dkj dkjVar) {
+            x.d(this.val$listener, dkjVar);
+        }
+    }
+
+    final class p extends y5m<kmj> {
+        final /* synthetic */ o7b val$listener;
+
+        p(o7b o7bVar) {
+            this.val$listener = o7bVar;
+        }
+
+        @Override // video.like.y5m
+        public void onUIResponse(kmj kmjVar) {
+            int i = kmjVar.y;
+            try {
+                if (i == 0 || i == 200) {
+                    this.val$listener.w();
+                } else {
+                    this.val$listener.onOpFailed(i);
+                }
+            } catch (RemoteException unused) {
+            }
+        }
+
+        @Override // video.like.y5m
+        public void onUITimeout() {
+            try {
+                this.val$listener.onOpFailed(13);
+            } catch (RemoteException unused) {
+            }
+        }
+    }
+
+    final class q extends y5m<sli> {
+        final /* synthetic */ b0 val$callback;
+
+        q(b0 b0Var) {
+            this.val$callback = b0Var;
+        }
+
+        @Override // video.like.y5m
+        public void onUIResponse(sli sliVar) {
+            b0 b0Var = this.val$callback;
+            if (b0Var != null) {
+                b0Var.y(sliVar.y);
+            }
+        }
+
+        @Override // video.like.y5m
+        public void onUITimeout() {
+            b0 b0Var = this.val$callback;
+            if (b0Var != null) {
+                b0Var.z();
+            }
+        }
+    }
+
+    final class r extends t4m<ejj> {
+        final /* synthetic */ f0 val$callback;
+
+        r(f0 f0Var) {
+            this.val$callback = f0Var;
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(ejj ejjVar) {
+            f0 f0Var = this.val$callback;
+            if (f0Var != null) {
+                f0Var.y(ejjVar.y);
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onTimeout() {
+            f0 f0Var = this.val$callback;
+            if (f0Var != null) {
+                f0Var.z();
+            }
+        }
+    }
+
+    final class s extends u4m<jui> {
+        final /* synthetic */ c0 val$callback;
+
+        s(c0 c0Var) {
+            this.val$callback = c0Var;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            this.val$callback.y();
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(jui juiVar) {
+            this.val$callback.z(juiVar);
+        }
+    }
+
+    final class t extends u4m<hui> {
+        final /* synthetic */ d0 val$callback;
+
+        t(d0 d0Var) {
+            this.val$callback = d0Var;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            d0 d0Var = this.val$callback;
+            if (d0Var != null) {
+                d0Var.z();
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(hui huiVar) {
+            d0 d0Var = this.val$callback;
+            if (d0Var == null || huiVar == null) {
+                return;
+            }
+            d0Var.R(huiVar.y);
+        }
+    }
+
+    final class u implements q0i.z<Vector<SVideoEffectInfos>> {
+        final /* synthetic */ oqi z;
+
+        u(oqi oqiVar) {
+            this.z = oqiVar;
+        }
+
+        @Override // video.like.jh
+        /* renamed from: call */
+        public final void mo616call(Object obj) {
+            s1l.v().y(this.z, new sg.bigo.live.manager.video.m(this, (sio) obj));
+        }
+    }
+
+    final class v extends u4m<xqi> {
+        final /* synthetic */ u4m val$callback;
+
+        v(u4m u4mVar) {
+            this.val$callback = u4mVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            u4m u4mVar = this.val$callback;
+            if (u4mVar != null) {
+                u4mVar.onFail(th, i);
+            }
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(xqi xqiVar) {
+            u4m u4mVar = this.val$callback;
+            if (u4mVar != null) {
+                u4mVar.onResponse(xqiVar);
+            }
+        }
+    }
+
+    final class w implements q0i.z<List<MSenseArGroup>> {
+        final /* synthetic */ kqi z;
+
+        w(kqi kqiVar) {
+            this.z = kqiVar;
+        }
+
+        @Override // video.like.jh
+        /* renamed from: call */
+        public final void mo616call(Object obj) {
+            enh.x().w(1, this.z, new sg.bigo.live.manager.video.j(this, (sio) obj));
+        }
+    }
+
+    /* renamed from: sg.bigo.live.manager.video.x$x, reason: collision with other inner class name */
+    final class C0930x extends y5m<zpi> {
+        final /* synthetic */ y5m val$callback;
+
+        C0930x(y5m y5mVar) {
+            this.val$callback = y5mVar;
+        }
+
+        @Override // video.like.y5m
+        public void onUIResponse(zpi zpiVar) {
+            y5m y5mVar = this.val$callback;
+            if (y5mVar != null) {
+                y5mVar.onUIResponse(zpiVar);
+            }
+        }
+
+        @Override // video.like.y5m
+        public void onUITimeout() {
+            y5m y5mVar = this.val$callback;
+            if (y5mVar != null) {
+                y5mVar.onUITimeout();
+            }
+        }
+    }
+
+    final class y extends y5m<vqi> {
+        final /* synthetic */ y5m val$callback;
+
+        y(y5m y5mVar) {
+            this.val$callback = y5mVar;
+        }
+
+        @Override // video.like.y5m
+        public void onUIResponse(vqi vqiVar) {
+            y5m y5mVar = this.val$callback;
+            if (y5mVar != null) {
+                y5mVar.onUIResponse(vqiVar);
+            }
+        }
+
+        @Override // video.like.y5m
+        public void onUITimeout() {
+            y5m y5mVar = this.val$callback;
+            if (y5mVar != null) {
+                y5mVar.onUITimeout();
+            }
+        }
+    }
+
+    final class z extends u4m<ooi> {
+        final /* synthetic */ int val$fromPage;
+        final /* synthetic */ int val$hashCode;
+        final /* synthetic */ uqa val$listener;
+        final /* synthetic */ noi val$req;
+        final /* synthetic */ long val$startTime;
+
+        /* renamed from: sg.bigo.live.manager.video.x$z$z, reason: collision with other inner class name */
+        final class RunnableC0931z implements Runnable {
+            final /* synthetic */ int z;
+
+            RunnableC0931z(int i) {
+                this.z = i;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                uqa uqaVar = z.this.val$listener;
+                if (uqaVar != null) {
+                    try {
+                        uqaVar.Ba(this.z);
+                    } catch (RemoteException unused) {
+                    }
+                }
+            }
+        }
+
+        z(int i, long j, noi noiVar, int i2, uqa uqaVar) {
+            this.val$hashCode = i;
+            this.val$startTime = j;
+            this.val$req = noiVar;
+            this.val$fromPage = i2;
+            this.val$listener = uqaVar;
+        }
+
+        @Override // video.like.u4m
+        public void onFail(Throwable th, int i) {
+            if (this.val$hashCode != 0) {
+                long currentTimeMillis = System.currentTimeMillis();
+                h83.w(this.val$fromPage, hy8.v(sph.v(), 0, 2, this.val$req.uri(), currentTimeMillis, System.currentTimeMillis() - this.val$startTime), "topic_page_type");
+            }
+            tjf.w("VideoLetTag", "fetchCloudMusicInfosWithIds failed", th);
+            x.z.post(new RunnableC0931z(i));
+        }
+
+        @Override // video.like.t4m
+        public void onResponse(ooi ooiVar) {
+            if (this.val$hashCode != 0) {
+                h83.w(this.val$fromPage, hy8.w(System.currentTimeMillis(), sph.v(), 0, ooiVar.i, 0, System.currentTimeMillis() - this.val$startTime, 2, this.val$req.uri()), "topic_page_type");
+            }
+            x.b(this.val$listener, ooiVar);
+        }
+    }
+
+    private static void A(int[] iArr, uqa uqaVar, int i2, int i3, int i4) throws RemoteException, YYServiceUnboundException {
+        noi noiVar = new noi();
+        noiVar.c = 48;
+        int i5 = 0;
+        noiVar.f = Utils.o(y, false);
+        int i6 = hbs.d;
+        noiVar.g = fvj.a();
+        int length = iArr.length;
+        while (i5 < length) {
+            i5 = tx7.y(iArr[i5], noiVar.h, i5, 1);
+        }
+        noiVar.i = i2;
+        long currentTimeMillis = System.currentTimeMillis();
+        if (i4 != 0) {
+            h83.w(i3, hy8.x(sph.v(), 0, i4, 2, noiVar.uri(), currentTimeMillis), "topic_page_type");
+        }
+        enh.x().w(1, noiVar, new z(i4, currentTimeMillis, noiVar, i3, uqaVar));
+    }
+
+    public static void B(long j2, y5m<wp7> y5mVar) throws YYServiceUnboundException {
+        vp7 vp7Var = new vp7();
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(Long.valueOf(j2));
+        vp7Var.f20122x = arrayList;
+        vp7Var.z = 48;
+        s1l.v().y(vp7Var, new n(y5mVar));
+    }
+
+    public static q0i<Vector<SVideoEffectInfos>> C(int i2, int i3, int i4) {
+        oqi oqiVar = new oqi();
+        oqiVar.y = yk3.z.v();
+        oqiVar.z = s1l.v().u();
+        oqiVar.f17077x = i3;
+        oqiVar.w = i2;
+        oqiVar.u = Utils.k(gn0.w());
+        oqiVar.v = Utils.o(gn0.w(), false);
+        Vector<Integer> vector = new Vector<>();
+        vector.add(Integer.valueOf(i4));
+        oqiVar.b = vector;
+        return q0i.x(new u(oqiVar));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v2, types: [java.lang.Object, java.util.Map] */
+    /* JADX WARN: Type inference failed for: r2v3, types: [java.lang.Object, java.util.Map] */
+    public static void D(@NonNull List list, HashMap hashMap, u4m u4mVar) throws YYServiceUnboundException {
+        jpi jpiVar = new jpi();
+        jpiVar.w = yk3.z.v();
+        jpiVar.y = 48;
+        jpiVar.f15029x = s1l.v().u();
+        jpiVar.v = list;
+        HashMap hashMap2 = new HashMap();
+        jpiVar.u = hashMap2;
+        hashMap2.putAll(hashMap);
+        jpiVar.u.put("platform", "2");
+        jpiVar.u.put("client_version", fvj.b());
+        enh.x().w(2, jpiVar, new sg.bigo.live.manager.video.o(u4mVar));
+    }
+
+    /* JADX WARN: Type inference failed for: r3v1, types: [java.lang.Object, java.util.Map] */
+    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Object, java.util.Map] */
+    /* JADX WARN: Type inference failed for: r3v3, types: [java.lang.Object, java.util.Map] */
+    public static void E(@NonNull List<Integer> list, u4m<kpi> u4mVar) throws YYServiceUnboundException {
+        jpi jpiVar = new jpi();
+        jpiVar.w = yk3.z.v();
+        jpiVar.y = 48;
+        jpiVar.f15029x = s1l.v().u();
+        jpiVar.v = list;
+        jpiVar.u.put("platform", "2");
+        jpiVar.u.put("client_version", fvj.b());
+        jpiVar.u.put("country_code", yk3.f());
+        enh.x().w(2, jpiVar, new b(u4mVar));
+    }
+
+    public static void F(int i2, int i3, byte b2, wqa.z zVar) {
+        uji ujiVar = new uji();
+        ujiVar.d = i2;
+        ujiVar.f = i3;
+        ujiVar.g = b2;
+        enh.x().w(1, ujiVar, new sg.bigo.live.manager.video.s(zVar));
+    }
+
+    public static void G(int i2, int i3, int i4, xqa xqaVar) {
+        spi spiVar = new spi();
+        spiVar.y = Utils.o(y, false);
+        spiVar.f18812x = i2;
+        spiVar.w = i3;
+        spiVar.v = i4;
+        enh.x().w(1, spiVar, new c(i3, xqaVar));
+    }
+
+    public static q0i H(int i2, int i3) throws YYServiceUnboundException {
+        wpi wpiVar = new wpi();
+        wpiVar.c = sg.bigo.live.storage.x.z();
+        wpiVar.d = 48;
+        wpiVar.g = i2;
+        wpiVar.h = i3;
+        wpiVar.i = 20;
+        wpiVar.j = xtk.y;
+        wpiVar.k = Utils.o(gn0.w(), false);
+        wpiVar.l = Utils.k(gn0.w());
+        return q0i.x(new sg.bigo.live.manager.video.l(wpiVar));
+    }
+
+    public static q0i<List<MusicMagicGroup>> I() throws YYServiceUnboundException {
+        upi upiVar = new upi();
+        upiVar.c = sg.bigo.live.storage.x.z();
+        upiVar.d = 48;
+        upiVar.g = xtk.y;
+        upiVar.h = Utils.o(gn0.w(), false);
+        return q0i.x(new a(upiVar));
+    }
+
+    public static void J(long[] jArr, y5m<zpi> y5mVar) throws YYServiceUnboundException {
+        ypi ypiVar = new ypi();
+        ypiVar.b = s1l.v().u();
+        for (long j2 : jArr) {
+            ypiVar.c.add(Long.valueOf(j2));
+        }
+        s1l.v().y(ypiVar, new C0930x(y5mVar));
+    }
+
+    public static void K(t4m<bqi> t4mVar) {
+        aqi aqiVar = new aqi();
+        aqiVar.z = s1l.v().u();
+        aqiVar.y = xtk.b;
+        int i2 = gn0.u;
+        int i3 = hbs.d;
+        aqiVar.w = fvj.a();
+        aqiVar.v = Utils.o(gn0.w(), false);
+        aqiVar.u = Utils.j(gn0.w());
+        s1l.v().y(aqiVar, t4mVar);
+    }
+
+    public static void L(int i2, int i3, int i4, t4m<dqi> t4mVar) {
+        cqi cqiVar = new cqi();
+        cqiVar.z = s1l.v().u();
+        cqiVar.v = xtk.b;
+        cqiVar.c = Utils.o(gn0.w(), false);
+        int i5 = hbs.d;
+        cqiVar.b = fvj.a();
+        cqiVar.d = Utils.j(gn0.w());
+        cqiVar.y = i2;
+        cqiVar.f12040x = i3;
+        cqiVar.w = i4;
+        s1l.v().y(cqiVar, t4mVar);
+    }
+
+    public static void M(String str, int i2, int i3, boolean z2, yqa yqaVar) throws RemoteException, YYServiceUnboundException {
+        ckj ckjVar = new ckj();
+        ckjVar.z = 48;
+        ckjVar.y = s1l.v().u();
+        ckjVar.f11972x = str;
+        ckjVar.w = i2;
+        ckjVar.v = i3;
+        if (z2) {
+            ckjVar.u.put("likee_live_scene", InneractiveMediationDefs.SHOW_HOUSE_AD_YES);
+        }
+        enh.x().w(1, ckjVar, new o(yqaVar, i2));
+    }
+
+    public static void N(int i2, int i3, int i4, int i5, String str, byte b2, Map map, t4m t4mVar) throws RemoteException, YYServiceUnboundException {
+        eqi eqiVar = new eqi();
+        RecContext recContext = new RecContext();
+        recContext.setIs64(true);
+        recContext.fillDataCommon(gn0.w(), r8n.w(), null);
+        eqiVar.k(s1l.v().u());
+        eqiVar.g(recContext);
+        eqiVar.a(i2);
+        eqiVar.i(1);
+        eqiVar.d(i4);
+        eqiVar.e(i5);
+        eqiVar.f(i3);
+        eqiVar.h(str);
+        eqiVar.j(b2);
+        if (map != null && !map.isEmpty()) {
+            eqiVar.x().putAll(map);
+        }
+        s1l.v().y(eqiVar, new sg.bigo.live.manager.video.p(t4mVar));
+        tjf.x("VideoLetTag", "fetchShortVideoMusicDetail2 scene:" + ((int) eqiVar.u()) + ", " + eqiVar);
+    }
+
+    public static void O(tqa tqaVar, int i2, int i3) throws RemoteException, YYServiceUnboundException {
+        sqi sqiVar = new sqi();
+        sqiVar.c = 48;
+        Context context = y;
+        sqiVar.f = Utils.o(context, false);
+        int i4 = hbs.d;
+        sqiVar.g = fvj.a();
+        sqiVar.h = (byte) i2;
+        sqiVar.j = i3;
+        sqiVar.i = Utils.j(context);
+        enh.x().w(1, sqiVar, new sg.bigo.live.manager.video.t(tqaVar, i2, i3));
+        hrp.u("xlog_Mus", "fetchShortVideoMusicType " + sqiVar);
+    }
+
+    public static void P(int[] iArr, uqa uqaVar) throws RemoteException, YYServiceUnboundException {
+        A(iArr, uqaVar, 1, 0, 0);
+    }
+
+    public static void Q(long[] jArr, y5m<vqi> y5mVar) throws YYServiceUnboundException {
+        uqi uqiVar = new uqi();
+        uqiVar.z = 48;
+        uqiVar.y = s1l.v().u();
+        for (long j2 : jArr) {
+            uqiVar.f19704x.add(Long.valueOf(j2));
+        }
+        s1l.v().y(uqiVar, new y(y5mVar));
+    }
+
+    public static void R(long j2, int i2, d0 d0Var) {
+        gui guiVar = new gui();
+        guiVar.y = j2;
+        guiVar.f13790x = (byte) 1;
+        int i3 = gn0.u;
+        int i4 = hbs.d;
+        guiVar.w = fvj.a();
+        HashMap hashMap = new HashMap(5);
+        guiVar.v = hashMap;
+        hashMap.put(1, Integer.valueOf(xtk.z));
+        guiVar.v.put(9, 2);
+        guiVar.v.put(4, Integer.valueOf(xtk.y));
+        guiVar.v.put(5, Integer.valueOf(xtk.c));
+        guiVar.v.put(7, Integer.valueOf(xtk.c));
+        if (kp0.u() != null && kp0.u().z()) {
+            guiVar.v.put(10, 1);
+        }
+        guiVar.g = xtk.h;
+        guiVar.u = i2;
+        guiVar.b = Utils.o(gn0.w(), false);
+        guiVar.c = Utils.k(gn0.w());
+        guiVar.d = new HashMap(0);
+        s1l.v().y(guiVar, new t(d0Var));
+    }
+
+    public static void S(long j2, int i2, @NonNull String str, @NonNull String str2, @NonNull HashMap hashMap, @NonNull lwa lwaVar, int i3) {
+        gri griVar = new gri();
+        griVar.V(j2);
+        griVar.S();
+        griVar.P(i2);
+        griVar.Q(str);
+        griVar.R(str2);
+        griVar.U(hashMap);
+        x29 N = griVar.N();
+        N.fillDataCommon(gn0.w(), r8n.w(), null);
+        N.D = f8351x;
+        N.E = UUID.randomUUID().toString();
+        N.F = wjf.a(gn0.w());
+        N.y = 10;
+        griVar.T(N);
+        griVar.O().put("support_super_topic", "1");
+        y1g y1gVar = new y1g(lwaVar);
+        n1l.z y2 = p1l.y(griVar);
+        y2.c(true);
+        long currentTimeMillis = System.currentTimeMillis();
+        hy8.x(sph.v(), 0, i3, 2, griVar.uri(), currentTimeMillis).with("topic_page_type", (Object) 9).report();
+        s1l.v().w(griVar, new v0(currentTimeMillis, griVar, y1gVar), y2.z());
+    }
+
+    private static void T(ejk ejkVar, com.yy.sdk.protocol.partial.y yVar, ArrayList arrayList) {
+        if (ejkVar.d() || (ejkVar.b.equals("WELOG_LIVE_HOMEPAGE_BOTTOM") && FirstLevelTabInfo.LABEL_POPULAR.equals(ejkVar.f12760m))) {
+            U(ejkVar.e(), yVar.u(), arrayList, OptType.DEFAULT, false);
+        } else if (ejkVar.c()) {
+            U(ejkVar.e(), yVar.u(), arrayList, OptType.HOT, false);
+        } else if (TextUtils.equals(ejkVar.b, "WELOG_LIVE_PREPAGE_SUP_REC")) {
+            U(ejkVar.e(), yVar.u(), arrayList, OptType.HOT, true);
+        }
+    }
+
+    private static void U(boolean z2, String str, @NonNull ArrayList arrayList, OptType optType, boolean z3) {
+        int size = arrayList.size();
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        for (int i2 = 0; i2 < size; i2++) {
+            RoomStruct roomStruct = ((VideoSimpleItem) arrayList.get(i2)).roomStruct;
+            if (roomStruct != null) {
+                linkedHashSet.add(Long.valueOf(roomStruct.roomId));
+            }
+        }
+        xxe.d(str, linkedHashSet, optType, z3);
+    }
+
+    public static void V(Context context, c0 c0Var) {
+        iui iuiVar = new iui();
+        iuiVar.y = (byte) 1;
+        int i2 = hbs.d;
+        iuiVar.f14627x = fvj.a();
+        iuiVar.w = w;
+        iuiVar.v = Utils.o(context, false);
+        iuiVar.u = Utils.k(gn0.w());
+        HashMap hashMap = new HashMap();
+        iuiVar.b = hashMap;
+        hashMap.put("fetchNewSplashInfo", "1");
+        enh.x().w(1, iuiVar, new s(c0Var));
+    }
+
+    public static void W(boolean z2, Uid uid, byte b2, boolean z3, int i2, long j2, String str, String str2, @Nullable String str3, b0d b0dVar) throws YYServiceUnboundException {
+        t9j t9jVar = new t9j();
+        t9jVar.c = uid;
+        t9jVar.f = b2;
+        t9jVar.g = i2;
+        t9jVar.h = j2;
+        if (str != null && str.length() > 0) {
+            t9jVar.l.put("recommend_group", str);
+        }
+        t9jVar.l.put("use_title_cover", "1");
+        if (wlo.y()) {
+            t9jVar.l.put("support_superfollow", "1");
+        }
+        if (!sg.bigo.live.storage.x.a()) {
+            t9jVar.l.put("support_short_play", "1");
+        }
+        if ((b2 == 0 || b2 == 3) && !z3) {
+            t9jVar.l.put("get_top_post", "1");
+        }
+        t9jVar.l.put("support_picture", "1");
+        if (str2 != null) {
+            t9jVar.l.put("reserve", str2);
+        }
+        if (!TextUtils.isEmpty(str3)) {
+            t9jVar.l.put("is_reserve", str3);
+        }
+        enh.x().w(0, t9jVar, new l(b0dVar, t9jVar, z2, SystemClock.elapsedRealtime()));
+    }
+
+    public static RecContext X(ejk ejkVar, String str, boolean z2, String str2) {
+        RecContext recContext = new RecContext();
+        recContext.fillDataCommon(gn0.w(), ejkVar.f12763x, ejkVar.d);
+        recContext.missed = ejkVar.e;
+        js4.z(new StringBuilder(), ejkVar.i, "", recContext.reserve, RecContext.RESERVE_KEY_DISPLAY_TYPE);
+        js4.z(new StringBuilder(), ejkVar.j, "", recContext.reserve, RecContext.RESERVE_KEY_REQUEST_TYPE);
+        recContext.reserve.put("clickedVideo", ejkVar.k);
+        js4.z(new StringBuilder(), ejkVar.l, "", recContext.reserve, "tlSwitch");
+        recContext.reserve.put("expectResolutionLevel", "-1");
+        recContext.reserve.put("adolescent_mode", String.valueOf(ejkVar.D ? 1 : 0));
+        int i2 = ejkVar.E;
+        if (i2 == 1) {
+            recContext.reserve.put("sup_rp", String.valueOf(i2));
+        }
+        int i3 = ejkVar.F;
+        if (i3 == 1) {
+            recContext.reserve.put("sup_age", String.valueOf(i3));
+        }
+        recContext.reserve.put("protoVer", LocalPushStats.ACTION_VIDEO_CACHE_DONE);
+        recContext.reserve.put("use_title_cover", str);
+        recContext.reserve.put("gaid", str2);
+        if (!TextUtils.isEmpty(ejkVar.K)) {
+            recContext.reserve.put("show_list", ejkVar.K);
+        }
+        if (!TextUtils.isEmpty(ejkVar.P)) {
+            recContext.reserve.put("video_group_list", ejkVar.P);
+        }
+        if (!TextUtils.isEmpty(ejkVar.Z)) {
+            recContext.reserve.put("ee_task_list", ejkVar.Z);
+        }
+        if (!TextUtils.isEmpty(ejkVar.S)) {
+            recContext.reserve.put("duration_list", ejkVar.S);
+        }
+        if (!TextUtils.isEmpty(ejkVar.M)) {
+            recContext.reserve.put("live_show_list", ejkVar.M);
+        }
+        if (!TextUtils.isEmpty(ejkVar.O)) {
+            recContext.reserve.put("live_preview_show_list", ejkVar.O);
+        }
+        js4.z(new StringBuilder(), ejkVar.Q, "", recContext.reserve, "played_list");
+        js4.z(new StringBuilder(), ejkVar.R, "", recContext.reserve, "completed_list");
+        js4.z(new StringBuilder(), ejkVar.T, "", recContext.reserve, "liked_list");
+        js4.z(new StringBuilder(), ejkVar.U, "", recContext.reserve, "clicked_list");
+        js4.z(new StringBuilder(), ejkVar.V, "", recContext.reserve, "shared_list");
+        js4.z(new StringBuilder(), ejkVar.W, "", recContext.reserve, "followed_list");
+        js4.z(new StringBuilder(), ejkVar.X, "", recContext.reserve, "commented_list");
+        js4.z(new StringBuilder(), ejkVar.Y, "", recContext.reserve, "downloaded_list");
+        js4.z(new StringBuilder(), ejkVar.a0, "", recContext.reserve, "favorite_list");
+        js4.z(new StringBuilder(), ejkVar.L, "", recContext.reserve, "live_clicked_list");
+        js4.z(new StringBuilder(), ejkVar.N, "", recContext.reserve, "live_preview_clicked_list");
+        String str3 = "0";
+        recContext.reserve.put("have_favorite", CommonSettingConsumerKt.z() ? "1" : "0");
+        if (!TextUtils.isEmpty(ejkVar.f12760m)) {
+            recContext.reserve.put(RecContext.RESERVE_KEY_FIRST_LABEL, ejkVar.f12760m);
+        }
+        if (!TextUtils.isEmpty(ejkVar.n)) {
+            recContext.reserve.put(RecContext.RESERVE_KEY_SECOND_LABEL, ejkVar.n);
+        }
+        if ("WELOG_POPULAR".equals(ejkVar.b) || "WELOG_FOLLOW_V2".equals(ejkVar.b) || "WELOG_NEARBY".equals(ejkVar.b)) {
+            recContext.reserve.put("need_commercial", "1");
+        }
+        if (!TextUtils.isEmpty(ejkVar.q)) {
+            recContext.reserve.put("game_id", ejkVar.q);
+        }
+        if (!TextUtils.isEmpty(ejkVar.o)) {
+            recContext.reserve.put(LiveSimpleItem.KEY_LIVE_TAG, ejkVar.o);
+        }
+        if (z2) {
+            Locale m2 = Utils.m(gn0.w().getApplicationContext());
+            String locale = m2.toString();
+            if ("zh".equalsIgnoreCase(m2.getLanguage())) {
+                locale = "cn".equalsIgnoreCase(m2.getCountry()) ? "zh-Hans" : "zh-Hant";
+            } else if (ScarConstants.IN_SIGNAL_KEY.equalsIgnoreCase(m2.getLanguage())) {
+                locale = "id_ID";
+            }
+            if (ejkVar.G) {
+                recContext.reserve.put("req_from_redpoint", "1");
+            }
+            recContext.lan = locale;
+        }
+        if ("WELOG_POPULAR".equals(ejkVar.b)) {
+            recContext.fillUserPortraitData();
+            recContext.fillUserFeedbackData();
+        }
+        if (!TextUtils.isEmpty(ejkVar.H)) {
+            recContext.reserve.put(RecContext.KEY_APP_LIST, ejkVar.H);
+        }
+        if (!TextUtils.isEmpty(sg.bigo.live.pref.z.x().Ba.v())) {
+            recContext.reserve.put(RecContext.KEY_SELF_USER_AGE_TYPE, sg.bigo.live.pref.z.x().Ba.v());
+        }
+        HashMap<String, String> hashMap = recContext.reserve;
+        if (kp0.u() != null && kp0.u().y()) {
+            str3 = "1";
+        }
+        hashMap.put(RecContext.KEY_SELF_USER_AGE_AB_ENABLE, str3);
+        if (!TextUtils.isEmpty(ejkVar.I)) {
+            recContext.reserve.put(RecContext.KEY_LOCAL_STARTUP_SHOWUP_TIME_IN_VIDEO_DETAIL, ejkVar.I);
+        }
+        if (!TextUtils.isEmpty(ejkVar.J)) {
+            recContext.reserve.put(RecContext.KEY_APP_LAUNCH_COUNT, ejkVar.J);
+        }
+        if (sg.bigo.live.pref.z.x().X8.v() != 0) {
+            recContext.reserve.put("int_card_ts", String.valueOf(sg.bigo.live.pref.z.x().X8.v()));
+        }
+        if (sg.bigo.live.pref.z.x().Y8.v() != 0) {
+            recContext.reserve.put("int_card_times", String.valueOf(sg.bigo.live.pref.z.x().Y8.v()));
+        }
+        return recContext;
+    }
+
+    public static void Y(boolean z2, int i2, int i3, int i4, v.y yVar) {
+        oui ouiVar = new oui();
+        ouiVar.a(i2);
+        ouiVar.x();
+        Intrinsics.checkNotNullParameter("TOPIC_EXPLORE", "<set-?>");
+        x29 x29Var = new x29();
+        x29Var.fillDataCommon(gn0.w(), r8n.w(), null);
+        x29Var.B = i4;
+        x29Var.y = 20;
+        x29Var.F = wjf.a(gn0.w());
+        x29Var.D = f8351x;
+        x29Var.E = UUID.randomUUID().toString();
+        x29Var.K.put("reqIdx", String.valueOf(i3));
+        ouiVar.u(x29Var);
+        s1l.v().w(ouiVar, new w0(yVar, z2), p1l.y(ouiVar).z());
+    }
+
+    public static void Z(int[] iArr, ArrayList arrayList, ara araVar) throws YYServiceUnboundException {
+        if (iArr.length <= 0) {
+            kvd.g(araVar, 14);
+            return;
+        }
+        try {
+            a0(iArr, (String[]) arrayList.toArray(new String[arrayList.size()]), new d1d(araVar));
+        } catch (RemoteException unused) {
+            kvd.g(araVar, 9);
+        }
+    }
+
+    static ArrayList a(List list, boolean z2) {
+        ArrayList w2 = p3n.w(list);
+        if (!z2 && !u7e.y(w2)) {
+            Iterator it = w2.iterator();
+            while (it.hasNext()) {
+                SenseArMaterialWrapper senseArMaterialWrapper = (SenseArMaterialWrapper) it.next();
+                if (senseArMaterialWrapper.isChildSticker()) {
+                    senseArMaterialWrapper.setAggregateType(0);
+                }
+            }
+        }
+        return w2;
+    }
+
+    public static void a0(int[] iArr, String[] strArr, d1d d1dVar) throws RemoteException, YYServiceUnboundException {
+        ArrayList arrayList = new ArrayList();
+        ArrayList<String> arrayList2 = new ArrayList<>();
+        int length = iArr.length;
+        int i2 = 0;
+        while (i2 < length) {
+            i2 = tx7.y(iArr[i2], arrayList, i2, 1);
+        }
+        Collections.addAll(arrayList2, strArr);
+        oyi oyiVar = new oyi();
+        oyiVar.c = 48;
+        ArrayList<Uid> arrayList3 = new ArrayList<>();
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            arrayList3.add(Uid.from(((Integer) it.next()).intValue()));
+        }
+        oyiVar.f = arrayList3;
+        oyiVar.g = arrayList2;
+        oyiVar.h = 3;
+        s1l.v().y(oyiVar, new p0(d1dVar));
+    }
+
+    static void b(uqa uqaVar, ooi ooiVar) {
+        z.post(new sg.bigo.live.manager.video.w(uqaVar, ooiVar));
+    }
+
+    public static void b0(xkh xkhVar, fna fnaVar) {
+        y0j y0jVar = new y0j();
+        y0jVar.f = f8351x;
+        y0jVar.c = s1l.v().u();
+        y0jVar.d = xkhVar.z;
+        y0jVar.g = xkhVar.f20950x;
+        y0jVar.h = xkhVar.w;
+        y0jVar.i = xkhVar.u;
+        RecContext recContext = new RecContext();
+        recContext.fillDataCommon(y, xkhVar.y, xkhVar.a);
+        recContext.missed = xkhVar.b;
+        int i2 = GAIDGetter.v;
+        recContext.reserve.put("gaid", GAIDGetter.v());
+        recContext.reserve.put("need_commercial", "1");
+        recContext.reserve.put("use_title_cover", "1");
+        y0jVar.j = recContext;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        String str = y0jVar.i;
+        str.getClass();
+        if (str.equals("WELOG_LATEST")) {
+            recContext.reserve.put(RecContext.INSERT_LIVE_ROOM, Integer.toString(1));
+            e7e.w((byte) 2, y0jVar.c).d();
+        } else if (str.equals("WELOG_NEARBY")) {
+            recContext.reserve.put(RecContext.INSERT_LIVE_ROOM, Integer.toString(1));
+            e7e.w((byte) 3, y0jVar.c).d();
+        }
+        recContext.reserve.put("expectResolutionLevel", "-1");
+        enh.x().w(1, y0jVar, new a0(fnaVar, y0jVar, elapsedRealtime));
+    }
+
+    static void c(xqa xqaVar, tpi tpiVar) {
+        z.post(new sg.bigo.live.manager.video.q(xqaVar, tpiVar));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x012a  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0172  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x018b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c0(@NonNull ejk ejkVar, m2b m2bVar, boolean z2, String str, int i2) {
+        boolean z3;
+        byte b2;
+        int i3;
+        boolean z4;
+        byte b3;
+        boolean z5;
+        y0j y0jVar = new y0j();
+        y0jVar.c = ejkVar.z;
+        y0jVar.f = f8351x;
+        y0jVar.d = ejkVar.y;
+        y0jVar.g = ejkVar.w;
+        y0jVar.h = ejkVar.v;
+        y0jVar.i = ejkVar.b;
+        int i4 = GAIDGetter.v;
+        String v2 = GAIDGetter.v();
+        RecContext X = X(ejkVar, str, z2, v2);
+        y0jVar.j = X;
+        boolean isEmpty = TextUtils.isEmpty(ejkVar.a);
+        boolean z6 = ejkVar.c;
+        boolean c2 = ejkVar.c();
+        byte b4 = 0;
+        boolean z7 = i2 == 1 || i2 == 2;
+        int i5 = n1l.j;
+        if (c2) {
+            e7e w2 = e7e.w((byte) 1, y0jVar.c);
+            w2.i(Long.valueOf(SystemClock.elapsedRealtime() - ejkVar.t), "params_build_cost");
+            w2.n((String) ejkVar.d.get("new_maintab_ab"));
+            w2.l(ejkVar.b0);
+            w2.k(v2);
+            w2.m(X.reserve.get(RecContext.RESERVE_KEY_NEW_INTEREST_TAG));
+            w2.d();
+            z3 = true;
+        } else {
+            if ("WELOG_FEATURED".equals(y0jVar.i)) {
+                e7e.w((byte) 5, y0jVar.c).d();
+            } else if ("WELOG_FOLLOW_V2".equals(y0jVar.i)) {
+                e7e.w((byte) 7, y0jVar.c).d();
+            } else if (z7) {
+                e7e.w((byte) 9, y0jVar.c).e(y0jVar.g, i2);
+            }
+            z3 = false;
+        }
+        int i6 = 1553310973;
+        if (ejkVar.f12761r) {
+            if (ozj.v().a()) {
+                if (ozj.v().w()) {
+                    b3 = 2;
+                    b4 = 2;
+                    z5 = true;
+                } else {
+                    ejkVar.f12761r = false;
+                    b3 = 0;
+                    i6 = 0;
+                    z5 = false;
+                }
+                b2 = b3;
+                i3 = i6;
+                z4 = z5;
+                y0jVar.k = b4;
+                ejkVar.A = SystemClock.elapsedRealtime();
+                if (hxe.z(ejkVar.b)) {
+                    y0jVar.j.reserve.put("tab_enter_type", Integer.toString(tcf.n));
+                }
+                if (!ejkVar.d() || (ejkVar.b.equals("WELOG_LIVE_HOMEPAGE_BOTTOM") && FirstLevelTabInfo.LABEL_POPULAR.equals(ejkVar.f12760m))) {
+                    if (ejkVar.v == 1) {
+                        HashMap<String, String> hashMap = y0jVar.j.reserve;
+                        int i7 = xxe.b;
+                        hashMap.putAll(xxe.e(OptType.DEFAULT));
+                    } else if (!ejkVar.e()) {
+                        HashMap<String, String> hashMap2 = y0jVar.j.reserve;
+                        int i8 = xxe.b;
+                        OptType optType = OptType.DEFAULT;
+                        hashMap2.putAll(xxe.e(optType));
+                        xxe.p(optType);
+                    }
+                } else if (ejkVar.c()) {
+                    if (ejkVar.v == 1) {
+                        HashMap<String, String> hashMap3 = y0jVar.j.reserve;
+                        int i9 = xxe.b;
+                        OptType optType2 = OptType.HOT;
+                        hashMap3.putAll(xxe.e(optType2));
+                        xxe.p(optType2);
+                    } else {
+                        HashMap<String, String> hashMap4 = y0jVar.j.reserve;
+                        int i10 = xxe.b;
+                        hashMap4.putAll(xxe.e(OptType.HOT));
+                    }
+                }
+                n(y0jVar.j.reserve);
+                enh.x().v(1, y0jVar, false, isEmpty, RecorderInputFragment.RECORD_DURATION_30, 6, b2, z3, i3, ejkVar.f12762s, z4, new e(ejkVar, m2bVar, y0jVar, i2, SystemClock.elapsedRealtime(), z6, c2, z7));
+            }
+            ejkVar.f12761r = false;
+        } else if (n1l.y()) {
+            if (!c2) {
+                b2 = 2;
+                i3 = 0;
+                z4 = false;
+                y0jVar.k = b4;
+                ejkVar.A = SystemClock.elapsedRealtime();
+                if (hxe.z(ejkVar.b)) {
+                }
+                if (ejkVar.d()) {
+                }
+                if (ejkVar.v == 1) {
+                }
+                n(y0jVar.j.reserve);
+                enh.x().v(1, y0jVar, false, isEmpty, RecorderInputFragment.RECORD_DURATION_30, 6, b2, z3, i3, ejkVar.f12762s, z4, new e(ejkVar, m2bVar, y0jVar, i2, SystemClock.elapsedRealtime(), z6, c2, z7));
+            }
+            ejkVar.f12761r = true;
+            b4 = 2;
+            b2 = 2;
+            i3 = 1553310973;
+            z4 = false;
+            y0jVar.k = b4;
+            ejkVar.A = SystemClock.elapsedRealtime();
+            if (hxe.z(ejkVar.b)) {
+            }
+            if (ejkVar.d()) {
+            }
+            if (ejkVar.v == 1) {
+            }
+            n(y0jVar.j.reserve);
+            enh.x().v(1, y0jVar, false, isEmpty, RecorderInputFragment.RECORD_DURATION_30, 6, b2, z3, i3, ejkVar.f12762s, z4, new e(ejkVar, m2bVar, y0jVar, i2, SystemClock.elapsedRealtime(), z6, c2, z7));
+        }
+        b2 = 0;
+        i3 = 0;
+        z4 = false;
+        y0jVar.k = b4;
+        ejkVar.A = SystemClock.elapsedRealtime();
+        if (hxe.z(ejkVar.b)) {
+        }
+        if (ejkVar.d()) {
+        }
+        if (ejkVar.v == 1) {
+        }
+        n(y0jVar.j.reserve);
+        enh.x().v(1, y0jVar, false, isEmpty, RecorderInputFragment.RECORD_DURATION_30, 6, b2, z3, i3, ejkVar.f12762s, z4, new e(ejkVar, m2bVar, y0jVar, i2, SystemClock.elapsedRealtime(), z6, c2, z7));
+    }
+
+    static void d(yqa yqaVar, dkj dkjVar) {
+        ArrayList arrayList = dkjVar.f12364x;
+        if (arrayList != null) {
+            MusicCacheHelper.e(-4, arrayList);
+        }
+        z.post(new s0(yqaVar, dkjVar));
+    }
+
+    public static void d0(String str, boolean z2, Map map, y5m y5mVar) {
+        ekj ekjVar = new ekj();
+        ekjVar.z = 48;
+        ekjVar.y = s1l.v().u();
+        ekjVar.f12785x = str;
+        ekjVar.w = 20;
+        if (z2) {
+            ekjVar.v.put("music_sug", InneractiveMediationDefs.SHOW_HOUSE_AD_YES);
+        }
+        if (!u7e.x(map)) {
+            ekjVar.v.putAll(map);
+        }
+        s1l.v().w(ekjVar, y5mVar, p1l.y(ekjVar).z());
+    }
+
+    static void e(int i2, int i3, tqi tqiVar, tqa tqaVar) {
+        p6c.x("clearItemsTypes musicPos=", i2, ", typeId=", i3, "xlog_Mus");
+        Context context = y;
+        if (context != null) {
+            context.getContentResolver().delete(KKProvider.y, null, new String[]{String.valueOf(i2), String.valueOf(i3)});
+        }
+        if (i3 == 0) {
+            MusicDetailDbUtil musicDetailDbUtil = MusicDetailDbUtil.z;
+            Context context2 = gn0.w();
+            musicDetailDbUtil.getClass();
+            Intrinsics.checkNotNullParameter(context2, "context");
+            try {
+                hrp.u("MusicDetailDbUtil", "clear items count=" + context2.getContentResolver().delete(VideoEffectCacheProviderV2.f7944x, "category_id!=-5 ", null));
+            } catch (Exception e2) {
+                hrp.w("MusicDetailDbUtil", "clear", e2);
+                kn4.x(false);
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        for (Map.Entry<Integer, SMusicTypeInfo> entry : tqiVar.i.entrySet()) {
+            if (entry != null) {
+                SMusicTypeInfo value = entry.getValue();
+                value.setTypeId(entry.getKey().intValue());
+                arrayList.add(value);
+            }
+        }
+        if (arrayList.size() > 0 && arrayList.size() > 0) {
+            ArrayList arrayList2 = new ArrayList();
+            Iterator it = arrayList.iterator();
+            while (it.hasNext()) {
+                SMusicTypeInfo sMusicTypeInfo = (SMusicTypeInfo) it.next();
+                if (sMusicTypeInfo.isLegal()) {
+                    ContentValues contentValues = new ContentValues();
+                    if (sMusicTypeInfo.getTypeId() > 0) {
+                        contentValues.put("musictype_id", Integer.valueOf(sMusicTypeInfo.getTypeId()));
+                        contentValues.put("musictype_name", sMusicTypeInfo.getTypeName());
+                        contentValues.put("musictype_order", Integer.valueOf(sMusicTypeInfo.getOrder()));
+                        contentValues.put("musictype_cover_url", sMusicTypeInfo.getCoverUrl());
+                        contentValues.put("musictype_position", Integer.valueOf(sMusicTypeInfo.getPosition()));
+                        contentValues.put("musictype_assignation", Integer.valueOf(sMusicTypeInfo.getIsAssignation()));
+                        contentValues.put("musictype_subtype", Integer.valueOf(sMusicTypeInfo.getSubType()));
+                    }
+                    contentValues.put("__sql_insert_with_on_conflict_", Boolean.TRUE);
+                    contentValues.put("musictype_typeid", Integer.valueOf(i3));
+                    arrayList2.add(contentValues);
+                } else {
+                    hrp.u("xlog_Mus", "musicTypeInfo is illlegal: " + sMusicTypeInfo.getTypeId());
+                }
+            }
+            context.getContentResolver().bulkInsert(KKProvider.y, (ContentValues[]) arrayList2.toArray(new ContentValues[0]));
+        }
+        z.post(new sg.bigo.live.manager.video.a0(tqaVar, tqiVar));
+    }
+
+    public static void e0(long j2, int i2, int i3, boolean z2, int i4, Long l2, byte b2, long j3, Map map, ena enaVar) {
+        ari ariVar = new ari();
+        x29 x29Var = new x29();
+        x29Var.fillDataCommon(y, r8n.w(), null);
+        x29Var.y = i3;
+        x29Var.f20710x = i2;
+        x29Var.B = z2 ? 1 : 2;
+        x29Var.C = i4;
+        x29Var.D = f8351x;
+        x29Var.E = UUID.randomUUID().toString();
+        x29Var.F = wjf.a(gn0.w());
+        x29Var.K.put("last_vid", String.valueOf(j3));
+        x29Var.K.put("adolescent_mode", String.valueOf(sg.bigo.live.storage.x.a() ? 1 : 0));
+        ariVar.f = x29Var;
+        ariVar.d = j2;
+        if (map != null && !map.isEmpty()) {
+            ariVar.g.putAll(map);
+        }
+        if (l2.longValue() != 0) {
+            x29Var.K.put("refer_post_id", l2.toString());
+        }
+        if (!TextUtils.isEmpty("WELOG_HASHTAG_TOPIC")) {
+            ariVar.g.put("recScene", "WELOG_HASHTAG_TOPIC");
+        }
+        ariVar.h = b2;
+        ariVar.g.put("deviceId", Utils.h(gn0.w()));
+        s1l.v().y(ariVar, new sg.bigo.live.manager.video.b0(enaVar));
+    }
+
+    static void f(fna fnaVar, z0j z0jVar) {
+        VideoSimpleItem videoDistanceItem;
+        if (fnaVar != null) {
+            if (z0jVar.h == 200) {
+                z0jVar.h = 0;
+            }
+            int i2 = z0jVar.h;
+            Handler handler = z;
+            if (i2 != 0) {
+                handler.postAtFrontOfQueue(new sg.bigo.live.manager.video.y(fnaVar, z0jVar));
+                return;
+            }
+            ArrayList<fpn> arrayList = z0jVar.j;
+            ArrayList arrayList2 = new ArrayList(arrayList == null ? 0 : arrayList.size());
+            ArrayList<fpn> arrayList3 = z0jVar.j;
+            if (arrayList3 != null) {
+                Iterator<fpn> it = arrayList3.iterator();
+                while (it.hasNext()) {
+                    fpn next = it.next();
+                    if (LiveSimpleItem.isLieItem(next.y)) {
+                        videoDistanceItem = new LiveSimpleItem();
+                        videoDistanceItem.readFromProto(next, true);
+                    } else {
+                        videoDistanceItem = new VideoDistanceItem();
+                        videoDistanceItem.readFromProto(next, false);
+                    }
+                    videoDistanceItem.dispatchId = z0jVar.i;
+                    arrayList2.add(videoDistanceItem);
+                }
+            }
+            handler.postAtFrontOfQueue(new sg.bigo.live.manager.video.z(fnaVar, z0jVar, arrayList2));
+        }
+    }
+
+    public static void f0(long j2, ana anaVar, int i2, int i3) throws YYServiceUnboundException {
+        Context context = y;
+        if (context == null) {
+            kvd.C(anaVar, null, 9);
+            return;
+        }
+        d0d d0dVar = new d0d(anaVar);
+        y6j y6jVar = new y6j();
+        y6jVar.z = 48;
+        y6jVar.f21204x = j2;
+        y6jVar.w = Utils.l(context);
+        y6jVar.v = (byte) 1;
+        int i4 = hbs.d;
+        y6jVar.u = fvj.a();
+        y6jVar.b = f8351x;
+        y6jVar.c.put("need_small_entry_url", "1");
+        hrp.u("VideoLetTag", "getVideoEventInfo req=" + y6jVar);
+        long currentTimeMillis = System.currentTimeMillis();
+        if (i3 != 0) {
+            h83.w(i2, hy8.x(sph.v(), 0, i3, 2, 1792285, currentTimeMillis), "topic_page_type");
+        }
+        s1l.v().w(y6jVar, new r0(i3, currentTimeMillis, y6jVar, i2, d0dVar), p1l.y(y6jVar).z());
+    }
+
+    static void g(long j2, byte b2, qki qkiVar, vqa vqaVar) {
+        if (qkiVar.y == 0) {
+            MusicCacheHelper.y(j2, b2 == 1);
+        }
+        z.post(new sg.bigo.live.manager.video.r(vqaVar, qkiVar));
+    }
+
+    public static void g0(long j2, long j3, int i2, bna bnaVar) throws RemoteException, YYServiceUnboundException {
+        a7j a7jVar = new a7j();
+        a7jVar.c = 48;
+        a7jVar.f = j2;
+        a7jVar.g = j3;
+        a7jVar.h = i2;
+        int i3 = hbs.d;
+        a7jVar.i = fvj.a();
+        a7jVar.j = 1;
+        enh.x().w(1, a7jVar, new g(bnaVar));
+    }
+
+    static void h(int i2, long j2, uab uabVar) {
+        if (i2 == 0) {
+            l0(uabVar, true, 0, j2);
+        } else {
+            l0(uabVar, false, i2, j2);
+        }
+    }
+
+    public static void h0(long j2, int i2, int i3, int i4, cna cnaVar) throws RemoteException, YYServiceUnboundException {
+        c7j c7jVar = new c7j();
+        c7jVar.b = 48;
+        c7jVar.d = j2;
+        c7jVar.f = i2;
+        c7jVar.g = i3;
+        int i5 = hbs.d;
+        c7jVar.h = fvj.a();
+        c7jVar.j = 1;
+        if (i2 == 0 && i4 > 0) {
+            c7jVar.i.put("unReadCnt", String.valueOf(i4));
+        }
+        if (!TextUtils.isEmpty(null)) {
+            c7jVar.i.put("scene", null);
+        }
+        if (!TextUtils.isEmpty(null)) {
+            c7jVar.i.put("recScene", null);
+        }
+        c7jVar.i.put("deviceId", Utils.h(gn0.w()));
+        enh.x().w(1, c7jVar, new sg.bigo.live.manager.video.e0(cnaVar));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:126:0x02c0 A[LOOP:3: B:124:0x02ba->B:126:0x02c0, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x02ee  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x034a  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x017a  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x0228  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    static void i(com.yy.sdk.protocol.partial.y yVar, m2b m2bVar, y0j y0jVar, ejk ejkVar, String str, int i2) {
+        List<fpn> list;
+        ArrayList<fpn> k2;
+        boolean c2 = ejkVar.c();
+        boolean z2 = ejkVar.f12761r && !yVar.z();
+        if (m2bVar == null || !(yVar instanceof com.yy.sdk.protocol.partial.y)) {
+            hrp.d("VideoLetTag", "missing handler for handleVideoResponse seqId=" + (4294967295L & yVar.seq()));
+        } else {
+            int g2 = yVar.g();
+            if (200 == g2) {
+                StringBuilder sb = new StringBuilder("handleVideoResponse(): seqId=");
+                sb.append(4294967295L & yVar.seq());
+                sb.append(", index=");
+                sb.append((int) yVar.d());
+                sb.append(", isHot=");
+                sb.append(ejkVar.c());
+                sb.append(", partial=");
+                sb.append(z2);
+                sb.append(", videoSize=");
+                sb.append(!u7e.y(yVar.k()) ? yVar.k().size() : 0);
+                hrp.u("VideoLetTag", sb.toString());
+                Map<String, String> f2 = yVar.f();
+                if (f2 != null && !f2.isEmpty()) {
+                    try {
+                        HashMap hashMap = new HashMap();
+                        for (Map.Entry<String, String> entry : f2.entrySet()) {
+                            if (!TextUtils.isEmpty(entry.getKey()) && entry.getKey().contains("abflags")) {
+                                hashMap.put(entry.getKey(), entry.getValue());
+                            }
+                        }
+                        if (!hashMap.isEmpty()) {
+                            xe7.y().z(hashMap);
+                        }
+                    } catch (Exception e2) {
+                        ms4.z(e2, new StringBuilder("handleABFlags error "), "VideoLetTag");
+                    }
+                }
+                Map<String, String> h2 = yVar.h();
+                int v2 = sg.bigo.live.pref.z.x().e6.v();
+                String[] strArr = u;
+                if (v2 != -1) {
+                    int v3 = sg.bigo.live.pref.z.x().e6.v();
+                    v = v3;
+                    if (v3 >= 0 && v3 < strArr.length) {
+                        xe7.y().w(strArr[v3]);
+                        if (ejkVar.C.compareAndSet(false, true) && 1 == ejkVar.B) {
+                            k2 = yVar.k();
+                            if (DownloadSwitcher.z() != 2 || DownloadSwitcher.z() == 3) {
+                                for (fpn fpnVar : k2) {
+                                    if (!TextUtils.isEmpty(fpnVar.d) && fpnVar.d.startsWith("http://")) {
+                                        fpnVar.d = fpnVar.d.replace("http://", "https://");
+                                    }
+                                    if (!TextUtils.isEmpty(fpnVar.c) && fpnVar.c.startsWith("http://")) {
+                                        fpnVar.c = fpnVar.c.replace("http://", "https://");
+                                    }
+                                }
+                            }
+                            if (!u7e.y(k2)) {
+                                Context w2 = gn0.w();
+                                int min = Math.min(4, k2.size());
+                                uob w3 = uob.w((byte) 1);
+                                for (int i3 = 0; i3 < min; i3++) {
+                                    String str2 = st1.a(((fpn) k2.get(i3)).d, 2, (r15.f * 1.0f) / r15.g)[0];
+                                    if (!TextUtils.isEmpty(str2)) {
+                                        hmk hmkVar = new hmk(str2);
+                                        w3.a(hmkVar);
+                                        ImageRequestBuilder o2 = ImageRequestBuilder.o(Uri.parse(str2));
+                                        o2.G(jfm.y());
+                                        o2.D(hmkVar);
+                                        o2.E(Priority.HIGH);
+                                        mm8.z().i(o2.z(), w2);
+                                    }
+                                }
+                            }
+                        }
+                        if (ejkVar.f12761r) {
+                            ArrayList<fpn> k3 = yVar.k();
+                            ArrayList arrayList = new ArrayList();
+                            if (k3 != null && k3.size() > 0) {
+                                for (fpn fpnVar2 : k3) {
+                                    VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+                                    videoSimpleItem.dispatchId = yVar.u();
+                                    boolean z3 = ejkVar.f;
+                                    videoSimpleItem.readFromProto(fpnVar2, z3, !z3, ejkVar.g, ejkVar.b);
+                                    arrayList.add(videoSimpleItem);
+                                }
+                            }
+                            T(ejkVar, yVar, arrayList);
+                            yzj yzjVar = new yzj();
+                            yzjVar.y = -1;
+                            yzjVar.w = yVar.g();
+                            yzjVar.f21536x = false;
+                            yzjVar.v = yVar.i();
+                            yzjVar.u = yVar.e();
+                            yzjVar.a = yVar.f();
+                            yzjVar.b = yVar.h();
+                            yzjVar.d = arrayList;
+                            z.post(new x0(m2bVar, yzjVar));
+                        } else {
+                            if (ejkVar.c()) {
+                                e7e w4 = e7e.w((byte) 1, yVar.i());
+                                if (!w4.x("first_partial")) {
+                                    w4.i(Long.valueOf(SystemClock.elapsedRealtime() - ejkVar.A), "first_partial");
+                                }
+                            }
+                            ArrayList k4 = yVar.k();
+                            if (!z2 || (k4 != null && k4.size() >= 4)) {
+                                if (ejkVar.c()) {
+                                    e7e w5 = e7e.w((byte) 1, yVar.i());
+                                    if (!w5.x("partial_show")) {
+                                        w5.i(Long.valueOf(SystemClock.elapsedRealtime() - ejkVar.A), "partial_show");
+                                    }
+                                }
+                                yzj c3 = yVar.c();
+                                if (k4 != null) {
+                                    int size = k4.size();
+                                    int i4 = c3.c;
+                                    if (size > i4) {
+                                        list = k4.subList(i4, k4.size());
+                                        if (z2 || (list != null && !list.isEmpty())) {
+                                            ArrayList arrayList2 = new ArrayList();
+                                            if (list != null && list.size() > 0) {
+                                                for (fpn fpnVar3 : list) {
+                                                    VideoSimpleItem videoSimpleItem2 = new VideoSimpleItem();
+                                                    videoSimpleItem2.dispatchId = yVar.u();
+                                                    boolean z4 = ejkVar.f;
+                                                    videoSimpleItem2.readFromProto(fpnVar3, z4, !z4, ejkVar.g, ejkVar.b);
+                                                    arrayList2.add(videoSimpleItem2);
+                                                }
+                                                c3.c = list.size() + c3.c;
+                                            }
+                                            synchronized (yVar.c) {
+                                                try {
+                                                    c3.y = -1;
+                                                    c3.w = yVar.g();
+                                                    c3.f21536x = z2;
+                                                    c3.v = yVar.i();
+                                                    c3.u = yVar.e();
+                                                    c3.a = yVar.f();
+                                                    c3.b = yVar.h();
+                                                    ArrayList arrayList3 = c3.d;
+                                                    if (arrayList3 != null) {
+                                                        c3.d = arrayList3;
+                                                        if (!arrayList2.isEmpty()) {
+                                                            c3.d.addAll(arrayList2);
+                                                        }
+                                                    } else {
+                                                        c3.d = arrayList2;
+                                                        T(ejkVar, yVar, arrayList2);
+                                                        y0 y0Var = new y0(yVar, m2bVar, c3);
+                                                        Looper myLooper = Looper.myLooper();
+                                                        Handler handler = z;
+                                                        if (myLooper == handler.getLooper()) {
+                                                            y0Var.run();
+                                                        } else {
+                                                            handler.post(y0Var);
+                                                        }
+                                                    }
+                                                } finally {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                list = null;
+                                if (z2) {
+                                }
+                                ArrayList arrayList22 = new ArrayList();
+                                if (list != null) {
+                                    while (r8.hasNext()) {
+                                    }
+                                    c3.c = list.size() + c3.c;
+                                }
+                                synchronized (yVar.c) {
+                                }
+                            }
+                        }
+                    }
+                }
+                if (h2 != null && h2.containsKey("new_user_auto_play_ab")) {
+                    String str3 = h2.get("new_user_auto_play_ab");
+                    try {
+                        if (!TextUtils.isEmpty(str3)) {
+                            int parseInt = Integer.parseInt(str3);
+                            v = parseInt;
+                            if (parseInt >= 0 && parseInt < strArr.length) {
+                                xe7.y().w(strArr[parseInt]);
+                                sg.bigo.live.pref.z.x().e6.a(parseInt);
+                            }
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                if (ejkVar.C.compareAndSet(false, true)) {
+                    k2 = yVar.k();
+                    if (DownloadSwitcher.z() != 2) {
+                    }
+                    while (r9.hasNext()) {
+                    }
+                    if (!u7e.y(k2)) {
+                    }
+                }
+                if (ejkVar.f12761r) {
+                }
+            } else {
+                hrp.x("VideoLetTag", "handleVideoResponse failed seqId=" + (4294967295L & yVar.seq()) + " resCode=" + g2);
+                z.post(new o0(m2bVar, g2));
+            }
+        }
+        if (z2) {
+            return;
+        }
+        AppExecutors.g().a(TaskType.BACKGROUND, new t0(y0jVar, yVar, SystemClock.elapsedRealtime(), ejkVar, c2, str, i2));
+    }
+
+    public static void i0(long j2, List<Long> list, b0d b0dVar, Map<String, String> map) throws YYServiceUnboundException {
+        if (y == null) {
+            kvd.I(b0dVar, 9);
+            return;
+        }
+        if (list == null || list.isEmpty()) {
+            kvd.I(b0dVar, 9);
+            return;
+        }
+        daj dajVar = new daj();
+        HashMap hashMap = dajVar.f;
+        hashMap.put("room_info", "1");
+        hashMap.put("get_theme_room", "1");
+        hashMap.put("get_mic_room", "1");
+        dajVar.f.put(KKMsgAttriMapInfo.KEY_USER_INFO_BLACK_RELATION, "1");
+        if (!u7e.x(map)) {
+            dajVar.f.putAll(map);
+        }
+        for (Long l2 : list) {
+            if (l2 instanceof Long) {
+                dajVar.d.add(l2);
+            }
+        }
+        if (CommonSettingConsumerKt.z()) {
+            dajVar.f.put("support_favorite", "1");
+        }
+        if (CommonSettingConsumerKt.y()) {
+            dajVar.f.put("support_poi", "1");
+        }
+        dajVar.f.put("support_pri_account", "1");
+        dajVar.i = j2;
+        n(dajVar.f);
+        t1l z2 = t1l.z();
+        i iVar = new i(b0dVar);
+        int z3 = bds.z(false);
+        z2.getClass();
+        s1l.v().x(dajVar, iVar, z3, 2, true);
+    }
+
+    static void j(ena enaVar, bri briVar) {
+        int i2 = briVar.g;
+        Handler handler = z;
+        if (i2 != 0) {
+            handler.post(new sg.bigo.live.manager.video.d0(enaVar, briVar));
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = briVar.i;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                fpn fpnVar = (fpn) it.next();
+                VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+                videoSimpleItem.dispatchId = (String) briVar.j.get(LiveSquareLuckyBoxDialog.KEY_DISPATCH_ID);
+                videoSimpleItem.readFromProto(fpnVar, false);
+                arrayList.add(videoSimpleItem);
+            }
+        }
+        handler.post(new sg.bigo.live.manager.video.c0(enaVar, arrayList));
+    }
+
+    public static void j0(long j2, int i2, int i3, int i4, long j3, dna dnaVar) throws YYServiceUnboundException {
+        e7j e7jVar = new e7j();
+        e7jVar.c = 48;
+        e7jVar.f = j2;
+        e7jVar.g = i2;
+        e7jVar.h = i3;
+        e7jVar.i = i4;
+        int i5 = hbs.d;
+        e7jVar.j = fvj.a();
+        e7jVar.l = 1;
+        e7jVar.f12626m = j3;
+        enh.x().w(1, e7jVar, new h(dnaVar));
+    }
+
+    public static void k(byte b2, long j2, long j3, long[] jArr, int i2, long j4, long j5, long j6, uab uabVar) {
+        kvn kvnVar = new kvn(uabVar);
+        if (j3 == 0) {
+            l0(kvnVar, false, 9, 0L);
+            return;
+        }
+        v9j v9jVar = new v9j();
+        v9jVar.d = b2;
+        v9jVar.f = j2;
+        v9jVar.g = j3;
+        v9jVar.h = t0(jArr);
+        v9jVar.i = i2;
+        v9jVar.j = j4;
+        v9jVar.k = j5;
+        v9jVar.l = j6;
+        s1l.v().y(v9jVar, new j(kvnVar));
+    }
+
+    public static void k0(long j2, int i2, int i3, dna dnaVar) throws RemoteException, YYServiceUnboundException {
+        g7j g7jVar = new g7j();
+        g7jVar.c = 48;
+        g7jVar.f = j2;
+        g7jVar.g = i2;
+        g7jVar.h = i3;
+        int i4 = hbs.d;
+        g7jVar.i = fvj.a();
+        g7jVar.j = 1;
+        enh.x().w(1, g7jVar, new f(dnaVar));
+    }
+
+    public static void l(long j2, byte b2, long[] jArr, long j3, uab uabVar) throws YYServiceUnboundException {
+        kvn kvnVar = new kvn(uabVar);
+        faj fajVar = new faj();
+        fajVar.d = j2;
+        fajVar.f = b2;
+        fajVar.g = t0(jArr);
+        fajVar.h = j3;
+        s1l.v().y(fajVar, new k(kvnVar));
+    }
+
+    private static void l0(uab uabVar, boolean z2, int i2, long j2) {
+        if (uabVar != null) {
+            try {
+                if (z2) {
+                    uabVar.wb(j2);
+                } else {
+                    uabVar.onOpFailed(i2);
+                }
+            } catch (RemoteException unused) {
+            }
+        }
+    }
+
+    public static void m(long j2, Uid uid, long[] jArr, Map map, uab uabVar) throws YYServiceUnboundException {
+        kvn kvnVar = new kvn(uabVar);
+        if (j2 == 0) {
+            l0(kvnVar, false, 9, 0L);
+            return;
+        }
+        laj lajVar = new laj();
+        lajVar.d = j2;
+        lajVar.f = uid;
+        lajVar.g = t0(jArr);
+        lajVar.h = map;
+        s1l.v().y(lajVar, new q0(kvnVar));
+    }
+
+    public static q0i m0(int i2, l5i l5iVar) throws YYServiceUnboundException {
+        qqi qqiVar = new qqi();
+        qqiVar.c = sg.bigo.live.storage.x.z();
+        qqiVar.d = 48;
+        qqiVar.h = VPSDKCommon.VIDEO_FILTER_GLITCH;
+        qqiVar.g = i2;
+        int i3 = gn0.u;
+        int i4 = hbs.d;
+        qqiVar.i = fvj.a();
+        if (i2 == 1) {
+            qqiVar.j = xtk.u;
+        } else if (i2 == 2) {
+            qqiVar.j = xtk.f21059x;
+        } else if (i2 == 3) {
+            qqiVar.j = xtk.v;
+        } else if (i2 == 4) {
+            qqiVar.j = xtk.w;
+        } else if (i2 == 5) {
+            qqiVar.j = xtk.a;
+        }
+        qqiVar.k = Utils.o(gn0.w(), false);
+        qqiVar.l = Utils.k(gn0.w());
+        return q0i.x(new sg.bigo.live.manager.video.a(i2, qqiVar)).l(srm.z()).k(new sg.bigo.live.manager.video.v(l5iVar));
+    }
+
+    public static void n(Map<String, String> map) {
+        map.put("adolescent_mode", sg.bigo.live.storage.x.a() ? "1" : "0");
+        if (sg.bigo.live.storage.x.a()) {
+            return;
+        }
+        map.put("support_superfollow", "1");
+    }
+
+    public static void n0(byte b2, long j2, byte b3, byte b4, vqa vqaVar) {
+        pki pkiVar = new pki();
+        pkiVar.y = b2;
+        pkiVar.f17472x = j2;
+        pkiVar.w = b3;
+        pkiVar.v = b4;
+        enh.x().w(1, pkiVar, new d(vqaVar, j2, b3));
+    }
+
+    public static void o(u4m<xqi> u4mVar) {
+        wqi wqiVar = new wqi();
+        wqiVar.y = xtk.z;
+        enh.x().w(1, wqiVar, new v(u4mVar));
+    }
+
+    public static int o0(byte b2, String str, String str2, int i2, int i3, String[] strArr, String str3, String str4, long j2, byte b3, int i4, String str5, boolean z2, boolean z3, int i5, String str6, long j3, String str7, long j4, long j5, int i6, ArrayList arrayList, long j6, byte b4, String str8, PublishLinkData publishLinkData, b6l b6lVar, boolean z4, vab vabVar) throws YYServiceUnboundException {
+        lvn lvnVar = new lvn(vabVar);
+        naj najVar = new naj();
+        najVar.d = b2;
+        najVar.f = str;
+        najVar.g = str2;
+        najVar.h = i2;
+        najVar.i = i3;
+        najVar.j = str3;
+        najVar.o = f8351x;
+        for (String str9 : strArr) {
+            if (TextUtils.isEmpty(str9)) {
+                najVar.l.add("");
+            } else {
+                najVar.l.add(str9);
+            }
+        }
+        najVar.p = str4;
+        najVar.q = j2;
+        najVar.f16497r = b3;
+        najVar.f16498s = Extractor.z(str);
+        najVar.t = i4;
+        najVar.A = str5;
+        najVar.B = z2 ? (byte) 1 : (byte) 0;
+        int u2 = s1l.v().u();
+        najVar.c = u2;
+        if (i5 != 0) {
+            u2 = i5;
+        }
+        najVar.k = u2;
+        najVar.C = str6;
+        najVar.D = j3;
+        najVar.E = str7;
+        najVar.F = j4;
+        najVar.G = j5;
+        najVar.H = i6;
+        najVar.I = arrayList;
+        najVar.J = j6;
+        najVar.K = b4;
+        najVar.L.put("publish_extend_data", str8);
+        if (publishLinkData != null) {
+            HashMap<String, String> hashMap = najVar.L;
+            int i7 = naj.M;
+            hashMap.put("video_link_type", String.valueOf(publishLinkData.getLinkType()));
+            if (!TextUtils.isEmpty(publishLinkData.getLinkTitle())) {
+                najVar.L.put("video_link_title", publishLinkData.getLinkTitle());
+            }
+            if (!TextUtils.isEmpty(publishLinkData.getLinkUrl())) {
+                najVar.L.put("video_link", publishLinkData.getLinkUrl());
+            }
+            if (publishLinkData.getLinkType() != -1 && publishLinkData.getLinkType() != 0) {
+                najVar.L.put("video_link_type", String.valueOf(publishLinkData.getLinkType()));
+            }
+        }
+        HashMap<String, String> hashMap2 = najVar.L;
+        int i8 = naj.M;
+        hashMap2.put(KKMsgAttriMapInfo.KEY_IS_SUPER_FOLLOW_POST, String.valueOf(z3 ? 1 : 0));
+        if (b6lVar != null) {
+            if (!TextUtils.isEmpty(b6lVar.z())) {
+                najVar.L.put("poi", b6lVar.z());
+            }
+            if (b6lVar.w()) {
+                najVar.L.put(KKMsgAttriMapInfo.KEY_ANONYMOUS, "1");
+            }
+            if (b6lVar.y() != 0) {
+                najVar.L.put("statement_type", String.valueOf(b6lVar.y()));
+            }
+            if (b6lVar.x()) {
+                najVar.L.put("ai_gen_publish", "1");
+            }
+        }
+        if (z4) {
+            najVar.L.put("volc_publish", "1");
+        }
+        najVar.toString();
+        String str10 = "publish flag is " + ((int) najVar.o);
+        if (najVar.o == 1) {
+            if (!s1l.v().x(najVar, new n0(lvnVar), RecorderInputFragment.RECORD_DURATION_30, 5, true)) {
+                try {
+                    lvnVar.onOpFailed(3);
+                } catch (RemoteException unused) {
+                }
+            }
+            return u2;
+        }
+        if (TextUtils.isEmpty(str10)) {
+            throw new AssertionError();
+        }
+        throw new AssertionError(str10);
+    }
+
+    public static void p(String str, b0 b0Var, int i2) throws RemoteException, YYServiceUnboundException {
+        rli rliVar = new rli();
+        rliVar.f18332x = i2;
+        rliVar.y = str;
+        s1l.v().y(rliVar, new q(b0Var));
+    }
+
+    public static q0i p0(int i2, List list, boolean z2) {
+        hij hijVar = new hij();
+        hijVar.v = list;
+        hijVar.y = xtk.z;
+        hijVar.d = xtk.h;
+        hijVar.f14086x = Utils.o(gn0.w(), false);
+        hijVar.w = Utils.k(gn0.w());
+        hijVar.u = i2;
+        int i3 = hbs.d;
+        hijVar.b = fvj.a();
+        return q0i.x(new sg.bigo.live.manager.video.i(hijVar)).k(new sg.bigo.live.manager.video.g(i2)).k(new sg.bigo.live.manager.video.f(z2));
+    }
+
+    public static q0i<List<MSenseArGroup>> q(int i2) throws YYServiceUnboundException {
+        kqi kqiVar = new kqi();
+        kqiVar.c = sg.bigo.live.storage.x.z();
+        kqiVar.d = 48;
+        kqiVar.g = xtk.z;
+        kqiVar.l = xtk.h;
+        kqiVar.h = Utils.o(y, false);
+        kqiVar.i = Utils.k(gn0.w());
+        kqiVar.j = i2;
+        return q0i.x(new w(kqiVar));
+    }
+
+    public static void q0(long j2, Vector<String> vector, f0 f0Var) throws RemoteException, YYServiceUnboundException {
+        djj djjVar = new djj();
+        djjVar.y = j2;
+        djjVar.f12348x = vector;
+        s1l.v().y(djjVar, new r(f0Var));
+    }
+
+    public static q0i r(int i2, int i3, int i4) throws YYServiceUnboundException {
+        mqi mqiVar = new mqi();
+        mqiVar.c = sg.bigo.live.storage.x.z();
+        mqiVar.d = 48;
+        mqiVar.g = i2;
+        mqiVar.h = i4;
+        mqiVar.i = 20;
+        mqiVar.j = xtk.z;
+        mqiVar.p = xtk.h;
+        mqiVar.k = Utils.o(gn0.w(), false);
+        mqiVar.l = Utils.k(gn0.w());
+        mqiVar.f16253m = i3;
+        int i5 = hbs.d;
+        mqiVar.n = fvj.a();
+        return q0i.x(new sg.bigo.live.manager.video.e(mqiVar)).k(new sg.bigo.live.manager.video.c(i3)).k(new sg.bigo.live.manager.video.b());
+    }
+
+    public static void r0(long j2, long[] jArr, bra braVar) throws YYServiceUnboundException {
+        ulj uljVar = new ulj();
+        uljVar.c = 48;
+        uljVar.f = j2;
+        uljVar.g = t0(jArr);
+        s1l.v().y(uljVar, new m(new o1d(braVar), braVar));
+    }
+
+    public static void s(int[] iArr, uqa uqaVar) throws RemoteException, YYServiceUnboundException {
+        A(iArr, uqaVar, 0, 0, 0);
+    }
+
+    public static void s0(long j2, String str, o7b o7bVar) throws YYServiceUnboundException {
+        jmj jmjVar = new jmj();
+        jmjVar.z = 48;
+        jmjVar.f14993x = j2;
+        jmjVar.w.put("sound_name", str);
+        s1l.v().y(jmjVar, new p(o7bVar));
+    }
+
+    public static void t(int[] iArr, uqa uqaVar, int i2, int i3) throws RemoteException, YYServiceUnboundException {
+        A(iArr, uqaVar, 0, i2, i3);
+    }
+
+    public static List<Long> t0(@Nullable long[] jArr) {
+        if (jArr == null || jArr.length <= 0) {
+            return Collections.emptyList();
+        }
+        ArrayList arrayList = new ArrayList(jArr.length);
+        for (long j2 : jArr) {
+            arrayList.add(Long.valueOf(j2));
+        }
+        return arrayList;
+    }
+
+    static void u(dna dnaVar, h7j h7jVar) {
+        byte b2 = h7jVar.j;
+        Handler handler = z;
+        if (b2 != 0) {
+            handler.post(new i0(dnaVar, h7jVar));
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = h7jVar.k;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                fpn fpnVar = (fpn) it.next();
+                VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+                videoSimpleItem.readFromProto(fpnVar, false);
+                arrayList.add(videoSimpleItem);
+            }
+        }
+        handler.post(new h0(dnaVar, arrayList));
+    }
+
+    public static void u0(int i2, long j2, long j3) {
+        fpj fpjVar = new fpj();
+        fpjVar.y = j2;
+        fpjVar.w = j3;
+        fpjVar.f13286x = i2;
+        s1l.v().w(fpjVar, new u0(), p1l.y(fpjVar).z());
+    }
+
+    static void v(dna dnaVar, f7j f7jVar) {
+        byte b2 = f7jVar.j;
+        Handler handler = z;
+        if (b2 != 0) {
+            handler.post(new m0(dnaVar, f7jVar));
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        boolean z2 = f7jVar.l != 0;
+        ArrayList arrayList2 = f7jVar.k;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                fpn fpnVar = (fpn) it.next();
+                VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+                videoSimpleItem.readFromProto(fpnVar, false);
+                arrayList.add(videoSimpleItem);
+            }
+        }
+        handler.post(new l0(dnaVar, arrayList, z2));
+    }
+
+    public static boolean v0(String str, @NonNull OnMutiUploadListener onMutiUploadListener) {
+        if (yk3.t() == null) {
+            tjf.x("VideoLetTag", "uploadPhoto myCookie is null");
+            return false;
+        }
+        File file = new File(str);
+        if (!file.exists() || file.length() <= 0) {
+            d2m.u("uploadPhoto imgFile not exise, path=", str, "VideoLetTag");
+            return false;
+        }
+        sg.bigo.live.filetransfer.y.y().getClass();
+        sg.bigo.live.filetransfer.y.v(file, 23, onMutiUploadListener);
+        return true;
+    }
+
+    static void w(cna cnaVar, d7j d7jVar) {
+        byte b2 = d7jVar.i;
+        Handler handler = z;
+        if (b2 != 0) {
+            handler.post(new g0(cnaVar, d7jVar));
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d7jVar.j;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                fpn fpnVar = (fpn) it.next();
+                VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+                videoSimpleItem.readFromProto(fpnVar, false);
+                arrayList.add(videoSimpleItem);
+            }
+        }
+        handler.post(new sg.bigo.live.manager.video.f0(cnaVar, arrayList));
+    }
+
+    static void x(bna bnaVar, b7j b7jVar) {
+        byte b2 = b7jVar.j;
+        Handler handler = z;
+        if (b2 != 0) {
+            handler.post(new k0(bnaVar, b7jVar));
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = b7jVar.k;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                fpn fpnVar = (fpn) it.next();
+                VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+                videoSimpleItem.readFromProto(fpnVar, false);
+                arrayList.add(videoSimpleItem);
+            }
+        }
+        handler.post(new j0(bnaVar, arrayList));
+    }
+
+    static void y(byte b2, com.yy.sdk.protocol.partial.y yVar, ejk ejkVar, String str, long j2, String str2, int i2) {
+        int g2 = yVar.g();
+        int size = yVar.k() != null ? yVar.k().size() : 0;
+        e7e w2 = e7e.w(b2, yVar.seq());
+        if (b2 == 1) {
+            w2.n(str2);
+            if (str2.equals("1")) {
+                w2.i(Integer.valueOf(ejkVar.c0), "has_custom_video_flow");
+                w2.i(Long.valueOf(ejkVar.d0), "custom_video_flow_before_update_cost");
+                w2.i(Long.valueOf(ejkVar.e0), "custom_video_flow_and_updated_cost");
+            }
+        }
+        int i3 = ejkVar.B;
+        if (b2 == 9) {
+            int i4 = i2 == 1 ? 1 : 0;
+            String u2 = yVar.u();
+            if (!TextUtils.isEmpty(u2)) {
+                w2.i(u2, "dispatch_id");
+            }
+            i3 = i4;
+        }
+        w2.i(Integer.valueOf(i3), "is_refresh");
+        w2.i(Boolean.FALSE, "is_hot_tab");
+        w2.i(Integer.valueOf(ejkVar.f12762s ? 1 : 0), "dync_retry");
+        w2.i(str, "linkd_detail");
+        w2.f(g2, size, j2);
+        if (e7e.e == -1) {
+            e7e.e = j2;
+        }
+    }
+}
+
+~~~
+
+## com/yy/sdk/service/YYService.java
+~~~java
+package com.yy.sdk.service;
+
+import android.app.Service;
+import android.content.Intent;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicInteger;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import video.like.asa;
+import video.like.cas;
+import video.like.dwd;
+import video.like.hrp;
+import video.like.knh;
+import video.like.lbl;
+import video.like.m6n;
+import video.like.oo3;
+import video.like.qdp;
+import video.like.qmm;
+import video.like.rh4;
+import video.like.tjf;
+import video.like.vbs;
+
+/* loaded from: classes3.dex */
+public class YYService extends Service {
+    private long z = -1;
+    private AtomicInteger y = new AtomicInteger();
+
+    /* renamed from: x, reason: collision with root package name */
+    private com.yy.sdk.service.z f5943x = new com.yy.sdk.service.z();
+
+    final class w implements Runnable {
+        final /* synthetic */ boolean z;
+
+        w(boolean z) {
+            this.z = z;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            YYService.z(YYService.this, this.z);
+        }
+    }
+
+    final class x implements oo3<Throwable> {
+        @Override // video.like.oo3
+        public final void accept(Throwable th) {
+            tjf.x("YYService", Log.getStackTraceString(th));
+        }
+    }
+
+    final class y implements Runnable {
+        @Override // java.lang.Runnable
+        public final void run() {
+            m6n.x().a();
+        }
+    }
+
+    final class z implements Runnable {
+        final /* synthetic */ cas y;
+        final /* synthetic */ Intent z;
+
+        z(Intent intent, cas casVar) {
+            this.z = intent;
+            this.y = casVar;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            try {
+                YYService.y(YYService.this, this.z, this.y);
+            } catch (SecurityException e) {
+                tjf.x("yysdk-svc", "triggerKeepAliveStrategy ex : " + e.getMessage());
+            }
+        }
+    }
+
+    static void y(YYService yYService, Intent intent, cas casVar) {
+        yYService.getClass();
+        if (intent == null || !knh.z.equals(intent.getAction())) {
+            return;
+        }
+        intent.getIntExtra("requestCode", -1);
+        if (intent.getLongExtra("oriTime", 0L) > 0) {
+            SystemClock.elapsedRealtime();
+        }
+        if (yYService.z <= 0 || SystemClock.elapsedRealtime() - yYService.z > 20000) {
+            qmm qmmVar = new qmm(((PowerManager) yYService.getSystemService("power")).newWakeLock(1, "BigoLiveService"), "[BigoLiveService@" + SystemClock.elapsedRealtime() + "]");
+            qmmVar.z();
+            qmmVar.x();
+            asa i2 = casVar.i2();
+            if (i2 != null && !i2.R1(qmmVar)) {
+                qmmVar.y();
+            }
+            yYService.z = SystemClock.elapsedRealtime();
+        }
+    }
+
+    static void z(YYService yYService, boolean z2) {
+        yYService.getClass();
+        cas casVar = (cas) vbs.E();
+        if (yYService.y.get() <= 0 || z2) {
+            casVar.E(false);
+            casVar.D0(false);
+            casVar.y2();
+            dwd.g();
+        }
+    }
+
+    @Override // android.app.Service
+    public final IBinder onBind(Intent intent) {
+        hrp.u("RoomProXLog", "[YYService]onBind bindCnt is " + this.y.incrementAndGet());
+        AppExecutors.g().b(TaskType.BACKGROUND, new y(), new x());
+        cas casVar = (cas) vbs.E();
+        com.yy.sdk.service.z zVar = this.f5943x;
+        zVar.getClass();
+        int i = Build.VERSION.SDK_INT;
+        if (i == 21 || i == 22) {
+            qdp.v(new com.yy.sdk.service.y(zVar), 5000L);
+        }
+        return casVar;
+    }
+
+    @Override // android.app.Service
+    public final void onDestroy() {
+        hrp.u("RoomProXLog", "[YYService]onDestroy");
+        super.onDestroy();
+    }
+
+    @Override // android.app.Service
+    public final void onRebind(Intent intent) {
+        super.onRebind(intent);
+        hrp.u("RoomProXLog", "[YYService]onRebind bindCnt is " + this.y.incrementAndGet());
+        lbl.v().w();
+        m6n.x().a();
+    }
+
+    @Override // android.app.Service
+    public final int onStartCommand(Intent intent, int i, int i2) {
+        String action = intent != null ? intent.getAction() : "";
+        hrp.u("RoomProXLog", "[YYService]onStartCommand:" + action);
+        rh4.w().post(new z(intent, (cas) vbs.E()));
+        vbs.D(action);
+        return 1;
+    }
+
+    @Override // android.app.Service
+    public final boolean onUnbind(Intent intent) {
+        m6n.x().b();
+        int decrementAndGet = this.y.decrementAndGet();
+        boolean booleanExtra = intent.getBooleanExtra("FromYYGlobal", false);
+        hrp.u("RoomProXLog", "[YYService]onUnbind bindCnt is " + decrementAndGet + ", from YYGlobal is " + booleanExtra);
+        AppExecutors.g().a(TaskType.BACKGROUND, new w(booleanExtra));
+        return true;
+    }
+}
+
+~~~
+
+## com/yy/sdk/service/z.java
+~~~java
+package com.yy.sdk.service;
+
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import video.like.chb;
+import video.like.qdp;
+import video.like.tjf;
+
+/* loaded from: classes3.dex */
+public final class z {
+    private ServiceConnection y = new ServiceConnectionC0625z();
+    private chb z;
+
+    /* renamed from: com.yy.sdk.service.z$z, reason: collision with other inner class name */
+    final class ServiceConnectionC0625z implements ServiceConnection {
+
+        /* renamed from: com.yy.sdk.service.z$z$z, reason: collision with other inner class name */
+        final class RunnableC0626z implements Runnable {
+            RunnableC0626z() {
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                ServiceConnectionC0625z serviceConnectionC0625z = ServiceConnectionC0625z.this;
+                if (z.this.z == null || !z.this.z.asBinder().isBinderAlive()) {
+                    return;
+                }
+                try {
+                    z.this.z.Mb();
+                    qdp.x(this);
+                    qdp.v(this, 15000L);
+                } catch (RemoteException e) {
+                    tjf.x("FakeDaemonClient", "fake client ping err!");
+                    tjf.x("FakeDaemonClient", Log.getStackTraceString(e));
+                }
+            }
+        }
+
+        ServiceConnectionC0625z() {
+        }
+
+        @Override // android.content.ServiceConnection
+        public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+            z.this.z = chb.z.y(iBinder);
+            qdp.v(new RunnableC0626z(), 15000L);
+        }
+
+        @Override // android.content.ServiceConnection
+        public final void onServiceDisconnected(ComponentName componentName) {
+            tjf.x("FakeDaemonClient", "fake client disconnected!");
+        }
+    }
+}
+
+~~~
+
+## com/yy/sdk/service/y.java
+~~~java
+package com.yy.sdk.service;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import video.like.eva;
+import video.like.gn0;
+
+/* loaded from: classes3.dex */
+final class y implements Runnable {
+    final /* synthetic */ z z;
+
+    y(z zVar) {
+        this.z = zVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        ServiceConnection serviceConnection;
+        try {
+            Context w = gn0.w();
+            Intent intent = new Intent(gn0.w(), (Class<?>) YYService.class);
+            serviceConnection = this.z.y;
+            w.bindService(intent, serviceConnection, 1);
+        } catch (Exception e) {
+            eva.z(e, "bindService error:", "FakeDaemonClient");
+        }
+    }
+}
+
+~~~
+
+## sg/bigo/live/manager/video/w.java
+~~~java
+package sg.bigo.live.manager.video;
+
+import android.os.RemoteException;
+import video.like.ooi;
+import video.like.uqa;
+
+/* loaded from: classes3.dex */
+final class w implements Runnable {
+    final /* synthetic */ ooi y;
+    final /* synthetic */ uqa z;
+
+    w(uqa uqaVar, ooi ooiVar) {
+        this.z = uqaVar;
+        this.y = ooiVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        uqa uqaVar = this.z;
+        if (uqaVar != null) {
+            try {
+                uqaVar.ie(this.y.j);
+            } catch (RemoteException unused) {
+            }
+        }
+    }
+}
+
+~~~
