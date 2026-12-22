@@ -5575,15 +5575,15 @@ Files with auth/email/birthday matches: 307
 ### `sg/bigo/live/search/util/TopSearchInfoUtils.java`
 
 ...
-176:             }
-177:             C10764z.m29909A().f41190m7.m40688a(z);
-178:             return new wb2.y(Boolean.valueOf(z));
-179:         }
-180:         hrp.x("TopSearchInfoUtils", "checkUserActiveInSearching failed, " + yVar.z());
-181:         zVar = new wb2.z(new Throwable("checkUserActiveInSearching failed, code:" + ((gli) yVar.z()).x()));
-182:         return zVar;
-183:     }
-184: }
+166:             }
+167:             C10764z.m29909A().f41190m7.m40688a(z);
+168:             return new wb2.y(Boolean.valueOf(z));
+169:         }
+170:         hrp.x("TopSearchInfoUtils", "checkUserActiveInSearching failed, " + yVar.z());
+171:         zVar = new wb2.z(new Throwable("checkUserActiveInSearching failed, code:" + ((gli) yVar.z()).x()));
+172:         return zVar;
+173:     }
+174: }
 
 ### `sg/bigo/maillogin/bind/AbstractC12524z.java`
 
