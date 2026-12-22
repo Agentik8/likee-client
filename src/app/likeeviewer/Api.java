@@ -15,7 +15,7 @@ public class Api {
     static final String VIDEO_PAGE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148";
 
     public static class Video {
-        public String postId, caption, coverUrl, videoUrl, nickname, likeeId;
+        public String postId, caption, coverUrl, videoUrl, nickname, likeeId, shareUrl;
         public long views, likes, comments;
     }
 
@@ -228,6 +228,8 @@ public class Api {
             v.likeeId = text(j, "likeeId");
             v.caption = text(j, "msgText");
             v.coverUrl = https(text(j, "coverUrl"));
+            v.shareUrl = https(firstText(j, "shareUrl", "share_url"));
+            if (v.shareUrl.length() == 0) v.shareUrl = https(text(j, "shareUrl"));
             v.videoUrl = https(firstText(j, "videoUrl", "video_url", "videoWaterUrl", "video_water_url",
                     "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url", "downloadUrl", "download_url"));
             // Some Likee responses wrap media fields inside nested video/originVideoInfo objects.
@@ -444,6 +446,19 @@ public class Api {
     /** Если список не содержит MP4, пробуем API детализации поста, затем HTML-страницу. */
     public static String resolve(Video v) throws IOException {
         if (v.videoUrl.length() > 0) return v.videoUrl;
+        // Use only a genuine Likee share URL supplied by the server; never synthesize its token from postId.
+        if (v.shareUrl != null && v.shareUrl.length() > 0) {
+            try {
+                String shared = resolveShareUrl(v.shareUrl);
+                if (shared != null && shared.toLowerCase(Locale.US).contains(".mp4")) {
+                    v.videoUrl = https(shared);
+                    Diag.add("  MP4 получен из shareUrl записи");
+                    return v.videoUrl;
+                }
+            } catch (IOException ex) {
+                Diag.add("  shareUrl не разрешился: " + ex.getMessage());
+            }
+        }
         if (v.postId != null && v.postId.length() > 0) {
             String fromApi = resolveByPostId(v);
             if (fromApi != null) { v.videoUrl = fromApi; return fromApi; }
