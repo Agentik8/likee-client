@@ -7515,6 +7515,1969 @@ public abstract class u4m<T extends k5b> extends t4m<T> {
 
 ~~~
 
+## video/like/huj.java
+~~~java
+package video.like;
+
+import java.io.UnsupportedEncodingException;
+import sg.bigo.sdk.exchangekey.SignUtil;
+
+/* loaded from: classes8.dex */
+final class huj implements Runnable {
+    final /* synthetic */ String y;
+    final /* synthetic */ byte[][] z;
+
+    huj(byte[][] bArr, String str) {
+        this.z = bArr;
+        this.y = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            this.z[0] = SignUtil.sign2(this.y.getBytes("utf-8"));
+        } catch (UnsupportedEncodingException unused) {
+        }
+    }
+}
+
+~~~
+
+## video/like/mnq.java
+~~~java
+package video.like;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Resources;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkInfo;
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
+import android.os.Bundle;
+import android.os.Environment;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import com.vk.silentauth.SilentAuthInfo;
+import com.yysdk.mobile.venus.VenusCommonDefined;
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.security.MessageDigest;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Properties;
+import java.util.Random;
+import sg.bigo.svcapi.util.SystemProperty;
+
+/* loaded from: classes6.dex */
+public class mnq {
+    public static final /* synthetic */ int u = 0;
+    private static String v;
+    private static final Object w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private static Properties f16228x;
+    private static final HashSet<Integer> y;
+    private static final HashSet<Integer> z;
+
+    static {
+        HashSet<Integer> hashSet = new HashSet<>();
+        z = hashSet;
+        HashSet<Integer> hashSet2 = new HashSet<>();
+        y = hashSet2;
+        hashSet2.add(1);
+        hashSet2.add(2);
+        hashSet2.add(4);
+        hashSet2.add(7);
+        hashSet2.add(11);
+        hashSet2.add(16);
+        hashSet.add(3);
+        hashSet.add(5);
+        hashSet.add(6);
+        hashSet.add(8);
+        hashSet.add(9);
+        hashSet.add(10);
+        hashSet.add(12);
+        hashSet.add(13);
+        hashSet.add(14);
+        hashSet.add(15);
+        hashSet.add(17);
+        hashSet.add(18);
+        hashSet.add(19);
+        f16228x = null;
+        w = new Object();
+        Locale locale = Locale.ENGLISH;
+        new SimpleDateFormat("yyMMdd_HHmmss", locale);
+        new SimpleDateFormat("HHmmss", locale);
+        new SimpleDateFormat("yy-MM-dd", locale);
+        new SimpleDateFormat("yy-MM-dd HH:mm", locale);
+        new SimpleDateFormat("yyyy-MM-dd", locale);
+        v = "";
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0035, code lost:
+    
+        if (r4 == null) goto L14;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private static Properties A() {
+        FileInputStream fileInputStream;
+        Object th;
+        Properties properties = new Properties();
+        try {
+            fileInputStream = new FileInputStream(new File(Environment.getRootDirectory(), "build.prop"));
+        } catch (Throwable th2) {
+            fileInputStream = null;
+            th = th2;
+        }
+        try {
+            properties.load(fileInputStream);
+        } catch (Throwable th3) {
+            th = th3;
+            try {
+                tjf.x("mnq", "failed to create BuildProperties" + th);
+            } catch (Throwable th4) {
+                if (fileInputStream != null) {
+                    try {
+                        fileInputStream.close();
+                    } catch (IOException unused) {
+                    }
+                }
+                throw th4;
+            }
+        }
+        try {
+            fileInputStream.close();
+        } catch (IOException unused2) {
+        }
+        return properties;
+    }
+
+    private static File B(File file) {
+        return new File(file.getPath() + ".bak");
+    }
+
+    public static String C(String str) {
+        if (str == null) {
+            return null;
+        }
+        byte[] bytes = str.getBytes();
+        StringBuilder sb = new StringBuilder();
+        try {
+            byte[] digest = MessageDigest.getInstance("MD5").digest(bytes);
+            sb.append(y(digest.length, digest));
+        } catch (Exception e) {
+            tjf.w("mnq", "md5", e);
+        }
+        return sb.toString();
+    }
+
+    public static InetAddress D(InetAddress inetAddress, String str) {
+        if (inetAddress == null) {
+            return null;
+        }
+        hrp.u("mnq", "nat64ToIpv6Address:  ipv6Prefix " + str + " inetAddress " + inetAddress);
+        String hostAddress = inetAddress.getHostAddress();
+        if (hostAddress != null) {
+            String z2 = j90.z(str, hostAddress);
+            try {
+                InetAddress byName = InetAddress.getByName(z2);
+                hrp.u("mnq", "nat64ToIpv6Address:  InetAddress " + byName + " ipv6 " + z2);
+                return byName;
+            } catch (Throwable unused) {
+            }
+        }
+        return null;
+    }
+
+    public static byte[] E(File file) throws Exception {
+        FileInputStream fileInputStream;
+        File B = B(file);
+        if (B.exists()) {
+            file.delete();
+            B.renameTo(file);
+        }
+        FileInputStream fileInputStream2 = null;
+        if (!file.exists()) {
+            return null;
+        }
+        try {
+            try {
+                int length = (int) file.length();
+                if (length != 0) {
+                    fileInputStream = new FileInputStream(file);
+                    try {
+                        byte[] bArr = new byte[length];
+                        if (fileInputStream.read(bArr) == length) {
+                            try {
+                                fileInputStream.close();
+                            } catch (IOException unused) {
+                                file.getPath();
+                            }
+                            return bArr;
+                        }
+                        fileInputStream2 = fileInputStream;
+                    } catch (Exception e) {
+                        e = e;
+                        fileInputStream2 = fileInputStream;
+                        tjf.w("mnq", "read file " + file.getPath() + " failed", e);
+                        throw new Exception("read file " + file.getPath() + " failed", e);
+                    } catch (Throwable th) {
+                        th = th;
+                        fileInputStream2 = fileInputStream;
+                        if (fileInputStream2 != null) {
+                            try {
+                                fileInputStream2.close();
+                            } catch (IOException unused2) {
+                                file.getPath();
+                            }
+                        }
+                        throw th;
+                    }
+                }
+                file.getName();
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                fileInputStream = new FileInputStream(file);
+                byte[] bArr2 = new byte[1024];
+                while (true) {
+                    int read = fileInputStream.read(bArr2);
+                    if (read == -1) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(bArr2, 0, read);
+                }
+                byte[] byteArray = byteArrayOutputStream.toByteArray();
+                int length2 = byteArray.length;
+                file.getName();
+                if (byteArray.length != 0) {
+                    try {
+                        fileInputStream.close();
+                    } catch (IOException unused3) {
+                        file.getPath();
+                    }
+                    return byteArray;
+                }
+                tjf.x("mnq", "read " + file.getName() + " failed, data's length is 0.");
+                throw new Exception("read " + file.getName() + " failed, data's length is 0.");
+            } catch (Exception e2) {
+                e = e2;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+        }
+    }
+
+    public static void F(Context context, String str, Bundle bundle) {
+        Intent intent = new Intent(str);
+        intent.putExtras(bundle);
+        intent.setPackage(context.getPackageName());
+        context.sendBroadcast(intent);
+    }
+
+    public static void G(String str) {
+        v = str;
+    }
+
+    public static int H(String str) {
+        try {
+            byte[] address = InetAddress.getByName(str).getAddress();
+            int z2 = z(address[0]);
+            int z3 = z(address[1]);
+            return (z(address[3]) << 24) | (z(address[2]) << 16) | (z3 << 8) | z2;
+        } catch (UnknownHostException unused) {
+            return 0;
+        }
+    }
+
+    public static void I(File file, byte[] bArr) {
+        FileOutputStream fileOutputStream;
+        File B = B(file);
+        if (file.exists()) {
+            if (B.exists()) {
+                if (!file.delete()) {
+                    tjf.x("mnq", "delete locked file failed: " + file.getName());
+                }
+            } else if (!file.renameTo(B)) {
+                tjf.x("mnq", "rename locked file failed: " + file.getName());
+            }
+        }
+        FileOutputStream fileOutputStream2 = null;
+        try {
+            try {
+                try {
+                    fileOutputStream = new FileOutputStream(file);
+                } catch (IOException unused) {
+                    return;
+                }
+            } catch (Exception e) {
+                e = e;
+            }
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            fileOutputStream.write(bArr);
+            fileOutputStream.getFD().sync();
+            if (B.exists() && !B.delete()) {
+                tjf.x("mnq", "delete backup file failed: " + B.getName());
+            }
+            fileOutputStream.close();
+        } catch (Exception e2) {
+            e = e2;
+            fileOutputStream2 = fileOutputStream;
+            tjf.w("mnq", "write file " + file.getPath() + " failed", e);
+            if (file.exists() && !file.delete()) {
+                tjf.x("mnq", "delete locked file with exception failed: " + file.getName());
+            }
+            if (fileOutputStream2 != null) {
+                fileOutputStream2.close();
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            fileOutputStream2 = fileOutputStream;
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused2) {
+                }
+            }
+            throw th;
+        }
+    }
+
+    public static String a(int i, String str, Context context) {
+        if (i != 1) {
+            return sr4.w("Operator", str);
+        }
+        String q = q(context);
+        if (TextUtils.isEmpty(q)) {
+            return null;
+        }
+        return sr4.w("Wifi", q);
+    }
+
+    public static String b(Context context) {
+        return a(i(context), g(context), context);
+    }
+
+    public static short c(Context context) {
+        Resources resources = context.getResources();
+        if (resources == null) {
+            return (short) 2;
+        }
+        String language = resources.getConfiguration().locale.getLanguage();
+        if (TextUtils.isEmpty(language)) {
+            return (short) 2;
+        }
+        if (language.equalsIgnoreCase(Locale.CHINESE.getLanguage())) {
+            return (short) 1;
+        }
+        if (language.equalsIgnoreCase(Locale.ENGLISH.getLanguage())) {
+            return (short) 2;
+        }
+        if (language.equalsIgnoreCase(Locale.GERMAN.getLanguage())) {
+            return (short) 3;
+        }
+        if (language.equalsIgnoreCase(Locale.FRENCH.getLanguage())) {
+            return (short) 4;
+        }
+        if (language.equalsIgnoreCase(Locale.JAPANESE.getLanguage())) {
+            return (short) 5;
+        }
+        if (language.equalsIgnoreCase("ru")) {
+            return (short) 6;
+        }
+        if (language.equalsIgnoreCase("es")) {
+            return (short) 7;
+        }
+        if (language.equalsIgnoreCase("pt")) {
+            return (short) 8;
+        }
+        if (language.equalsIgnoreCase(Locale.KOREAN.getLanguage())) {
+            return (short) 9;
+        }
+        if (language.equalsIgnoreCase("ar")) {
+            return (short) 10;
+        }
+        if (language.equalsIgnoreCase("af")) {
+            return (short) 11;
+        }
+        if (language.equalsIgnoreCase("sq")) {
+            return (short) 12;
+        }
+        if (language.equalsIgnoreCase("hy")) {
+            return (short) 13;
+        }
+        if (language.equalsIgnoreCase("eu")) {
+            return (short) 14;
+        }
+        if (language.equalsIgnoreCase("bn")) {
+            return (short) 15;
+        }
+        if (language.equalsIgnoreCase("bs")) {
+            return (short) 16;
+        }
+        if (language.equalsIgnoreCase("bg")) {
+            return (short) 17;
+        }
+        if (language.equalsIgnoreCase("ca")) {
+            return (short) 18;
+        }
+        if (language.equalsIgnoreCase("hr")) {
+            return (short) 19;
+        }
+        if (language.equalsIgnoreCase("cs")) {
+            return (short) 20;
+        }
+        if (language.equalsIgnoreCase("da")) {
+            return (short) 21;
+        }
+        if (language.equalsIgnoreCase("prs")) {
+            return (short) 22;
+        }
+        if (language.equalsIgnoreCase("nl")) {
+            return (short) 23;
+        }
+        if (language.equalsIgnoreCase("et")) {
+            return (short) 24;
+        }
+        if (language.equalsIgnoreCase("fil")) {
+            return (short) 25;
+        }
+        if (language.equalsIgnoreCase("fi")) {
+            return (short) 26;
+        }
+        if (language.equalsIgnoreCase("gl")) {
+            return (short) 27;
+        }
+        if (language.equalsIgnoreCase("ka")) {
+            return (short) 28;
+        }
+        if (language.equalsIgnoreCase("el")) {
+            return (short) 29;
+        }
+        if (language.equalsIgnoreCase("gu")) {
+            return (short) 30;
+        }
+        if (language.equalsIgnoreCase("he")) {
+            return (short) 31;
+        }
+        if (language.equalsIgnoreCase("hi")) {
+            return (short) 32;
+        }
+        if (language.equalsIgnoreCase("hu")) {
+            return (short) 33;
+        }
+        if (language.equalsIgnoreCase("is")) {
+            return (short) 34;
+        }
+        if (language.equalsIgnoreCase(SilentAuthInfo.KEY_ID)) {
+            return (short) 35;
+        }
+        if (language.equalsIgnoreCase("zu")) {
+            return (short) 36;
+        }
+        if (language.equalsIgnoreCase("it")) {
+            return (short) 37;
+        }
+        if (language.equalsIgnoreCase("kn")) {
+            return (short) 38;
+        }
+        if (language.equalsIgnoreCase("kk")) {
+            return (short) 39;
+        }
+        if (language.equalsIgnoreCase("km")) {
+            return (short) 40;
+        }
+        if (language.equalsIgnoreCase("sw")) {
+            return (short) 41;
+        }
+        if (language.equalsIgnoreCase("kow")) {
+            return (short) 42;
+        }
+        if (language.equalsIgnoreCase("lv")) {
+            return (short) 43;
+        }
+        if (language.equalsIgnoreCase("ln")) {
+            return (short) 44;
+        }
+        if (language.equalsIgnoreCase("lt")) {
+            return (short) 45;
+        }
+        if (language.equalsIgnoreCase("lb")) {
+            return (short) 46;
+        }
+        if (language.equalsIgnoreCase("ms")) {
+            return (short) 47;
+        }
+        if (language.equalsIgnoreCase("mr")) {
+            return (short) 48;
+        }
+        if (language.equalsIgnoreCase("ne")) {
+            return (short) 49;
+        }
+        if (language.equalsIgnoreCase("no")) {
+            return (short) 50;
+        }
+        if (language.equalsIgnoreCase("or")) {
+            return (short) 51;
+        }
+        if (language.equalsIgnoreCase("fa")) {
+            return (short) 52;
+        }
+        if (language.equalsIgnoreCase("pa")) {
+            return (short) 54;
+        }
+        if (language.equalsIgnoreCase("pi")) {
+            return (short) 53;
+        }
+        if (language.equalsIgnoreCase("ro")) {
+            return (short) 55;
+        }
+        if (language.equalsIgnoreCase("sr")) {
+            return (short) 56;
+        }
+        if (language.equalsIgnoreCase("sk")) {
+            return (short) 57;
+        }
+        if (language.equalsIgnoreCase("sl")) {
+            return (short) 58;
+        }
+        if (language.equalsIgnoreCase("sv")) {
+            return (short) 59;
+        }
+        if (language.equalsIgnoreCase("ta")) {
+            return (short) 60;
+        }
+        if (language.equalsIgnoreCase("te")) {
+            return (short) 61;
+        }
+        if (language.equalsIgnoreCase("th")) {
+            return (short) 62;
+        }
+        if (language.equalsIgnoreCase("tr")) {
+            return (short) 63;
+        }
+        if (language.equalsIgnoreCase("uk")) {
+            return (short) 64;
+        }
+        return language.equalsIgnoreCase("vi") ? (short) 65 : (short) 2;
+    }
+
+    public static int d(byte[] bArr) {
+        return ((bArr[3] & 255) << 24) | (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16);
+    }
+
+    public static String e(int i) {
+        return (i & 255) + "." + ((i >>> 8) & 255) + "." + ((i >>> 16) & 255) + "." + ((i >>> 24) & 255);
+    }
+
+    public static String f() {
+        rpa b = ci0.d().b();
+        return b != null ? b.z() : "";
+    }
+
+    public static String g(Context context) {
+        try {
+            return ((TelephonyManager) context.getSystemService("phone")).getNetworkOperator();
+        } catch (Exception unused) {
+            return "";
+        }
+    }
+
+    public static int h(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return 0;
+        }
+        if (str.equals("46000") || str.equals("46002") || str.equals("46007")) {
+            return 1;
+        }
+        if (str.equals("46001") || str.equals("46006")) {
+            return 2;
+        }
+        return (str.equals("46003") || str.equals("46005") || str.equals("46011") || str.equals("46099")) ? 3 : 0;
+    }
+
+    public static int i(Context context) {
+        NetworkInfo networkInfo;
+        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+        if (connectivityManager == null) {
+            return 5;
+        }
+        try {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } catch (Exception unused) {
+            networkInfo = null;
+        }
+        if (networkInfo == null) {
+            return 5;
+        }
+        int type = networkInfo.getType();
+        if (type == 1) {
+            return 1;
+        }
+        if (type != 0) {
+            return 5;
+        }
+        int subtype = networkInfo.getSubtype();
+        if (y.contains(Integer.valueOf(subtype))) {
+            return 2;
+        }
+        return z.contains(Integer.valueOf(subtype)) ? 3 : 5;
+    }
+
+    public static InetAddress j(ArrayList<InetAddress> arrayList) {
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
+        }
+        return arrayList.size() == 1 ? arrayList.get(0) : arrayList.size() == 2 ? arrayList.remove(0) : arrayList.remove(new Random(System.currentTimeMillis()).nextInt(arrayList.size()));
+    }
+
+    public static int k(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), VenusCommonDefined.ST_MOBILE_HAND_LOVE).versionCode;
+        } catch (Exception unused) {
+            return 0;
+        }
+    }
+
+    public static final Object l(ArrayList arrayList) {
+        if (arrayList == null || arrayList.size() <= 0) {
+            return null;
+        }
+        return arrayList.get(new Random(System.currentTimeMillis()).nextInt(arrayList.size()));
+    }
+
+    public static final <T> T m(T[] tArr) {
+        if (tArr.length > 0) {
+            return tArr[new Random(System.currentTimeMillis()).nextInt(tArr.length)];
+        }
+        return null;
+    }
+
+    public static ArrayList n(List[] listArr, int i, boolean z2) {
+        if (listArr == null || listArr.length == 0 || i <= 0) {
+            return new ArrayList();
+        }
+        HashSet hashSet = new HashSet();
+        int i2 = 0;
+        int i3 = i;
+        for (List list : listArr) {
+            LinkedList linkedList = new LinkedList();
+            if (list != null && !list.isEmpty() && i3 > 0) {
+                int min = Math.min(list.size(), i3);
+                int nextInt = new Random(System.currentTimeMillis()).nextInt(list.size());
+                for (int i4 = 0; i4 < min; i4++) {
+                    linkedList.add(list.get((nextInt + i4) % list.size()));
+                }
+            }
+            hashSet.addAll(linkedList);
+            i3 = i - hashSet.size();
+            if (i3 <= 0) {
+                break;
+            }
+        }
+        ArrayList arrayList = new ArrayList(hashSet);
+        if (z2 && i3 > 0 && arrayList.size() > 0) {
+            int size = arrayList.size();
+            while (arrayList.size() < i) {
+                arrayList.add(arrayList.get(i2));
+                i2 = (i2 + 1) % size;
+            }
+        }
+        return arrayList;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0092 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0093 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String o(String str) {
+        String str2;
+        BufferedReader bufferedReader;
+        if (f16228x == null) {
+            synchronized (w) {
+                try {
+                    if (f16228x == null) {
+                        f16228x = A();
+                    }
+                } finally {
+                }
+            }
+        }
+        Properties properties = f16228x;
+        BufferedReader bufferedReader2 = null;
+        r2 = null;
+        r2 = null;
+        String str3 = null;
+        String property = properties != null ? properties.getProperty(str, "") : null;
+        if (!TextUtils.isEmpty(property)) {
+            return property;
+        }
+        try {
+            str2 = SystemProperty.z(str);
+        } catch (SystemProperty.NoSuchPropertyException unused) {
+            str2 = null;
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            return str2;
+        }
+        try {
+            bufferedReader = new BufferedReader(new InputStreamReader(Runtime.getRuntime().exec("getprop ".concat(str)).getInputStream()), 1024);
+        } catch (IOException unused2) {
+            bufferedReader = null;
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            String readLine = bufferedReader.readLine();
+            bufferedReader.close();
+            try {
+                bufferedReader.close();
+            } catch (IOException e) {
+                tjf.w("mnq", "Exception while closing InputStream", e);
+            }
+            str3 = readLine;
+        } catch (IOException unused3) {
+            if (bufferedReader != null) {
+                try {
+                    bufferedReader.close();
+                } catch (IOException e2) {
+                    tjf.w("mnq", "Exception while closing InputStream", e2);
+                }
+            }
+            if (TextUtils.isEmpty(str3)) {
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            bufferedReader2 = bufferedReader;
+            if (bufferedReader2 != null) {
+                try {
+                    bufferedReader2.close();
+                } catch (IOException e3) {
+                    tjf.w("mnq", "Exception while closing InputStream", e3);
+                }
+            }
+            throw th;
+        }
+        return TextUtils.isEmpty(str3) ? str3 : "";
+    }
+
+    public static String p(String str) {
+        String str2;
+        try {
+            Class<?> cls = Class.forName("android.os.SystemProperties");
+            str2 = (String) cls.getMethod("get", String.class, String.class).invoke(cls, str, "");
+        } catch (Exception unused) {
+            str2 = null;
+        }
+        if (TextUtils.isEmpty(str2)) {
+            str2 = o(str);
+        }
+        if (TextUtils.isEmpty(str2)) {
+            return null;
+        }
+        return str2;
+    }
+
+    public static String q(Context context) {
+        if (i(context) != 1) {
+            return null;
+        }
+        try {
+            WifiInfo connectionInfo = ((WifiManager) context.getSystemService("wifi")).getConnectionInfo();
+            if (connectionInfo != null) {
+                return connectionInfo.getSSID();
+            }
+            return null;
+        } catch (Throwable unused) {
+            return null;
+        }
+    }
+
+    public static int[] r(ArrayList arrayList) {
+        if (arrayList == null) {
+            return null;
+        }
+        int[] iArr = new int[arrayList.size()];
+        Iterator it = arrayList.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            iArr[i] = ((Integer) it.next()).intValue();
+            i++;
+        }
+        return iArr;
+    }
+
+    public static boolean s(Context context) {
+        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+        if (connectivityManager == null) {
+            return false;
+        }
+        try {
+            Network[] allNetworks = connectivityManager.getAllNetworks();
+            if (allNetworks == null) {
+                return false;
+            }
+            for (Network network : allNetworks) {
+                NetworkInfo networkInfo = connectivityManager.getNetworkInfo(network);
+                if (networkInfo != null && networkInfo.isConnectedOrConnecting()) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (Exception unused) {
+            return false;
+        }
+    }
+
+    public static boolean t(Context context) {
+        NetworkInfo networkInfo;
+        NetworkInfo networkInfo2;
+        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+        if (connectivityManager == null) {
+            return false;
+        }
+        NetworkInfo networkInfo3 = null;
+        try {
+            networkInfo = connectivityManager.getNetworkInfo(0);
+        } catch (Exception unused) {
+            networkInfo = null;
+        }
+        if (networkInfo != null && networkInfo.isConnected()) {
+            return true;
+        }
+        try {
+            networkInfo2 = connectivityManager.getNetworkInfo(1);
+        } catch (Exception unused2) {
+            networkInfo2 = null;
+        }
+        if (networkInfo2 != null && networkInfo2.isConnected()) {
+            return true;
+        }
+        try {
+            networkInfo3 = connectivityManager.getActiveNetworkInfo();
+        } catch (Exception unused3) {
+        }
+        return networkInfo3 != null && networkInfo3.isConnected();
+    }
+
+    public static long u(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).firstInstallTime;
+        } catch (Exception unused) {
+            return 0L;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0083 A[Catch: Exception -> 0x0068, TryCatch #11 {Exception -> 0x0068, blocks: (B:26:0x0064, B:27:0x007d, B:29:0x0083, B:31:0x0089, B:33:0x0091, B:47:0x00ba, B:48:0x00bd, B:76:0x00c7, B:69:0x00ce, B:70:0x00d1, B:61:0x00d4, B:58:0x00db), top: B:25:0x0064 }] */
+    /* JADX WARN: Removed duplicated region for block: B:86:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String v(Context context, String str) {
+        String str2;
+        FileOutputStream fileOutputStream;
+        FileInputStream fileInputStream;
+        FileOutputStream fileOutputStream2 = null;
+        try {
+            if (!Environment.getExternalStorageState().equalsIgnoreCase("mounted")) {
+                return null;
+            }
+            File file = new File(context.getExternalFilesDir(null), "dmsg.bin");
+            if (file.exists() && file.isFile() && file.length() > 0 && file.length() < 64) {
+                try {
+                    fileInputStream = new FileInputStream(file);
+                } catch (Exception unused) {
+                    fileInputStream = null;
+                } catch (Throwable th) {
+                    th = th;
+                    fileInputStream = null;
+                }
+                try {
+                    byte[] bArr = new byte[(int) file.length()];
+                    int read = fileInputStream.read(bArr);
+                    for (int i = 0; i < read; i++) {
+                        bArr[i] = (byte) (bArr[i] ^ (((i * 25) + i) % 256));
+                    }
+                    str2 = new String(bArr);
+                    try {
+                        try {
+                            fileInputStream.close();
+                        } catch (Exception unused2) {
+                            fileOutputStream2 = str2;
+                            return fileOutputStream2;
+                        }
+                    } catch (IOException unused3) {
+                    }
+                } catch (Exception unused4) {
+                    if (fileInputStream != null) {
+                        try {
+                            fileInputStream.close();
+                        } catch (IOException unused5) {
+                        }
+                    }
+                    str2 = 0;
+                    if (TextUtils.isEmpty(str)) {
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (fileInputStream != null) {
+                        try {
+                            fileInputStream.close();
+                        } catch (IOException unused6) {
+                        }
+                    }
+                    throw th;
+                }
+                if (TextUtils.isEmpty(str) || str.length() <= 0 || str.length() >= 64) {
+                    return str2;
+                }
+                try {
+                    if (TextUtils.equals(str2, str)) {
+                        return str2;
+                    }
+                    try {
+                        fileOutputStream = new FileOutputStream(file);
+                    } catch (Exception unused7) {
+                    } catch (Throwable th3) {
+                        th = th3;
+                    }
+                    try {
+                        byte[] bytes = str.getBytes();
+                        for (int i2 = 0; i2 < bytes.length; i2++) {
+                            bytes[i2] = (byte) (bytes[i2] ^ (((i2 * 25) + i2) % 256));
+                        }
+                        fileOutputStream.write(bytes);
+                        try {
+                            fileOutputStream.flush();
+                        } catch (IOException unused8) {
+                        }
+                        fileOutputStream.close();
+                    } catch (Exception unused9) {
+                        fileOutputStream2 = fileOutputStream;
+                        if (fileOutputStream2 != null) {
+                            try {
+                                fileOutputStream2.flush();
+                            } catch (IOException unused10) {
+                            }
+                        }
+                        if (fileOutputStream2 == null) {
+                            return str2;
+                        }
+                        fileOutputStream2.close();
+                        return str2;
+                    } catch (Throwable th4) {
+                        th = th4;
+                        fileOutputStream2 = fileOutputStream;
+                        if (fileOutputStream2 != null) {
+                            try {
+                                fileOutputStream2.flush();
+                            } catch (IOException unused11) {
+                            }
+                        }
+                        if (fileOutputStream2 == null) {
+                            throw th;
+                        }
+                        try {
+                            fileOutputStream2.close();
+                            throw th;
+                        } catch (IOException unused12) {
+                            throw th;
+                        }
+                    }
+                    return str2;
+                } catch (IOException unused13) {
+                    return str2;
+                }
+            }
+            str2 = 0;
+            return TextUtils.isEmpty(str) ? str2 : str2;
+        } catch (Exception unused14) {
+        }
+    }
+
+    public static String w() {
+        return v;
+    }
+
+    public static void x(File file) {
+        File B = B(file);
+        if (file.exists() && !file.delete()) {
+            tjf.x("mnq", "delete file when clear file failed: " + file.getName());
+        }
+        if (!B.exists() || B.delete()) {
+            return;
+        }
+        tjf.x("mnq", "delete backup file when clear file failed: " + B.getName());
+    }
+
+    public static String y(int i, byte[] bArr) {
+        StringBuilder sb = new StringBuilder();
+        for (int i2 = 0; i2 < i && i2 < bArr.length; i2++) {
+            int i3 = bArr[i2] & 255;
+            if (i3 < 16) {
+                sb.append("0");
+            }
+            sb.append(Integer.toHexString(i3));
+        }
+        return sb.toString();
+    }
+
+    private static int z(byte b) {
+        int i = b & Byte.MAX_VALUE;
+        return b < 0 ? i | 128 : i;
+    }
+}
+
+~~~
+
+## video/like/yk3.java
+~~~java
+package video.like;
+
+import android.os.RemoteException;
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.sdk.config.AvatarDeckData;
+import com.yy.sdk.config.UserAuthData;
+import java.util.Calendar;
+import sg.bigo.common.PhoneNumUtils;
+import sg.bigo.live.uid.Uid;
+import video.like.beans.UserRegisterInfo;
+
+/* loaded from: classes3.dex */
+public final class yk3 {
+
+    public static class z {
+        @NonNull
+        public static String a() {
+            try {
+                String D = yk3.D();
+                return !TextUtils.isEmpty(D) ? D : "";
+            } catch (YYServiceUnboundException unused) {
+                return "";
+            }
+        }
+
+        public static Uid u() {
+            try {
+                return yk3.B();
+            } catch (YYServiceUnboundException unused) {
+                return Uid.invalidUid();
+            }
+        }
+
+        @Deprecated
+        public static int v() {
+            return u().uintValue();
+        }
+
+        @NonNull
+        public static String w() {
+            String F;
+            try {
+                F = yk3.F();
+            } catch (YYServiceUnboundException unused) {
+            }
+            if (!TextUtils.isEmpty(F)) {
+                return F;
+            }
+            String s2 = yk3.s();
+            if (!TextUtils.isEmpty(s2)) {
+                return s2;
+            }
+            String x2 = yk3.x();
+            return x2 != null ? x2 : "";
+        }
+
+        public static String x() {
+            String str;
+            int i;
+            try {
+                str = yk3.w();
+            } catch (YYServiceUnboundException unused) {
+                str = null;
+            }
+            if (!TextUtils.isEmpty(str)) {
+                return str;
+            }
+            StringBuilder z = r9m.z();
+            try {
+                i = yk3.W();
+            } catch (YYServiceUnboundException unused2) {
+                i = 0;
+            }
+            z.append(i);
+            return z.toString();
+        }
+
+        public static String y() {
+            try {
+                return !TextUtils.isEmpty(yk3.x()) ? yk3.x() : !TextUtils.isEmpty(yk3.s()) ? yk3.s() : yk3.F();
+            } catch (YYServiceUnboundException unused) {
+                return "";
+            }
+        }
+
+        @NonNull
+        public static String z() {
+            try {
+                return !TextUtils.isEmpty(yk3.s()) ? yk3.s() : !TextUtils.isEmpty(yk3.x()) ? yk3.x() : !TextUtils.isEmpty(yk3.F()) ? yk3.F() : "";
+            } catch (YYServiceUnboundException unused) {
+                return "";
+            }
+        }
+    }
+
+    @Deprecated
+    public static int A() throws YYServiceUnboundException {
+        return B().uintValue();
+    }
+
+    public static Uid B() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return Uid.invalidUid();
+        }
+        try {
+            return Uid.from(G.D());
+        } catch (RemoteException | IllegalStateException unused) {
+            return Uid.invalidUid();
+        }
+    }
+
+    public static long C() throws YYServiceUnboundException {
+        return B().longValue();
+    }
+
+    public static String D() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.ka();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static String E() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return "";
+        }
+        try {
+            return PhoneNumUtils.a(G.sc());
+        } catch (RemoteException unused) {
+            return "";
+        }
+    }
+
+    public static String F() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.j8();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static void G(UserRegisterInfo userRegisterInfo, String str) throws YYServiceUnboundException {
+        O(userRegisterInfo.nickName);
+        P(userRegisterInfo.phoneNo);
+        K(userRegisterInfo.email);
+        int v = v();
+        if (!TextUtils.isEmpty(str) && (v & 32) == 0) {
+            J(v | 32);
+        }
+        if (!TextUtils.isEmpty(userRegisterInfo.iconUrl)) {
+            Q(userRegisterInfo.iconUrl);
+        }
+        int i = gn0.u;
+        M();
+        if (userRegisterInfo.regMode == 2) {
+            long j = userRegisterInfo.phoneNo;
+            dhb G = vbs.G();
+            if (G == null) {
+                return;
+            }
+            try {
+                G.tg(j);
+            } catch (RemoteException unused) {
+            }
+        }
+    }
+
+    public static void H(String str) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.Oa(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void I(String str) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.l4(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void J(int i) throws YYServiceUnboundException {
+        hrp.u("ConfigLet", "setBindStatus:" + i);
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.F6(i);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static boolean K(String str) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return false;
+        }
+        try {
+            G.k6(str);
+            return true;
+        } catch (RemoteException unused) {
+            return false;
+        }
+    }
+
+    public static void L(String str) throws YYServiceUnboundException {
+        j8c.w();
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.K4(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void M() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.fh(null);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void N(String str) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.B2(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void O(String str) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.setNickName(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void P(long j) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.b8(j);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static void Q(String str) throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return;
+        }
+        try {
+            G.Q3(str);
+        } catch (RemoteException unused) {
+        }
+    }
+
+    public static String R() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.Ia();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static String S() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return "";
+        }
+        try {
+            return G.Y6();
+        } catch (RemoteException unused) {
+            return "";
+        }
+    }
+
+    public static String T() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.a2();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static int U() {
+        dhb dhbVar;
+        try {
+            dhbVar = vbs.G();
+        } catch (YYServiceUnboundException unused) {
+            dhbVar = null;
+        }
+        if (dhbVar == null) {
+            return 0;
+        }
+        try {
+            return dhbVar.D5();
+        } catch (RemoteException unused2) {
+            return 0;
+        }
+    }
+
+    public static int V() {
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                return 0;
+            }
+            return G.e0();
+        } catch (RemoteException | YYServiceUnboundException unused) {
+            return 0;
+        }
+    }
+
+    public static int W() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return 0;
+        }
+        try {
+            return G.P6();
+        } catch (RemoteException unused) {
+            return 0;
+        }
+    }
+
+    public static String a() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return "";
+        }
+        try {
+            return G.G0();
+        } catch (RemoteException unused) {
+            return "";
+        }
+    }
+
+    public static String b() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.Ld();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    @Nullable
+    public static String c() throws YYServiceUnboundException {
+        String str;
+        i8c y = j8c.y(4099);
+        if (y != null) {
+            try {
+                str = (String) y.z();
+            } catch (Throwable unused) {
+                y = null;
+                str = null;
+            }
+        } else {
+            str = null;
+        }
+        if (y != null) {
+            return str;
+        }
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            str = G.J8();
+            j8c.x(4099, str);
+            return str;
+        } catch (RemoteException unused2) {
+            return str;
+        }
+    }
+
+    @Nullable
+    public static AvatarDeckData d() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.Wf();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:5:0x001a A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int e() {
+        int intValue;
+        i8c y = j8c.y(4097);
+        dhb dhbVar = null;
+        if (y != null) {
+            try {
+                intValue = ((Integer) y.z()).intValue();
+            } catch (Throwable unused) {
+                y = null;
+            }
+            if (y == null) {
+                return intValue;
+            }
+            try {
+                dhbVar = vbs.G();
+            } catch (YYServiceUnboundException unused2) {
+            }
+            if (dhbVar == null) {
+                return 0;
+            }
+            try {
+                intValue = dhbVar.F1();
+                int i = j8c.y;
+                j8c.x(4097, Integer.valueOf(intValue));
+                return intValue;
+            } catch (RemoteException unused3) {
+                return intValue;
+            }
+        }
+        intValue = 0;
+        if (y == null) {
+        }
+    }
+
+    public static String f() {
+        dhb dhbVar;
+        String str = null;
+        try {
+            dhbVar = vbs.G();
+        } catch (YYServiceUnboundException unused) {
+            dhbVar = null;
+        }
+        if (dhbVar == null) {
+            return "";
+        }
+        try {
+            str = dhbVar.getCountryCode();
+        } catch (RemoteException unused2) {
+        }
+        return str == null ? "" : str;
+    }
+
+    public static String g() throws YYServiceUnboundException {
+        StringBuilder z2 = r9m.z();
+        if (!TextUtils.isEmpty(x())) {
+            z2.append(x());
+        } else if (TextUtils.isEmpty(s())) {
+            z2.append(F());
+        } else {
+            z2.append(s());
+        }
+        return z2.toString();
+    }
+
+    public static String h() throws YYServiceUnboundException {
+        String w = w();
+        if (!TextUtils.isEmpty(w)) {
+            return w;
+        }
+        StringBuilder z2 = r9m.z();
+        z2.append(W());
+        return z2.toString();
+    }
+
+    public static String i() throws YYServiceUnboundException {
+        StringBuilder z2 = r9m.z();
+        if (!TextUtils.isEmpty(F())) {
+            z2.append(F());
+        } else if (TextUtils.isEmpty(s())) {
+            z2.append(x());
+        } else {
+            z2.append(s());
+        }
+        return z2.toString();
+    }
+
+    public static int j() {
+        int i = Calendar.getInstance().get(1);
+        int i2 = 0;
+        try {
+            dhb G = vbs.G();
+            if (G != null) {
+                i2 = G.ia();
+            }
+        } catch (RemoteException | YYServiceUnboundException unused) {
+        }
+        return i - i2;
+    }
+
+    public static int k() {
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                return 0;
+            }
+            return G.L2();
+        } catch (RemoteException | YYServiceUnboundException unused) {
+            return 0;
+        }
+    }
+
+    @Nullable
+    public static UserAuthData l() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.o6();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static String m() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return "";
+        }
+        try {
+            return G.k2();
+        } catch (RemoteException unused) {
+            return "";
+        }
+    }
+
+    public static String n() {
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                return null;
+            }
+            return G.c4();
+        } catch (RemoteException | YYServiceUnboundException unused) {
+            return null;
+        }
+    }
+
+    public static boolean o() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return false;
+        }
+        try {
+            return G.La();
+        } catch (RemoteException unused) {
+            return false;
+        }
+    }
+
+    public static boolean p() {
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                return false;
+            }
+            return G.n7();
+        } catch (RemoteException | YYServiceUnboundException unused) {
+            return false;
+        }
+    }
+
+    public static boolean q() {
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                return false;
+            }
+            return G.Ob();
+        } catch (RemoteException | YYServiceUnboundException unused) {
+            return false;
+        }
+    }
+
+    public static boolean r() {
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                return false;
+            }
+            return G.k9();
+        } catch (RemoteException | YYServiceUnboundException unused) {
+            return false;
+        }
+    }
+
+    public static String s() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.m5();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    @Nullable
+    public static byte[] t() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.J2();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    @Nullable
+    public static String u() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.A5();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static int v() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return 0;
+        }
+        try {
+            return G.e2();
+        } catch (RemoteException unused) {
+            return 0;
+        }
+    }
+
+    public static String w() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.l7();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static String x() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return null;
+        }
+        try {
+            return G.de();
+        } catch (RemoteException unused) {
+            return null;
+        }
+    }
+
+    public static int y() throws YYServiceUnboundException {
+        dhb G = vbs.G();
+        if (G == null) {
+            return 0;
+        }
+        try {
+            return G.V9();
+        } catch (RemoteException unused) {
+            return 0;
+        }
+    }
+
+    public static long z() {
+        chb E;
+        long currentTimeMillis = System.currentTimeMillis();
+        i8c y = j8c.y(4098);
+        if (y != null) {
+            try {
+                currentTimeMillis = (currentTimeMillis - y.x()) + ((Long) y.z()).longValue();
+            } catch (Throwable unused) {
+                y = null;
+            }
+        }
+        if (y != null || (E = vbs.E()) == null) {
+            return currentTimeMillis;
+        }
+        try {
+            currentTimeMillis = E.i4();
+            int i = j8c.y;
+            j8c.x(4098, Long.valueOf(currentTimeMillis));
+            return currentTimeMillis;
+        } catch (RemoteException unused2) {
+            return currentTimeMillis;
+        }
+    }
+}
+
+~~~
+
+## video/like/iuj.java
+~~~java
+package video.like;
+
+import android.os.IBinder;
+import android.os.RemoteException;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import java.io.UnsupportedEncodingException;
+import java.util.concurrent.atomic.AtomicInteger;
+import video.like.guj;
+
+/* loaded from: classes8.dex */
+final class iuj implements o7b {
+    final /* synthetic */ guj.y z;
+
+    iuj(guj.y yVar) {
+        this.z = yVar;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return null;
+    }
+
+    @Override // video.like.o7b
+    public final void onOpFailed(int i) {
+        AtomicInteger atomicInteger;
+        guj.y yVar = this.z;
+        atomicInteger = yVar.w;
+        int andIncrement = atomicInteger.getAndIncrement();
+        yVar.y = false;
+        guj.y.w(yVar, andIncrement);
+    }
+
+    @Override // video.like.o7b
+    public final void w() throws RemoteException {
+        AtomicInteger atomicInteger;
+        guj.y yVar = this.z;
+        atomicInteger = yVar.w;
+        int andIncrement = atomicInteger.getAndIncrement();
+        yVar.y = false;
+        try {
+            dhb G = vbs.G();
+            if (G == null) {
+                guj.y.w(yVar, andIncrement);
+                return;
+            }
+            byte[] Cf = G.Cf();
+            if (Cf == null) {
+                guj.y.w(yVar, andIncrement);
+            } else {
+                yVar.z = new String(Cf, "utf-8");
+                guj.y.v(yVar);
+            }
+        } catch (YYServiceUnboundException unused) {
+            guj.y.w(yVar, andIncrement);
+        } catch (UnsupportedEncodingException e) {
+            tjf.w("HttpTokenFetch", "token unsupported", e);
+            guj.y.w(yVar, andIncrement);
+        } catch (NullPointerException e2) {
+            tjf.w("HttpTokenFetch", "Config token is null", e2);
+            guj.y.w(yVar, andIncrement);
+        }
+    }
+}
+
+~~~
+
+## video/like/z8m.java
+~~~java
+package video.like;
+
+import video.like.o7b;
+
+/* loaded from: classes3.dex */
+public class z8m extends o7b.y {
+    private o7b z;
+
+    public z8m(o7b o7bVar) {
+        this.z = o7bVar;
+    }
+
+    @Override // video.like.o7b
+    public final void onOpFailed(int i) {
+        kvd.Q(i, this.z, false);
+        this.z = null;
+    }
+
+    public void w() {
+        kvd.Q(0, this.z, true);
+        this.z = null;
+    }
+}
+
+~~~
+
+## video/like/f9a.java
+~~~java
+package video.like;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import sg.bigo.sdk.network.extra.NetworkReceiver;
+
+/* loaded from: classes8.dex */
+final class f9a implements doh {
+    private rxn<Boolean> z = new rxn<>();
+    private rxn<Integer> y = new rxn<>();
+
+    private void x() {
+        Set set = (Set) mgn.z("https_proto_config", "key_enable_http_uris", new HashSet(), 5);
+        ArrayList arrayList = new ArrayList();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            try {
+                arrayList.add(Integer.valueOf(Integer.parseInt((String) it.next())));
+            } catch (Exception unused) {
+            }
+        }
+        Iterator it2 = arrayList.iterator();
+        while (it2.hasNext()) {
+            this.z.c(((Integer) it2.next()).intValue(), Boolean.TRUE);
+        }
+    }
+
+    @Override // video.like.doh
+    public final void onNetworkStateChanged(boolean z) {
+        if (z) {
+            this.z.y();
+            this.y.y();
+            x();
+        }
+    }
+
+    public final void v(ArrayList arrayList) {
+        HashSet hashSet = new HashSet();
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            hashSet.add(String.valueOf((Integer) it.next()));
+        }
+        mgn.w("https_proto_config", "key_enable_http_uris", hashSet, 5);
+        rxn<Boolean> rxnVar = this.z;
+        rxnVar.y();
+        Iterator it2 = arrayList.iterator();
+        while (it2.hasNext()) {
+            rxnVar.c(((Integer) it2.next()).intValue(), Boolean.TRUE);
+        }
+    }
+
+    public final void w(int i) {
+        synchronized (this.y) {
+            int intValue = this.y.u(i, 0).intValue() + 1;
+            if (intValue >= 3) {
+                this.z.c(i, Boolean.FALSE);
+            }
+            tjf.x("HttpUriSwitcher", "addErrorTimes uri:" + azc.z(i) + ", times:" + intValue);
+            this.y.c(i, Integer.valueOf(intValue));
+        }
+    }
+
+    public final boolean y(int i) {
+        return this.z.u(i, Boolean.FALSE).booleanValue();
+    }
+
+    public final void z() {
+        x();
+        NetworkReceiver.w().x(this);
+    }
+}
+
+~~~
+
 ## m/x/common/pdata/VideoPost.java
 ~~~java
 package m.x.common.pdata;
