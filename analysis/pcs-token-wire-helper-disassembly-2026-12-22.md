@@ -8773,6 +8773,3920 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 
 ~~~
 
+## smali_classes6/video/like/mnq.smali
+~~~smali
+.class public Lvideo/like/mnq;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final synthetic u:I
+
+.field private static v:Ljava/lang/String;
+
+.field private static final w:Ljava/lang/Object;
+
+.field private static x:Ljava/util/Properties;
+
+.field private static final y:Ljava/util/HashSet;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashSet<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final z:Ljava/util/HashSet;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashSet<",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v0, Lvideo/like/mnq;->z:Ljava/util/HashSet;
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    sput-object v1, Lvideo/like/mnq;->y:Ljava/util/HashSet;
+
+    const/4 v2, 0x1
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x4
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v2, 0x7
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v2, 0xb
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v2, 0x10
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v1, 0x3
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v1, 0x5
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v1, 0x6
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x8
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x9
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0xa
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0xc
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0xd
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0xe
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0xf
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x11
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x12
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/16 v1, 0x13
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    const/4 v0, 0x0
+
+    sput-object v0, Lvideo/like/mnq;->x:Ljava/util/Properties;
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Lvideo/like/mnq;->w:Ljava/lang/Object;
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    sget-object v1, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+
+    const-string v2, "yyMMdd_HHmmss"
+
+    invoke-direct {v0, v2, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v2, "HHmmss"
+
+    invoke-direct {v0, v2, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v2, "yy-MM-dd"
+
+    invoke-direct {v0, v2, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v2, "yy-MM-dd HH:mm"
+
+    invoke-direct {v0, v2, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v2, "yyyy-MM-dd"
+
+    invoke-direct {v0, v2, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+
+    const-string v0, ""
+
+    sput-object v0, Lvideo/like/mnq;->v:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method private static A()Ljava/util/Properties;
+    .locals 6
+
+    const-string v0, "failed to create BuildProperties"
+
+    new-instance v1, Ljava/util/Properties;
+
+    invoke-direct {v1}, Ljava/util/Properties;-><init>()V
+
+    const/4 v2, 0x0
+
+    :try_start_0
+    new-instance v3, Ljava/io/File;
+
+    invoke-static {}, Landroid/os/Environment;->getRootDirectory()Ljava/io/File;
+
+    move-result-object v4
+
+    const-string v5, "build.prop"
+
+    invoke-direct {v3, v4, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v4, Ljava/io/FileInputStream;
+
+    invoke-direct {v4, v3}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    :try_start_1
+    invoke-virtual {v1, v4}, Ljava/util/Properties;->load(Ljava/io/InputStream;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :goto_0
+    :try_start_2
+    invoke-virtual {v4}, Ljava/io/FileInputStream;->close()V
+    :try_end_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception v2
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception v3
+
+    move-object v4, v2
+
+    move-object v2, v3
+
+    :goto_1
+    :try_start_3
+    const-string v3, "mnq"
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v3, v0}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+
+    if-eqz v4, :cond_0
+
+    goto :goto_0
+
+    :catch_0
+    :cond_0
+    :goto_2
+    return-object v1
+
+    :catchall_2
+    move-exception v0
+
+    if-eqz v4, :cond_1
+
+    :try_start_4
+    invoke-virtual {v4}, Ljava/io/FileInputStream;->close()V
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_1
+
+    :catch_1
+    :cond_1
+    throw v0
+.end method
+
+.method private static B(Ljava/io/File;)Ljava/io/File;
+    .locals 2
+
+    new-instance v0, Ljava/io/File;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, ".bak"
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method public static C(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/lang/String;->getBytes()[B
+
+    move-result-object p0
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    :try_start_0
+    const-string v1, "MD5"
+
+    invoke-static {v1}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Ljava/security/MessageDigest;->digest([B)[B
+
+    move-result-object p0
+
+    array-length v1, p0
+
+    invoke-static {v1, p0}, Lvideo/like/mnq;->y(I[B)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p0
+
+    const-string v1, "mnq"
+
+    const-string v2, "md5"
+
+    invoke-static {v1, v2, p0}, Lvideo/like/tjf;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :goto_0
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static D(Ljava/net/InetAddress;Ljava/lang/String;)Ljava/net/InetAddress;
+    .locals 4
+
+    const-string v0, "nat64ToIpv6Address:  InetAddress "
+
+    const/4 v1, 0x0
+
+    if-nez p0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "nat64ToIpv6Address:  ipv6Prefix "
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, " inetAddress "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "mnq"
+
+    invoke-static {v3, v2}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-virtual {p0}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    invoke-static {p1, p0}, Lvideo/like/j90;->z(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    :try_start_0
+    invoke-static {p0}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
+
+    move-result-object p1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, " ipv6 "
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v3, p0}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-object p1
+
+    :catchall_0
+    :cond_1
+    return-object v1
+.end method
+
+.method public static E(Ljava/io/File;)[B
+    .locals 10
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    const-string v0, " failed"
+
+    const-string v1, "read file "
+
+    const-string v2, " failed, data\'s length is 0."
+
+    const-string v3, "read "
+
+    const-string v4, "mnq"
+
+    invoke-static {p0}, Lvideo/like/mnq;->B(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/io/File;->exists()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_0
+
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    invoke-virtual {v5, p0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result v5
+
+    const/4 v6, 0x0
+
+    if-nez v5, :cond_1
+
+    return-object v6
+
+    :cond_1
+    :try_start_0
+    invoke-virtual {p0}, Ljava/io/File;->length()J
+
+    move-result-wide v7
+
+    long-to-int v5, v7
+
+    if-eqz v5, :cond_3
+
+    new-instance v7, Ljava/io/FileInputStream;
+
+    invoke-direct {v7, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    :try_start_1
+    new-array v6, v5, [B
+
+    invoke-virtual {v7, v6}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v8
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    if-ne v8, v5, :cond_2
+
+    :try_start_2
+    invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
+    :try_end_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    :goto_0
+    return-object v6
+
+    :cond_2
+    move-object v6, v7
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    move-object v6, v7
+
+    goto/16 :goto_5
+
+    :catch_1
+    move-exception v2
+
+    move-object v6, v7
+
+    goto :goto_4
+
+    :catchall_1
+    move-exception v0
+
+    goto/16 :goto_5
+
+    :catch_2
+    move-exception v2
+
+    goto :goto_4
+
+    :cond_3
+    :goto_1
+    :try_start_3
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    new-instance v5, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v5}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    new-instance v7, Ljava/io/FileInputStream;
+
+    invoke-direct {v7, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_3
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    const/16 v6, 0x400
+
+    :try_start_4
+    new-array v6, v6, [B
+
+    :goto_2
+    invoke-virtual {v7, v6}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v8
+
+    const/4 v9, -0x1
+
+    if-eq v8, v9, :cond_4
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v5, v6, v9, v8}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_2
+
+    :cond_4
+    invoke-virtual {v5}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+
+    move-result-object v5
+
+    array-length v6, v5
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    array-length v6, v5
+    :try_end_4
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_1
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    if-eqz v6, :cond_5
+
+    :try_start_5
+    invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
+    :try_end_5
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_3
+
+    goto :goto_3
+
+    :catch_3
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    :goto_3
+    return-object v5
+
+    :cond_5
+    :try_start_6
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v4, v5}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    new-instance v5, Ljava/lang/Exception;
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v5, v2}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    throw v5
+    :try_end_6
+    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_1
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    :goto_4
+    :try_start_7
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v4, v3, v2}, Lvideo/like/tjf;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    new-instance v3, Ljava/lang/Exception;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v0, v2}, Ljava/lang/Exception;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v3
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_1
+
+    :goto_5
+    if-eqz v6, :cond_6
+
+    :try_start_8
+    invoke-virtual {v6}, Ljava/io/FileInputStream;->close()V
+    :try_end_8
+    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_4
+
+    goto :goto_6
+
+    :catch_4
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    :cond_6
+    :goto_6
+    throw v0
+.end method
+
+.method public static F(Landroid/content/Context;Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 1
+
+    new-instance v0, Landroid/content/Intent;
+
+    invoke-direct {v0, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2}, Landroid/content/Intent;->putExtras(Landroid/os/Bundle;)Landroid/content/Intent;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method public static G(Ljava/lang/String;)V
+    .locals 0
+
+    sput-object p0, Lvideo/like/mnq;->v:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public static H(Ljava/lang/String;)I
+    .locals 5
+
+    const/4 v0, 0x0
+
+    :try_start_0
+    invoke-static {p0}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/net/InetAddress;->getAddress()[B
+
+    move-result-object p0
+
+    aget-byte v1, p0, v0
+
+    invoke-static {v1}, Lvideo/like/mnq;->z(B)I
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    aget-byte v2, p0, v2
+
+    invoke-static {v2}, Lvideo/like/mnq;->z(B)I
+
+    move-result v2
+
+    const/4 v3, 0x2
+
+    aget-byte v3, p0, v3
+
+    invoke-static {v3}, Lvideo/like/mnq;->z(B)I
+
+    move-result v3
+
+    const/4 v4, 0x3
+
+    aget-byte p0, p0, v4
+
+    invoke-static {p0}, Lvideo/like/mnq;->z(B)I
+
+    move-result p0
+    :try_end_0
+    .catch Ljava/net/UnknownHostException; {:try_start_0 .. :try_end_0} :catch_0
+
+    shl-int/lit8 p0, p0, 0x18
+
+    shl-int/lit8 v0, v3, 0x10
+
+    or-int/2addr p0, v0
+
+    shl-int/lit8 v0, v2, 0x8
+
+    or-int/2addr p0, v0
+
+    or-int/2addr p0, v1
+
+    return p0
+
+    :catch_0
+    return v0
+.end method
+
+.method public static I(Ljava/io/File;[B)V
+    .locals 7
+
+    const-string v0, "delete locked file with exception failed: "
+
+    const-string v1, "write file "
+
+    const-string v2, "delete backup file failed: "
+
+    invoke-static {p0}, Lvideo/like/mnq;->B(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v3
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result v4
+
+    const-string v5, "mnq"
+
+    if-eqz v4, :cond_1
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v4
+
+    if-nez v4, :cond_0
+
+    invoke-virtual {p0, v3}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_1
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v6, "rename locked file failed: "
+
+    invoke-direct {v4, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v5, v4}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    move-result v4
+
+    if-nez v4, :cond_1
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    const-string v6, "delete locked file failed: "
+
+    invoke-direct {v4, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v5, v4}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_1
+    :goto_0
+    const/4 v4, 0x0
+
+    :try_start_0
+    new-instance v6, Ljava/io/FileOutputStream;
+
+    invoke-direct {v6, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    :try_start_1
+    invoke-virtual {v6, p1}, Ljava/io/FileOutputStream;->write([B)V
+
+    invoke-virtual {v6}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/io/FileDescriptor;->sync()V
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {v3}, Ljava/io/File;->delete()Z
+
+    move-result p1
+
+    if-nez p1, :cond_2
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v5, p1}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception p0
+
+    move-object v4, v6
+
+    goto :goto_4
+
+    :catch_0
+    move-exception p1
+
+    move-object v4, v6
+
+    goto :goto_2
+
+    :cond_2
+    :goto_1
+    :try_start_2
+    invoke-virtual {v6}, Ljava/io/FileOutputStream;->close()V
+    :try_end_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_2
+
+    goto :goto_3
+
+    :catchall_1
+    move-exception p0
+
+    goto :goto_4
+
+    :catch_1
+    move-exception p1
+
+    :goto_2
+    :try_start_3
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v1, " failed"
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v5, v1, p1}, Lvideo/like/tjf;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    move-result p1
+
+    if-nez p1, :cond_3
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v5, p0}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    :cond_3
+    if-eqz v4, :cond_4
+
+    :try_start_4
+    invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_2
+
+    :catch_2
+    :cond_4
+    :goto_3
+    return-void
+
+    :goto_4
+    if-eqz v4, :cond_5
+
+    :try_start_5
+    invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
+    :try_end_5
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_3
+
+    :catch_3
+    :cond_5
+    throw p0
+.end method
+
+.method public static a(ILjava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+    .locals 1
+
+    const/4 v0, 0x1
+
+    if-ne p0, v0, :cond_1
+
+    invoke-static {p2}, Lvideo/like/mnq;->q(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    const-string p1, "Wifi"
+
+    invoke-static {p1, p0}, Lvideo/like/sr4;->w(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_1
+    const-string p0, "Operator"
+
+    invoke-static {p0, p1}, Lvideo/like/sr4;->w(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static b(Landroid/content/Context;)Ljava/lang/String;
+    .locals 2
+
+    invoke-static {p0}, Lvideo/like/mnq;->i(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-static {p0}, Lvideo/like/mnq;->g(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1, p0}, Lvideo/like/mnq;->a(ILjava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static c(Landroid/content/Context;)S
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    const/4 v0, 0x2
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object p0
+
+    iget-object p0, p0, Landroid/content/res/Configuration;->locale:Ljava/util/Locale;
+
+    invoke-virtual {p0}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    goto/16 :goto_0
+
+    :cond_1
+    sget-object v1, Ljava/util/Locale;->CHINESE:Ljava/util/Locale;
+
+    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const/4 v0, 0x1
+
+    goto/16 :goto_0
+
+    :cond_2
+    sget-object v1, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+
+    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3
+
+    goto/16 :goto_0
+
+    :cond_3
+    sget-object v1, Ljava/util/Locale;->GERMAN:Ljava/util/Locale;
+
+    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const/4 v0, 0x3
+
+    goto/16 :goto_0
+
+    :cond_4
+    sget-object v1, Ljava/util/Locale;->FRENCH:Ljava/util/Locale;
+
+    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_5
+
+    const/4 v0, 0x4
+
+    goto/16 :goto_0
+
+    :cond_5
+    sget-object v1, Ljava/util/Locale;->JAPANESE:Ljava/util/Locale;
+
+    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    const/4 v0, 0x5
+
+    goto/16 :goto_0
+
+    :cond_6
+    const-string v1, "ru"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7
+
+    const/4 v0, 0x6
+
+    goto/16 :goto_0
+
+    :cond_7
+    const-string v1, "es"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_8
+
+    const/4 v0, 0x7
+
+    goto/16 :goto_0
+
+    :cond_8
+    const-string v1, "pt"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_9
+
+    const/16 v0, 0x8
+
+    goto/16 :goto_0
+
+    :cond_9
+    sget-object v1, Ljava/util/Locale;->KOREAN:Ljava/util/Locale;
+
+    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a
+
+    const/16 v0, 0x9
+
+    goto/16 :goto_0
+
+    :cond_a
+    const-string v1, "ar"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b
+
+    const/16 v0, 0xa
+
+    goto/16 :goto_0
+
+    :cond_b
+    const-string v1, "af"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_c
+
+    const/16 v0, 0xb
+
+    goto/16 :goto_0
+
+    :cond_c
+    const-string v1, "sq"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    const/16 v0, 0xc
+
+    goto/16 :goto_0
+
+    :cond_d
+    const-string v1, "hy"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_e
+
+    const/16 v0, 0xd
+
+    goto/16 :goto_0
+
+    :cond_e
+    const-string v1, "eu"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    const/16 v0, 0xe
+
+    goto/16 :goto_0
+
+    :cond_f
+    const-string v1, "bn"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_10
+
+    const/16 v0, 0xf
+
+    goto/16 :goto_0
+
+    :cond_10
+    const-string v1, "bs"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_11
+
+    const/16 v0, 0x10
+
+    goto/16 :goto_0
+
+    :cond_11
+    const-string v1, "bg"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_12
+
+    const/16 v0, 0x11
+
+    goto/16 :goto_0
+
+    :cond_12
+    const-string v1, "ca"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_13
+
+    const/16 v0, 0x12
+
+    goto/16 :goto_0
+
+    :cond_13
+    const-string v1, "hr"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_14
+
+    const/16 v0, 0x13
+
+    goto/16 :goto_0
+
+    :cond_14
+    const-string v1, "cs"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_15
+
+    const/16 v0, 0x14
+
+    goto/16 :goto_0
+
+    :cond_15
+    const-string v1, "da"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/16 v0, 0x15
+
+    goto/16 :goto_0
+
+    :cond_16
+    const-string v1, "prs"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_17
+
+    const/16 v0, 0x16
+
+    goto/16 :goto_0
+
+    :cond_17
+    const-string v1, "nl"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_18
+
+    const/16 v0, 0x17
+
+    goto/16 :goto_0
+
+    :cond_18
+    const-string v1, "et"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_19
+
+    const/16 v0, 0x18
+
+    goto/16 :goto_0
+
+    :cond_19
+    const-string v1, "fil"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1a
+
+    const/16 v0, 0x19
+
+    goto/16 :goto_0
+
+    :cond_1a
+    const-string v1, "fi"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1b
+
+    const/16 v0, 0x1a
+
+    goto/16 :goto_0
+
+    :cond_1b
+    const-string v1, "gl"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1c
+
+    const/16 v0, 0x1b
+
+    goto/16 :goto_0
+
+    :cond_1c
+    const-string v1, "ka"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1d
+
+    const/16 v0, 0x1c
+
+    goto/16 :goto_0
+
+    :cond_1d
+    const-string v1, "el"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1e
+
+    const/16 v0, 0x1d
+
+    goto/16 :goto_0
+
+    :cond_1e
+    const-string v1, "gu"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1f
+
+    const/16 v0, 0x1e
+
+    goto/16 :goto_0
+
+    :cond_1f
+    const-string v1, "he"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_20
+
+    const/16 v0, 0x1f
+
+    goto/16 :goto_0
+
+    :cond_20
+    const-string v1, "hi"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_21
+
+    const/16 v0, 0x20
+
+    goto/16 :goto_0
+
+    :cond_21
+    const-string v1, "hu"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_22
+
+    const/16 v0, 0x21
+
+    goto/16 :goto_0
+
+    :cond_22
+    const-string v1, "is"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_23
+
+    const/16 v0, 0x22
+
+    goto/16 :goto_0
+
+    :cond_23
+    const-string v1, "id"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_24
+
+    const/16 v0, 0x23
+
+    goto/16 :goto_0
+
+    :cond_24
+    const-string v1, "zu"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_25
+
+    const/16 v0, 0x24
+
+    goto/16 :goto_0
+
+    :cond_25
+    const-string v1, "it"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_26
+
+    const/16 v0, 0x25
+
+    goto/16 :goto_0
+
+    :cond_26
+    const-string v1, "kn"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_27
+
+    const/16 v0, 0x26
+
+    goto/16 :goto_0
+
+    :cond_27
+    const-string v1, "kk"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_28
+
+    const/16 v0, 0x27
+
+    goto/16 :goto_0
+
+    :cond_28
+    const-string v1, "km"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_29
+
+    const/16 v0, 0x28
+
+    goto/16 :goto_0
+
+    :cond_29
+    const-string v1, "sw"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2a
+
+    const/16 v0, 0x29
+
+    goto/16 :goto_0
+
+    :cond_2a
+    const-string v1, "kow"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2b
+
+    const/16 v0, 0x2a
+
+    goto/16 :goto_0
+
+    :cond_2b
+    const-string v1, "lv"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2c
+
+    const/16 v0, 0x2b
+
+    goto/16 :goto_0
+
+    :cond_2c
+    const-string v1, "ln"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2d
+
+    const/16 v0, 0x2c
+
+    goto/16 :goto_0
+
+    :cond_2d
+    const-string v1, "lt"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2e
+
+    const/16 v0, 0x2d
+
+    goto/16 :goto_0
+
+    :cond_2e
+    const-string v1, "lb"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2f
+
+    const/16 v0, 0x2e
+
+    goto/16 :goto_0
+
+    :cond_2f
+    const-string v1, "ms"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_30
+
+    const/16 v0, 0x2f
+
+    goto/16 :goto_0
+
+    :cond_30
+    const-string v1, "mr"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_31
+
+    const/16 v0, 0x30
+
+    goto/16 :goto_0
+
+    :cond_31
+    const-string v1, "ne"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_32
+
+    const/16 v0, 0x31
+
+    goto/16 :goto_0
+
+    :cond_32
+    const-string v1, "no"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_33
+
+    const/16 v0, 0x32
+
+    goto/16 :goto_0
+
+    :cond_33
+    const-string v1, "or"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_34
+
+    const/16 v0, 0x33
+
+    goto/16 :goto_0
+
+    :cond_34
+    const-string v1, "fa"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_35
+
+    const/16 v0, 0x34
+
+    goto/16 :goto_0
+
+    :cond_35
+    const-string v1, "pa"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_36
+
+    const/16 v0, 0x36
+
+    goto/16 :goto_0
+
+    :cond_36
+    const-string v1, "pi"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_37
+
+    const/16 v0, 0x35
+
+    goto/16 :goto_0
+
+    :cond_37
+    const-string v1, "ro"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_38
+
+    const/16 v0, 0x37
+
+    goto/16 :goto_0
+
+    :cond_38
+    const-string v1, "sr"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_39
+
+    const/16 v0, 0x38
+
+    goto :goto_0
+
+    :cond_39
+    const-string v1, "sk"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3a
+
+    const/16 v0, 0x39
+
+    goto :goto_0
+
+    :cond_3a
+    const-string v1, "sl"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3b
+
+    const/16 v0, 0x3a
+
+    goto :goto_0
+
+    :cond_3b
+    const-string v1, "sv"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3c
+
+    const/16 v0, 0x3b
+
+    goto :goto_0
+
+    :cond_3c
+    const-string v1, "ta"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3d
+
+    const/16 v0, 0x3c
+
+    goto :goto_0
+
+    :cond_3d
+    const-string v1, "te"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3e
+
+    const/16 v0, 0x3d
+
+    goto :goto_0
+
+    :cond_3e
+    const-string v1, "th"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3f
+
+    const/16 v0, 0x3e
+
+    goto :goto_0
+
+    :cond_3f
+    const-string v1, "tr"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_40
+
+    const/16 v0, 0x3f
+
+    goto :goto_0
+
+    :cond_40
+    const-string v1, "uk"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_41
+
+    const/16 v0, 0x40
+
+    goto :goto_0
+
+    :cond_41
+    const-string v1, "vi"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_42
+
+    const/16 v0, 0x41
+
+    :cond_42
+    :goto_0
+    return v0
+.end method
+
+.method public static d([B)I
+    .locals 2
+
+    const/4 v0, 0x0
+
+    aget-byte v0, p0, v0
+
+    and-int/lit16 v0, v0, 0xff
+
+    const/4 v1, 0x1
+
+    aget-byte v1, p0, v1
+
+    and-int/lit16 v1, v1, 0xff
+
+    shl-int/lit8 v1, v1, 0x8
+
+    or-int/2addr v0, v1
+
+    const/4 v1, 0x2
+
+    aget-byte v1, p0, v1
+
+    and-int/lit16 v1, v1, 0xff
+
+    shl-int/lit8 v1, v1, 0x10
+
+    or-int/2addr v0, v1
+
+    const/4 v1, 0x3
+
+    aget-byte p0, p0, v1
+
+    and-int/lit16 p0, p0, 0xff
+
+    shl-int/lit8 p0, p0, 0x18
+
+    or-int/2addr p0, v0
+
+    return p0
+.end method
+
+.method public static e(I)Ljava/lang/String;
+    .locals 3
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    and-int/lit16 v1, p0, 0xff
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "."
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    ushr-int/lit8 v2, p0, 0x8
+
+    and-int/lit16 v2, v2, 0xff
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    ushr-int/lit8 v2, p0, 0x10
+
+    and-int/lit16 v2, v2, 0xff
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    ushr-int/lit8 p0, p0, 0x18
+
+    and-int/lit16 p0, p0, 0xff
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static f()Ljava/lang/String;
+    .locals 1
+
+    invoke-static {}, Lvideo/like/ci0;->d()Lvideo/like/ci0;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lvideo/like/ci0;->b()Lvideo/like/rpa;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/rpa;->z()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_0
+    const-string v0, ""
+
+    :goto_0
+    return-object v0
+.end method
+
+.method public static g(Landroid/content/Context;)Ljava/lang/String;
+    .locals 1
+
+    :try_start_0
+    const-string v0, "phone"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/telephony/TelephonyManager;
+
+    invoke-virtual {p0}, Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    const-string p0, ""
+
+    :goto_0
+    return-object p0
+.end method
+
+.method public static h(Ljava/lang/String;)I
+    .locals 2
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    return v1
+
+    :cond_0
+    const-string v0, "46000"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6
+
+    const-string v0, "46002"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_6
+
+    const-string v0, "46007"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    const-string v0, "46001"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    const-string v0, "46006"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    const-string v0, "46003"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    const-string v0, "46005"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    const-string v0, "46011"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    const-string v0, "46099"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    return v1
+
+    :cond_4
+    :goto_0
+    const/4 p0, 0x3
+
+    return p0
+
+    :cond_5
+    :goto_1
+    const/4 p0, 0x2
+
+    return p0
+
+    :cond_6
+    :goto_2
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public static i(Landroid/content/Context;)I
+    .locals 3
+
+    const-string v0, "connectivity"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/net/ConnectivityManager;
+
+    const/4 v0, 0x5
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    const/4 p0, 0x0
+
+    :goto_0
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Landroid/net/NetworkInfo;->getType()I
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_1
+
+    const/4 v0, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    if-nez v1, :cond_3
+
+    invoke-virtual {p0}, Landroid/net/NetworkInfo;->getSubtype()I
+
+    move-result p0
+
+    sget-object v1, Lvideo/like/mnq;->y:Ljava/util/HashSet;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    const/4 v0, 0x2
+
+    goto :goto_1
+
+    :cond_2
+    sget-object v1, Lvideo/like/mnq;->z:Ljava/util/HashSet;
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    const/4 v0, 0x3
+
+    :cond_3
+    :goto_1
+    return v0
+.end method
+
+.method public static j(Ljava/util/ArrayList;)Ljava/net/InetAddress;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/ArrayList<",
+            "Ljava/net/InetAddress;",
+            ">;)",
+            "Ljava/net/InetAddress;"
+        }
+    .end annotation
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-ne v0, v1, :cond_1
+
+    invoke-virtual {p0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/net/InetAddress;
+
+    return-object p0
+
+    :cond_1
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_2
+
+    invoke-virtual {p0, v2}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/net/InetAddress;
+
+    return-object p0
+
+    :cond_2
+    new-instance v0, Ljava/util/Random;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-direct {v0, v1, v2}, Ljava/util/Random;-><init>(J)V
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/util/Random;->nextInt(I)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/net/InetAddress;
+
+    return-object p0
+
+    :cond_3
+    :goto_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static k(Landroid/content/Context;)I
+    .locals 2
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    const/16 v1, 0x4000
+
+    invoke-virtual {v0, p0, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/content/pm/PackageInfo;->versionCode:I
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return p0
+
+    :catch_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public static final l(Ljava/util/ArrayList;)Ljava/lang/Object;
+    .locals 3
+
+    if-eqz p0, :cond_0
+
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    if-lez v0, :cond_0
+
+    new-instance v0, Ljava/util/Random;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-direct {v0, v1, v2}, Ljava/util/Random;-><init>(J)V
+
+    invoke-interface {p0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/util/Random;->nextInt(I)I
+
+    move-result v0
+
+    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static final m([Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">([TT;)TT;"
+        }
+    .end annotation
+
+    array-length v0, p0
+
+    if-lez v0, :cond_0
+
+    new-instance v0, Ljava/util/Random;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v1
+
+    invoke-direct {v0, v1, v2}, Ljava/util/Random;-><init>(J)V
+
+    array-length v1, p0
+
+    invoke-virtual {v0, v1}, Ljava/util/Random;->nextInt(I)I
+
+    move-result v0
+
+    aget-object p0, p0, v0
+
+    return-object p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public static n([Ljava/util/List;IZ)Ljava/util/ArrayList;
+    .locals 11
+
+    if-eqz p0, :cond_6
+
+    array-length v0, p0
+
+    if-eqz v0, :cond_6
+
+    if-gtz p1, :cond_0
+
+    goto/16 :goto_5
+
+    :cond_0
+    new-instance v0, Ljava/util/HashSet;
+
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    array-length v1, p0
+
+    const/4 v2, 0x0
+
+    move v4, p1
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v1, :cond_4
+
+    aget-object v5, p0, v3
+
+    new-instance v6, Ljava/util/LinkedList;
+
+    invoke-direct {v6}, Ljava/util/LinkedList;-><init>()V
+
+    if-eqz v5, :cond_2
+
+    invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :cond_2
+
+    if-gtz v4, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v7
+
+    invoke-static {v7, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v4
+
+    new-instance v7, Ljava/util/Random;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    invoke-direct {v7, v8, v9}, Ljava/util/Random;-><init>(J)V
+
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v8
+
+    invoke-virtual {v7, v8}, Ljava/util/Random;->nextInt(I)I
+
+    move-result v7
+
+    const/4 v8, 0x0
+
+    :goto_1
+    if-ge v8, v4, :cond_2
+
+    add-int v9, v7, v8
+
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v10
+
+    rem-int/2addr v9, v10
+
+    invoke-interface {v5, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    invoke-virtual {v6, v9}, Ljava/util/LinkedList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_1
+
+    :cond_2
+    :goto_2
+    invoke-interface {v0, v6}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    invoke-virtual {v0}, Ljava/util/HashSet;->size()I
+
+    move-result v4
+
+    sub-int v4, p1, v4
+
+    if-gtz v4, :cond_3
+
+    goto :goto_3
+
+    :cond_3
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    :goto_3
+    new-instance p0, Ljava/util/ArrayList;
+
+    invoke-direct {p0, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    if-eqz p2, :cond_5
+
+    if-lez v4, :cond_5
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result p2
+
+    if-lez p2, :cond_5
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result p2
+
+    :goto_4
+    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+
+    move-result v0
+
+    if-ge v0, p1, :cond_5
+
+    invoke-virtual {p0, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v2, v2, 0x1
+
+    rem-int/2addr v2, p2
+
+    goto :goto_4
+
+    :cond_5
+    return-object p0
+
+    :cond_6
+    :goto_5
+    new-instance p0, Ljava/util/ArrayList;
+
+    invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
+
+    return-object p0
+.end method
+
+.method public static o(Ljava/lang/String;)Ljava/lang/String;
+    .locals 5
+
+    const-string v0, "getprop "
+
+    sget-object v1, Lvideo/like/mnq;->x:Ljava/util/Properties;
+
+    if-nez v1, :cond_1
+
+    sget-object v1, Lvideo/like/mnq;->w:Ljava/lang/Object;
+
+    monitor-enter v1
+
+    :try_start_0
+    sget-object v2, Lvideo/like/mnq;->x:Ljava/util/Properties;
+
+    if-nez v2, :cond_0
+
+    invoke-static {}, Lvideo/like/mnq;->A()Ljava/util/Properties;
+
+    move-result-object v2
+
+    sput-object v2, Lvideo/like/mnq;->x:Ljava/util/Properties;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    monitor-exit v1
+
+    goto :goto_2
+
+    :goto_1
+    monitor-exit v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p0
+
+    :cond_1
+    :goto_2
+    sget-object v1, Lvideo/like/mnq;->x:Ljava/util/Properties;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_2
+
+    const-string v3, ""
+
+    invoke-virtual {v1, p0, v3}, Ljava/util/Properties;->getProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_3
+
+    :cond_2
+    move-object v1, v2
+
+    :goto_3
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_3
+
+    return-object v1
+
+    :cond_3
+    :try_start_1
+    invoke-static {p0}, Lsg/bigo/svcapi/util/SystemProperty;->z(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+    :try_end_1
+    .catch Lsg/bigo/svcapi/util/SystemProperty$NoSuchPropertyException; {:try_start_1 .. :try_end_1} :catch_0
+
+    goto :goto_4
+
+    :catch_0
+    nop
+
+    move-object v1, v2
+
+    :goto_4
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_4
+
+    return-object v1
+
+    :cond_4
+    const-string v1, "Exception while closing InputStream"
+
+    const-string v3, "mnq"
+
+    :try_start_2
+    invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
+
+    move-result-object v4
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v4, p0}, Ljava/lang/Runtime;->exec(Ljava/lang/String;)Ljava/lang/Process;
+
+    move-result-object p0
+
+    new-instance v0, Ljava/io/BufferedReader;
+
+    new-instance v4, Ljava/io/InputStreamReader;
+
+    invoke-virtual {p0}, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object p0
+
+    invoke-direct {v4, p0}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
+
+    const/16 p0, 0x400
+
+    invoke-direct {v0, v4, p0}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;I)V
+    :try_end_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_3
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    :try_start_3
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
+    :try_end_3
+    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_2
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    :try_start_4
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_1
+
+    goto :goto_5
+
+    :catch_1
+    move-exception v0
+
+    invoke-static {v3, v1, v0}, Lvideo/like/tjf;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :goto_5
+    move-object v2, p0
+
+    goto :goto_9
+
+    :catchall_1
+    move-exception p0
+
+    move-object v2, v0
+
+    goto :goto_6
+
+    :catch_2
+    nop
+
+    goto :goto_8
+
+    :catchall_2
+    move-exception p0
+
+    goto :goto_6
+
+    :catch_3
+    nop
+
+    move-object v0, v2
+
+    goto :goto_8
+
+    :goto_6
+    if-eqz v2, :cond_5
+
+    :try_start_5
+    invoke-virtual {v2}, Ljava/io/BufferedReader;->close()V
+    :try_end_5
+    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_4
+
+    goto :goto_7
+
+    :catch_4
+    move-exception v0
+
+    invoke-static {v3, v1, v0}, Lvideo/like/tjf;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_5
+    :goto_7
+    throw p0
+
+    :goto_8
+    if-eqz v0, :cond_6
+
+    :try_start_6
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->close()V
+    :try_end_6
+    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_5
+
+    goto :goto_9
+
+    :catch_5
+    move-exception p0
+
+    invoke-static {v3, v1, p0}, Lvideo/like/tjf;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_6
+    :goto_9
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_7
+
+    return-object v2
+
+    :cond_7
+    const-string p0, ""
+
+    return-object p0
+.end method
+
+.method public static p(Ljava/lang/String;)Ljava/lang/String;
+    .locals 8
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x2
+
+    const/4 v3, 0x0
+
+    :try_start_0
+    const-string v4, "android.os.SystemProperties"
+
+    invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v4
+
+    const-string v5, "get"
+
+    new-array v6, v2, [Ljava/lang/Class;
+
+    const-class v7, Ljava/lang/String;
+
+    aput-object v7, v6, v1
+
+    aput-object v7, v6, v0
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v5
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    aput-object p0, v2, v1
+
+    const-string v1, ""
+
+    aput-object v1, v2, v0
+
+    invoke-virtual {v5, v4, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    nop
+
+    move-object v0, v3
+
+    :goto_0
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-static {p0}, Lvideo/like/mnq;->o(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :cond_0
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    move-object v3, v0
+
+    :goto_1
+    return-object v3
+.end method
+
+.method public static q(Landroid/content/Context;)Ljava/lang/String;
+    .locals 3
+
+    invoke-static {p0}, Lvideo/like/mnq;->i(Landroid/content/Context;)I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-ne v0, v1, :cond_0
+
+    :try_start_0
+    const-string v0, "wifi"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/net/wifi/WifiManager;
+
+    invoke-virtual {p0}, Landroid/net/wifi/WifiManager;->getConnectionInfo()Landroid/net/wifi/WifiInfo;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Landroid/net/wifi/WifiInfo;->getSSID()Ljava/lang/String;
+
+    move-result-object v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :catchall_0
+    :cond_0
+    return-object v2
+.end method
+
+.method public static r(Ljava/util/ArrayList;)[I
+    .locals 3
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    invoke-interface {p0}, Ljava/util/Collection;->size()I
+
+    move-result v0
+
+    new-array v0, v0, [I
+
+    invoke-interface {p0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Integer;
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    aput v2, v0, v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    return-object v0
+.end method
+
+.method public static s(Landroid/content/Context;)Z
+    .locals 5
+
+    const-string v0, "connectivity"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/net/ConnectivityManager;
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p0}, Landroid/net/ConnectivityManager;->getAllNetworks()[Landroid/net/Network;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    array-length v2, v1
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v2, :cond_2
+
+    aget-object v4, v1, v3
+
+    invoke-virtual {p0, v4}, Landroid/net/ConnectivityManager;->getNetworkInfo(Landroid/net/Network;)Landroid/net/NetworkInfo;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_1
+
+    invoke-virtual {v4}, Landroid/net/NetworkInfo;->isConnectedOrConnecting()Z
+
+    move-result v4
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    if-eqz v4, :cond_1
+
+    const/4 v0, 0x1
+
+    goto :goto_1
+
+    :cond_1
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :catch_0
+    :cond_2
+    :goto_1
+    return v0
+.end method
+
+.method public static t(Landroid/content/Context;)Z
+    .locals 4
+
+    const-string v0, "connectivity"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/net/ConnectivityManager;
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :try_start_0
+    invoke-virtual {p0, v0}, Landroid/net/ConnectivityManager;->getNetworkInfo(I)Landroid/net/NetworkInfo;
+
+    move-result-object v2
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    nop
+
+    move-object v2, v1
+
+    :goto_0
+    const/4 v3, 0x1
+
+    if-eqz v2, :cond_1
+
+    invoke-virtual {v2}, Landroid/net/NetworkInfo;->isConnected()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    return v3
+
+    :cond_1
+    :try_start_1
+    invoke-virtual {p0, v3}, Landroid/net/ConnectivityManager;->getNetworkInfo(I)Landroid/net/NetworkInfo;
+
+    move-result-object v2
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
+
+    goto :goto_1
+
+    :catch_1
+    nop
+
+    move-object v2, v1
+
+    :goto_1
+    if-eqz v2, :cond_2
+
+    invoke-virtual {v2}, Landroid/net/NetworkInfo;->isConnected()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    return v3
+
+    :cond_2
+    :try_start_2
+    invoke-virtual {p0}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;
+
+    move-result-object v1
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_2
+
+    goto :goto_2
+
+    :catch_2
+    nop
+
+    :goto_2
+    if-eqz v1, :cond_3
+
+    invoke-virtual {v1}, Landroid/net/NetworkInfo;->isConnected()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    return v3
+
+    :cond_3
+    return v0
+.end method
+
+.method public static u(Landroid/content/Context;)J
+    .locals 2
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p0, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object p0
+
+    iget-wide v0, p0, Landroid/content/pm/PackageInfo;->firstInstallTime:J
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-wide v0
+
+    :catch_0
+    const-wide/16 v0, 0x0
+
+    return-wide v0
+.end method
+
+.method public static v(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    .locals 8
+
+    const/4 v0, 0x0
+
+    :try_start_0
+    invoke-static {}, Landroid/os/Environment;->getExternalStorageState()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "mounted"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    return-object v0
+
+    :cond_0
+    new-instance v1, Ljava/io/File;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
+
+    move-result-object p0
+
+    const-string v2, "dmsg.bin"
+
+    invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    const/4 v2, 0x0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_3
+
+    invoke-virtual {v1}, Ljava/io/File;->length()J
+
+    move-result-wide v3
+
+    const-wide/16 v5, 0x0
+
+    cmp-long p0, v3, v5
+
+    if-lez p0, :cond_3
+
+    invoke-virtual {v1}, Ljava/io/File;->length()J
+
+    move-result-wide v3
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_c
+
+    const-wide/16 v5, 0x40
+
+    cmp-long p0, v3, v5
+
+    if-gez p0, :cond_3
+
+    :try_start_1
+    new-instance p0, Ljava/io/FileInputStream;
+
+    invoke-direct {p0, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_2
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    :try_start_2
+    invoke-virtual {v1}, Ljava/io/File;->length()J
+
+    move-result-wide v3
+
+    long-to-int v4, v3
+
+    new-array v3, v4, [B
+
+    invoke-virtual {p0, v3}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v4
+
+    const/4 v5, 0x0
+
+    :goto_0
+    if-ge v5, v4, :cond_1
+
+    aget-byte v6, v3, v5
+
+    mul-int/lit8 v7, v5, 0x19
+
+    add-int/2addr v7, v5
+
+    rem-int/lit16 v7, v7, 0x100
+
+    xor-int/2addr v6, v7
+
+    int-to-byte v6, v6
+
+    aput-byte v6, v3, v5
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :catch_0
+    nop
+
+    goto :goto_2
+
+    :cond_1
+    new-instance v4, Ljava/lang/String;
+
+    invoke-direct {v4, v3}, Ljava/lang/String;-><init>([B)V
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    :try_start_3
+    invoke-virtual {p0}, Ljava/io/FileInputStream;->close()V
+    :try_end_3
+    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_5
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
+
+    goto :goto_3
+
+    :catch_1
+    move-object v0, v4
+
+    goto/16 :goto_9
+
+    :catchall_1
+    move-exception p1
+
+    move-object p0, v0
+
+    goto :goto_1
+
+    :catch_2
+    nop
+
+    move-object p0, v0
+
+    goto :goto_2
+
+    :goto_1
+    if-eqz p0, :cond_2
+
+    :try_start_4
+    invoke-virtual {p0}, Ljava/io/FileInputStream;->close()V
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_3
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_c
+
+    :catch_3
+    :cond_2
+    :try_start_5
+    throw p1
+    :try_end_5
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_c
+
+    :goto_2
+    if-eqz p0, :cond_3
+
+    :try_start_6
+    invoke-virtual {p0}, Ljava/io/FileInputStream;->close()V
+    :try_end_6
+    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_4
+    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_c
+
+    :catch_4
+    :cond_3
+    move-object v4, v0
+
+    :catch_5
+    :goto_3
+    :try_start_7
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_8
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p0
+
+    if-lez p0, :cond_8
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p0
+
+    const/16 v3, 0x40
+
+    if-ge p0, v3, :cond_8
+
+    invoke-static {v4, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p0
+    :try_end_7
+    .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_1
+
+    if-nez p0, :cond_8
+
+    :try_start_8
+    new-instance p0, Ljava/io/FileOutputStream;
+
+    invoke-direct {p0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    :try_end_8
+    .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_8} :catch_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_3
+
+    :try_start_9
+    invoke-virtual {p1}, Ljava/lang/String;->getBytes()[B
+
+    move-result-object p1
+
+    :goto_4
+    array-length v0, p1
+
+    if-ge v2, v0, :cond_4
+
+    aget-byte v0, p1, v2
+
+    mul-int/lit8 v1, v2, 0x19
+
+    add-int/2addr v1, v2
+
+    rem-int/lit16 v1, v1, 0x100
+
+    xor-int/2addr v0, v1
+
+    int-to-byte v0, v0
+
+    aput-byte v0, p1, v2
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_4
+
+    :catchall_2
+    move-exception p1
+
+    move-object v0, p0
+
+    goto :goto_5
+
+    :catch_6
+    nop
+
+    move-object v0, p0
+
+    goto :goto_7
+
+    :cond_4
+    invoke-virtual {p0, p1}, Ljava/io/FileOutputStream;->write([B)V
+    :try_end_9
+    .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_9} :catch_6
+    .catchall {:try_start_9 .. :try_end_9} :catchall_2
+
+    :try_start_a
+    invoke-virtual {p0}, Ljava/io/OutputStream;->flush()V
+    :try_end_a
+    .catch Ljava/io/IOException; {:try_start_a .. :try_end_a} :catch_7
+    .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_1
+
+    :catch_7
+    :try_start_b
+    invoke-virtual {p0}, Ljava/io/FileOutputStream;->close()V
+    :try_end_b
+    .catch Ljava/io/IOException; {:try_start_b .. :try_end_b} :catch_d
+    .catch Ljava/lang/Exception; {:try_start_b .. :try_end_b} :catch_1
+
+    goto :goto_a
+
+    :catchall_3
+    move-exception p1
+
+    goto :goto_5
+
+    :catch_8
+    nop
+
+    goto :goto_7
+
+    :goto_5
+    if-eqz v0, :cond_5
+
+    :try_start_c
+    invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
+    :try_end_c
+    .catch Ljava/io/IOException; {:try_start_c .. :try_end_c} :catch_9
+    .catch Ljava/lang/Exception; {:try_start_c .. :try_end_c} :catch_1
+
+    goto :goto_6
+
+    :catch_9
+    nop
+
+    :cond_5
+    :goto_6
+    if-eqz v0, :cond_6
+
+    :try_start_d
+    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+    :try_end_d
+    .catch Ljava/io/IOException; {:try_start_d .. :try_end_d} :catch_a
+    .catch Ljava/lang/Exception; {:try_start_d .. :try_end_d} :catch_1
+
+    :catch_a
+    :cond_6
+    :try_start_e
+    throw p1
+    :try_end_e
+    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_e} :catch_1
+
+    :goto_7
+    if-eqz v0, :cond_7
+
+    :try_start_f
+    invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
+    :try_end_f
+    .catch Ljava/io/IOException; {:try_start_f .. :try_end_f} :catch_b
+    .catch Ljava/lang/Exception; {:try_start_f .. :try_end_f} :catch_1
+
+    goto :goto_8
+
+    :catch_b
+    nop
+
+    :cond_7
+    :goto_8
+    if-eqz v0, :cond_8
+
+    :try_start_10
+    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+    :try_end_10
+    .catch Ljava/io/IOException; {:try_start_10 .. :try_end_10} :catch_d
+    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_10} :catch_1
+
+    goto :goto_a
+
+    :catch_c
+    :goto_9
+    move-object v4, v0
+
+    :catch_d
+    :cond_8
+    :goto_a
+    return-object v4
+.end method
+
+.method public static w()Ljava/lang/String;
+    .locals 1
+
+    sget-object v0, Lvideo/like/mnq;->v:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public static x(Ljava/io/File;)V
+    .locals 4
+
+    invoke-static {p0}, Lvideo/like/mnq;->B(Ljava/io/File;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    const-string v2, "mnq"
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0}, Ljava/io/File;->delete()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v3, "delete file when clear file failed: "
+
+    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v2, p0}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_0
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {v0}, Ljava/io/File;->delete()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    const-string v1, "delete backup file when clear file failed: "
+
+    invoke-direct {p0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v2, p0}, Lvideo/like/tjf;->x(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_1
+    return-void
+.end method
+
+.method public static y(I[B)Ljava/lang/String;
+    .locals 4
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, p0, :cond_1
+
+    array-length v2, p1
+
+    if-ge v1, v2, :cond_1
+
+    aget-byte v2, p1, v1
+
+    and-int/lit16 v2, v2, 0xff
+
+    const/16 v3, 0x10
+
+    if-ge v2, v3, :cond_0
+
+    const-string v3, "0"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    :cond_0
+    invoke-static {v2}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static z(B)I
+    .locals 1
+
+    and-int/lit8 v0, p0, 0x7f
+
+    if-gez p0, :cond_0
+
+    or-int/lit16 v0, v0, 0x80
+
+    :cond_0
+    return v0
+.end method
+
+~~~
+
 ## smali_classes6/sg/bigo/sdk/network/util/y.smali
 ~~~smali
 .class public final Lsg/bigo/sdk/network/util/y;
@@ -11033,6 +14947,2417 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 
     :cond_3
     return-void
+.end method
+
+~~~
+
+## smali_classes6/sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y.smali
+~~~smali
+.class public final Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lvideo/like/asa;
+
+
+# instance fields
+.field private b:Lvideo/like/m2l;
+
+.field private c:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/fda;",
+            "Lvideo/like/gsa;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private d:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/dsa;",
+            "Lvideo/like/gsa;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private f:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/l8l;",
+            "Lsg/bigo/protox/api/YYPushCallback;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private u:Lvideo/like/rgb;
+
+.field private v:Lsg/bigo/protox/AuthInfoProvider;
+
+.field private w:Lvideo/like/ira;
+
+.field private x:Landroid/os/Handler;
+
+.field private y:Lsg/bigo/protox/y;
+
+.field private z:Lsg/bigo/protox/YYProtoX;
+
+
+# direct methods
+.method public constructor <init>(Lsg/bigo/protox/YYProtoX;Lsg/bigo/protox/y;Lvideo/like/ira;Lsg/bigo/protox/AuthInfoProvider;Lvideo/like/rgb;Lvideo/like/m2l;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->c:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->d:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f:Lj$/util/concurrent/ConcurrentHashMap;
+
+    iput-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    iput-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    iput-object p3, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->w:Lvideo/like/ira;
+
+    iput-object p4, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->v:Lsg/bigo/protox/AuthInfoProvider;
+
+    iput-object p5, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->u:Lvideo/like/rgb;
+
+    new-instance p1, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object p3
+
+    invoke-direct {p1, p3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    iput-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->x:Landroid/os/Handler;
+
+    new-instance p1, Lvideo/like/f48;
+
+    invoke-direct {p1}, Lvideo/like/f48;-><init>()V
+
+    iput-object p6, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->b:Lvideo/like/m2l;
+
+    if-eqz p2, :cond_0
+
+    new-instance p3, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/z;
+
+    invoke-direct {p3, p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/z;-><init>(Lvideo/like/f48;)V
+
+    invoke-virtual {p2, p3}, Lsg/bigo/protox/y;->q(Lvideo/like/f5b;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method static synthetic b0(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)Lsg/bigo/protox/y;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    return-object p0
+.end method
+
+.method static c(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/fda;)V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    if-eqz p1, :cond_0
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/x;
+
+    invoke-direct {v1, p0, p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/x;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/fda;)V
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->c:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {p0, p1, v1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
+
+    :cond_0
+    invoke-virtual {v0}, Lsg/bigo/protox/y;->r()V
+
+    return-void
+.end method
+
+.method static synthetic d0(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)Lsg/bigo/protox/YYProtoX;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    return-object p0
+.end method
+
+.method static synthetic e0(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;I)I
+    .locals 0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f0(I)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic f(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;)Lj$/util/concurrent/ConcurrentHashMap;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->c:Lj$/util/concurrent/ConcurrentHashMap;
+
+    return-object p0
+.end method
+
+.method private static f0(I)I
+    .locals 2
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_3
+
+    const/4 v1, 0x1
+
+    if-eq p0, v1, :cond_2
+
+    const/4 v1, 0x3
+
+    if-eq p0, v1, :cond_1
+
+    const/4 v1, 0x5
+
+    if-eq p0, v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x4
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v0, 0x3
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v0, 0x2
+
+    :cond_3
+    :goto_0
+    return v0
+.end method
+
+
+# virtual methods
+.method public final A(Lvideo/like/k5b;Lvideo/like/t4m;)V
+    .locals 2
+
+    new-instance v0, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    invoke-static {}, Lvideo/like/bds;->x()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    const/4 v1, 0x5
+
+    invoke-static {v1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f0(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {v1, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, v1, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final D0(Z)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final E(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->onForegroundChanged(Z)V
+
+    return-void
+.end method
+
+.method public final F()I
+    .locals 3
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getState()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_1
+
+    if-eq v0, v1, :cond_0
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_0
+    return v2
+
+    :cond_1
+    return v1
+.end method
+
+.method public final H(Lvideo/like/k5b;Lvideo/like/t4m;Z)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lvideo/like/t4m<",
+            "TE;>;Z)V"
+        }
+    .end annotation
+
+    new-instance v0, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    invoke-static {p3}, Lvideo/like/bds;->z(Z)I
+
+    move-result p3
+
+    invoke-virtual {v0, p3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    new-instance p3, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {p3, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p3, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final I1(Z)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final J(Lvideo/like/l8l;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/protox/api/YYPushCallback;
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$9;
+
+    invoke-direct {v0, p0, p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$9;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/l8l;)V
+
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v1
+
+    invoke-virtual {p1, v1, v0}, Lsg/bigo/protox/y;->h(ILsg/bigo/protox/api/YYPushCallback;)V
+
+    return-void
+.end method
+
+.method public final J1(Ljava/lang/String;)V
+    .locals 2
+
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const-string v0, ":"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p1
+
+    array-length v0, p1
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_0
+
+    const/4 v0, 0x0
+
+    aget-object v0, p1, v0
+
+    const/4 v1, 0x1
+
+    aget-object p1, p1, v1
+
+    invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p1
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v1, v0, p1}, Lsg/bigo/protox/YYProtoX;->setupDebugLinkdAddr(Ljava/lang/String;I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final K1()I
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final L1(Lvideo/like/a43;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final M1()Ljava/util/Map;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final N(Ljava/nio/ByteBuffer;ILvideo/like/t4m;Lvideo/like/n1l;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Ljava/nio/ByteBuffer;",
+            "I",
+            "Lvideo/like/t4m<",
+            "TE;>;",
+            "Lvideo/like/n1l;",
+            ")V"
+        }
+    .end annotation
+
+    invoke-virtual {p3}, Lvideo/like/u2l;->getResUri()I
+
+    move-result v0
+
+    invoke-static {p1}, Lvideo/like/h1l;->e(Ljava/nio/ByteBuffer;)I
+
+    move-result v1
+
+    new-instance v2, Lsg/bigo/protox/YYRequest;
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-direct {v2, v1, v0, p2, p1}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    new-instance p1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$x;
+
+    invoke-direct {p1, p3}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$x;-><init>(Lvideo/like/t4m;)V
+
+    new-instance p2, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {p2, p0, p3}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    iget-object p3, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {p3, p2}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    new-instance p2, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$w;
+
+    invoke-direct {p2, p0, p4}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$w;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/n1l;)V
+
+    iget-object p3, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p3, v2, p1, p2}, Lsg/bigo/protox/YYProtoX;->sendLinkdWithParams(Lsg/bigo/protox/YYRequest;Lsg/bigo/protox/YYDelegate;Lsg/bigo/protox/SendParams;)V
+
+    return-void
+.end method
+
+.method public final N1([I)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final O1([I[I)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final P(Lvideo/like/k5b;)Z
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p1, v1, v1}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final P1()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final Q1(Lvideo/like/y4o;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final R1(Lvideo/like/qmm;)Z
+    .locals 0
+
+    const/4 p1, 0x0
+
+    return p1
+.end method
+
+.method public final S1(I)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final T1(Lvideo/like/fda;)V
+    .locals 3
+
+    invoke-virtual {p0}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->F()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_0
+
+    new-instance v0, Lvideo/like/vbj;
+
+    invoke-direct {v0}, Lvideo/like/vbj;-><init>()V
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->v:Lsg/bigo/protox/AuthInfoProvider;
+
+    invoke-virtual {v1}, Lsg/bigo/protox/AuthInfoProvider;->getUid()I
+
+    move-result v1
+
+    iput v1, v0, Lvideo/like/vbj;->z:I
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v0, v2, v2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->x:Landroid/os/Handler;
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$y;
+
+    invoke-direct {v1, p0, p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$y;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/fda;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final U1(Lvideo/like/cas;)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->b:Lvideo/like/m2l;
+
+    invoke-virtual {v0, p1}, Lvideo/like/m2l;->z(Lvideo/like/cas;)V
+
+    return-void
+.end method
+
+.method public final V1(Lvideo/like/k5e;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final W0()J
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->connectedElapsedMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public final W1(Z)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final X1(Lvideo/like/dsa;)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->d:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lvideo/like/gsa;
+
+    if-eqz p1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/y;->j(Lvideo/like/gsa;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final Y1([I)V
+    .locals 5
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    if-eqz p1, :cond_0
+
+    array-length v1, p1
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v1, :cond_0
+
+    aget v3, p1, v2
+
+    const/4 v4, 0x1
+
+    invoke-static {v3, v0, v2, v4}, Lvideo/like/tx7;->y(ILjava/util/ArrayList;II)I
+
+    move-result v2
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p1, v0}, Lsg/bigo/protox/YYProtoX;->setUpwardDupUris(Ljava/util/ArrayList;)V
+
+    return-void
+.end method
+
+.method public final Z1(Ljava/lang/String;Lvideo/like/fda;)V
+    .locals 2
+
+    invoke-virtual {p0}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->isConnected()Z
+
+    move-result p1
+
+    const-string v0, "ProtoXLinkd"
+
+    if-eqz p1, :cond_0
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object p1
+
+    const-string v1, "connect but is connected"
+
+    invoke-virtual {p1, v0, v1}, Lsg/bigo/titan/x;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance p1, Landroid/os/Bundle;
+
+    invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
+
+    const-string v0, "result_code"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    const-string v0, "result_data"
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-interface {p2, p1}, Lvideo/like/fda;->onResult(Landroid/os/Bundle;)V
+
+    return-void
+
+    :cond_0
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object p1
+
+    const-string v1, "connect"
+
+    invoke-virtual {p1, v0, v1}, Lsg/bigo/titan/x;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->u:Lvideo/like/rgb;
+
+    check-cast p1, Lvideo/like/vnr;
+
+    invoke-virtual {p1}, Lvideo/like/vnr;->w()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->v:Lsg/bigo/protox/AuthInfoProvider;
+
+    invoke-virtual {p1}, Lsg/bigo/protox/AuthInfoProvider;->getCookie()[B
+
+    move-result-object p1
+
+    array-length p1, p1
+
+    if-gtz p1, :cond_1
+
+    new-instance p1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$z;
+
+    invoke-direct {p1, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$z;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/fda;)V
+
+    iget-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->w:Lvideo/like/ira;
+
+    const-string v0, ""
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/ira;->q(Ljava/lang/String;Lvideo/like/fda;)Z
+
+    goto :goto_0
+
+    :cond_1
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    if-eqz p2, :cond_2
+
+    new-instance v0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/x;
+
+    invoke-direct {v0, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/x;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/fda;)V
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->c:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v1, p2, v0}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {p1, v0}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
+
+    :cond_2
+    invoke-virtual {p1}, Lsg/bigo/protox/y;->r()V
+
+    :goto_0
+    return-void
+.end method
+
+.method public final a2(I)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final b2(Lvideo/like/dsa;)V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->d:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lvideo/like/gsa;
+
+    if-eqz v1, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/w;
+
+    invoke-direct {v1, p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/w;-><init>(Lvideo/like/dsa;)V
+
+    invoke-virtual {v0, p1, v1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {p1, v1}, Lsg/bigo/protox/y;->x(Lvideo/like/gsa;)V
+
+    return-void
+.end method
+
+.method public final c2(Lvideo/like/t2i;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final d2()Ljava/net/InetSocketAddress;
+    .locals 3
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getFinalLinkdAddr()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string v1, ":"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    array-length v1, v0
+
+    const/4 v2, 0x2
+
+    if-ne v1, v2, :cond_0
+
+    const/4 v1, 0x0
+
+    aget-object v1, v0, v1
+
+    const/4 v2, 0x1
+
+    aget-object v0, v0, v2
+
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    new-instance v2, Ljava/net/InetSocketAddress;
+
+    invoke-direct {v2, v1, v0}, Ljava/net/InetSocketAddress;-><init>(Ljava/lang/String;I)V
+
+    return-object v2
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final disconnect()V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->disconnectLinkd()V
+
+    return-void
+.end method
+
+.method public final e(Lvideo/like/k5b;Lvideo/like/t4m;Lvideo/like/n1l;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lvideo/like/t4m<",
+            "TE;>;",
+            "Lvideo/like/n1l;",
+            ")V"
+        }
+    .end annotation
+
+    new-instance v0, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    iget v1, p3, Lvideo/like/n1l;->x:I
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->v(I)V
+
+    iget v1, p3, Lvideo/like/n1l;->y:I
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    iget v1, p3, Lvideo/like/n1l;->z:I
+
+    invoke-static {v1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f0(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    iget-boolean p3, p3, Lvideo/like/n1l;->a:Z
+
+    invoke-virtual {v0, p3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->w(Z)V
+
+    new-instance p3, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {p3, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p3, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final f1()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getCurrentLinkdVersion()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final g()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getNextSeqId()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final g0(I)V
+    .locals 5
+
+    invoke-static {}, Lsg/bigo/titan/x;->u()Lsg/bigo/titan/x;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "onLoginFail:"
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "ProtoXLinkd"
+
+    invoke-virtual {v0, v2, v1}, Lsg/bigo/titan/x;->i(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v0, Ljava/util/HashMap;
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->c:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0, v1}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
+
+    invoke-virtual {v1}, Lj$/util/concurrent/ConcurrentHashMap;->clear()V
+
+    invoke-virtual {v0}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Map$Entry;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lvideo/like/fda;
+
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lvideo/like/gsa;
+
+    iget-object v3, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v3, v1}, Lsg/bigo/protox/y;->j(Lvideo/like/gsa;)V
+
+    new-instance v1, Landroid/os/Bundle;
+
+    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
+
+    const-string v3, "result_code"
+
+    invoke-virtual {v1, v3, p1}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
+
+    const-string v3, "result_data"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v1, v3, v4}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-interface {v2, v1}, Lvideo/like/fda;->onResult(Landroid/os/Bundle;)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method public final isConnected()Z
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getState()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    return v1
+.end method
+
+.method public final isConnecting()Z
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getState()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ne v0, v1, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
+.end method
+
+.method public final l(II)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/protox/y;->a(II)V
+
+    return-void
+.end method
+
+.method public final m(I)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/y;->u(I)V
+
+    return-void
+.end method
+
+.method public final r1([I)V
+    .locals 5
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    if-eqz p1, :cond_0
+
+    array-length v1, p1
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, v1, :cond_0
+
+    aget v3, p1, v2
+
+    const/4 v4, 0x1
+
+    invoke-static {v3, v0, v2, v4}, Lvideo/like/tx7;->y(ILjava/util/ArrayList;II)I
+
+    move-result v2
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p1, v0}, Lsg/bigo/protox/YYProtoX;->setUdpUpLinkUris(Ljava/util/ArrayList;)V
+
+    return-void
+.end method
+
+.method public final u()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getLinkdRTT()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final w(Lvideo/like/l8l;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lsg/bigo/protox/api/YYPushCallback;
+
+    if-eqz p1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {p1}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1, p1}, Lsg/bigo/protox/y;->t(ILsg/bigo/protox/api/YYPushCallback;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final w1()J
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->connectElapsedMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public final x(Lvideo/like/k5b;Lvideo/like/t4m;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lvideo/like/t4m<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    new-instance v0, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    invoke-static {}, Lvideo/like/bds;->x()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {v1, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, v1, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final x0()J
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->prepareLoginSentElapsedMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public final z(Lvideo/like/hcj;I)Z
+    .locals 2
+
+    new-instance v0, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+    invoke-direct {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;-><init>()V
+
+    invoke-static {p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f0(I)I
+
+    move-result p2
+
+    invoke-virtual {v0, p2}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p1, v1, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+~~~
+
+## smali_classes6/sg/bigo/protox/y.smali
+~~~smali
+.class public final Lsg/bigo/protox/y;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lvideo/like/g5b;
+.implements Lvideo/like/h5b;
+
+
+# instance fields
+.field private v:Lvideo/like/f5b;
+
+.field private final w:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap<",
+            "Ljava/lang/Integer;",
+            "Ljava/util/HashSet<",
+            "Ljava/lang/ref/WeakReference<",
+            "Lsg/bigo/protox/api/YYCallback;",
+            ">;>;>;"
+        }
+    .end annotation
+.end field
+
+.field private final x:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lsg/bigo/protox/api/YYCallback;",
+            "Lsg/bigo/protox/YYDelegate;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final y:Lj$/util/concurrent/ConcurrentHashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lj$/util/concurrent/ConcurrentHashMap<",
+            "Lvideo/like/gsa;",
+            "Lsg/bigo/protox/LinkdStateListener;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private final z:Lsg/bigo/protox/YYProtoX;
+
+
+# direct methods
+.method public constructor <init>(Lsg/bigo/protox/YYProtoX;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/protox/y;->y:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v0, Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-direct {v0}, Lj$/util/concurrent/ConcurrentHashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/protox/y;->x:Lj$/util/concurrent/ConcurrentHashMap;
+
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v0, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lsg/bigo/protox/y;->v:Lvideo/like/f5b;
+
+    iput-object p1, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    new-instance v0, Lsg/bigo/protox/y$v;
+
+    invoke-direct {v0, p0}, Lsg/bigo/protox/y$v;-><init>(Lsg/bigo/protox/y;)V
+
+    invoke-virtual {p1, v0}, Lsg/bigo/protox/YYProtoX;->addSeqParseDelegate(Lsg/bigo/protox/YYSeqParseDelegate;)V
+
+    return-void
+.end method
+
+.method private b()V
+    .locals 5
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    invoke-virtual {v1}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_0
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/Map$Entry;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/HashSet;
+
+    if-nez v2, :cond_1
+
+    goto :goto_3
+
+    :cond_1
+    invoke-virtual {v2}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_2
+    :goto_1
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_4
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/ref/WeakReference;
+
+    if-eqz v4, :cond_3
+
+    invoke-virtual {v4}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v4
+
+    if-nez v4, :cond_2
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception v1
+
+    goto :goto_4
+
+    :cond_3
+    :goto_2
+    invoke-interface {v3}, Ljava/util/Iterator;->remove()V
+
+    goto :goto_1
+
+    :cond_4
+    invoke-virtual {v2}, Ljava/util/HashSet;->isEmpty()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    :goto_3
+    invoke-interface {v1}, Ljava/util/Iterator;->remove()V
+
+    goto :goto_0
+
+    :cond_5
+    monitor-exit v0
+
+    return-void
+
+    :goto_4
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
+.end method
+
+.method private i(Lsg/bigo/protox/api/YYCallback;)V
+    .locals 6
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    invoke-virtual {p1}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/HashSet;
+
+    if-eqz v1, :cond_2
+
+    new-instance v2, Ljava/util/HashSet;
+
+    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+
+    invoke-virtual {v1}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_0
+    :goto_0
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_1
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/ref/WeakReference;
+
+    if-eqz v4, :cond_0
+
+    invoke-virtual {v4}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+
+    move-result-object v5
+
+    if-ne v5, p1, :cond_0
+
+    invoke-virtual {v2, v4}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {v1, v2}, Ljava/util/AbstractCollection;->removeAll(Ljava/util/Collection;)Z
+
+    :cond_2
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method static synthetic y(Lsg/bigo/protox/y;)Lvideo/like/f5b;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/protox/y;->v:Lvideo/like/f5b;
+
+    return-object p0
+.end method
+
+.method static synthetic z(Lsg/bigo/protox/y;)Ljava/util/HashMap;
+    .locals 0
+
+    iget-object p0, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final a(II)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/protox/YYProtoX;->cancelSendLinkd(II)V
+
+    return-void
+.end method
+
+.method public final c()V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->disconnect()V
+
+    return-void
+.end method
+
+.method public final d()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getState()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final e()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getNextSeqId()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final f(Lsg/bigo/protox/api/YYCallback;)V
+    .locals 4
+
+    invoke-direct {p0}, Lsg/bigo/protox/y;->b()V
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    monitor-enter v0
+
+    :try_start_0
+    iget-object v1, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    invoke-virtual {p1}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/HashSet;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    iget-object v2, p0, Lsg/bigo/protox/y;->w:Ljava/util/HashMap;
+
+    invoke-virtual {p1}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v3
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    :goto_0
+    new-instance v2, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v2, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    invoke-virtual {v1, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    monitor-exit v0
+
+    return-void
+
+    :goto_1
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
+.end method
+
+.method public final g(ILsg/bigo/protox/api/YYIpcPushCallback;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYIpcPushCallback<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->x:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lsg/bigo/protox/YYDelegate;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lsg/bigo/protox/y$w;
+
+    invoke-direct {v1, p0, p2}, Lsg/bigo/protox/y$w;-><init>(Lsg/bigo/protox/y;Lsg/bigo/protox/api/YYIpcPushCallback;)V
+
+    invoke-virtual {v0, p2, v1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {p0, p2}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    iget-object p2, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, p1, v1}, Lsg/bigo/protox/YYProtoX;->registerPush(ILsg/bigo/protox/YYDelegate;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final h(ILsg/bigo/protox/api/YYPushCallback;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYPushCallback<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->x:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lsg/bigo/protox/YYDelegate;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lsg/bigo/protox/y$e;
+
+    invoke-direct {v1, p0, p2}, Lsg/bigo/protox/y$e;-><init>(Lsg/bigo/protox/y;Lsg/bigo/protox/api/YYPushCallback;)V
+
+    invoke-virtual {v0, p2, v1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    invoke-virtual {p0, p2}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    iget-object p2, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, p1, v1}, Lsg/bigo/protox/YYProtoX;->registerPush(ILsg/bigo/protox/YYDelegate;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final j(Lvideo/like/gsa;)V
+    .locals 1
+
+    if-eqz p1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->y:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lsg/bigo/protox/LinkdStateListener;
+
+    if-eqz p1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->removeStateListener(Lsg/bigo/protox/LinkdStateListener;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final k(Ljava/nio/ByteBuffer;IILsg/bigo/protox/api/YYIpcRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Ljava/nio/ByteBuffer;",
+            "II",
+            "Lsg/bigo/protox/api/YYIpcRequestCallback<",
+            "TE;>;",
+            "Lsg/bigo/protox/api/SendParamsWrapper;",
+            ")V"
+        }
+    .end annotation
+
+    if-eqz p4, :cond_0
+
+    new-instance v0, Lsg/bigo/protox/z;
+
+    invoke-direct {v0, p5}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p5, Lsg/bigo/protox/YYRequest;
+
+    invoke-virtual {p4}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-direct {p5, p2, v1, p3, p1}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    invoke-virtual {p4}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    invoke-virtual {p0, p4}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v0, Lsg/bigo/protox/y$g;
+
+    invoke-direct {v0, p5}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p5, Lsg/bigo/protox/YYRequest;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-direct {p5, p2, v1, p3, p1}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    :goto_0
+    new-instance p1, Lsg/bigo/protox/y$z;
+
+    invoke-direct {p1, p4}, Lsg/bigo/protox/y$z;-><init>(Lsg/bigo/protox/api/YYIpcRequestCallback;)V
+
+    iget-object p2, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, p5, p1, v0}, Lsg/bigo/protox/YYProtoX;->sendLbsWithParams(Lsg/bigo/protox/YYRequest;Lsg/bigo/protox/YYDelegate;Lsg/bigo/protox/SendParams;)V
+
+    return-void
+.end method
+
+.method public final l(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lsg/bigo/protox/api/YYRequestCallback<",
+            "TE;>;",
+            "Lsg/bigo/protox/api/SendParamsWrapper;",
+            ")V"
+        }
+    .end annotation
+
+    invoke-interface {p1}, Lvideo/like/k5b;->seq()I
+
+    move-result v0
+
+    iget-object v1, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {v1}, Lsg/bigo/protox/YYProtoX;->getNextSeqId()I
+
+    move-result v0
+
+    invoke-interface {p1, v0}, Lvideo/like/k5b;->setSeq(I)V
+
+    :cond_0
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result v0
+
+    invoke-static {v0, p1}, Lvideo/like/h1l;->f(ILvideo/like/o2g;)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    new-instance v2, Lsg/bigo/protox/y$u;
+
+    invoke-direct {v2, p2}, Lsg/bigo/protox/y$u;-><init>(Lsg/bigo/protox/api/YYRequestCallback;)V
+
+    if-eqz p2, :cond_1
+
+    new-instance v3, Lsg/bigo/protox/z;
+
+    invoke-direct {v3, p3}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p3, Lsg/bigo/protox/YYRequest;
+
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result v4
+
+    invoke-virtual {p2}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v5
+
+    invoke-interface {p1}, Lvideo/like/k5b;->seq()I
+
+    move-result p1
+
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object v0
+
+    invoke-direct {p3, v4, v5, p1, v0}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    invoke-virtual {p2}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    invoke-virtual {p0, p2}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    goto :goto_0
+
+    :cond_1
+    new-instance v3, Lsg/bigo/protox/y$a;
+
+    invoke-direct {v3, p3}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p3, Lsg/bigo/protox/YYRequest;
+
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result p2
+
+    invoke-interface {p1}, Lvideo/like/k5b;->seq()I
+
+    move-result p1
+
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object v0
+
+    const/4 v4, 0x0
+
+    invoke-direct {p3, p2, v4, p1, v0}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    :goto_0
+    invoke-virtual {v1, p3, v2, v3}, Lsg/bigo/protox/YYProtoX;->sendLbsWithParams(Lsg/bigo/protox/YYRequest;Lsg/bigo/protox/YYDelegate;Lsg/bigo/protox/SendParams;)V
+
+    return-void
+.end method
+
+.method public final m(Ljava/lang/String;Lcom/google/protobuf/GeneratedMessageLite;Lsg/bigo/protox/api/PBRequestCallback;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            ">(",
+            "Ljava/lang/String;",
+            "Lcom/google/protobuf/GeneratedMessageLite;",
+            "Lsg/bigo/protox/api/PBRequestCallback<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    new-instance v0, Lsg/bigo/protox/PBRequest;
+
+    invoke-virtual {p2}, Lcom/google/protobuf/z;->toByteArray()[B
+
+    move-result-object p2
+
+    invoke-direct {v0, p1, p2}, Lsg/bigo/protox/PBRequest;-><init>(Ljava/lang/String;[B)V
+
+    new-instance p1, Lsg/bigo/protox/y$d;
+
+    invoke-direct {p1, p3}, Lsg/bigo/protox/y$d;-><init>(Lsg/bigo/protox/api/PBRequestCallback;)V
+
+    iget-object p2, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, v0, p1}, Lsg/bigo/protox/YYProtoX;->sendLinkdPB(Lsg/bigo/protox/PBRequest;Lsg/bigo/protox/PBDelegate;)V
+
+    return-void
+.end method
+
+.method public final n(Ljava/lang/String;[BLsg/bigo/protox/api/PBIpcRequestCallback;)V
+    .locals 1
+
+    new-instance v0, Lsg/bigo/protox/PBRequest;
+
+    invoke-direct {v0, p1, p2}, Lsg/bigo/protox/PBRequest;-><init>(Ljava/lang/String;[B)V
+
+    new-instance p1, Lsg/bigo/protox/x;
+
+    invoke-direct {p1, p3}, Lsg/bigo/protox/x;-><init>(Lsg/bigo/protox/api/PBIpcRequestCallback;)V
+
+    iget-object p2, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, v0, p1}, Lsg/bigo/protox/YYProtoX;->sendLinkdPB(Lsg/bigo/protox/PBRequest;Lsg/bigo/protox/PBDelegate;)V
+
+    return-void
+.end method
+
+.method public final o(Ljava/nio/ByteBuffer;IILsg/bigo/protox/api/YYIpcRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Ljava/nio/ByteBuffer;",
+            "II",
+            "Lsg/bigo/protox/api/YYIpcRequestCallback<",
+            "TE;>;",
+            "Lsg/bigo/protox/api/SendParamsWrapper;",
+            ")V"
+        }
+    .end annotation
+
+    if-eqz p4, :cond_0
+
+    new-instance v0, Lsg/bigo/protox/z;
+
+    invoke-direct {v0, p5}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p5, Lsg/bigo/protox/YYRequest;
+
+    invoke-virtual {p4}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-direct {p5, p2, v1, p3, p1}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    invoke-virtual {p4}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    invoke-virtual {p0, p4}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v0, Lsg/bigo/protox/y$y;
+
+    invoke-direct {v0, p5}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p5, Lsg/bigo/protox/YYRequest;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p1
+
+    invoke-direct {p5, p2, v1, p3, p1}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    :goto_0
+    new-instance p1, Lsg/bigo/protox/y$x;
+
+    invoke-direct {p1, p4}, Lsg/bigo/protox/y$x;-><init>(Lsg/bigo/protox/api/YYIpcRequestCallback;)V
+
+    iget-object p2, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p2, p5, p1, v0}, Lsg/bigo/protox/YYProtoX;->sendLinkdWithParams(Lsg/bigo/protox/YYRequest;Lsg/bigo/protox/YYDelegate;Lsg/bigo/protox/SendParams;)V
+
+    return-void
+.end method
+
+.method public final p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+    .locals 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lsg/bigo/protox/api/YYRequestCallback<",
+            "TE;>;",
+            "Lsg/bigo/protox/api/SendParamsWrapper;",
+            ")V"
+        }
+    .end annotation
+
+    invoke-interface {p1}, Lvideo/like/k5b;->seq()I
+
+    move-result v0
+
+    iget-object v1, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {v1}, Lsg/bigo/protox/YYProtoX;->getNextSeqId()I
+
+    move-result v0
+
+    invoke-interface {p1, v0}, Lvideo/like/k5b;->setSeq(I)V
+
+    :cond_0
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result v0
+
+    invoke-static {v0, p1}, Lvideo/like/h1l;->f(ILvideo/like/o2g;)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    new-instance v2, Lsg/bigo/protox/y$b;
+
+    invoke-direct {v2, p2}, Lsg/bigo/protox/y$b;-><init>(Lsg/bigo/protox/api/YYRequestCallback;)V
+
+    if-eqz p2, :cond_1
+
+    new-instance v3, Lsg/bigo/protox/z;
+
+    invoke-direct {v3, p3}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p3, Lsg/bigo/protox/YYRequest;
+
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result v4
+
+    invoke-virtual {p2}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    move-result v5
+
+    invoke-interface {p1}, Lvideo/like/k5b;->seq()I
+
+    move-result p1
+
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object v0
+
+    invoke-direct {p3, v4, v5, p1, v0}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    invoke-virtual {p2}, Lsg/bigo/protox/api/YYCallback;->getResUri()I
+
+    invoke-virtual {p0, p2}, Lsg/bigo/protox/y;->f(Lsg/bigo/protox/api/YYCallback;)V
+
+    goto :goto_0
+
+    :cond_1
+    new-instance v3, Lsg/bigo/protox/y$c;
+
+    invoke-direct {v3, p3}, Lsg/bigo/protox/z;-><init>(Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    new-instance p3, Lsg/bigo/protox/YYRequest;
+
+    invoke-interface {p1}, Lvideo/like/k5b;->uri()I
+
+    move-result p2
+
+    invoke-interface {p1}, Lvideo/like/k5b;->seq()I
+
+    move-result p1
+
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object v0
+
+    const/4 v4, 0x0
+
+    invoke-direct {p3, p2, v4, p1, v0}, Lsg/bigo/protox/YYRequest;-><init>(III[B)V
+
+    :goto_0
+    invoke-virtual {v1, p3, v2, v3}, Lsg/bigo/protox/YYProtoX;->sendLinkdWithParams(Lsg/bigo/protox/YYRequest;Lsg/bigo/protox/YYDelegate;Lsg/bigo/protox/SendParams;)V
+
+    return-void
+.end method
+
+.method public final q(Lvideo/like/f5b;)V
+    .locals 0
+
+    iput-object p1, p0, Lsg/bigo/protox/y;->v:Lvideo/like/f5b;
+
+    return-void
+.end method
+
+.method public final r()V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->startAndKeepConnected()V
+
+    return-void
+.end method
+
+.method public final s(ILsg/bigo/protox/api/YYIpcPushCallback;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYIpcPushCallback<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->x:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/protox/YYDelegate;
+
+    if-eqz v0, :cond_0
+
+    iget-object v1, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v1, p1, v0}, Lsg/bigo/protox/YYProtoX;->unregisterPush(ILsg/bigo/protox/YYDelegate;)V
+
+    invoke-direct {p0, p2}, Lsg/bigo/protox/y;->i(Lsg/bigo/protox/api/YYCallback;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final t(ILsg/bigo/protox/api/YYPushCallback;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(I",
+            "Lsg/bigo/protox/api/YYPushCallback<",
+            "TE;>;)V"
+        }
+    .end annotation
+
+    if-eqz p2, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->x:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p2}, Lj$/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/protox/YYDelegate;
+
+    if-eqz v0, :cond_0
+
+    iget-object v1, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v1, p1, v0}, Lsg/bigo/protox/YYProtoX;->unregisterPush(ILsg/bigo/protox/YYDelegate;)V
+
+    invoke-direct {p0, p2}, Lsg/bigo/protox/y;->i(Lsg/bigo/protox/api/YYCallback;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final u(I)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->cancelSendLinkdWithUri(I)V
+
+    return-void
+.end method
+
+.method public final v(II)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1, p2}, Lsg/bigo/protox/YYProtoX;->cancelSendLbs(II)V
+
+    return-void
+.end method
+
+.method public final w(I)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->cancelSendLbsWithUri(I)V
+
+    return-void
+.end method
+
+.method public final x(Lvideo/like/gsa;)V
+    .locals 2
+
+    if-eqz p1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/protox/y;->y:Lj$/util/concurrent/ConcurrentHashMap;
+
+    invoke-virtual {v0, p1}, Lj$/util/concurrent/ConcurrentHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lsg/bigo/protox/LinkdStateListener;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lsg/bigo/protox/y$f;
+
+    invoke-direct {v1, p1}, Lsg/bigo/protox/y$f;-><init>(Lvideo/like/gsa;)V
+
+    invoke-virtual {v0, p1, v1}, Lj$/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    iget-object p1, p0, Lsg/bigo/protox/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {p1, v1}, Lsg/bigo/protox/YYProtoX;->addStateListener(Lsg/bigo/protox/LinkdStateListener;)V
+
+    :cond_0
+    return-void
+.end method
+
+~~~
+
+## smali_classes6/sg/bigo/protox/api/PBRequestCallback.smali
+~~~smali
+.class public abstract Lsg/bigo/protox/api/PBRequestCallback;
+.super Lsg/bigo/protox/api/PBCallback;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<E:",
+        "Lcom/google/protobuf/GeneratedMessageLite;",
+        ">",
+        "Lsg/bigo/protox/api/PBCallback<",
+        "TE;>;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final ERR_CODE_CANCEL:I = 0x13
+
+.field public static final ERR_CODE_HTTP_FAIL:I = 0x3
+
+.field public static final ERR_CODE_INVALID_DATA:I = 0xf
+
+.field public static final ERR_CODE_OTHER_PARSE_ERROR:I = 0x2
+
+.field public static final ERR_CODE_TIMEOUT:I = 0xd
+
+.field private static final TAG:Ljava/lang/String; = "RequestCallback"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/protox/api/PBCallback;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract onError(I)V
+.end method
+
+.method public abstract onResponse(Lcom/google/protobuf/GeneratedMessageLite;)V
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TE;)V"
+        }
+    .end annotation
 .end method
 
 ~~~
@@ -27315,6 +33640,68 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 .end method
 ~~~
 
+## CALLS smali_classes3/video/like/jm0.smali
+~~~smali
+...
+
+    invoke-direct {p1, p0, p2}, Lvideo/like/jm0$z;-><init>(Lvideo/like/jm0;Lvideo/like/o7b;)V
+
+    iget-object p2, p0, Lvideo/like/jm0;->w:Lvideo/like/e5b;
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/e5b;->x(Lvideo/like/k5b;Lvideo/like/t4m;)V
+
+    return-void
+.end method
+
+.method public final id(Lvideo/like/o7b;)V
+    .locals 3
+
+    new-instance v0, Lvideo/like/b3j;
+
+    invoke-direct {v0}, Lvideo/like/b3j;-><init>()V
+
+    iget-object v1, p0, Lvideo/like/jm0;->y:Lvideo/like/hbs;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/16 v2, 0x30
+
+    iput v2, v0, Lvideo/like/b3j;->x:I
+
+    invoke-virtual {v1}, Lvideo/like/hbs;->D()I
+
+    move-result v2
+
+    iput v2, v0, Lvideo/like/b3j;->z:I
+
+    invoke-virtual {v1}, Lvideo/like/hbs;->A5()Ljava/lang/String;
+
+    move-result-object v1
+
+    iput-object v1, v0, Lvideo/like/b3j;->w:Ljava/lang/String;
+
+    new-instance v1, Lvideo/like/jm0$o;
+
+    invoke-direct {v1, p0, p1}, Lvideo/like/jm0$o;-><init>(Lvideo/like/jm0;Lvideo/like/o7b;)V
+
+    iget-object p1, p0, Lvideo/like/jm0;->w:Lvideo/like/e5b;
+
+    invoke-interface {p1, v0, v1}, Lvideo/like/e5b;->x(Lvideo/like/k5b;Lvideo/like/t4m;)V
+
+    return-void
+.end method
+
+.method public final jg(IBJLvideo/like/dma;)V
+    .locals 2
+
+    new-instance v0, Lvideo/like/mvi;
+
+    invoke-direct {v0}, Lvideo/like/mvi;-><init>()V
+
+    iget-object v1, p0, Lvideo/like/jm0;->y:Lvideo/like/hbs;
+
+~~~
+
 ## CALLS smali_classes3/video/like/xfj.smali
 ~~~smali
 ...
@@ -40153,6 +46540,69 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
     goto :goto_7
+...
+
+    move-result-object v13
+
+    new-instance v14, Ljava/lang/StringBuilder;
+
+    invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v14, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v14, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-static {v13}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v13
+
+    if-nez v13, :cond_4
+
+    move-object v13, v10
+
+    :cond_4
+    invoke-static {}, Lvideo/like/fvj;->u()Ljava/lang/String;
+
+    move-result-object v14
+
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v15, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v14
+
+    invoke-static {v14}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v14
+
+    if-nez v14, :cond_5
+
+    move-object v14, v10
+
+    :cond_5
+    invoke-static {v1, v13}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v13
+
+    const-string v15, "0"
+
+    const-string v16, "1"
+
+    if-eqz v13, :cond_6
+
+    move-object/from16 v13, v16
+
+    goto :goto_8
 ~~~
 
 ## CALLS smali_classes3/video/like/joi.smali
@@ -40463,6 +46913,20 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 ~~~smali
 ...
 
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final marshall(Ljava/nio/ByteBuffer;)Ljava/nio/ByteBuffer;
+    .locals 1
+
     iget v0, p0, Lvideo/like/b3j;->z:I
 
     invoke-virtual {p1, v0}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
@@ -40561,6 +47025,10 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 
 .method public final uri()I
     .locals 1
+
+    const v0, 0x13f61d
+
+    return v0
 ~~~
 
 ## CALLS smali_classes3/video/like/g27.smali
@@ -83577,6 +90045,86 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 
     throw v0
 .end method
+~~~
+
+## CALLS smali_classes6/video/like/tq3.smali
+~~~smali
+...
+
+    move-result-object v3
+    :try_end_0
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    :goto_2
+    const-string v0, ""
+
+    const-string v2, "_&__"
+
+    invoke-static {v0, v1, v2}, Lvideo/like/bi0;->z(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v3}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-interface {p2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_1
+
+    :cond_4
+    sget-object p1, Lvideo/like/tq3;->f:Lvideo/like/hso;
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lvideo/like/hso;->z()Lsg/bigo/live/uid/Uid;
+
+    move-result-object p1
+...
+
+    invoke-virtual {v4, v10}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+    :try_end_0
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    :goto_1
+    const-string v4, ""
+
+    invoke-static {v4, v6, v3}, Lvideo/like/bi0;->z(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-static {v5}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_5
+
+    invoke-virtual {v2, v3}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_5
+    if-eqz v9, :cond_2
 ~~~
 
 ## CALLS smali_classes6/video/like/tli.smali
@@ -154925,6 +161473,67 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 
 ~~~
 
+## CALLS smali_classes6/sg/bigo/protox/y$c.smali
+~~~smali
+...
+.class final Lsg/bigo/protox/y$c;
+.super Lsg/bigo/protox/z;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# virtual methods
+.method public final hasResponse()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+~~~
+
+## CALLS smali_classes6/sg/bigo/protox/y$b.smali
+~~~smali
+...
+.class final Lsg/bigo/protox/y$b;
+.super Lsg/bigo/protox/YYDelegate;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic z:Lsg/bigo/protox/api/YYRequestCallback;
+
+
+# direct methods
+.method constructor <init>(Lsg/bigo/protox/api/YYRequestCallback;)V
+    .locals 0
+
+    iput-object p1, p0, Lsg/bigo/protox/y$b;->z:Lsg/bigo/protox/api/YYRequestCallback;
+
+    invoke-direct {p0}, Lsg/bigo/protox/YYDelegate;-><init>()V
+
+    return-void
+~~~
+
 ## CALLS smali_classes6/sg/bigo/protox/y.smali
 ~~~smali
 ...
@@ -155045,6 +161654,119 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
     invoke-virtual {v8}, Ljava/nio/Buffer;->hasRemaining()Z
 
     move-result v13
+~~~
+
+## CALLS smali_classes6/sg/bigo/sdk/network/util/x.smali
+~~~smali
+...
+
+    const-string v0, "*"
+
+    invoke-static {}, Lsg/bigo/sdk/network/util/v;->y()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/sdk/network/util/x;->y:Ljava/lang/String;
+
+    invoke-static {v0}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lsg/bigo/sdk/network/util/v;->x(Ljava/lang/String;)V
+
+    :cond_0
+    return-void
+.end method
+~~~
+
+## CALLS smali_classes6/sg/bigo/sdk/network/util/w.smali
+~~~smali
+...
+.method public final run()V
+    .locals 4
+
+    iget-object v0, p0, Lsg/bigo/sdk/network/util/w;->z:Landroid/content/Context;
+
+    invoke-static {v0}, Lsg/bigo/sdk/network/util/v;->z(Landroid/content/Context;)V
+
+    iget-object v0, p0, Lsg/bigo/sdk/network/util/w;->y:Ljava/lang/String;
+
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    invoke-static {v0}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_0
+    const-string v1, ""
+
+    :goto_0
+    const-string v2, "*"
+
+    invoke-static {}, Lsg/bigo/sdk/network/util/v;->y()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+~~~
+
+## CALLS smali_classes6/sg/bigo/sdk/network/util/y.smali
+~~~smali
+...
+
+    iget-object v1, v1, Lsg/bigo/sdk/network/util/DFData;->devId:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lvideo/like/mnq;->C(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static x(Landroid/content/Context;)V
+    .locals 6
+
+    const-string v0, "check_df"
+
+    const-string v1, "resetDevId, devId="
+
+    const-class v2, Lsg/bigo/sdk/network/util/y;
+
+    monitor-enter v2
+
+    :try_start_0
+    invoke-static {p0}, Lsg/bigo/sdk/network/util/y;->u(Landroid/content/Context;)V
+
+    sget-object v3, Lsg/bigo/sdk/network/util/y;->z:Lsg/bigo/sdk/network/util/DFData;
 ~~~
 
 ## CALLS smali_classes6/sg/bigo/sdk/network/ipc/bridge/entity/IPCProtocolBaseEntity.smali
@@ -163601,6 +170323,86 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 .end method
 ~~~
 
+## CALLS smali_classes6/sg/bigo/titan/lbslinkd/protox/ProtoXImpl.smali
+~~~smali
+...
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/k5b;",
+            "Lsg/bigo/protox/api/YYRequestCallback<",
+            "TE;>;)Z"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {v1, p1, p2, v0}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final L(ZB[B)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->w:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1, p2, p3}, Lsg/bigo/protox/YYProtoX;->onRoomStateChanged(ZB[B)V
+
+    return-void
+.end method
+
+.method public final a(Lvideo/like/ubn;)V
+    .locals 0
+    .param p1    # Lvideo/like/ubn;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+...
+    if-eqz v5, :cond_6
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lvideo/like/qtd$y;
+
+    invoke-interface {v5, v1, p2, v0}, Lvideo/like/qtd$y;->z(III)V
+
+    goto :goto_2
+
+    :cond_6
+    iget-object p2, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->x:Lsg/bigo/protox/y;
+
+    invoke-virtual {p2, p1, v3, p3}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return v2
+.end method
+
+.method public final o()Lvideo/like/asa;
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/ProtoXImpl;->e:Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;
+
+    return-object v0
+.end method
+
+.method public final p(Lvideo/like/l8l;)Z
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)Z"
+~~~
+
 ## CALLS smali_classes6/sg/bigo/titan/lbslinkd/protox/protoxwrapper/lbs/z.smali
 ~~~smali
 ...
@@ -163646,6 +170448,82 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 ## CALLS smali_classes6/sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y.smali
 ~~~smali
 ...
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {v1, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, v1, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final D0(Z)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final E(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0, p1}, Lsg/bigo/protox/YYProtoX;->onForegroundChanged(Z)V
+
+    return-void
+.end method
+
+.method public final F()I
+...
+
+    move-result p3
+
+    invoke-virtual {v0, p3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    new-instance p3, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {p3, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p3, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final I1(Z)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final J(Lvideo/like/l8l;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E::",
+            "Lvideo/like/k5b;",
+            ">(",
+            "Lvideo/like/l8l<",
+            "TE;>;)V"
+        }
+    .end annotation
+...
             "Lvideo/like/k5b;",
             ">(",
             "Ljava/nio/ByteBuffer;",
@@ -163683,6 +170561,180 @@ Verified Likee 5.52.1 APK; direct Smali extraction.
 
     iget-object p3, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
 
+...
+.end method
+
+.method public final O1([I[I)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final P(Lvideo/like/k5b;)Z
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p1, v1, v1}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public final P1()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final Q1(Lvideo/like/y4o;)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public final R1(Lvideo/like/qmm;)Z
+...
+
+    invoke-direct {v0}, Lvideo/like/vbj;-><init>()V
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->v:Lsg/bigo/protox/AuthInfoProvider;
+
+    invoke-virtual {v1}, Lsg/bigo/protox/AuthInfoProvider;->getUid()I
+
+    move-result v1
+
+    iput v1, v0, Lvideo/like/vbj;->z:I
+
+    iget-object v1, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v0, v2, v2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->x:Landroid/os/Handler;
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$y;
+
+    invoke-direct {v1, p0, p1}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y$y;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/fda;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method public final U1(Lvideo/like/cas;)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->b:Lvideo/like/m2l;
+
+    invoke-virtual {v0, p1}, Lvideo/like/m2l;->z(Lvideo/like/cas;)V
+
+    return-void
+...
+
+    iget-boolean p3, p3, Lvideo/like/n1l;->a:Z
+
+    invoke-virtual {v0, p3}, Lsg/bigo/protox/api/SendParamsWrapper$y;->w(Z)V
+
+    new-instance p3, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {p3, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, p3, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final f1()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->getCurrentLinkdVersion()I
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final g()I
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+...
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/protox/api/SendParamsWrapper$y;->u(I)V
+
+    new-instance v1, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;
+
+    invoke-direct {v1, p0, p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/ProtoXLinkd$6;-><init>(Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;Lvideo/like/t4m;)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    invoke-virtual {v0, p1, v1, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    return-void
+.end method
+
+.method public final x0()J
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->z:Lsg/bigo/protox/YYProtoX;
+
+    invoke-virtual {v0}, Lsg/bigo/protox/YYProtoX;->prepareLoginSentElapsedMillis()J
+
+    move-result-wide v0
+
+    return-wide v0
+.end method
+
+.method public final z(Lvideo/like/hcj;I)Z
+    .locals 2
+
+    new-instance v0, Lsg/bigo/protox/api/SendParamsWrapper$y;
+
+...
+
+    invoke-static {p2}, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->f0(I)I
+
+    move-result p2
+
+    invoke-virtual {v0, p2}, Lsg/bigo/protox/api/SendParamsWrapper$y;->x(I)V
+
+    invoke-virtual {v0}, Lsg/bigo/protox/api/SendParamsWrapper$y;->z()Lsg/bigo/protox/api/SendParamsWrapper;
+
+    move-result-object p2
+
+    iget-object v0, p0, Lsg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y;->y:Lsg/bigo/protox/y;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, p1, v1, p2}, Lsg/bigo/protox/y;->p(Lvideo/like/k5b;Lsg/bigo/protox/api/YYRequestCallback;Lsg/bigo/protox/api/SendParamsWrapper;)V
+
+    const/4 p1, 0x1
+
+    return p1
+.end method
 ~~~
 
 ## CALLS smali_classes6/sg/bigo/titan/ipc/protox/entity/IPCProtocolBaseEntity.smali
