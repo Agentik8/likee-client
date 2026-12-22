@@ -1,17 +1,30 @@
-# Superseded: sign2 two-call statefulness boundary — 2026-12-22
+# sign2 two-call input-equivalence and statefulness boundary — 2026-12-22
 
-The previous version incorrectly stated that both top-level calls to `0x24d98` pass the same global second argument. Raw Thumb instruction/literal arithmetic shows they do not:
+## Corrected premise
 
-- first call at `0x23730`: `r1 = 0x54d51`;
-- second call at `0x23ed8`: `r1 = 0x55a44`.
+The previous withdrawal of the same-global-input premise was based on a byte-order error. The raw literal at `0x23830) is `16 23 03 00` = little-endian `0x00032316`, not `0x00031623`. Thus the first call at `0x23730) computes:
 
-Both calls construct a pointer-backed tagged descriptor with tag `0x41` and length `0x30` (48), but the second argument is different. The first pointer resolves into the ELF `.relro_padding` NOBITS range; its object layout and initialization are unresolved. The second pointer is the asset-backed `libwbtable` global object.
+```
+0x2372e + 0x32316 = 0x55a44
+```
 
-Therefore, the earlier identical-input comparison is invalid. It remains unproven whether the generated outputs are equal or different. The exact instruction calculations and corrected provenance are documented in:
+The second call at `0x23ed8) independently computes `0x55a44`, and the branch call at `0x242ea` also computes `0x55a44`.
 
-- [Top-level generator inputs correction](sign2-top-level-generator-inputs-correction-2026-12-22.md)
-- [Global object address reconciliation](sign2-global-address-reconciliation-2026-12-22.md)
+The two principal calls also construct their pointer-backed 48-byte descriptors from the same visible local source block on the documented path.
 
-The next static target is the first-call object at `0x54d51`: identify its initializer/relocations and map the fields read by `0x24d98`. Do not normalize its odd address or assign it a semantic label without further evidence.
+## What is established
 
-No runtime execution or signature-vector validation was performed.
+- Both principal calls pass the same second-argument object pointer, `0x55a44`.
+- Both use the same visible 48-byte descriptor source and matching descriptor layout.
+- `0x55a44` is the global object initialized by constructor `0x24704` and populated from `assets/libwbtable` through parser `0x24754).
+
+## What is not established
+
+- That the flattened state machine traverses identical internal branches for both invocations.
+- That no call-specific counter, output pointer, local state, or mode flag changes the generated result.
+- That the generated tagged objects or provider spans are byte-for-byte equal.
+- That the final `sign2` output is identical across repeated calls.
+
+Therefore, the static evidence supports a same-global-input comparison, but not a proof of output equality or statelessness. No runtime execution or signature-vector validation was performed.
+
+Full instruction/literal arithmetic: [sign2 generator global-address endianness correction](sign2-generator-global-address-endianness-correction-2026-12-22.md).
