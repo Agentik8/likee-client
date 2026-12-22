@@ -79,3 +79,8 @@ The full authentication DEX export workflow also completed successfully. Its inv
 The standalone app build completed successfully on commit `71dce2a5010fbcc62c9dae235fbcf2ac82a7c89c` (GitHub Actions run `50962989869`). This is a build/package check only; it does not demonstrate a playable video URL or a working internal RPC.
 
 The next source audit now downloads and SHA-256-verifies the original Likee 5.52.1 APK from the repository release, decodes its real manifest and all APK DEX files, then searches the full decompilation for YY service/Binder and PCS transport implementations. Workflow run `50963053201` has passed download/hash verification and is currently in APK decode; manifest and SDK inventory results are pending. This supersedes relying only on the two checked-in DEX archives for a negative conclusion about missing bridge classes.
+
+
+## Audit pipeline correction — 2026-12-22
+
+The full-APK trace workflow originally had read-only repository permissions despite a step that commits the generated inventory. This was corrected to `contents: write` in commit `d6987414a326b1b78f009a9572ab175c7b7d5dba`. The corrected trace run is queued as `50963431526`; it will re-download and verify the reference APK, decode it, and then export the manifest and YY/PCS inventory. The earlier run `50963053201` has not completed its decode step and is not considered evidence either way.
