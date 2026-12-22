@@ -33,7 +33,7 @@ The exact signing helper is:
 
 `u(long ts, String body, String token)`
 
-It forms `body + token + ts`, encodes UTF-8, calls `SignUtil.sign2` via `RunUtil.safelyRun(new huj(...))`, and converts the returned bytes through `mnq.y(length, bytes)`. The `huj.run()` source explicitly calls `SignUtil.sign2(this.y.getBytes("utf-8"))`.
+It forms `body + token + ts`, encodes UTF-8, calls `SignUtil.sign2` via `RunUtil.safelyRun(new huj(...))`, and converts the returned bytes through `mnq.y(length, bytes)`. The `huj.run()` source explicitly calls `SignUtil.sign2(this.y.getBytes("utf-8"))`. `mnq.y` renders every output byte as exactly two lowercase hexadecimal digits (leading zero for values below 0x10). Thus the `sign` field is lowercase hex of the native byte array; this source alone does not determine the returned byte-array length for every runtime build.
 
 This confirms that the profile-feed HTTP request itself uses native `sign2`; this is no longer an inference from the separate `welog_http2yy_ex` path.
 
@@ -41,7 +41,7 @@ This confirms that the profile-feed HTTP request itself uses native `sign2`; thi
 
 The nested `guj.y` token manager caches a String token. When empty, it obtains the YY config facade through `vbs.G()`, calls `dhb.Cf()`, and converts the returned byte array to String.
 
-If the token is empty, the request is queued and the manager invokes `vbs.A()`, then `mba.id(new z8m(iuj))` to request/update token state. On a token-invalid response, the request is retried through the same token-update queue. A second invalid-token result fails with `update token fail`. This is a private YYService configuration/authentication flow; the source does not map it to the REST login cookie.
+If the token is empty, the request is queued and the manager invokes `vbs.A()`, then `mba.id(new z8m(iuj))` to request/update token state. On a token-invalid response, the request is retried through the same token-update queue. A second invalid-token result fails with `update token fail`. The `dhb` Binder proxy identifies the config interface descriptor as `com.yy.sdk.config.IYYConfig`; `Cf()` performs Binder transaction code `6` and reads a byte array from the reply. This is a private YYService configuration/authentication flow; the source does not map it to the REST login cookie. The refresh callback `iuj.w()` repeats the same `vbs.G().Cf()` read after the service operation succeeds. If the returned bytes are null or the service is unavailable, the manager increments its retry counter; the failure path eventually reports `update token fail`.
 
 ## Response and media fields
 
