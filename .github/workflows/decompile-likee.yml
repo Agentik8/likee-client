@@ -118,6 +118,8 @@ jobs:
             'video/like/dhb.java','video/like/enh.java','video/like/s1l.java',
             'video/like/t9j.java','video/like/u9j.java','video/like/guj.java',
             'video/like/qqa.java','video/like/a35.java','video/like/u4m.java',
+            'video/like/huj.java','video/like/mnq.java','video/like/yk3.java',
+            'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java',
             'm/x/common/pdata/VideoPost.java',
             'sg/bigo/live/community/mediashare/puller/i0.java',
             'sg/bigo/live/community/mediashare/puller/e0.java',
@@ -167,7 +169,9 @@ jobs:
           wanted=['video/like/enh.java','video/like/s1l.java',
                   'sg/bigo/live/manager/video/l.java','sg/bigo/live/community/mediashare/puller/e0.java',
                   'm/x/common/pdata/VideoPost.java','video/like/t9j.java','video/like/u9j.java','video/like/guj.java',
-                  'video/like/qqa.java','video/like/a35.java','video/like/u4m.java']
+                  'video/like/qqa.java','video/like/a35.java','video/like/u4m.java',
+                  'video/like/huj.java','video/like/mnq.java','video/like/yk3.java',
+                  'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java']
           found=set()
           for rel in wanted:
             p=src/rel
@@ -218,7 +222,7 @@ jobs:
           python3 - <<'PY'
           import os
           roots=['out/jadx/sources']
-          wanted_exact={'huj','RunUtil','SignUtil','TcpNativeExchangeKeyImpl','mnq','guj','yk3','vbs','dhb'}
+          wanted_exact={'huj','RunUtil','SignUtil','TcpNativeExchangeKeyImpl','mnq','guj','yk3','vbs','dhb','iuj','z8m','f9a'}
           needles=['safelyRun','SignUtil.sign','getSignVersion','exchangekey','fromUid','token_ext','nativeSign','nativeSign2','nativeSign3']
           selected={}
           with open('out/profile-signature-java.txt','w') as out:
