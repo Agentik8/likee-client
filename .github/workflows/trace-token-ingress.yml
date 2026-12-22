@@ -126,7 +126,7 @@ jobs:
               try: s=p.read_text(errors='replace')
               except OSError: continue
               rel=f'{base.name}/{p.relative_to(base)}'
-              if 'DFData' in p.name or 'ProtoXImpl' in p.name or 'g2l' in p.name or 'e2l' in p.name or 'mgn' in p.name:
+              if ('DFData' in p.name or 'ProtoXImpl' in p.name or 'g2l' in p.name or 'e2l' in p.name or 'mgn' in p.name or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/y.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/z.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/x.smali')) or (str(p).replace('\\\\','/').endswith('/sg/bigo/sdk/network/util/w.smali'))):
                 files[rel]=s
               lines=s.splitlines()
               hits=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
@@ -156,7 +156,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git reset --mixed origin/main
-          git add analysis/service-token-ingress-trace-2026-12-22.md analysis/pcs-token-wire-helper-disassembly-2026-12-22.md analysis/dfdata-device-id-and-protox-runtime-gate-2026-12-22.md analysis/dfdata-device-id-and-protox-runtime-gate-2026-12-22.md
+          git add analysis/service-token-ingress-trace-2026-12-22.md analysis/pcs-token-wire-helper-disassembly-2026-12-22.md analysis/dfdata-device-id-and-protox-runtime-gate-2026-12-22.md
           if ! git diff --cached --quiet; then
             git commit -m "Trace Likee internal service-token ingress"
             git push
