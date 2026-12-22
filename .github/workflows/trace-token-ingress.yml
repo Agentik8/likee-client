@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - ".github/workflows/trace-token-ingress.yml"
+      - "analysis/TRACE_TOKEN_INGRESS.md"
 
 permissions:
   contents: write
