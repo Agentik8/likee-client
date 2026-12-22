@@ -82,3 +82,17 @@ This is stronger than merely knowing that `jm0` receives an injected interface: 
 The sibling `ira` hierarchy includes `sg.bigo.titan.lbslinkd.protox.protoxwrapper.lbs.z` and app wrappers such as `wtd/gh1`, but it is a separate dependency and should not be confused with the `e5b` request sender passed to `jm0`.
 
 Evidence: `analysis/pcs-transport-concrete-class-bodies-2026-12-22.md`. A focused Titan factory trace is queued as workflow run `51003926191`; it will inspect `qtd`, `sg.bigo.titan.w`, and concrete provider construction paths.
+
+
+## ProtoX Linkd sender method identified (static Smali, 2026-12-22)
+
+The full body of `sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y` confirms that it implements `video.like.asa`, which extends `video.like.e5b`. Its method `x(k5b, t4m)` is a direct ProtoX request path:
+
+- constructs `SendParamsWrapper$y`;
+- sets the request priority/parameter from `video.like.bds.x()`;
+- creates `ProtoXLinkd$6` as the `YYRequestCallback` adapter;
+- calls `sg.bigo.protox.y.p(k5b, callback, SendParamsWrapper)`.
+
+This method signature matches the `e5b.x(b3j, jm0$o)` call in `jm0.id()`. The wrapper therefore provides a concrete implementation capable of carrying the service-token request through ProtoX Linkd. Its sibling `A(k5b,t4m)` and `H(k5b,t4m,boolean)` methods also dispatch via `sg.bigo.protox.y.p(...)`, with different send-parameter settings.
+
+Important boundary: this establishes the concrete sender implementation and its behavior, but not yet that the Titan factory selected this exact class for `qtd.o()` in the observed startup configuration. The factory-selection trace is still running (workflow `51003926191`). Do not treat ProtoX selection as runtime-confirmed until the factory's `o()` implementation and branch condition are traced.
