@@ -165,6 +165,52 @@ jobs:
           print('Exported exact core source files:',len(selected))
           print('Source bytes:',len(text.encode()))
           PY
+      - name: Export focused HTTP provider and config token implementations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('out/jadx/sources')
+          out=['# Focused Likee HTTP provider and YY config token implementation trace','',
+               'Reference APK: Likee 5.52.1, SHA-256 verified.','',
+               'This report exports only concrete registration, provider, User-Agent, and config-token implementations.','']
+          wanted={'fas.java','hbs.java','hx4.java','sp9.java','s7n.java','dhb.java','cas.java','vbs.java'}
+          seen=set()
+          for p in root.rglob('*.java'):
+            try: body=p.read_text(errors='replace')
+            except OSError: continue
+            rel=str(p.relative_to(root))
+            hit=(p.name in wanted or 's7n.y(sp9.class' in body or
+                 's7n.y(' in body or 'implements sp9' in body or
+                 'extends p9b' in body or 'byte[] Cf(' in body or
+                 ('Cf()' in body and 'dhb' in body) or
+                 'hx4.z' in body)
+            if hit:
+              seen.add(rel)
+              out += [f'## {rel}','~~~java',body[:100000],'~~~','']
+          out += ['## Matching smali definitions','']
+          smali=Path('out/apktool')
+          for base in sorted(smali.glob('smali*')):
+            for p in base.rglob('*.smali'):
+              rel=str(p.relative_to(base))
+              if p.name in wanted or p.stem in {'fas','hbs','hx4'}:
+                out += [f'### {base.name}/{rel}','~~~smali',p.read_text(errors='replace')[:100000],'~~~','']
+          out += [f'## Summary','',f'Java source files exported: {len(seen)}','']
+          Path('analysis/likee-http-provider-token-implementation-2026-12-22.md').write_text('\\n'.join(out)[:900000])
+          print('Focused Java source files exported:',len(seen))
+          PY
+      - name: Commit focused HTTP provider and token implementation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
+          git add analysis/likee-http-provider-token-implementation-2026-12-22.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace Likee HTTP provider and YY config token implementation"
+            git push
+          fi
       - name: Commit YYService and PCS source extracts
         run: |
           git config user.name "github-actions[bot]"
