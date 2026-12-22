@@ -102,8 +102,8 @@ jobs:
           from pathlib import Path
           original='/tmp/likee-original.apk'
           output='out/Likee-5.52.1-Instrumented-unsigned.apk'
-          dex_re=re.compile(r'classes(?:[2-9]|[1-9][0-9]+)?\\.dex$')
-          sig_re=re.compile(r'META-INF/[^/]+\\.(RSA|DSA|EC|SF)$',re.I)
+          dex_re=re.compile(r'classes(?:[2-9]|[1-9][0-9]+)?\.dex$')
+          sig_re=re.compile(r'META-INF/[^/]+\.(RSA|DSA|EC|SF)$',re.I)
           rebuilt={p.name:p.read_bytes() for p in Path('out/decoded/build/apk').glob('classes*.dex') if dex_re.fullmatch(p.name)}
           if 'classes.dex' not in rebuilt:
               raise SystemExit('Apktool output contains no classes.dex')
@@ -111,7 +111,7 @@ jobs:
               original_dex=[n for n in oz.namelist() if dex_re.fullmatch(n)]
               nums=[]
               for name in original_dex:
-                  m=re.fullmatch(r'classes([0-9]*)\\.dex',name)
+                  m=re.fullmatch(r'classes([0-9]*)\.dex',name)
                   nums.append(int(m.group(1) or '1'))
               nextdex=max(nums or [1])+1
               helper_name=f'classes{nextdex}.dex'
