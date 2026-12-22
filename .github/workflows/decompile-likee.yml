@@ -120,6 +120,8 @@ jobs:
             'video/like/qqa.java','video/like/a35.java','video/like/u4m.java',
             'video/like/huj.java','video/like/mnq.java','video/like/yk3.java',
             'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java',
+            'video/like/h6a.java','video/like/sp9.java','video/like/mba.java',
+            'video/like/azc.java','video/like/o8a.java','video/like/ue2.java',
             'm/x/common/pdata/VideoPost.java',
             'sg/bigo/live/community/mediashare/puller/i0.java',
             'sg/bigo/live/community/mediashare/puller/e0.java',
@@ -171,7 +173,9 @@ jobs:
                   'm/x/common/pdata/VideoPost.java','video/like/t9j.java','video/like/u9j.java','video/like/guj.java',
                   'video/like/qqa.java','video/like/a35.java','video/like/u4m.java',
                   'video/like/huj.java','video/like/mnq.java','video/like/yk3.java',
-                  'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java']
+                  'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java',
+                  'video/like/h6a.java','video/like/sp9.java','video/like/mba.java',
+                  'video/like/azc.java','video/like/o8a.java','video/like/ue2.java']
           found=set()
           for rel in wanted:
             p=src/rel
