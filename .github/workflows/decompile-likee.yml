@@ -116,7 +116,9 @@ jobs:
           wanted=[
             'video/like/vbs.java','video/like/chb.java','video/like/cas.java',
             'video/like/dhb.java','video/like/enh.java','video/like/s1l.java',
-            'video/like/t9j.java','video/like/u9j.java',
+            'video/like/t9j.java','video/like/u9j.java','video/like/guj.java',
+            'video/like/qqa.java','video/like/a35.java','video/like/u4m.java',
+            'm/x/common/pdata/VideoPost.java',
             'sg/bigo/live/community/mediashare/puller/i0.java',
             'sg/bigo/live/community/mediashare/puller/e0.java',
             'sg/bigo/live/manager/video/x.java',
@@ -164,7 +166,8 @@ jobs:
                '## Java source files','']
           wanted=['video/like/enh.java','video/like/s1l.java',
                   'sg/bigo/live/manager/video/l.java','sg/bigo/live/community/mediashare/puller/e0.java',
-                  'm/x/common/pdata/VideoPost.java','video/like/t9j.java','video/like/u9j.java']
+                  'm/x/common/pdata/VideoPost.java','video/like/t9j.java','video/like/u9j.java','video/like/guj.java',
+                  'video/like/qqa.java','video/like/a35.java','video/like/u4m.java']
           found=set()
           for rel in wanted:
             p=src/rel
@@ -186,7 +189,7 @@ jobs:
           for root in sorted(smali.glob('smali*')):
             for rel in ['video/like/enh.smali','video/like/s1l.smali',
                         'video/like/t9j.smali','video/like/u9j.smali',
-                        'm/x/common/pdata/VideoPost.smali',
+                        'm/x/common/pdata/VideoPost.smali','video/like/guj.smali',
                         'sg/bigo/live/manager/video/l.smali',
                         'sg/bigo/live/community/mediashare/puller/e0.smali']:
               p=root/rel
