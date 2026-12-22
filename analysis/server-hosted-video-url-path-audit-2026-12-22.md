@@ -84,3 +84,15 @@ The next source audit now downloads and SHA-256-verifies the original Likee 5.52
 ## Audit pipeline correction — 2026-12-22
 
 The full-APK trace workflow originally had read-only repository permissions despite a step that commits the generated inventory. This was corrected to `contents: write` in commit `d6987414a326b1b78f009a9572ab175c7b7d5dba`. The corrected trace run is queued as `50963431526`; it will re-download and verify the reference APK, decode it, and then export the manifest and YY/PCS inventory. The earlier run `50963053201` has not completed its decode step and is not considered evidence either way.
+
+
+## Runtime confirmation — 15:54, Android 15 / realme RMX5303 / ru_RU
+
+A further Likee Viewer 0.4 diagnostic session reproduces the same behavior with the persisted installation device ID `8e0cd55e90cef502` and guest UID `1`:
+
+- `getSquareVideos`: HTTP 200, API code `52010`, message `system busy`, on all three attempts.
+- `getProducerList?type=0&country=RU`: HTTP 200, API code `0`; popular creator metadata is returned.
+- `getUserVideo`: HTTP 200, API code `0`; 28–30 video records are returned, but the sampled first record has `videoUrl: null`.
+- `getVideoInfo` for post `7722027788099168323`: HTTP 200, API code `52010` on repeated attempts.
+
+This is another reproduction, not a new route or a successful media resolution. It further rules out the hypothesis that replacing the hard-coded device ID alone would restore the public REST media response. No server-hosted video URL was present in this session. The public REST resolver remains blocked; the internal media RPC path is still unverified and is not implemented in the viewer.
