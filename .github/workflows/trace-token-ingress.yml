@@ -78,13 +78,45 @@ jobs:
           Path('analysis/service-token-ingress-trace-2026-12-22.md').write_text('\\n'.join(out)[:1500000])
           print('Exported Java files:',len(files))
           PY
+      - name: Export focused token wire helpers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          targets=['video/like/h1l.smali','video/like/b1l.smali','sg/bigo/sdk/network/util/y.smali','video/like/b3j.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali','video/like/ttd.smali','video/like/cas.smali']
+          out=['# Focused PCS token wire helpers','', 'Verified Likee 5.52.1 APK; direct Smali extraction.','']
+          for base in sorted(Path('out/apktool').glob('smali*')):
+            for rel in targets:
+              p=base/rel
+              if p.exists():
+                out += [f'## {base.name}/{rel}','~~~smali',p.read_text(errors='replace'),'~~~','']
+          # Exact call sites and helper references across all smali roots.
+          needles=('Lvideo/like/tip$z;->z(', 'Lvideo/like/h1l;->', 'Lvideo/like/b1l;->', 'Lsg/bigo/sdk/network/util/y;->w(')
+          for base in sorted(Path('out/apktool').glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: lines=p.read_text(errors='replace').splitlines()
+              except OSError: continue
+              hits=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
+              if hits:
+                out += [f'## CALLS {base.name}/{p.relative_to(base)}','~~~smali']
+                keep=set()
+                for i in hits: keep.update(range(max(0,i-15),min(len(lines),i+22)))
+                last=-2
+                for i in sorted(keep):
+                  if i>last+1: out.append('...')
+                  out.append(lines[i]); last=i
+                out += ['~~~','']
+          Path('analysis/pcs-token-wire-helper-disassembly-2026-12-22.md').write_text('\n'.join(out))
+          print('Wrote focused helper report, chars:',sum(map(len,out)))
+          PY
       - name: Commit token ingress trace
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git reset --mixed origin/main
-          git add analysis/service-token-ingress-trace-2026-12-22.md
+          git add analysis/service-token-ingress-trace-2026-12-22.md analysis/pcs-token-wire-helper-disassembly-2026-12-22.md
           if ! git diff --cached --quiet; then
             git commit -m "Trace Likee internal service-token ingress"
             git push
