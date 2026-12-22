@@ -44,6 +44,37 @@ jobs:
                       out.append(f'## REFERENCES {p.relative_to(root)}\n~~~smali\n'+'\n'.join(selected[:1800])+'\n~~~')
           Path('analysis/titan-protox-provider-selection-trace-2026-12-22.md').write_text('# Titan ProtoX provider selection trace\n\nLikee 5.52.1; SHA-256 verified. Static Smali export.\n\n'+'\n\n'.join(out)[:1700000])
           PY
+      - name: Trace ProtoX flag and process-type provenance
+        run: |
+          apktool d -f /tmp/likee.apk -o /tmp/likee >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('/tmp/likee')
+          out=[]
+          targets=['video/like/mgn.smali','video/like/e2l.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/std.smali','video/like/std$z.smali']
+          for rel in targets:
+              for p in root.glob('smali*/'+rel):
+                  out.append(f'## {p.relative_to(root)}\\n~~~smali\\n{p.read_text(errors="replace")}\\n~~~')
+          needles=['use_protox_config','v_app_status','Lvideo/like/mgn;->z','Lvideo/like/e2l;->y','Lvideo/like/tip$z;','Lvideo/like/tip;->','Lvideo/like/tip;-><init>']
+          for p in root.glob('smali*/**/*.smali'):
+              s=p.read_text(errors='replace')
+              if any(n in s for n in needles):
+                  lines=s.splitlines(); chunks=[]
+                  for i,line in enumerate(lines):
+                      if any(n in line for n in needles):
+                          chunks.extend(lines[max(0,i-24):min(len(lines),i+36)])
+                  if chunks:
+                      out.append(f'## REFERENCES {p.relative_to(root)}\\n~~~smali\\n'+'\\n'.join(chunks[:2400])+'\\n~~~')
+          Path('analysis/titan-protox-config-provenance-2026-12-22.md').write_text('# Titan ProtoX configuration provenance\\n\\nLikee 5.52.1; SHA-256 verified. Static Smali export.\\n\\n'+'\\n\\n'.join(out)[:1700000])
+          PY
+      - name: Commit config provenance
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add analysis/titan-protox-config-provenance-2026-12-22.md
+          git commit -m "Trace ProtoX configuration provenance"
+          git pull --rebase origin main
+          git push
       - name: Commit trace
         run: |
           git config user.name github-actions[bot]
