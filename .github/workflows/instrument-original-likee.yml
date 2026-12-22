@@ -94,22 +94,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p out/rebuilt-dex
-          # Assemble each original DEX from its patched Smali tree. This avoids
-          # Apktool's aapt2 resource-link step, which cannot resolve Likee split resources.
-          for dir in out/decoded/smali out/decoded/smali_classes*; do
-            [ -d "$dir" ] || continue
-            base="$(basename "$dir")"
-            if [ "$base" = "smali" ]; then
-              dex="classes.dex"
-            else
-              suffix="${base#smali_classes}"
-              dex="classes${suffix}.dex"
-            fi
-            java -cp /tmp/apktool.jar org.jf.smali.Main assemble "$dir" -o "out/rebuilt-dex/$dex"
-            test -s "out/rebuilt-dex/$dex"
-            echo "Assembled $dex from $base"
-          done
+          # Apktool assembles all patched DEX files; -r skips resource rebuilding.
+          apktool b -r out/decoded -o out/Likee-5.52.1-Instrumented-rebuilt.apk
           python3 - <<'PY'
           import re
           import zipfile
