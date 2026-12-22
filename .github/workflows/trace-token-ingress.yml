@@ -39,7 +39,7 @@ jobs:
           from pathlib import Path
           import re
           root=Path('out/jadx/sources')
-          targets={'jm0.java','c3j.java','pl3.java','hbs.java','SDKUserData.java'}
+          targets={'jm0.java','c3j.java','pl3.java','hbs.java','SDKUserData.java','h1l.java','b1l.java'}
           files={}
           for p in root.rglob('*.java'):
             try: s=p.read_text(errors='replace')
@@ -58,7 +58,7 @@ jobs:
             for p in base.rglob('*.smali'):
               try: lines=p.read_text(errors='replace').splitlines()
               except OSError: continue
-              hits=[i for i,line in enumerate(lines) if any(x in line for x in ('Lvideo/like/jm0;','Lvideo/like/pl3;','Lvideo/like/c3j;','Lvideo/like/b3j;','Lvideo/like/e5b;','Lvideo/like/tip$z;','Lvideo/like/tip;->r()I'))]
+              hits=[i for i,line in enumerate(lines) if any(x in line for x in ('Lvideo/like/jm0;','Lvideo/like/pl3;','Lvideo/like/c3j;','Lvideo/like/b3j;','Lvideo/like/e5b;','Lvideo/like/tip$z;','Lvideo/like/tip;->r()I','Lvideo/like/tip;->v:I','Lvideo/like/tip;-><init>','Lvideo/like/h1l;->','Lvideo/like/b1l;->'))]
               if hits:
                 out += [f'### {base.name}/{p.relative_to(base)}','~~~smali']
                 selected=set()
@@ -71,7 +71,7 @@ jobs:
                 out += ['~~~','']
           # Add exact request model and Titan builder definitions, which are Smali-only in this APK export.
           for base in sorted(Path('out/apktool').glob('smali*')):
-            for rel in ('video/like/b3j.smali','video/like/c3j.smali','video/like/jm0.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali'):
+            for rel in ('video/like/b3j.smali','video/like/c3j.smali','video/like/jm0.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali','video/like/h1l.smali','video/like/b1l.smali'):
               p=base/rel
               if p.exists():
                 out += [f'## CLASS {base.name}/{rel}','~~~smali',p.read_text(errors='replace')[:100000],'~~~','']
