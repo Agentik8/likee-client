@@ -150,6 +150,13 @@ public class Api {
                 if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
                     if (location == null || location.length() == 0) throw new IOException("Likee вернул пустое перенаправление");
                     current = https(new URL(u, location).toString());
+                    URL next = new URL(current);
+                    String nextHost = next.getHost().toLowerCase(Locale.US);
+                    if (!"https".equalsIgnoreCase(next.getProtocol())
+                            || !(nextHost.equals("l.likee.video") || nextHost.equals("likee.video")
+                            || nextHost.equals("www.likee.video") || nextHost.equals("video.like.video")
+                            || nextHost.endsWith(".video.like.video")))
+                        throw new IOException("Перенаправление ведёт на неподдерживаемый домен");
                     continue;
                 }
                 if (code != 200) throw new IOException("Ссылка Likee ответила HTTP " + code);
