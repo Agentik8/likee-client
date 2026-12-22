@@ -228,7 +228,13 @@ public class Api {
             v.likeeId = text(j, "likeeId");
             v.caption = text(j, "msgText");
             v.coverUrl = https(text(j, "coverUrl"));
-            v.videoUrl = https(firstText(j, "videoUrl", "video_url", "videoWaterUrl", "video_water_url", "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url"));
+            v.videoUrl = https(firstText(j, "videoUrl", "video_url", "videoWaterUrl", "video_water_url",
+                    "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url", "downloadUrl", "download_url"));
+            // Some Likee responses wrap media fields inside nested video/originVideoInfo objects.
+            if (v.videoUrl.length() == 0) {
+                String nestedUrl = findVideoInfoUrl(j, v.postId, 0);
+                if (nestedUrl != null) v.videoUrl = https(nestedUrl);
+            }
             v.nickname = text(j, "nickname");
             v.views = j.optLong("playCount");
             v.likes = j.optLong("likeCount");
@@ -370,7 +376,7 @@ public class Api {
             JSONObject obj = (JSONObject) node;
             String id = text(obj, "postId");
             String url = firstText(obj, "videoUrl", "video_url", "videoWaterUrl", "video_water_url",
-                    "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url");
+                    "videoNoWaterUrl", "video_no_water_url", "playUrl", "play_url", "downloadUrl", "download_url");
             if (url.length() > 0 && (id.length() == 0 || id.equals(postId))) return url;
             java.util.Iterator<String> keys = obj.keys();
             while (keys.hasNext()) {
