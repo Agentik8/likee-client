@@ -23,6 +23,7 @@ public class PlayerActivity extends Activity {
         video.likeeId = String.valueOf(getIntent().getStringExtra("likeeId"));
         video.postId = String.valueOf(getIntent().getStringExtra("postId"));
         shareUrl = getIntent().getStringExtra("shareUrl");
+        if (shareUrl != null && shareUrl.trim().length() == 0) shareUrl = null;
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
         videoView = new VideoView(this);
@@ -54,13 +55,50 @@ public class PlayerActivity extends Activity {
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() {
                         public void run() {
-                            if (shareUrl != null && !apifyPromptShown && !isDestroyed()) promptApify(e.getMessage());
+                            if (!apifyPromptShown && !isDestroyed()) promptShareUrl(e.getMessage());
                             else fail(e.getMessage());
                         }
                     });
                 }
             }
         }.start();
+    }
+
+
+    private void promptShareUrl(String previousError) {
+        final EditText link = new EditText(this);
+        link.setSingleLine(true);
+        link.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        link.setHint("https://l.likee.video/v/...");
+        new AlertDialog.Builder(this)
+                .setTitle("Нужна Share-ссылка Likee")
+                .setMessage("В данных профиля нет прямого MP4 и отсутствует Share-ссылка. Откройте ролик в Likee, нажмите «Поделиться» → «Копировать ссылку» и вставьте её сюда.\n\n" + (previousError == null ? "" : previousError))
+                .setView(link)
+                .setPositiveButton("Продолжить", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        String value = link.getText().toString().trim();
+                        if (value.length() == 0) { fail("Share-ссылка не введена."); return; }
+                        shareUrl = value;
+                        new Thread() {
+                            public void run() {
+                                try {
+                                    final String url = Api.resolveInputUrl(shareUrl);
+                                    runOnUiThread(new Runnable() {
+                                        public void run() { startPlayback(url); }
+                                    });
+                                } catch (final Exception e) {
+                                    runOnUiThread(new Runnable() {
+                                        public void run() { if (!isDestroyed()) promptApify(e.getMessage()); }
+                                    });
+                                }
+                            }
+                        }.start();
+                    }
+                })
+                .setNegativeButton("Отмена", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) { fail(previousError); }
+                })
+                .show();
     }
 
     private void promptApify(String directError) {
