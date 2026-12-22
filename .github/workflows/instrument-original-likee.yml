@@ -48,10 +48,12 @@ jobs:
           target=candidates[0]
           lines=target.read_text(errors='replace').splitlines()
           starts=[i for i,x in enumerate(lines) if x.strip().startswith('.method ') and ' onResponse(' in x]
-          if not starts: raise SystemExit('Expected guj$z.onResponse method not found')
+          if not starts:
+              raise SystemExit('Expected guj$z.onResponse method not found')
           start=starts[0]
           end=next((i for i in range(start+1,len(lines)) if lines[i].startswith('.end method')),None)
-          if end is None: raise SystemExit('Could not find end of guj$z.onResponse')
+          if end is None:
+              raise SystemExit('Could not find end of guj$z.onResponse')
           inserted=False
           for i in range(start,end):
               if '->string()Ljava/lang/String;' not in lines[i]:
@@ -64,14 +66,15 @@ jobs:
               if j>=end or not lines[j].strip().startswith('move-result-object '):
                   continue
               m=re.search(r'move-result-object\s+(\w+)',lines[j])
-              if not m: continue
+              if not m:
+                  continue
               reg=m.group(1)
               lines.insert(j+1,f'    invoke-static {{{reg}}}, Lvideo/like/LikeeDiagTrace;->response(Ljava/lang/String;)V')
               inserted=True
               break
           if not inserted:
               raise SystemExit('Could not find response-body string() result to instrument')
-          target.write_text('\\n'.join(lines)+'\\n')
+          target.write_text('\n'.join(lines)+'\n')
           print('Instrumented:',target)
           PY
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -80,27 +83,29 @@ jobs:
           javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/helper-classes instrumentation/src/video/like/LikeeDiagTrace.java
           jar cf out/helper.jar -C out/helper-classes .
           "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 24 --lib "$SDK" --output out/helper-dex out/helper.jar
-      - name: Build, align and sign instrumented APK
+      - name: Build, append helper DEX, align and sign
         shell: bash
         run: |
           set -euo pipefail
           apktool b out/decoded -o out/Likee-5.52.1-Instrumented-unsigned.apk
-          maxdex=$(unzip -Z1 out/Likee-5.52.1-Instrumented-unsigned.apk | grep -E '^classes([0-9]+)?\\.dex          keytool -genkeypair -keystore out/instrumented-debug.jks -storepass android -keypass android -alias likeediag -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Instrumented Diagnostics"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks out/instrumented-debug.jks --ks-pass pass:android --out out/Likee-5.52.1-Instrumented.apk out/Likee-5.52.1-Instrumented-aligned.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose out/Likee-5.52.1-Instrumented.apk
-          sha256sum out/Likee-5.52.1-Instrumented.apk | tee out/SHA256SUMS.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging out/Likee-5.52.1-Instrumented.apk | head -n 8
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Likee-5.52.1-Instrumented
-          path: |
-            out/Likee-5.52.1-Instrumented.apk
-            out/SHA256SUMS.txt
-          retention-days: 30
- | sed -E 's/^classes([0-9]*)\\.dex$/\\1/' | awk 'BEGIN{m=1} {n=$0==""?1:$0+0; if(n>m)m=n} END{print m}')
-          nextdex=$((maxdex+1))
-          cp out/helper-dex/classes.dex "out/classes${nextdex}.dex"
-          (cd out && zip -q Likee-5.52.1-Instrumented-unsigned.apk "classes${nextdex}.dex")
+          python3 - <<'PY'
+          import re
+          import shutil
+          import zipfile
+          apk='out/Likee-5.52.1-Instrumented-unsigned.apk'
+          with zipfile.ZipFile(apk,'r') as z:
+              dex=[n for n in z.namelist() if re.fullmatch(r'classes(?:[2-9][0-9]*)?\.dex|classes\.dex',n)]
+          nums=[]
+          for name in dex:
+              m=re.fullmatch(r'classes([0-9]*)\.dex',name)
+              nums.append(int(m.group(1) or '1'))
+          nextdex=max(nums or [1])+1
+          helper=f'out/classes{nextdex}.dex'
+          shutil.copyfile('out/helper-dex/classes.dex',helper)
+          with zipfile.ZipFile(apk,'a',compression=zipfile.ZIP_DEFLATED) as z:
+              z.write(helper,f'classes{nextdex}.dex')
+          print('Added diagnostic DEX as classes%d.dex' % nextdex)
+          PY
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 out/Likee-5.52.1-Instrumented-unsigned.apk out/Likee-5.52.1-Instrumented-aligned.apk
           keytool -genkeypair -keystore out/instrumented-debug.jks -storepass android -keypass android -alias likeediag -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Instrumented Diagnostics"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks out/instrumented-debug.jks --ks-pass pass:android --out out/Likee-5.52.1-Instrumented.apk out/Likee-5.52.1-Instrumented-aligned.apk
