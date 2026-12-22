@@ -216,6 +216,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
     }
 
     private void broken(String error) {
+        release();
         lastError = error;
         Diag.add(error);
         message.setText(error + "\nЛистайте дальше. Долгий тап — скопировать отчёт.");
