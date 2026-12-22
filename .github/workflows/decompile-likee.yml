@@ -64,7 +64,6 @@ jobs:
                '## Manifest component inventory','']
           import xml.etree.ElementTree as ET
           manifest=ET.parse('out/apktool/AndroidManifest.xml').getroot()
-          ns={'a':'http://schemas.android.com/apk/res/android'}
           app=manifest.find('application')
           for tag in ['activity','activity-alias','service','receiver','provider']:
             for el in app.findall(tag):
@@ -75,8 +74,7 @@ jobs:
           out += ['',f'## Decompiled source matches ({len(hits)} files)','']
           for p,s,matched in sorted(hits,key=lambda x:str(x[0])):
             out += [f'### {p.relative_to(root)}','Matched: '+', '.join(matched),'~~~java']
-            lines=s.splitlines()
-            selected=set()
+            lines=s.splitlines(); selected=set()
             for i,line in enumerate(lines):
               if any(rx.search(line) for rx in patterns):
                 selected.update(range(max(0,i-8),min(len(lines),i+18)))
@@ -113,28 +111,19 @@ jobs:
           from pathlib import Path
           root=Path('out/jadx/sources')
           wanted=[
-            'video/like/vbs.java',
-            'video/like/chb.java',
-            'video/like/cas.java',
-            'video/like/dhb.java',
-            'video/like/enh.java',
-            'video/like/s1l.java',
-            'video/like/t9j.java',
-            'video/like/u9j.java',
+            'video/like/vbs.java','video/like/chb.java','video/like/cas.java',
+            'video/like/dhb.java','video/like/enh.java','video/like/s1l.java',
+            'video/like/t9j.java','video/like/u9j.java',
             'sg/bigo/live/community/mediashare/puller/i0.java',
             'sg/bigo/live/community/mediashare/puller/e0.java',
             'sg/bigo/live/manager/video/x.java',
-            'com/yy/sdk/service/YYService.java',
-            'com/yy/sdk/service/z.java',
-            'com/yy/sdk/service/y.java',
-            'sg/bigo/live/manager/video/w.java',
+            'com/yy/sdk/service/YYService.java','com/yy/sdk/service/z.java',
+            'com/yy/sdk/service/y.java','sg/bigo/live/manager/video/w.java',
           ]
           selected=[]
           for rel in wanted:
             p=root/rel
-            if p.is_file():
-              selected.append((rel,p.read_text(errors='replace')))
-          # Add any other source definition that directly names the target PCS method.
+            if p.is_file(): selected.append((rel,p.read_text(errors='replace')))
           for p in root.rglob('*.java'):
             try: src=p.read_text(errors='ignore')
             except OSError: continue
@@ -143,8 +132,7 @@ jobs:
           out=['# Original Likee 5.52.1: exact YYService and profile PCS source extracts','',
                'Generated from the SHA-256-verified reference APK by JADX 1.5.1.','',
                'The extracts are static source evidence. They do not establish runtime success.','']
-          for rel,src in selected:
-            out += [f'## {rel}','~~~java',src,'~~~','']
+          for rel,src in selected: out += [f'## {rel}','~~~java',src,'~~~','']
           text='\n'.join(out)
           Path('analysis/original-likee-yyservice-core-source.md').write_text(text[:900000])
           print('Exported exact core source files:',len(selected))
@@ -156,6 +144,59 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add analysis/original-likee-yyservice-core-source.md
           git commit -m "Export YYService and profile PCS source extracts" || exit 0
+          git pull --rebase origin main
+          git push
+      - name: Export PCS dispatcher smali and VideoPost media fields
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('out/jadx/sources')
+          out=['# PCS dispatcher and VideoPost field follow-up','',
+               'Reference APK: Likee 5.52.1, SHA-256 verified.','',
+               '## Java source files','']
+          wanted=['video/like/enh.java','video/like/s1l.java',
+                  'sg/bigo/live/manager/video/l.java','sg/bigo/live/community/mediashare/puller/e0.java',
+                  'm/x/common/pdata/VideoPost.java','video/like/t9j.java','video/like/u9j.java']
+          found=set()
+          for rel in wanted:
+            p=src/rel
+            if p.is_file():
+              found.add(rel); out += [f'### {rel}','~~~java',p.read_text(errors='replace'),'~~~','']
+            else: out += [f'### {rel}','Not emitted as a JADX Java source file.','']
+          # Include source definitions that contain the request callback or media URL field names.
+          needles=['PCS_KKBatchGetVideoPost','videoUrl','download_url','downloadUrl','getVideoUrl']
+          for p in src.rglob('*.java'):
+            try: body=p.read_text(errors='ignore')
+            except OSError: continue
+            if any(n in body for n in needles) and str(p.relative_to(src)) not in found:
+              rel=str(p.relative_to(src))
+              if 'VideoPost' in rel or 'PCS_KKBatchGetVideoPost' in body or 'videoUrl' in body:
+                out += [f'### additional: {rel}','~~~java',body[:60000],'~~~','']
+          out += ['## Smali definitions','']
+          smali=Path('out/apktool')
+          smali_files=[]
+          for root in sorted(smali.glob('smali*')):
+            for rel in ['video/like/enh.smali','video/like/s1l.smali',
+                        'video/like/t9j.smali','video/like/u9j.smali',
+                        'm/x/common/pdata/VideoPost.smali',
+                        'sg/bigo/live/manager/video/l.smali',
+                        'sg/bigo/live/community/mediashare/puller/e0.smali']:
+              p=root/rel
+              if p.is_file(): smali_files.append((str(p),p.read_text(errors='replace')))
+          for rel,body in smali_files: out += [f'### {rel}','~~~smali',body,'~~~','']
+          out += [f'Found {len(smali_files)} smali class files.']
+          Path('analysis/profile-video-dispatch-followup-2026-12-22.md').write_text('\n'.join(out)[:900000])
+          print('Smali classes found:',len(smali_files))
+          print('Follow-up report bytes:',sum(len(x.encode()) for x in out))
+          PY
+      - name: Commit PCS dispatcher follow-up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/profile-video-dispatch-followup-2026-12-22.md
+          git commit -m "Export PCS dispatcher smali and VideoPost media fields" || exit 0
           git pull --rebase origin main
           git push
       - name: Export Java and smali signing call chain
@@ -180,7 +221,7 @@ jobs:
                   if stem in wanted_exact or any(n.lower() in low for n in needles):
                     selected[os.path.relpath(p,root)]=src
             for rel,src in sorted(selected.items()):
-              out.write('\\n===== '+rel+' =====\\n'+src+'\\n')
+              out.write('\n===== '+rel+' =====\n'+src+'\n')
           print('Java classes exported:',len(selected))
           PY
           {
@@ -198,14 +239,14 @@ jobs:
                 for name in names:
                   if name in wanted:
                     p=os.path.join(base,name)
-                    out.write('\\n===== '+p+' =====\\n')
+                    out.write('\n===== '+p+' =====\n')
                     out.write(open(p,encoding='utf-8',errors='replace').read())
           PY
           mkdir -p out/native
           unzip -j /tmp/likee.apk 'lib/*/*.so' -d out/native >/dev/null
           {
             echo '## Native library inventory'
-            find out/native -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
+            find out/native -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
             for f in out/native/*.so; do
               [ -f "$f" ] || continue
               echo
@@ -244,17 +285,15 @@ jobs:
             ('out/profile-exchangekey-disassembly.txt','out/profile-exchangekey-signature-functions.txt'),
             ('out/profile-exchangekey-disassembly-thumb.txt','out/profile-exchangekey-signature-functions-thumb.txt'),
           ]:
-            s=Path(source).read_text(errors='replace')
-            lines=s.splitlines()
+            s=Path(source).read_text(errors='replace'); lines=s.splitlines()
             with open(target,'w') as f:
               for name in names:
-                f.write('\\n===== '+name+' =====\\n')
+                f.write('\n===== '+name+' =====\n')
                 start=next((i for i,line in enumerate(lines) if '<'+name+'>' in line),None)
                 if start is None:
-                  f.write('Function label not found in disassembly.\\n')
-                  continue
+                  f.write('Function label not found in disassembly.\n'); continue
                 end=next((i for i in range(start+1,len(lines)) if lines[i].strip().endswith('>:') and '<' in lines[i]),len(lines))
-                f.write('\\n'.join(lines[start:end])+'\\n')
+                f.write('\n'.join(lines[start:end])+'\n')
           PY
       - name: Upload signature trace
         uses: actions/upload-artifact@v4
