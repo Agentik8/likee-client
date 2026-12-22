@@ -1,6 +1,9 @@
 package app.likeeviewer;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.text.InputType;
 import android.graphics.*;
 import android.media.MediaPlayer;
 import android.os.*;
@@ -30,6 +33,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
     private final Source source = new Source();
     private String lastError = "";
     private boolean longPressed;
+    private String pendingShareUrl;
     private final Runnable longPress = new Runnable() {
         public void run() { longPressed = true; Report.copy(FeedActivity.this, lastError); }
     };
@@ -70,6 +74,10 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         message.setTextColor(Color.WHITE);
         message.setGravity(Gravity.CENTER);
         message.setPadding(p, p, p, p);
+        message.setClickable(true);
+        message.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { if (!items.isEmpty() && player == null) promptShareUrl(); }
+        });
         root.addView(message, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         setContentView(root);
         Session.restore(this);
@@ -211,6 +219,82 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         lastError = error;
         Diag.add(error);
         message.setText(error + "\nЛистайте дальше. Долгий тап — скопировать отчёт.");
+    }
+
+    /** Ручной резерв: профильная лента не содержит Share URL, поэтому пользователь может передать ссылку конкретного ролика. */
+    private void promptShareUrl() {
+        final EditText link = new EditText(this);
+        link.setSingleLine(true);
+        link.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        link.setHint("https://l.likee.video/v/...");
+        new AlertDialog.Builder(this)
+                .setTitle("Открыть ролик по Share-ссылке")
+                .setMessage("Вставьте ссылку, скопированную в Likee через «Поделиться» → «Копировать ссылку».")
+                .setView(link)
+                .setPositiveButton("Найти MP4", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        final String value = link.getText().toString().trim();
+                        if (value.length() == 0) { broken("Share-ссылка не введена"); return; }
+                        pendingShareUrl = value;
+                        message.setText("Ищу прямой MP4 по Share-ссылке…");
+                        net.execute(new Runnable() {
+                            public void run() {
+                                try {
+                                    final String url = Api.resolveInputUrl(value);
+                                    ui.post(new Runnable() { public void run() {
+                                        if (isDestroyed()) return;
+                                        Api.Video v = items.get(index);
+                                        v.videoUrl = url;
+                                        message.setText("");
+                                        play();
+                                    }});
+                                } catch (final Exception e) {
+                                    ui.post(new Runnable() { public void run() {
+                                        if (!isDestroyed()) promptApify(e.getMessage());
+                                    }});
+                                }
+                            }
+                        });
+                    }
+                })
+                .setNegativeButton("Отмена", null)
+                .show();
+    }
+
+    private void promptApify(final String directError) {
+        final EditText token = new EditText(this);
+        token.setSingleLine(true);
+        token.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        token.setHint("Apify API token");
+        new AlertDialog.Builder(this)
+                .setTitle("Резервный поиск MP4")
+                .setMessage("Прямая ссылка не раскрыла MP4. Можно проверить Share-ссылку через Apify. Запрос может тарифицироваться. Токен используется только для этого запроса и не сохраняется.")
+                .setView(token)
+                .setPositiveButton("Проверить", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        final String secret = token.getText().toString().trim();
+                        if (secret.length() == 0) { broken("Apify token не введён"); return; }
+                        net.execute(new Runnable() {
+                            public void run() {
+                                try {
+                                    final String url = Api.resolveShareUrlWithApify(pendingShareUrl, secret);
+                                    ui.post(new Runnable() { public void run() {
+                                        if (isDestroyed()) return;
+                                        items.get(index).videoUrl = url;
+                                        message.setText("");
+                                        play();
+                                    }});
+                                } catch (final Exception e) {
+                                    ui.post(new Runnable() { public void run() { if (!isDestroyed()) broken(e.getMessage()); }});
+                                }
+                            }
+                        });
+                    }
+                })
+                .setNegativeButton("Отмена", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) { broken(directError); }
+                })
+                .show();
     }
 
     /** Вписываем видео в экран с сохранением пропорций. */
