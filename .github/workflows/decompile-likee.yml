@@ -236,6 +236,54 @@ jobs:
           Path('analysis/sdkuserdata-token-population-trace-2026-12-22.md').write_text('\\n'.join(out)[:900000])
           print('SDKUserData/token writer source files:',len(selected))
           PY
+      - name: Trace PCS token callback payload and producer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          apk=Path('out/apktool')
+          src=Path('out/jadx/sources')
+          out=['# PCS service-token callback payload and producer trace','',
+               'Reference APK: Likee 5.52.1, SHA-256 verified.','',
+               'Static cross-reference trace. No runtime values are inferred.','']
+          # Exact smali definitions and every read/write of c3j.v.
+          targets={'jm0','c3j','pl3'}
+          for base in sorted(apk.glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: body=p.read_text(errors='replace')
+              except OSError: continue
+              if p.stem in targets or 'Lvideo/like/c3j;->v:[B' in body:
+                out += [f'## {base.name}/{p.relative_to(base)}','~~~smali']
+                lines=body.splitlines()
+                if p.stem in targets:
+                  out += lines
+                else:
+                  hits=[i for i,line in enumerate(lines) if 'Lvideo/like/c3j;->v:[B' in line]
+                  for i in hits:
+                    out += lines[max(0,i-24):min(len(lines),i+25)] + ['...']
+                out += ['~~~','']
+          out += ['## Java sources mentioning c3j or jm0','']
+          for p in sorted(src.rglob('*.java')):
+            try: body=p.read_text(errors='replace')
+            except OSError: continue
+            if re.search(r'\\bc3j\\b|\\bjm0\\b',body):
+              out += [f'### {p.relative_to(src)}','~~~java',body[:70000],'~~~','']
+          Path('analysis/pcs-token-callback-producer-trace-2026-12-22.md').write_text('\\n'.join(out)[:900000])
+          print('Exported PCS token callback payload/producer cross-references')
+          PY
+      - name: Commit PCS token callback producer trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
+          git add analysis/pcs-token-callback-producer-trace-2026-12-22.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace PCS service token callback payload producer"
+            git push
+          fi
       - name: Commit SDKUserData token population trace
         run: |
           git config user.name "github-actions[bot]"
