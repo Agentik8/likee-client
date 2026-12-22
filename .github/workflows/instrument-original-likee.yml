@@ -29,10 +29,17 @@ jobs:
           set -euo pipefail
           curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee-original.apk
           echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee-original.apk" | sha256sum -c -
-      - name: Install APK tooling and decode
+      - name: Install current Apktool and decode
+        shell: bash
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y apktool zip unzip
+          sudo apt-get install -y zip unzip
+          curl -fL --retry 3 "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar" -o /tmp/apktool.jar
+          echo "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423  /tmp/apktool.jar" | sha256sum -c -
+          printf '#!/usr/bin/env bash\nexec java -jar /tmp/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
+          sudo chmod +x /usr/local/bin/apktool
+          apktool --version
           apktool d -f /tmp/likee-original.apk -o out/decoded
       - name: Patch profile HTTP response and compile diagnostic helper
         shell: bash
