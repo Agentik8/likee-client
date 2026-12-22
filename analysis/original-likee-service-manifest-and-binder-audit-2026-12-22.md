@@ -70,3 +70,12 @@ Without those inputs, the practical route is to continue using the existing REST
 - Binder reuse in current app: not feasible from checked-in inputs.
 - REST endpoint bypass: still unproven.
 - Runtime validation: not performed.
+
+
+## Correction and expanded original-APK audit — 2026-12-22
+
+A review of `.github/workflows/export-likee-auth.yml` shows that its inventory-generation step **does** write `analysis/otp-sdk-dependency-inventory.md`; the earlier sentence in this report claiming the workflow omitted that write was incorrect and is withdrawn. The committed inventory itself is present and reports zero definition files for `ktd`, `s23`, `vbs`, and `mba` in the checked-in DEX source export.
+
+The repository's `dex1.zip`/`dex2.zip` archives are not sufficient to conclude that the complete original APK has no additional service implementation: the original reference APK is a multi-DEX package and may contain SDK classes not represented by those archives. To close this gap, `.github/workflows/decompile-likee.yml` was extended to decode the full reference APK, export its actual `AndroidManifest.xml`, enumerate declared components, and search all JADX-decompiled classes for YY service, PCS transport, Binder, and exact bridge-class definitions. Workflow run is triggered by commit `1938fd6e3b6a6db9341c2ea845987916741b8042`; results are pending.
+
+Until that full-APK export completes, the precise conclusion is: the bridge classes are absent from the checked-in DEX archives, but their absence from every DEX/split of the original APK is not yet established. The original manifest/service component inventory is also pending; the standalone app manifest is not evidence about the original app's components.
