@@ -58,15 +58,13 @@ In `VideoPost.unMarshallJson`, the media fields are explicit:
 
 Thus the original server response schema does carry direct server-media URL fields. This is static schema evidence, not proof that a current Likee response populates them for a given account/post. The current standalone app's REST endpoints and response shape are not interchangeable with this internal profile fallback merely because both return JSON.
 
-## 4. Token and signature boundary
+## 4. Important correction: do not conflate HTTP transports
 
-The separate source trace for the profile HTTP fallback shows it obtains a byte-array token through `vbs.G().Cf()`, signs the request body together with that token and elapsed-realtime timestamp using `SignUtil.sign2`, and sends the signed HTTP fallback envelope. The token is returned by the internal YY config service interface (`IYYConfig`, Binder transaction 6); it is not the REST login cookie.
+The `enh` dispatcher source establishes that this profile request uses `guj.a().d(request, callback)`. The current extracted `enh` source does not show `vbs.G().Cf()` or `SignUtil.sign2` being called on that branch. Those elements belong to a separately identified HTTP fallback path (`welog_http2yy_ex`) and must not be attributed to this profile request without tracing `guj` itself.
 
-The current standalone client therefore still lacks two necessary pieces for this exact route:
-1. a compatible source for the internal config/service token;
-2. a compatible implementation or reuse of the original `sign2` signer.
+The internal config accessor `vbs.G().Cf()` is a Binder transaction 6 returning a byte array from `IYYConfig`; its semantic role in this profile HTTP request is not established. Likewise, the native `sign2` implementation is a separate recovery track. The exact `guj` implementation, including its endpoint, headers, body encoding and any signing, is the next source boundary to inspect.
 
-The profile request JSON alone is insufficient to replay the request.
+Therefore, the current evidence does **not** justify claiming that the profile request requires the internal service token or `sign2`. The standalone client still needs an exact reproduction of the `guj` HTTP request, but the dependencies remain open until that implementation is inspected.
 
 ## 5. What this establishes — and what it does not
 
@@ -75,7 +73,7 @@ Established statically from the SHA-256-verified original APK:
 - mode-0 HTTP branch selection;
 - response model and post-list parsing;
 - JSON field mapping for `video_url`, `video_water_url`, and `urls`;
-- internal token accessor and separate native signature dependency.
+- the internal token accessor exists, but its relationship to this profile HTTP branch is unproven.
 
 Not established:
 - a successful request from the standalone client;
