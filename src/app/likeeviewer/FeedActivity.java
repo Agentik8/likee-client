@@ -73,6 +73,8 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         root.addView(message, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         setContentView(root);
         Session.restore(this);
+        // Инициализируем стабильный ID установки и для гостевого режима.
+        Api.session(Session.uid(this), null, Session.device(this));
         load();
     }
 
