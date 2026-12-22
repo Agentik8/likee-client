@@ -153,7 +153,9 @@ jobs:
             except OSError: continue
             rel=str(p.relative_to(root))
             if ('implements sp9' in body or 'sp9.class' in body or
-                p.name in {'a5m.java','s7n.java','p9b.java','q4m.java','l4m.java','t2i.java','dhb.java'}):
+                's7n.y(' in body or 'extends p9b' in body or 'extends dhb.z' in body or
+                'IYYConfig' in body or 'byte[] Cf()' in body or
+                p.name in {'a5m.java','s7n.java','p9b.java','q4m.java','l4m.java','t2i.java','dhb.java','hbs.java','hx4.java'}):
               if rel not in {x[0] for x in selected}:
                 extra.append((rel,body))
           for rel,body in sorted(extra):
