@@ -46,3 +46,20 @@ The getters passed into b3j are now resolved at the hbs implementation boundary:
 - b3j.x is assigned integer 48 (0x30).
 
 Thus the statically established request tuple is b3j(x=48, z=active-or-visitor-UID, w=network-util.y.w(appContext)). This describes object fields at the call site; it does not yet establish their serialized wire names or the request URI.
+
+
+## Request model URI and wire-field layout (run 70)
+
+The full original-APK export completed successfully. Focused Java source for `video.like.b3j` resolves the request URI and serialization layout:
+
+- `b3j.uri()` returns decimal `1308189`, hexadecimal `0x13f61d`. This is the **request** URI; it is distinct from response model `c3j.uri() = 0x13f71d`.
+- `b3j.marshall(ByteBuffer)` writes four fields in this order: `z` as int32, `y` as int32, `f11353x` (the source field assigned by call-site as `x=48`) as int32, then `w` as a length-prefixed string via `h1l.b`.
+- `b3j.size()` is `12 + h1l.z(w)`.
+- `b3j.seq()` / `setSeq()` read and write `y`, so `y` is the protocol sequence field, not a separately supplied user value at the call site.
+- `h1l.b` writes a 16-bit string length followed by `str.getBytes()`; for null/empty it writes length zero. The method itself does not explicitly set ByteBuffer byte order. A shared frame helper `h1l.f` configures little-endian buffers, but the focused export has not yet established that this exact helper is used by the `e5b.x` path for this request.
+
+The request tuple is therefore statically represented as `b3j(z=UID, y=transport sequence, x=48, w=network-util string)`, with serialized field order `z, y, x, w`. The request URI is `0x13f61d`; the response URI remains `0x13f71d`.
+
+## Remaining transport boundary
+
+The export identifies `e5b` as an interface and shows `jm0` invoking `e5b.x(b3j, jm0$o)`. It does not contain a concrete class implementing `e5b`, nor the concrete `ira` provider stored in `jm0.w`. Thus the request's protocol ID and model serialization are now known, but the exact `ProtoXImpl`/Linkd dispatch, URI registration, and callback response matching are not yet established from this report. No live token or server response was captured.
