@@ -61,3 +61,8 @@ Full evidence: [sign2 inline 64-byte source selection](sign2-inline-64-byte-sour
 ## Delivery status
 
 No signer implementation has been added to the Android client. No APK has been built from this analysis. Evidence remains static reverse engineering only; a byte-for-byte compatible signer is not yet available.
+
+
+## New collector/finalizer boundary
+
+Static disassembly now documents the segment collector path: `0x2bbd8` registers tagged spans, normalizing any span of 65 bytes or more through custom-IV `0x31948` to 64 bytes; `0x2bc7c` iterates the 20-byte records and invokes their callbacks; `0x2bd3c` validates the record list, runs aggregate processing, clears/resets context, and applies a separate custom-IV transform to a zero-filled 64-byte block before copying output. This further rules out treating the native construction as one ordinary HMAC call. Full details: [segment collector and finalization boundary](sign2-segment-collector-finalization-boundary-2026-12-22.md).
