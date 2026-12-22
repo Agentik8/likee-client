@@ -216,7 +216,7 @@ jobs:
             try: body=p.read_text(errors='replace')
             except OSError: continue
             rel=str(p.relative_to(root))
-            if p.name == 'SDKUserData.java' or ('SDKUserData' in body and re.search(r'\\.token\\s*=|token\\s*=',body)):
+            if p.name == 'SDKUserData.java' or ('SDKUserData' in body and 'token' in body):
               selected[rel]=body
           for rel,body in sorted(selected.items()):
             out += [f'## {rel}','~~~java',body[:100000],'~~~','']
