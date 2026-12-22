@@ -40,7 +40,7 @@ The helper copies those 64 bytes into scratch and invokes `0x31948` in place wit
 
 The range crosses the global object's fields and includes the runtime heap pointer at `0x55a50` (object offset +0x0c), which points to the allocated table buffer. The bytes after the first 16 bytes lie in adjacent BSS. The pointer's runtime value and any runtime mutations to adjacent BSS have not been sampled. It is therefore too early to claim a complete static 64-byte vector or a deterministic cross-process result.
 
-Full evidence: [sign2 inline 64-byte source selection](sign2-inline-64-byte-source-selection-2026-12-22.md). The window also overlaps the singleton flag at `0x55a54` and entropy-context object at `0x55a58`; the initializer at `0x206e4` can set that flag and clear the context. See [adjacent entropy-state analysis](sign2-inline-window-adjacent-entropy-state-2026-12-22.md).
+Full evidence: [sign2 inline 64-byte source selection](sign2-inline-64-byte-source-selection-2026-12-22.md). The window also overlaps the singleton flag at `0x55a54` and entropy-context object at `0x55a58`. The initializer at `0x206e4` belongs to a separate legacy `SignUtil_sign` path and is not directly called by sign2 core `0x234b0`; therefore the flag can be zero or one depending on earlier process activity. See [inline snapshot and legacy entropy initialization](sign2-inline-snapshot-legacy-entropy-init-boundary-2026-12-22.md).
 
 ## Interpretation limits
 
