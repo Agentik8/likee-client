@@ -70,3 +70,15 @@ Recommended order:
 - YY/Linkd transport: not implemented.
 - Server-hosted video URL: still not obtained.
 - No runtime validation was performed in this repository audit.
+
+
+## Direct REST login source confirmation
+
+A line-level check of `src/app/likeeviewer/Api.java` confirms the REST login behavior rather than merely inferring it from `Session.java`:
+
+- `login(...)` posts to `/likee-activity-flow-micro/accountApi/loginByEmailAndPwd` or `loginByTelAndPwd`.
+- On success it reads only `data.uid` and `data.cookie` (lines 466–489).
+- It returns exactly the two-element pair `{uid, cookie}`; no `serviceToken` field is read or persisted.
+- `Session.save(...)` stores that returned token as the client's REST session credential.
+
+This confirms that the current login response handling cannot currently supply the internal PCS/YY service token. It does not prove that the server's REST JSON response lacks an additional field—the code simply does not inspect one. That distinction remains important: a server-side `serviceToken` field must not be assumed present without an observed response.
