@@ -8,3 +8,6 @@ Third pass: export `cas`, `tip`, `e2l`, `ProtoXImpl`, `ProtoXIpcUiImpl`, `g2l`, 
 
 
 Additional trace requested: resolve `use_protox_config` lookup source and the `tip.r()` process-type construction path.
+
+
+Fourth pass: commit both generated reports atomically; inspect exact config lookup, process type construction, and actual transport injection.
