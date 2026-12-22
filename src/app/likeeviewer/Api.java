@@ -222,8 +222,11 @@ public class Api {
         req.put("startNum", 200);
         req.put("fetchNum", 10);
         req.put("lastPostId", lastPostId);
-        req.put("uid", "1");
-        req.put("deviceId", "1");
+        String requestUid = uid;
+        if (requestUid == null || requestUid.length() == 0) requestUid = "1"; // гостевой UID API
+        req.put("uid", requestUid);
+        String requestDevice = device;
+        if (requestDevice != null && requestDevice.length() > 0) req.put("deviceId", requestDevice);
         req.put("scene", "WELOG_POPULAR");
         return videoList("getSquareVideos", req);
     }
