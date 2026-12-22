@@ -70,8 +70,14 @@ public class Api {
                 o.close();
             }
             int code = c.getResponseCode();
+            if (code != 200) {
+                String detail = errorSummary(c.getErrorStream(), quiet);
+                Diag.add((body == null ? "GET " : "POST ") + url
+                        + (body == null || quiet ? "" : "\n  запрос: " + body)
+                        + "\n  HTTP " + code + detail);
+                throw new IOException("Сервер ответил кодом " + code + detail);
+            }
             Diag.add((body == null ? "GET " : "POST ") + url + (body == null || quiet ? "" : "\n  запрос: " + body) + "\n  HTTP " + code);
-            if (code != 200) throw new IOException("Сервер ответил кодом " + code);
             InputStream in = c.getInputStream();
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
@@ -88,6 +94,34 @@ public class Api {
             throw e;
         } finally {
             c.disconnect();
+        }
+    }
+
+    /** Читает только диагностические поля ошибки; полное тело ответа в журнал не попадает. */
+    private static String errorSummary(InputStream stream, boolean quiet) {
+        if (stream == null) return "";
+        try {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[1024];
+            for (int n; (n = stream.read(buf)) > 0 && out.size() < 4096; )
+                out.write(buf, 0, Math.min(n, 4096 - out.size()));
+            stream.close();
+            String raw = out.toString("UTF-8");
+            try {
+                JSONObject json = new JSONObject(raw);
+                int apiCode = json.optInt("code", Integer.MIN_VALUE);
+                String message = json.optString("message", "");
+                StringBuilder detail = new StringBuilder();
+                if (apiCode != Integer.MIN_VALUE) detail.append("; API code ").append(apiCode);
+                if (!quiet && message.length() > 0)
+                    detail.append("; message: ").append(Diag.cut(message.replaceAll("[\\r\\n]+", " "), 160));
+                if (quiet && raw.length() > 0) detail.append("; тело скрыто (авторизованный запрос)");
+                return detail.toString();
+            } catch (JSONException ignored) {
+                return raw.length() == 0 ? "" : "; тело ошибки не-JSON, байт прочитано: " + out.size();
+            }
+        } catch (IOException ignored) {
+            return "; тело ошибки прочитать не удалось";
         }
     }
 
