@@ -75,7 +75,7 @@ jobs:
               p=base/rel
               if p.exists():
                 out += [f'## CLASS {base.name}/{rel}','~~~smali',p.read_text(errors='replace')[:100000],'~~~','']
-          Path('analysis/service-token-ingress-trace-2026-12-22.md').write_text('\\n'.join(out)[:1500000])
+          Path('analysis/service-token-ingress-trace-2026-12-22.md').write_text('\n'.join(out)[:1500000])
           print('Exported Java files:',len(files))
           PY
       - name: Export focused token wire helpers
