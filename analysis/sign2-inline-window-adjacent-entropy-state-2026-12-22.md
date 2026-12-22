@@ -34,9 +34,15 @@ Assuming the parser's tag-8 handler at `0x24c84` is taken, the source beginning 
 
 The pointer value is process/runtime-specific. The flag byte depends on whether `0x206e4` has executed before the snapshot. The remaining adjacent bytes need a complete writer audit before declaring them all zero at transform time.
 
+## Sign2 call-path distinction
+
+The initializer `0x206e4` has direct call sites at `0x1599a`, `0x1692a`, `0x20422`, `0x20460`, and `0x21b52`. The last call is in legacy JNI `SignUtil_sign`'s helper `0x21448`, which also contains dispatcher calls at `0x21692` and `0x21792`. The `sign2` JNI wrapper enters core `0x234b0`; no direct call to `0x206e4` appears in the sign2 core or its identified dispatcher path. Thus sign2 itself does not ensure the singleton flag is set. If another operation has not initialized it earlier in the process, the flag remains zero. If legacy `SignUtil_sign` ran first, it can be one.
+
+The 64-byte window has the form `f6 38 82 06 00 00 00 00 00 00 00 || heap_pointer_le32 || init_flag || 00...`, subject to the parser tag-8 branch and audited BSS assumptions. The pointer is runtime allocation-dependent; the flag is process-history-dependent.
+
 ## Consequence
 
-The 64-byte custom-IV input is a snapshot of a global memory window, not simply a fixed 64-byte asset slice. Its dependence on the heap pointer and singleton-init flag must be resolved before claiming a deterministic signer implementation. This also explains why static inspection can establish the source address and much of its layout but cannot supply a complete runtime vector.
+The 64-byte custom-IV input is a snapshot of a global memory window, not simply a fixed 64-byte asset slice. The `sign2` path does not itself initialize the adjacent entropy singleton, so the flag must be modeled as process-state-dependent. The heap pointer is allocation-dependent. Static inspection can establish the source address and much of its layout but cannot supply a complete runtime vector. Full call-path boundary: [sign2 inline snapshot and legacy entropy initialization](sign2-inline-snapshot-legacy-entropy-init-boundary-2026-12-22.md).
 
 ## Evidence boundary
 
