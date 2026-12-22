@@ -63,3 +63,22 @@ The request tuple is therefore statically represented as `b3j(z=UID, y=transport
 ## Remaining transport boundary
 
 The export identifies `e5b` as an interface and shows `jm0` invoking `e5b.x(b3j, jm0$o)`. It does not contain a concrete class implementing `e5b`, nor the concrete `ira` provider stored in `jm0.w`. Thus the request's protocol ID and model serialization are now known, but the exact `ProtoXImpl`/Linkd dispatch, URI registration, and callback response matching are not yet established from this report. No live token or server response was captured.
+
+
+## Concrete transport injection traced through app startup (2026-12-22)
+
+A full-class Smali export now resolves the immediate injection site in `video.like.cas.<init>(Context)`:
+
+1. The constructor builds a Titan configuration object via `std$z`, including `bl0`, `vtd`, `zdk`, `yas`, and the visitor service configuration.
+2. It calls `sg.bigo.titan.w.e().c(std)`, receiving a `video.like.qtd` provider, then casts the returned object to `sg.bigo.titan.y$y` for storage.
+3. It obtains two distinct interfaces from that provider:
+   - `qtd.h() -> video.like.ira`
+   - `qtd.o() -> video.like.asa`
+4. The `asa` object is configured with the app HTTP client (`sp9.j() -> t2i`) via `asa.c2(t2i)`, plus app callbacks/configuration. It is also passed as the `e5b` argument to `jm0(Context,hbs,vfa,e5b,ira)`, because `asa` extends `e5b`.
+5. The separate `ira` object is passed as the final constructor argument to `jm0`.
+
+This is stronger than merely knowing that `jm0` receives an injected interface: the concrete object is sourced from the Titan `qtd` factory. The exact concrete class returned by `qtd.o()` remains unproven from this export alone. Candidate implementations include the ProtoX Linkd wrapper `sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y` (which directly implements `asa`) and app-side adapters `mh1/q5e/lh1`; class declarations alone do not prove which instance is selected.
+
+The sibling `ira` hierarchy includes `sg.bigo.titan.lbslinkd.protox.protoxwrapper.lbs.z` and app wrappers such as `wtd/gh1`, but it is a separate dependency and should not be confused with the `e5b` request sender passed to `jm0`.
+
+Evidence: `analysis/pcs-transport-concrete-class-bodies-2026-12-22.md`. A focused Titan factory trace is queued as workflow run `51003926191`; it will inspect `qtd`, `sg.bigo.titan.w`, and concrete provider construction paths.
