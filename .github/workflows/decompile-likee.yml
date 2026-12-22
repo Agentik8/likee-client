@@ -122,6 +122,9 @@ jobs:
             'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java',
             'video/like/h6a.java','video/like/sp9.java','video/like/mba.java',
             'video/like/azc.java','video/like/o8a.java','video/like/ue2.java',
+            'video/like/a5m.java','video/like/s7n.java','video/like/p9b.java',
+            'video/like/q4m.java','video/like/l4m.java','video/like/t2i.java',
+            'video/like/dhb.java','video/like/chb.java','video/like/cas.java',
             'm/x/common/pdata/VideoPost.java',
             'sg/bigo/live/community/mediashare/puller/i0.java',
             'sg/bigo/live/community/mediashare/puller/e0.java',
@@ -142,6 +145,19 @@ jobs:
                'Generated from the SHA-256-verified reference APK by JADX 1.5.1.','',
                'The extracts are static source evidence. They do not establish runtime success.','']
           for rel,src in selected: out += [f'## {rel}','~~~java',src,'~~~','']
+          # Discover concrete HTTP client bindings and service/config implementations.
+          out += ['## Transport and service implementation discovery','']
+          extra=[]
+          for p in root.rglob('*.java'):
+            try: body=p.read_text(errors='ignore')
+            except OSError: continue
+            rel=str(p.relative_to(root))
+            if ('implements sp9' in body or 'sp9.class' in body or
+                p.name in {'a5m.java','s7n.java','p9b.java','q4m.java','l4m.java','t2i.java','dhb.java'}):
+              if rel not in {x[0] for x in selected}:
+                extra.append((rel,body))
+          for rel,body in sorted(extra):
+            out += [f'### {rel}','~~~java',body[:80000],'~~~','']
           text='\n'.join(out)
           Path('analysis/original-likee-yyservice-core-source.md').write_text(text[:900000])
           print('Exported exact core source files:',len(selected))
@@ -175,7 +191,10 @@ jobs:
                   'video/like/huj.java','video/like/mnq.java','video/like/yk3.java',
                   'video/like/iuj.java','video/like/z8m.java','video/like/f9a.java',
                   'video/like/h6a.java','video/like/sp9.java','video/like/mba.java',
-                  'video/like/azc.java','video/like/o8a.java','video/like/ue2.java']
+                  'video/like/azc.java','video/like/o8a.java','video/like/ue2.java',
+                  'video/like/a5m.java','video/like/s7n.java','video/like/p9b.java',
+                  'video/like/q4m.java','video/like/l4m.java','video/like/t2i.java',
+                  'video/like/dhb.java','video/like/chb.java','video/like/cas.java']
           found=set()
           for rel in wanted:
             p=src/rel
