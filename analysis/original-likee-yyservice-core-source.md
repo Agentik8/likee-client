@@ -7095,6 +7095,1695 @@ public final class u9j extends j5b implements n7b, cyc {
 
 ~~~
 
+## video/like/guj.java
+~~~java
+package video.like;
+
+import android.content.Context;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import com.huawei.hms.support.hianalytics.HiAnalyticsConstant;
+import com.ss.android.ugc.tools.mob.perform.Performance;
+import com.vk.silentauth.SilentAuthInfo;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yysdk.mobile.vpsdk.utils.RunUtil;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
+import m.x.common.proto.http.PTHttpException;
+import org.json.JSONException;
+import org.json.JSONObject;
+import sg.bigo.sdk.exchangekey.SignUtil;
+import video.like.o8a;
+
+/* loaded from: classes8.dex */
+public final class guj {
+    private static volatile guj w;
+
+    /* renamed from: x, reason: collision with root package name */
+    private Context f13791x;
+    private y z = new y();
+    private f9a y = new f9a();
+
+    private static class w {
+        boolean v;
+        o8a.z w;
+
+        /* renamed from: x, reason: collision with root package name */
+        x f13792x;
+        qqa y;
+        String z;
+
+        public w(String str, qqa qqaVar, o8a.z zVar, x xVar) {
+            this.z = str;
+            this.y = qqaVar;
+            this.w = zVar;
+            this.f13792x = xVar;
+        }
+    }
+
+    public interface x {
+        void onFailure(Exception exc);
+
+        void onSuccess(String str);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    static class y {
+        private boolean y;
+        private String z;
+
+        /* renamed from: x, reason: collision with root package name */
+        private ArrayList f13793x = new ArrayList();
+        private AtomicInteger w = new AtomicInteger();
+
+        y() {
+        }
+
+        static void v(y yVar) {
+            synchronized (yVar) {
+                try {
+                    ArrayList arrayList = new ArrayList(yVar.f13793x);
+                    yVar.f13793x.clear();
+                    Iterator it = arrayList.iterator();
+                    while (it.hasNext()) {
+                        w wVar = (w) it.next();
+                        if (wVar.v) {
+                            o8a.y();
+                            wVar.w.w = true;
+                        }
+                        guj.a().v(wVar);
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+
+        static void w(y yVar, int i) {
+            if (i < 2) {
+                if (yVar.y) {
+                    return;
+                }
+                yVar.y = true;
+                try {
+                    iuj iujVar = new iuj(yVar);
+                    mba A = vbs.A();
+                    if (A == null) {
+                        iujVar.onOpFailed(9);
+                    } else {
+                        A.id(new z8m(iujVar));
+                    }
+                    return;
+                } catch (RemoteException | Exception unused) {
+                    return;
+                }
+            }
+            synchronized (yVar) {
+                try {
+                    ArrayList arrayList = new ArrayList(yVar.f13793x);
+                    yVar.f13793x.clear();
+                    Iterator it = arrayList.iterator();
+                    while (it.hasNext()) {
+                        w wVar = (w) it.next();
+                        if (wVar.v) {
+                            o8a.y();
+                            wVar.w.w = true;
+                        }
+                        x xVar = wVar.f13792x;
+                        if (xVar != null) {
+                            xVar.onFailure(new RuntimeException("update token fail"));
+                        }
+                    }
+                } finally {
+                }
+            }
+        }
+
+        public final synchronized void a(w wVar) {
+            this.f13793x.add(wVar);
+            if (!this.y) {
+                this.y = true;
+                try {
+                    iuj iujVar = new iuj(this);
+                    mba A = vbs.A();
+                    if (A == null) {
+                        iujVar.onOpFailed(9);
+                    } else {
+                        A.id(new z8m(iujVar));
+                    }
+                } catch (RemoteException | Exception unused) {
+                }
+            }
+        }
+
+        public final String u() {
+            byte[] Cf;
+            if (TextUtils.isEmpty(this.z)) {
+                try {
+                    dhb G = vbs.G();
+                    if (G != null && (Cf = G.Cf()) != null) {
+                        this.z = new String(Cf);
+                    }
+                } catch (RemoteException | YYServiceUnboundException unused) {
+                }
+            }
+            return this.z;
+        }
+    }
+
+    final class z implements ue2 {
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ x f13794x;
+        final /* synthetic */ w y;
+        final /* synthetic */ int z;
+
+        z(int i, w wVar, x xVar) {
+            this.z = i;
+            this.y = wVar;
+            this.f13794x = xVar;
+        }
+
+        @Override // video.like.ue2
+        public final void onFailure(ge2 ge2Var, IOException iOException) {
+            w wVar = this.y;
+            guj gujVar = guj.this;
+            if (ge2Var != null && !ge2Var.isCanceled()) {
+                tjf.w("LikeHttpRequest", "Http request failed uri=" + this.z, iOException);
+                o8a.y().w(gujVar.f13791x, wVar.w, iOException, false);
+            }
+            guj.w(gujVar, wVar.y.uri());
+            this.f13794x.onFailure(iOException);
+        }
+
+        /* JADX WARN: Removed duplicated region for block: B:16:0x005c A[Catch: Exception -> 0x0088, TRY_ENTER, TryCatch #0 {Exception -> 0x0088, blocks: (B:7:0x0021, B:16:0x005c, B:18:0x0060, B:22:0x008a, B:33:0x00b9, B:35:0x00ca, B:36:0x00da), top: B:6:0x0021 }] */
+        /* JADX WARN: Removed duplicated region for block: B:23:0x009b A[EXC_TOP_SPLITTER, SYNTHETIC] */
+        @Override // video.like.ue2
+        /*
+            Code decompiled incorrectly, please refer to instructions dump.
+        */
+        public final void onResponse(ge2 ge2Var, m8m m8mVar) {
+            int i;
+            JSONObject jSONObject;
+            guj gujVar = guj.this;
+            boolean l0 = m8mVar.l0();
+            x xVar = this.f13794x;
+            if (!l0) {
+                xVar.onFailure(new PTHttpException(m8mVar.o(), m8mVar.m0()));
+                return;
+            }
+            try {
+                int o = m8mVar.o();
+                String string = m8mVar.x().string();
+                hrp.u("LikeHttpRequest", "response body=" + string);
+                gujVar.getClass();
+                boolean z = false;
+                try {
+                    jSONObject = new JSONObject(string);
+                } catch (Exception unused) {
+                }
+                if (jSONObject.has(Performance.TOOL_PERFORMANCE_CODE)) {
+                    i = jSONObject.getInt(Performance.TOOL_PERFORMANCE_CODE);
+                    w wVar = this.y;
+                    if (i == 403) {
+                        try {
+                            JSONObject jSONObject2 = new JSONObject(string);
+                            if (jSONObject2.has("error") && jSONObject2.has(Performance.TOOL_PERFORMANCE_CODE)) {
+                                if (jSONObject2.has("result")) {
+                                    z = true;
+                                }
+                            }
+                        } catch (Exception unused2) {
+                        }
+                        o8a.y().v(gujVar.f13791x, wVar.w, o, i, !z);
+                        if (z) {
+                            xVar.onSuccess(string);
+                        } else {
+                            guj.w(gujVar, this.z);
+                            xVar.onFailure(new PTHttpException(o, "response content invalid"));
+                        }
+                    } else if (wVar.v) {
+                        o8a.y().u(gujVar.f13791x, wVar.w);
+                        xVar.onFailure(new PTHttpException(o, "token invalid seqId=" + wVar.y.seq()));
+                    } else {
+                        o8a.y();
+                        wVar.w.f16857x = true;
+                        wVar.v = true;
+                        gujVar.z.a(wVar);
+                    }
+                }
+                i = 0;
+                w wVar2 = this.y;
+                if (i == 403) {
+                }
+            } catch (Exception e) {
+                xVar.onFailure(e);
+            }
+        }
+    }
+
+    private guj() {
+    }
+
+    public static guj a() {
+        if (w == null) {
+            synchronized (guj.class) {
+                try {
+                    if (w == null) {
+                        w = new guj();
+                    }
+                } finally {
+                }
+            }
+        }
+        return w;
+    }
+
+    private static String u(long j, String str, String str2) {
+        try {
+            String str3 = str + str2 + j;
+            byte[] bytes = str3.getBytes("utf-8");
+            int i = mnq.u;
+            mnq.y(bytes.length, bytes);
+            byte[][] bArr = {null};
+            RunUtil.safelyRun(new huj(bArr, str3));
+            byte[] bArr2 = bArr[0];
+            return bArr2 == null ? "" : mnq.y(bArr2.length, bArr2);
+        } catch (UnsupportedEncodingException unused) {
+            return "";
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void v(w wVar) {
+        JSONObject jSONObject;
+        wVar.y.setSeq(s1l.v().u());
+        qqa qqaVar = wVar.y;
+        int uri = qqaVar.uri();
+        if (wVar.w == null) {
+            o8a.y();
+            wVar.w = o8a.z(uri == 1537821 ? 1 : uri == 834333 ? 2 : uri == 514583 ? 3 : uri == 518685 ? 4 : uri == 1280541 ? 9 : uri == 1282077 ? 8 : uri == 1792797 ? 10 : uri == 1793309 ? 11 : -1);
+        }
+        y yVar = this.z;
+        String u = yVar.u();
+        if (TextUtils.isEmpty(u)) {
+            yVar.a(wVar);
+            return;
+        }
+        try {
+            jSONObject = new JSONObject();
+            String u2 = yVar.u();
+            String jSONObject2 = qqaVar.marshallJson().toString();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            jSONObject.put("body", jSONObject2);
+            jSONObject.put("fromUid", "" + (yk3.A() & 4294967295L));
+            jSONObject.put(SilentAuthInfo.KEY_TOKEN, u2);
+            jSONObject.put("token_ext", "");
+            jSONObject.put("uri", azc.z(qqaVar.uri()));
+            jSONObject.put("ts", String.valueOf(elapsedRealtime));
+            jSONObject.put("sign_ver", String.valueOf(SignUtil.getSignVersion()));
+            jSONObject.put("sign", u(elapsedRealtime, jSONObject2, u2));
+        } catch (YYServiceUnboundException | JSONException unused) {
+            jSONObject = null;
+        }
+        x xVar = wVar.f13792x;
+        if (jSONObject == null) {
+            xVar.onFailure(new NullPointerException("request can't be null"));
+            return;
+        }
+        StringBuilder sb = new StringBuilder("url=");
+        String str = wVar.z;
+        sb.append(str);
+        sb.append("\nuri=");
+        sb.append(qqaVar.uri());
+        sb.append("\nseqId=");
+        sb.append(qqaVar.seq());
+        sb.append("\ntoken=");
+        sb.append(u);
+        hrp.u("LikeHttpRequest", sb.toString());
+        ((sp9) s7n.z(sp9.class)).d().z(h6a.z(str, jSONObject.toString(), wVar.w)).h(new z(uri, wVar, xVar));
+    }
+
+    static void w(guj gujVar, int i) {
+        gujVar.y.w(i);
+    }
+
+    public final void b(Context context) {
+        this.f13791x = context;
+        this.y.z();
+    }
+
+    public final boolean c(int i) {
+        return this.y.y(i);
+    }
+
+    public final void d(qqa qqaVar, x xVar) {
+        if (this.f13791x == null && gn0.w() != null) {
+            b(gn0.w());
+        }
+        if (this.f13791x == null) {
+            xVar.onFailure(new NullPointerException("context is null"));
+        } else {
+            v(new w("https://welogapi.bigo.sg/welog_http2yy_ex", qqaVar, null, xVar));
+        }
+    }
+
+    public final void e(ArrayList arrayList) {
+        if (ibs.z) {
+            StringBuffer stringBuffer = new StringBuffer();
+            Iterator it = arrayList.iterator();
+            while (it.hasNext()) {
+                stringBuffer.append((Integer) it.next());
+                stringBuffer.append(HiAnalyticsConstant.REPORT_VAL_SEPARATOR);
+            }
+        }
+        this.y.v(arrayList);
+    }
+}
+
+~~~
+
+## video/like/qqa.java
+~~~java
+package video.like;
+
+/* loaded from: classes8.dex */
+public interface qqa extends k5b, cyc {
+}
+
+~~~
+
+## video/like/a35.java
+~~~java
+package video.like;
+
+/* loaded from: classes8.dex */
+public final class a35 {
+}
+
+~~~
+
+## video/like/u4m.java
+~~~java
+package video.like;
+
+import java.io.IOException;
+import video.like.k5b;
+
+/* loaded from: classes8.dex */
+public abstract class u4m<T extends k5b> extends t4m<T> {
+    public u4m() {
+        markTimePoint("start");
+    }
+
+    @Override // video.like.t4m
+    public void onError(int i) {
+        onFail(new IOException(yh4.x(i, "request error, code=")), i + 300);
+    }
+
+    public abstract void onFail(Throwable th, int i);
+
+    @Override // video.like.t4m
+    public void onTimeout() {
+        onFail(new IOException("request time out"), 13);
+    }
+}
+
+~~~
+
+## m/x/common/pdata/VideoPost.java
+~~~java
+package m.x.common.pdata;
+
+import android.os.Parcel;
+import android.text.TextUtils;
+import androidx.annotation.Nullable;
+import com.facebook.appevents.q;
+import com.google.gson.reflect.TypeToken;
+import com.yy.sdk.module.videocommunity.data.HotSpotData;
+import com.yy.sdk.module.videocommunity.data.LiveSimpleItem;
+import com.yy.sdk.module.videocommunity.data.PostEventInfo;
+import com.yy.sdk.protocol.userinfo.UserRelationType;
+import com.yy.sdk.protocol.videocommunity.AtInfo;
+import com.yy.sdk.protocol.videocommunity.DuetV2Info;
+import com.yy.sdk.protocol.videocommunity.VideoComment;
+import com.yy.sdk.protocol.videocommunity.VideoLike;
+import com.yy.sdk.protocol.videocommunity.snsmsg.KKMsgAttriMapInfo;
+import com.yysdk.mobile.vpsdk.Log;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import m.x.common.utils.app.PendantUtils;
+import org.jetbrains.annotations.NotNull;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import sg.bigo.core.apicache.GsonHelper;
+import sg.bigo.live.produce.publish.MediaShareDataUtils;
+import sg.bigo.live.protocol.IProtocolCompat32;
+import sg.bigo.live.storage.x;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.svcapi.proto.InvalidProtocolData;
+import video.like.b1l;
+import video.like.ceq;
+import video.like.cyc;
+import video.like.f5n;
+import video.like.h1l;
+import video.like.hre;
+import video.like.hrp;
+import video.like.i7r;
+import video.like.jfr;
+import video.like.ms4;
+import video.like.r23;
+import video.like.tjf;
+import video.like.u7e;
+import video.like.vwm;
+import video.like.wer;
+import video.like.xyc;
+
+/* loaded from: classes8.dex */
+public final class VideoPost extends IProtocolCompat32.y implements f5n, cyc {
+    public int A;
+    public byte D;
+    public List<AtInfo> E;
+    public String G;
+    public String H;
+    public int I;
+    public boolean J;
+    private boolean K;
+    private boolean L;
+    public i7r M;
+
+    @Nullable
+    public hre N;
+    private String O;
+
+    @Nullable
+    public Map<String, PostEventInfo> P;
+    public long R;
+    private int S;
+    private boolean T;
+    private long U;
+    private boolean V;
+    public int b;
+    public int c;
+    public int d;
+    public long f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public int k;
+    public int l;
+
+    /* renamed from: m, reason: collision with root package name */
+    public String f6372m;
+    public int q;
+
+    /* renamed from: r, reason: collision with root package name */
+    public int f6373r;
+
+    /* renamed from: s, reason: collision with root package name */
+    public int f6374s;
+    public int t;
+    public int u;
+    public byte v;
+    public int w;
+
+    /* renamed from: x, reason: collision with root package name */
+    public String f6375x;
+    public long z;
+    public Uid y = Uid.invalidUid();
+    public ArrayList n = new ArrayList();
+    public ArrayList o = new ArrayList();
+    public ArrayList p = new ArrayList();
+    public HashMap<Short, String> B = new HashMap<>();
+    public HashMap<Short, Integer> C = new HashMap<>();
+    public boolean F = false;
+    private long Q = -1;
+
+    public VideoPost() {
+        new ArrayList();
+        this.S = 0;
+        this.T = false;
+        this.U = 0L;
+        this.V = false;
+    }
+
+    private void a(String str) {
+        if (TextUtils.isEmpty(str) || !wer.z() || this.F) {
+            return;
+        }
+        String z = jfr.z(str);
+        if (TextUtils.isEmpty(z)) {
+            return;
+        }
+        this.i = z;
+        this.F = true;
+    }
+
+    public static boolean n0(int i) {
+        return i == 2 || i == 3;
+    }
+
+    public static boolean u0(byte b) {
+        return b == 10 || b == 11 || b == 12;
+    }
+
+    public final String A() {
+        HashMap<Short, String> hashMap = this.B;
+        return (hashMap.size() <= 0 || !hashMap.containsKey((short) 64)) ? "" : hashMap.get((short) 64);
+    }
+
+    public final boolean A0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 51) && (num = hashMap.get((short) 51)) != null && num.intValue() == 1;
+    }
+
+    public final int B() {
+        if (TextUtils.isEmpty(this.f6372m)) {
+            hrp.x("ViewPost", "getMusicStart: Empty option data");
+            return -1;
+        }
+        try {
+            return new JSONObject(this.f6372m).optInt("music_start", -1);
+        } catch (JSONException e) {
+            hrp.w("ViewPost", "getMusicStart failed. option data = " + this.f6372m, e);
+            return -1;
+        }
+    }
+
+    public final boolean B0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 52) && (num = hashMap.get((short) 52)) != null && num.intValue() == 1;
+    }
+
+    public final String C() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 21)) {
+            String str = hashMap.get((short) 21);
+            if (!TextUtils.isEmpty(str)) {
+                try {
+                    return new JSONObject(str).optString("owner_name", "");
+                } catch (JSONException unused) {
+                }
+            }
+        }
+        return "";
+    }
+
+    public final boolean C0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 65) && (num = hashMap.get((short) 65)) != null && num.intValue() == 1;
+    }
+
+    public final int D() {
+        String E = E();
+        if (TextUtils.isEmpty(E)) {
+            return 0;
+        }
+        try {
+            String optString = new JSONObject(E).optString("duetV2_count");
+            if (TextUtils.isEmpty(optString)) {
+                return 0;
+            }
+            return Integer.parseInt(optString);
+        } catch (Exception e) {
+            hrp.w("ViewPost", "getOriginVideoDuetCount", e);
+            return 0;
+        }
+    }
+
+    public final boolean D0() {
+        try {
+            Integer num = this.C.get((short) 28);
+            if (num != null) {
+                return num.intValue() == 1;
+            }
+            return false;
+        } catch (NumberFormatException e) {
+            tjf.x("ViewPost", "top video error " + e.getMessage());
+            return false;
+        }
+    }
+
+    public final String E() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0) {
+            return hashMap.get((short) 53);
+        }
+        return null;
+    }
+
+    public final boolean E0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 54) && (num = hashMap.get((short) 54)) != null && num.intValue() == 1;
+    }
+
+    public final String F() {
+        HashMap<Short, String> hashMap = this.B;
+        return (hashMap.size() <= 0 || !hashMap.containsKey((short) 33)) ? "" : PendantUtils.z(hashMap.get((short) 33));
+    }
+
+    public final boolean F0() {
+        return G0() && E0();
+    }
+
+    @Nullable
+    public final String G() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0) {
+            return hashMap.get((short) 74);
+        }
+        return null;
+    }
+
+    public final boolean G0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 53) && (num = hashMap.get((short) 53)) != null && num.intValue() == 1;
+    }
+
+    public final synchronized Map<String, PostEventInfo> H() {
+        try {
+            Map map = null;
+            if (m0()) {
+                if (this.P == null) {
+                    HashMap<Short, String> hashMap = this.B;
+                    if (!hashMap.isEmpty()) {
+                        map = Collections.emptyMap();
+                    }
+                    this.P = PostEventInfo.getLongContentPostEventInfo(hashMap, map);
+                }
+            } else if (this.P == null) {
+                HashMap<Short, String> hashMap2 = this.B;
+                if (!hashMap2.isEmpty()) {
+                    map = Collections.emptyMap();
+                }
+                this.P = PostEventInfo.getPostEventInfo(hashMap2, (Map<String, PostEventInfo>) map);
+            }
+        } catch (Throwable th) {
+            throw th;
+        }
+        return this.P;
+    }
+
+    public final void H0() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 15)) {
+            hashMap.remove((short) 15);
+        }
+        this.O = "";
+    }
+
+    @Nullable
+    public final String I() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0) {
+            return hashMap.get((short) 72);
+        }
+        return null;
+    }
+
+    public final void I0(int i) {
+        this.C.put((short) 14, Integer.valueOf(i));
+    }
+
+    public final int J() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 11)) {
+            String str = hashMap.get((short) 11);
+            if (!TextUtils.isEmpty(str)) {
+                try {
+                    return new JSONObject(str).optInt("music_id", 0);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        return 0;
+    }
+
+    public final void J0() {
+        HashMap<Short, Integer> hashMap = this.C;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 5)) {
+            this.q = 0;
+        } else {
+            Integer num = hashMap.get((short) 5);
+            this.q = num != null ? num.intValue() : 0;
+        }
+    }
+
+    public final String K() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 11)) {
+            return null;
+        }
+        String str = hashMap.get((short) 11);
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        try {
+            return new JSONObject(str).optString("music_name");
+        } catch (JSONException unused) {
+            return null;
+        }
+    }
+
+    public final void K0(boolean z) {
+        this.C.put((short) 28, Integer.valueOf(z ? 1 : 0));
+    }
+
+    public final String L() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 11)) {
+            return null;
+        }
+        String str = hashMap.get((short) 11);
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        try {
+            return new JSONObject(str).optString("thumbnail_pic");
+        } catch (Exception unused) {
+            return null;
+        }
+    }
+
+    public final void L0(Boolean bool) {
+        if (this.J != bool.booleanValue()) {
+            this.I = r() + (bool.booleanValue() ? 1 : -1);
+            this.J = bool.booleanValue();
+            HashMap<Short, Integer> hashMap = this.C;
+            hashMap.put((short) 57, Integer.valueOf(this.I));
+            hashMap.put((short) 58, Integer.valueOf(bool.booleanValue() ? 1 : 0));
+        }
+    }
+
+    @Nullable
+    public final String M() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0) {
+            return hashMap.get((short) 0);
+        }
+        return null;
+    }
+
+    public final void M0(Boolean bool) {
+        if (bool.booleanValue() != this.K) {
+            this.C.put((short) 72, Integer.valueOf(bool.booleanValue() ? 1 : 0));
+            this.K = bool.booleanValue();
+        }
+    }
+
+    public final int N() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 14) || (num = hashMap.get((short) 14)) == null) {
+            return 983055;
+        }
+        return num.intValue();
+    }
+
+    public final void N0(Boolean bool) {
+        if (bool.booleanValue() != this.L) {
+            this.C.put((short) 73, Integer.valueOf(bool.booleanValue() ? 1 : 0));
+            this.L = bool.booleanValue();
+        }
+    }
+
+    public final long O() {
+        long j = this.Q;
+        if (j != -1) {
+            return j;
+        }
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 35)) {
+            try {
+                this.Q = xyc.b(new JSONObject(hashMap.get((short) 35)), "wdbean_total", 0L);
+            } catch (JSONException e) {
+                tjf.x("ViewPost", "getRewardIncome error" + e);
+                return 0L;
+            }
+        }
+        return this.Q;
+    }
+
+    public final void O0(int i) {
+        HashMap<Short, Integer> hashMap = this.C;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 68)) {
+            return;
+        }
+        this.u = U() + i;
+        hashMap.put((short) 68, Integer.valueOf(this.u));
+    }
+
+    public final long P() {
+        if (Uid.notNullEqual(this.y, x.z())) {
+            return 0L;
+        }
+        if (!this.V) {
+            HashMap<Short, String> hashMap = this.B;
+            if (hashMap.size() > 0 && hashMap.containsKey((short) 22)) {
+                try {
+                    this.U = xyc.b(new JSONObject(hashMap.get((short) 22)), LiveSimpleItem.KEY_STR_ROOM_ID, 0L);
+                } catch (JSONException unused) {
+                }
+            }
+            this.V = true;
+        }
+        return this.U;
+    }
+
+    public final int Q() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 22)) {
+            try {
+                return xyc.u("roomType", 0, new JSONObject(hashMap.get((short) 22)));
+            } catch (JSONException unused) {
+            }
+        }
+        return 0;
+    }
+
+    public final String R() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 21)) {
+            String str = hashMap.get((short) 21);
+            if (!TextUtils.isEmpty(str)) {
+                try {
+                    return new JSONObject(str).optString("avatar", "");
+                } catch (JSONException unused) {
+                }
+            }
+        }
+        return "";
+    }
+
+    public final long S() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 21)) {
+            return 0L;
+        }
+        String str = hashMap.get((short) 21);
+        if (TextUtils.isEmpty(str)) {
+            return 0L;
+        }
+        try {
+            return Long.valueOf(new JSONObject(str).optString(DuetV2Info.KEY_JSON_SOUND_ID, "0")).longValue();
+        } catch (Exception unused) {
+            return 0L;
+        }
+    }
+
+    public final String T() {
+        HashMap<Short, String> hashMap = this.B;
+        return (hashMap.isEmpty() || !hashMap.containsKey((short) 83)) ? "" : hashMap.get((short) 83);
+    }
+
+    public final int U() {
+        HashMap<Short, Integer> hashMap = this.C;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 68)) {
+            try {
+                Integer num = hashMap.get((short) 68);
+                if (num == null) {
+                    return 0;
+                }
+                this.u = num.intValue();
+                return num.intValue();
+            } catch (NumberFormatException e) {
+                hrp.w("ViewPost", "getSuperLikeCount", e);
+            }
+        }
+        return 0;
+    }
+
+    public final String V() {
+        HashMap<Short, String> hashMap = this.B;
+        return ceq.y((hashMap.size() <= 0 || !hashMap.containsKey((short) 32)) ? "" : hashMap.get((short) 32));
+    }
+
+    public final String W() {
+        HashMap<Short, String> hashMap = this.B;
+        if (u7e.x(hashMap) || !hashMap.containsKey((short) 36)) {
+            return null;
+        }
+        return hashMap.get((short) 36);
+    }
+
+    public final String X() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0) {
+            return hashMap.get((short) 60);
+        }
+        return null;
+    }
+
+    public final String Y() {
+        String str = this.O;
+        return (str == null || str.isEmpty()) ? "DF" : this.O;
+    }
+
+    public final String Z() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 12)) {
+            return null;
+        }
+        return hashMap.get((short) 12);
+    }
+
+    public final boolean a0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 60) && (num = hashMap.get((short) 60)) != null && num.intValue() == 1;
+    }
+
+    public final boolean b0() {
+        Map<String, PostEventInfo> H = H();
+        if (u7e.x(H)) {
+            return false;
+        }
+        Iterator<PostEventInfo> it = H.values().iterator();
+        while (it.hasNext()) {
+            if (it.next().isSuperTopic()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final List<AtInfo> c() {
+        boolean m0 = m0();
+        HashMap<Short, String> hashMap = this.B;
+        if (m0) {
+            if (hashMap.size() <= 0 || !hashMap.containsKey((short) 66)) {
+                return null;
+            }
+            return AtInfo.toAtInfo(hashMap.get((short) 66));
+        }
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 17)) {
+            return null;
+        }
+        return AtInfo.toAtInfo(hashMap.get((short) 17));
+    }
+
+    public final boolean c0() {
+        HashMap<Short, Integer> hashMap = this.C;
+        if (!hashMap.containsKey((short) 46)) {
+            return false;
+        }
+        try {
+            Integer num = hashMap.get((short) 46);
+            if (num != null) {
+                return num.intValue() == 1;
+            }
+        } catch (NumberFormatException e) {
+            hrp.w("ViewPost", "hasExternalLink", e);
+        }
+        return false;
+    }
+
+    public final List<String> d() {
+        ArrayList arrayList = new ArrayList();
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap == null) {
+            return arrayList;
+        }
+        try {
+            return (hashMap.isEmpty() || !hashMap.containsKey((short) 62)) ? arrayList : (List) GsonHelper.z().fromJson(hashMap.get((short) 62), new TypeToken<List<String>>() { // from class: m.x.common.pdata.VideoPost.1
+            }.getType());
+        } catch (Exception unused) {
+            hrp.x("ViewPost", "getAtlasUrls failed");
+            return arrayList;
+        }
+    }
+
+    public final void d0(long j) {
+        hrp.z("ViewPost", "increaseCurRewardIncome=" + j);
+        long j2 = this.Q;
+        if (j2 == -1 || j <= 0) {
+            return;
+        }
+        this.Q = j2 + j;
+    }
+
+    public final int e() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        if (hashMap.isEmpty() || !hashMap.containsKey((short) 74) || (num = hashMap.get((short) 74)) == null) {
+            return 0;
+        }
+        return num.intValue();
+    }
+
+    public final boolean e0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 67) && (num = hashMap.get((short) 67)) != null && num.intValue() == 1;
+    }
+
+    public final boolean f() {
+        if (this.D != 6) {
+            return true;
+        }
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 41) && hashMap.get((short) 41).intValue() == 1;
+    }
+
+    public final boolean f0() {
+        return this.v == 5;
+    }
+
+    @Nullable
+    public final CollectionInfo g() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 69)) {
+            try {
+                return (CollectionInfo) GsonHelper.z().fromJson(hashMap.get((short) 69), CollectionInfo.class);
+            } catch (Exception e) {
+                q.z(e, "getCollectionInfo error:", "ViewPost");
+            }
+        }
+        return null;
+    }
+
+    public final boolean g0() {
+        try {
+            Integer num = this.C.get((short) 25);
+            if (num == null || num.intValue() == 2) {
+                return false;
+            }
+            return num.intValue() == 3 ? false : false;
+        } catch (NumberFormatException e) {
+            hrp.x("ViewPost", "get block relation " + e.getMessage());
+            return false;
+        }
+    }
+
+    public final int getDuration() {
+        if (!this.T) {
+            if (TextUtils.isEmpty(this.f6372m)) {
+                hrp.x("ViewPost", "Empty option data");
+            } else {
+                try {
+                    this.S = new JSONObject(this.f6372m).optInt("dur");
+                } catch (JSONException e) {
+                    hrp.w("ViewPost", "Parse option data failed. option_data = " + this.f6372m, e);
+                }
+            }
+            this.T = true;
+        }
+        return this.S;
+    }
+
+    public final String getOriginSoundName() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 21)) {
+            String str = hashMap.get((short) 21);
+            if (!TextUtils.isEmpty(str)) {
+                try {
+                    return new JSONObject(str).optString("sound_name", "");
+                } catch (JSONException unused) {
+                }
+            }
+        }
+        return "";
+    }
+
+    public final String getUserAuthJson() {
+        HashMap<Short, String> hashMap = this.B;
+        return (hashMap.size() <= 0 || !hashMap.containsKey((short) 32)) ? "" : hashMap.get((short) 32);
+    }
+
+    public final UserRelationType getUserRelationType() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 19)) {
+            return null;
+        }
+        return UserRelationType.toUserRelationType(hashMap.get((short) 19));
+    }
+
+    public final long h() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.isEmpty()) {
+            return 0L;
+        }
+        String str = hashMap.get((short) 47);
+        if (TextUtils.isEmpty(str)) {
+            return 0L;
+        }
+        try {
+            return Long.parseLong(str);
+        } catch (NumberFormatException e) {
+            Log.e("ViewPost", "getCommodityId", e);
+            return 0L;
+        }
+    }
+
+    public final boolean h0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 70) && (num = hashMap.get((short) 70)) != null && num.intValue() == 1;
+    }
+
+    public final String i() {
+        return this.O;
+    }
+
+    public final boolean i0() {
+        String E = E();
+        if (!TextUtils.isEmpty(E)) {
+            try {
+                String optString = new JSONObject(E).optString("is_show");
+                if (TextUtils.isEmpty(optString)) {
+                    return true;
+                }
+                return "1".equals(optString);
+            } catch (Exception e) {
+                hrp.w("ViewPost", "isEnableDuetShow", e);
+            }
+        }
+        return true;
+    }
+
+    public final String j() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 16)) {
+            return null;
+        }
+        return hashMap.get((short) 16);
+    }
+
+    public final boolean j0() {
+        HashMap<Short, Integer> hashMap = this.C;
+        boolean z = false;
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 58)) {
+            Integer num = hashMap.get((short) 58);
+            if (num != null && num.intValue() == 1) {
+                z = true;
+            }
+            this.J = z;
+        }
+        return z;
+    }
+
+    public final String k() {
+        HashMap<Short, String> hashMap = this.B;
+        return (hashMap == null || hashMap.isEmpty() || !hashMap.containsKey((short) 23)) ? "" : hashMap.get((short) 23);
+    }
+
+    public final boolean k0() {
+        return this.f != 0;
+    }
+
+    public final String l() {
+        ArrayList arrayList = this.n;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
+        }
+        return (String) this.n.get(0);
+    }
+
+    public final boolean l0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 59) && (num = hashMap.get((short) 59)) != null && num.intValue() == 1;
+    }
+
+    public final Uid m() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 55)) {
+            return null;
+        }
+        String str = hashMap.get((short) 55);
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        try {
+            String optString = new JSONObject(str).optString("owner_uid");
+            if (TextUtils.isEmpty(optString)) {
+                return null;
+            }
+            return Uid.from(optString);
+        } catch (JSONException e) {
+            hrp.w("ViewPost", "getDuetOriOwnerUid error", e);
+            return null;
+        }
+    }
+
+    public final boolean m0() {
+        return !TextUtils.isEmpty(A());
+    }
+
+    @Override // video.like.o2g
+    public final ByteBuffer marshall(ByteBuffer byteBuffer) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final long n() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 24)) {
+            return 0L;
+        }
+        String str = hashMap.get((short) 24);
+        if (TextUtils.isEmpty(str)) {
+            return 0L;
+        }
+        try {
+            String optString = new JSONObject(str).optString("duetV2_id");
+            if (TextUtils.isEmpty(optString)) {
+                return 0L;
+            }
+            return Long.parseLong(optString);
+        } catch (JSONException unused) {
+            return 0L;
+        }
+    }
+
+    @Nullable
+    public final String o() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 55)) {
+            return null;
+        }
+        return hashMap.get((short) 55);
+    }
+
+    public final boolean o0() {
+        return S() != 0;
+    }
+
+    @Nullable
+    public final String p() {
+        HashMap<Short, String> hashMap = this.B;
+        if (hashMap.size() <= 0 || !hashMap.containsKey((short) 24)) {
+            return null;
+        }
+        return hashMap.get((short) 24);
+    }
+
+    public final boolean p0() {
+        return n() == 0;
+    }
+
+    public final String q() {
+        if (TextUtils.isEmpty(this.f6372m)) {
+            hrp.x("ViewPost", "getVideoEndingId: Empty option data");
+            return "";
+        }
+        try {
+            return new JSONObject(this.f6372m).optString(MediaShareDataUtils.ExtendData.KEY_ENDING_ID, "");
+        } catch (Exception e) {
+            hrp.w("ViewPost", "getVideoEndingId failed. option data = " + this.f6372m, e);
+            return "";
+        }
+    }
+
+    public final boolean q0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 62) && (num = hashMap.get((short) 62)) != null && num.intValue() == 1;
+    }
+
+    public final int r() {
+        HashMap<Short, Integer> hashMap = this.C;
+        if (hashMap.size() <= 0) {
+            return 0;
+        }
+        try {
+            Integer num = hashMap.get((short) 57);
+            if (num == null) {
+                return 0;
+            }
+            this.I = num.intValue();
+            return num.intValue();
+        } catch (NumberFormatException e) {
+            hrp.w("ViewPost", "getFavouriteCount", e);
+            return 0;
+        }
+    }
+
+    public final boolean r0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 61) && (num = hashMap.get((short) 61)) != null && num.intValue() == 1;
+    }
+
+    @Override // video.like.f5n
+    public final void readFromParcel(Parcel parcel) {
+        this.z = parcel.readLong();
+        this.y = (Uid) parcel.readParcelable(Uid.class.getClassLoader());
+        this.f6375x = parcel.readString();
+        this.w = parcel.readInt();
+        this.v = parcel.readByte();
+        this.u = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
+        this.d = parcel.readInt();
+        this.f = parcel.readLong();
+        this.g = parcel.readString();
+        this.h = parcel.readString();
+        this.k = parcel.readInt();
+        this.l = parcel.readInt();
+        this.f6372m = parcel.readString();
+        int readInt = parcel.readInt();
+        for (int i = 0; i < readInt; i++) {
+            this.n.add(parcel.readString());
+        }
+        int readInt2 = parcel.readInt();
+        for (int i2 = 0; i2 < readInt2; i2++) {
+            this.o.add((VideoComment) parcel.readParcelable(VideoComment.class.getClassLoader()));
+        }
+        int readInt3 = parcel.readInt();
+        for (int i3 = 0; i3 < readInt3; i3++) {
+            this.p.add((VideoLike) parcel.readParcelable(VideoLike.class.getClassLoader()));
+        }
+        int readInt4 = parcel.readInt();
+        for (int i4 = 0; i4 < readInt4; i4++) {
+            this.B.put(Short.valueOf((short) parcel.readInt()), parcel.readString());
+        }
+        int readInt5 = parcel.readInt();
+        for (int i5 = 0; i5 < readInt5; i5++) {
+            this.C.put(Short.valueOf((short) parcel.readInt()), Integer.valueOf(parcel.readInt()));
+        }
+        this.D = parcel.readByte();
+        this.F = parcel.readByte() == 1;
+        this.G = parcel.readString();
+        this.H = parcel.readString();
+        this.I = parcel.readInt();
+        this.J = parcel.readByte() == 1;
+        this.K = parcel.readByte() == 1;
+        this.L = parcel.readByte() == 1;
+        a(this.h);
+    }
+
+    public final byte s() {
+        HashMap<Short, Integer> hashMap = this.C;
+        if (!hashMap.containsKey((short) 35)) {
+            return (byte) 0;
+        }
+        try {
+            Integer num = hashMap.get((short) 35);
+            if (num != null) {
+                return num.byteValue();
+            }
+        } catch (NumberFormatException e) {
+            hrp.w("ViewPost", "getFollowCardFlag", e);
+        }
+        return (byte) 0;
+    }
+
+    public final boolean s0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 63) && f0() && (num = hashMap.get((short) 63)) != null && num.intValue() == 1;
+    }
+
+    @Override // video.like.o2g
+    public final int size() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final HotSpotData t() {
+        String str = this.B.get((short) 46);
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            int optInt = jSONObject.optInt("rank");
+            if (optInt > 50) {
+                return null;
+            }
+            String optString = jSONObject.optString("ev_id");
+            return new HotSpotData(TextUtils.isEmpty(optString) ? 0L : Long.valueOf(optString).longValue(), (byte) jSONObject.optInt("type"), optInt, jSONObject.optString("name"), jSONObject.optString("icon"), (byte) jSONObject.optInt("skip_type"), jSONObject.optString("skip_url"));
+        } catch (NumberFormatException | JSONException e) {
+            ms4.z(e, new StringBuilder("getHotSpot failed : ex = "), "ViewPost");
+            return null;
+        }
+    }
+
+    public final boolean t0() {
+        return P() > 0;
+    }
+
+    @NotNull
+    public final String toString() {
+        return r23.z(new StringBuilder("VP{"), this.z, "}");
+    }
+
+    public final boolean u() {
+        return (!t0() || x.a() || e0()) ? false : true;
+    }
+
+    @Override // video.like.cyc
+    public final void unMarshallJson(JSONObject jSONObject) throws JSONException {
+        JSONArray optJSONArray;
+        JSONArray optJSONArray2;
+        JSONArray optJSONArray3;
+        if (!jSONObject.isNull("post_id")) {
+            this.z = xyc.b(jSONObject, "post_id", 0L);
+        }
+        if (!jSONObject.isNull(DuetV2Info.KEY_JSON_POSTER_UID)) {
+            this.y = Uid.from(jSONObject.optString(DuetV2Info.KEY_JSON_POSTER_UID));
+        }
+        if (!jSONObject.isNull("nick_name")) {
+            this.f6375x = jSONObject.optString("nick_name");
+        }
+        if (!jSONObject.isNull("post_time")) {
+            this.w = jSONObject.optInt("post_time");
+        }
+        if (!jSONObject.isNull(KKMsgAttriMapInfo.KEY_POST_INFO_POST_TYPE)) {
+            this.v = (byte) jSONObject.optInt(KKMsgAttriMapInfo.KEY_POST_INFO_POST_TYPE);
+        }
+        if (!jSONObject.isNull(KKMsgAttriMapInfo.KEY_POST_INFO_LIKECOUNT)) {
+            this.b = jSONObject.optInt(KKMsgAttriMapInfo.KEY_POST_INFO_LIKECOUNT);
+        }
+        if (!jSONObject.isNull("comment_count")) {
+            this.c = jSONObject.optInt("comment_count");
+        }
+        if (!jSONObject.isNull(vwm.KEY_PLAY_COUNT)) {
+            this.d = jSONObject.optInt(vwm.KEY_PLAY_COUNT);
+        }
+        if (!jSONObject.isNull("likeIdByGetter")) {
+            xyc.b(jSONObject, "likeIdByGetter", 0L);
+        }
+        if (!jSONObject.isNull(KKMsgAttriMapInfo.KEY_POST_INFO_MSGTEXT)) {
+            this.g = jSONObject.optString(KKMsgAttriMapInfo.KEY_POST_INFO_MSGTEXT);
+        }
+        if (!jSONObject.isNull("video_url")) {
+            this.h = jSONObject.optString("video_url");
+        }
+        if (!jSONObject.isNull("video_water_url")) {
+            this.j = jSONObject.optString("video_water_url");
+        }
+        if (!jSONObject.isNull("video_width")) {
+            this.k = jSONObject.optInt("video_width");
+        }
+        if (!jSONObject.isNull("video_height")) {
+            this.l = jSONObject.optInt("video_height");
+        }
+        if (!jSONObject.isNull("option_data")) {
+            this.f6372m = jSONObject.optString("option_data");
+        }
+        if (!jSONObject.isNull("urls") && (optJSONArray3 = jSONObject.optJSONArray("urls")) != null) {
+            int length = optJSONArray3.length();
+            for (int i = 0; i < length; i++) {
+                this.n.add(optJSONArray3.optString(i));
+            }
+        }
+        if (!jSONObject.isNull("comments") && (optJSONArray2 = jSONObject.optJSONArray("comments")) != null) {
+            int length2 = optJSONArray2.length();
+            for (int i2 = 0; i2 < length2; i2++) {
+                VideoComment videoComment = new VideoComment();
+                videoComment.unMarshallJson(optJSONArray2.optJSONObject(i2));
+                this.o.add(videoComment);
+            }
+        }
+        if (!jSONObject.isNull("likes") && (optJSONArray = jSONObject.optJSONArray("likes")) != null) {
+            int length3 = optJSONArray.length();
+            for (int i3 = 0; i3 < length3; i3++) {
+                VideoLike videoLike = new VideoLike();
+                videoLike.unMarshallJson(optJSONArray.optJSONObject(i3));
+                this.p.add(videoLike);
+            }
+        }
+        if (!jSONObject.isNull("sharesCount")) {
+            this.q = jSONObject.optInt("sharesCount");
+        }
+        if (!jSONObject.isNull("saveCount")) {
+            this.f6373r = jSONObject.optInt("saveCount");
+        }
+        if (!jSONObject.isNull("eventPostsCount")) {
+            this.t = jSONObject.optInt("eventPostsCount");
+        }
+        if (!jSONObject.isNull("eventFansCount")) {
+            this.A = jSONObject.optInt("eventFansCount");
+        }
+        if (!jSONObject.isNull("mapStrAttr")) {
+            xyc.c(jSONObject, "mapStrAttr", this.B, Short.class, String.class);
+        }
+        if (!jSONObject.isNull("mapIntAttr")) {
+            xyc.c(jSONObject, "mapIntAttr", this.C, Short.class, Integer.class);
+        }
+        if (!jSONObject.isNull(KKMsgAttriMapInfo.KEY_POST_INFO_CHECK_STATUS)) {
+            this.D = (byte) jSONObject.optInt(KKMsgAttriMapInfo.KEY_POST_INFO_CHECK_STATUS);
+        }
+        a(this.h);
+    }
+
+    @Override // video.like.o2g
+    public final void unmarshall(ByteBuffer byteBuffer) throws InvalidProtocolData {
+        this.z = byteBuffer.getLong();
+        this.y = IProtocolCompat32.E(byteBuffer, is64());
+        this.f6375x = b1l.z(byteBuffer);
+        this.w = byteBuffer.getInt();
+        this.v = byteBuffer.get();
+        this.b = byteBuffer.getInt();
+        this.c = byteBuffer.getInt();
+        this.d = byteBuffer.getInt();
+        this.f = byteBuffer.getLong();
+        this.g = b1l.z(byteBuffer);
+        this.h = b1l.z(byteBuffer);
+        this.k = byteBuffer.getInt();
+        this.l = byteBuffer.getInt();
+        this.f6372m = b1l.z(byteBuffer);
+        h1l.h(byteBuffer, this.n, String.class);
+        IProtocolCompat32.I(byteBuffer, this.o, VideoComment.class, is64());
+        IProtocolCompat32.I(byteBuffer, this.p, VideoLike.class, is64());
+        HashMap<Short, String> hashMap = this.B;
+        h1l.i(byteBuffer, hashMap, Short.class, String.class);
+        h1l.i(byteBuffer, this.C, Short.class, Integer.class);
+        this.D = byteBuffer.get();
+        a(this.h);
+        if (hashMap.size() > 0 && hashMap.containsKey((short) 15)) {
+            this.O = hashMap.get((short) 15);
+        }
+        if (this.O == null) {
+            this.O = "";
+        }
+    }
+
+    public final boolean v0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 69) && (num = hashMap.get((short) 69)) != null && num.intValue() == 1;
+    }
+
+    public final boolean w0() {
+        Integer num;
+        HashMap<Short, Integer> hashMap = this.C;
+        return hashMap.size() > 0 && hashMap.containsKey((short) 66) && (num = hashMap.get((short) 66)) != null && num.intValue() == 1;
+    }
+
+    @Override // video.like.f5n
+    public final void x(Parcel parcel) {
+        parcel.writeLong(this.z);
+        parcel.writeParcelable(this.y, 0);
+        parcel.writeString(this.f6375x);
+        parcel.writeInt(this.w);
+        parcel.writeByte(this.v);
+        parcel.writeInt(this.u);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
+        parcel.writeLong(this.f);
+        parcel.writeString(this.g);
+        parcel.writeString(this.h);
+        parcel.writeInt(this.k);
+        parcel.writeInt(this.l);
+        parcel.writeString(this.f6372m);
+        parcel.writeInt(this.n.size());
+        Iterator it = this.n.iterator();
+        while (it.hasNext()) {
+            parcel.writeString((String) it.next());
+        }
+        ArrayList arrayList = this.o;
+        parcel.writeInt(arrayList.size());
+        Iterator it2 = arrayList.iterator();
+        while (it2.hasNext()) {
+            parcel.writeParcelable((VideoComment) it2.next(), 0);
+        }
+        ArrayList arrayList2 = this.p;
+        parcel.writeInt(arrayList2.size());
+        Iterator it3 = arrayList2.iterator();
+        while (it3.hasNext()) {
+            parcel.writeParcelable((VideoLike) it3.next(), 0);
+        }
+        HashMap<Short, String> hashMap = this.B;
+        parcel.writeInt(hashMap.size());
+        for (Map.Entry<Short, String> entry : hashMap.entrySet()) {
+            parcel.writeInt(entry.getKey().shortValue());
+            parcel.writeString(entry.getValue());
+        }
+        HashMap<Short, Integer> hashMap2 = this.C;
+        parcel.writeInt(hashMap2.size());
+        for (Map.Entry<Short, Integer> entry2 : hashMap2.entrySet()) {
+            parcel.writeInt(entry2.getKey().shortValue());
+            parcel.writeInt(entry2.getValue().intValue());
+        }
+        parcel.writeByte(this.D);
+        parcel.writeByte(this.F ? (byte) 1 : (byte) 0);
+        parcel.writeString(this.G);
+        parcel.writeString(this.H);
+        parcel.writeInt(this.I);
+        parcel.writeByte(this.J ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.K ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.L ? (byte) 1 : (byte) 0);
+    }
+
+    public final boolean x0() {
+        try {
+            Integer num = this.C.get((short) 24);
+            if (num != null) {
+                return num.intValue() != 0;
+            }
+        } catch (NumberFormatException e) {
+            hrp.w("ViewPost", "isRecommend", e);
+        }
+        return false;
+    }
+
+    public final boolean y0() {
+        HashMap<Short, Integer> hashMap = this.C;
+        boolean z = false;
+        if (!hashMap.isEmpty() && hashMap.containsKey((short) 72)) {
+            Integer num = hashMap.get((short) 72);
+            if (num != null && num.intValue() == 1) {
+                z = true;
+            }
+            this.K = z;
+        }
+        return z;
+    }
+
+    public final boolean z0() {
+        HashMap<Short, Integer> hashMap = this.C;
+        boolean z = false;
+        if (!hashMap.isEmpty() && hashMap.containsKey((short) 73)) {
+            Integer num = hashMap.get((short) 73);
+            if (num != null && num.intValue() == 1) {
+                z = true;
+            }
+            this.L = z;
+        }
+        return z;
+    }
+}
+
+~~~
+
 ## sg/bigo/live/community/mediashare/puller/i0.java
 ~~~java
 package sg.bigo.live.community.mediashare.puller;
