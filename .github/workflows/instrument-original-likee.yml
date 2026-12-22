@@ -90,43 +90,57 @@ jobs:
           javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/helper-classes instrumentation/src/video/like/LikeeDiagTrace.java
           jar cf out/helper.jar -C out/helper-classes .
           "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 24 --lib "$SDK" --output out/helper-dex out/helper.jar
-      - name: Build, append helper DEX, align and sign
+      - name: Assemble patched DEX files, preserve original APK resources, align and sign
         shell: bash
         run: |
           set -euo pipefail
-          apktool b -r out/decoded -o out/Likee-5.52.1-Instrumented-rebuilt.apk
+          mkdir -p out/rebuilt-dex
+          # Assemble each original DEX from its patched Smali tree. This avoids
+          # Apktool's aapt2 resource-link step, which cannot resolve Likee split resources.
+          for dir in out/decoded/smali out/decoded/smali_classes*; do
+            [ -d "$dir" ] || continue
+            base="$(basename "$dir")"
+            if [ "$base" = "smali" ]; then
+              dex="classes.dex"
+            else
+              suffix="${base#smali_classes}"
+              dex="classes${suffix}.dex"
+            fi
+            java -cp /tmp/apktool.jar org.jf.smali.Main assemble "$dir" -o "out/rebuilt-dex/$dex"
+            test -s "out/rebuilt-dex/$dex"
+            echo "Assembled $dex from $base"
+          done
           python3 - <<'PY'
           import re
           import zipfile
           from pathlib import Path
           original='/tmp/likee-original.apk'
-          rebuilt='out/Likee-5.52.1-Instrumented-rebuilt.apk'
           output='out/Likee-5.52.1-Instrumented-unsigned.apk'
-          dex_re=re.compile(r'classes(?:[2-9]|[1-9][0-9]+)?\.dex$')
-          sig_re=re.compile(r'META-INF/[^/]+\.(RSA|DSA|EC|SF)$',re.I)
-          with zipfile.ZipFile(rebuilt,'r') as rz:
-              rebuilt_dex={n:rz.read(n) for n in rz.namelist() if dex_re.fullmatch(n)}
-          if not rebuilt_dex or 'classes.dex' not in rebuilt_dex:
-              raise SystemExit('Apktool did not produce rebuilt DEX files')
+          dex_re=re.compile(r'classes(?:[2-9]|[1-9][0-9]+)?\\.dex$')
+          sig_re=re.compile(r'META-INF/[^/]+\\.(RSA|DSA|EC|SF)$',re.I)
+          rebuilt={p.name:p.read_bytes() for p in Path('out/rebuilt-dex').glob('classes*.dex')}
+          if 'classes.dex' not in rebuilt:
+              raise SystemExit('No assembled classes.dex found')
           with zipfile.ZipFile(original,'r') as oz:
               original_dex=[n for n in oz.namelist() if dex_re.fullmatch(n)]
               nums=[]
               for name in original_dex:
-                  m=re.fullmatch(r'classes([0-9]*)\.dex',name)
+                  m=re.fullmatch(r'classes([0-9]*)\\.dex',name)
                   nums.append(int(m.group(1) or '1'))
               nextdex=max(nums or [1])+1
               helper_name=f'classes{nextdex}.dex'
-              rebuilt_dex[helper_name]=Path('out/helper-dex/classes.dex').read_bytes()
+              rebuilt[helper_name]=Path('out/helper-dex/classes.dex').read_bytes()
               with zipfile.ZipFile(output,'w') as out:
                   for info in oz.infolist():
                       name=info.filename
                       if dex_re.fullmatch(name) or sig_re.fullmatch(name) or name.upper()=='META-INF/MANIFEST.MF':
                           continue
                       out.writestr(info,oz.read(name))
-                  for name,data in rebuilt_dex.items():
+                  for name,data in rebuilt.items():
                       out.writestr(name,data,compress_type=zipfile.ZIP_DEFLATED)
-          print('Merged rebuilt DEX files into original APK; added',helper_name)
+          print('Preserved original resources and merged patched DEX; added',helper_name)
           PY
+          sdkmanager "build-tools;35.0.0"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 out/Likee-5.52.1-Instrumented-unsigned.apk out/Likee-5.52.1-Instrumented-aligned.apk
           keytool -genkeypair -keystore out/instrumented-debug.jks -storepass android -keypass android -alias likeediag -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Instrumented Diagnostics"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks out/instrumented-debug.jks --ks-pass pass:android --out out/Likee-5.52.1-Instrumented.apk out/Likee-5.52.1-Instrumented-aligned.apk
