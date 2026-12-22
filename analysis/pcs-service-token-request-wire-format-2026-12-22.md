@@ -20,7 +20,7 @@ The request is submitted through the injected `e5b` field:
 The request model's `uri()` returns:
 
 - hex: `0x13f61d`
-- decimal: `1304093`
+- decimal: `1308189`
 
 This is distinct from the response model `c3j.uri()`, which returns `0x13f71d` (decimal 1,308,445). The two IDs must not be conflated.
 
