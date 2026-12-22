@@ -84,7 +84,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          targets=['video/like/h1l.smali','video/like/b1l.smali','video/like/mnq.smali','sg/bigo/sdk/network/util/y.smali','video/like/b3j.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali','video/like/ttd.smali','video/like/cas.smali','sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y.smali','sg/bigo/protox/y.smali','sg/bigo/protox/api/PBRequestCallback.smali']
+          targets=['video/like/h1l.smali','video/like/b1l.smali','video/like/mnq.smali','sg/bigo/sdk/network/util/y.smali','sg/bigo/sdk/network/util/v.smali','sg/bigo/sdk/network/util/w.smali','sg/bigo/sdk/network/util/x.smali','video/like/b3j.smali','video/like/tip.smali','video/like/tip$z.smali','video/like/e5b.smali','video/like/ttd.smali','video/like/cas.smali','sg/bigo/titan/lbslinkd/protox/protoxwrapper/linkd/y.smali','sg/bigo/protox/y.smali','sg/bigo/protox/api/PBRequestCallback.smali']
           out=['# Focused PCS token wire helpers','', 'Verified Likee 5.52.1 APK; direct Smali extraction.','']
           for base in sorted(Path('out/apktool').glob('smali*')):
             for rel in targets:
@@ -92,7 +92,7 @@ jobs:
               if p.exists():
                 out += [f'## {base.name}/{rel}','~~~smali',p.read_text(errors='replace'),'~~~','']
           # Exact call sites and helper references across all smali roots.
-          needles=('Lvideo/like/tip$z;->z(', 'Lvideo/like/h1l;->', 'Lvideo/like/b1l;->', 'Lvideo/like/mnq;->C(', 'Lsg/bigo/sdk/network/util/y;->w(', 'Lvideo/like/b3j;->', 'Lsg/bigo/protox/y;->p(')
+          needles=('Lvideo/like/tip$z;->z(', 'Lvideo/like/h1l;->', 'Lvideo/like/b1l;->', 'Lvideo/like/mnq;->C(', 'Lvideo/like/mnq;->G(', 'Lvideo/like/mnq;->w()', 'Lsg/bigo/sdk/network/util/v;->x(', 'Lsg/bigo/sdk/network/util/v;->w(', 'Lsg/bigo/sdk/network/util/w;->', 'Lsg/bigo/sdk/network/util/x;->', 'Lsg/bigo/sdk/network/util/y;->w(', 'Lvideo/like/b3j;->', 'Lsg/bigo/protox/y;->p(')
           for base in sorted(Path('out/apktool').glob('smali*')):
             for p in base.rglob('*.smali'):
               try: lines=p.read_text(errors='replace').splitlines()
