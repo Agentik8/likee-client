@@ -105,6 +105,56 @@ jobs:
           git commit -m "Export original Likee manifest and service SDK inventory" || exit 0
           git pull --rebase origin main
           git push
+      - name: Export exact YYService and profile PCS source definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('out/jadx/sources')
+          wanted=[
+            'video/like/vbs.java',
+            'video/like/chb.java',
+            'video/like/cas.java',
+            'video/like/dhb.java',
+            'video/like/t9j.java',
+            'video/like/u9j.java',
+            'sg/bigo/live/community/mediashare/puller/i0.java',
+            'sg/bigo/live/manager/video/x.java',
+            'com/yy/sdk/service/YYService.java',
+            'com/yy/sdk/service/z.java',
+            'com/yy/sdk/service/y.java',
+            'sg/bigo/live/manager/video/w.java',
+          ]
+          selected=[]
+          for rel in wanted:
+            p=root/rel
+            if p.is_file():
+              selected.append((rel,p.read_text(errors='replace')))
+          # Add any other source definition that directly names the target PCS method.
+          for p in root.rglob('*.java'):
+            try: src=p.read_text(errors='ignore')
+            except OSError: continue
+            if 'PCS_KKBatchGetVideoPost' in src and all(str(p.relative_to(root)) != x[0] for x in selected):
+              selected.append((str(p.relative_to(root)),src))
+          out=['# Original Likee 5.52.1: exact YYService and profile PCS source extracts','',
+               'Generated from the SHA-256-verified reference APK by JADX 1.5.1.','',
+               'The extracts are static source evidence. They do not establish runtime success.','']
+          for rel,src in selected:
+            out += [f'## {rel}','~~~java',src,'~~~','']
+          text='\n'.join(out)
+          Path('analysis/original-likee-yyservice-core-source.md').write_text(text[:900000])
+          print('Exported exact core source files:',len(selected))
+          print('Source bytes:',len(text.encode()))
+          PY
+      - name: Commit YYService and PCS source extracts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/original-likee-yyservice-core-source.md
+          git commit -m "Export YYService and profile PCS source extracts" || exit 0
+          git pull --rebase origin main
+          git push
       - name: Export Java and smali signing call chain
         shell: bash
         run: |
@@ -226,4 +276,5 @@ jobs:
             out/profile-exchangekey-all-strings.txt
             out/profile-exchangekey-signature-functions.txt
             out/profile-exchangekey-signature-functions-thumb.txt
+            analysis/original-likee-yyservice-core-source.md
           retention-days: 14
