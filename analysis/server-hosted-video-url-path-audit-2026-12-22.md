@@ -96,3 +96,12 @@ A further Likee Viewer 0.4 diagnostic session reproduces the same behavior with 
 - `getVideoInfo` for post `7722027788099168323`: HTTP 200, API code `52010` on repeated attempts.
 
 This is another reproduction, not a new route or a successful media resolution. It further rules out the hypothesis that replacing the hard-coded device ID alone would restore the public REST media response. No server-hosted video URL was present in this session. The public REST resolver remains blocked; the internal media RPC path is still unverified and is not implemented in the viewer.
+
+
+## Separate authenticated-session bug found during follow-up review
+
+The feed activity called `Session.restore(this)` and then unconditionally called `Api.session(Session.uid(this), null, Session.device(this))`. In an authenticated installation this overwrote the just-restored API token with `null`. The call is now restricted to guest mode (`Session.uid(this) == null`), preserving the restored token for logged-in sessions while still initializing the stable installation ID for guests.
+
+Fix commit: `9609dcf440433f8ea481a87ad6cc50c1b631ba44`.
+
+Scope: this corrects authenticated REST session handling in FeedActivity. It does **not** explain or resolve the guest-mode `52010` / null-`videoUrl` behavior in the supplied logs, and it does not provide a new media URL source. CI build validation is pending.
