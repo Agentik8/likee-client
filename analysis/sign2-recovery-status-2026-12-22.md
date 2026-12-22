@@ -1,42 +1,63 @@
 # Native `sign2` recovery status — 2026-12-22
 
-## Confirmed call path
+## Confirmed Java/RPC call boundary
 
-The profile-puller HTTP fallback in the inspected Likee APK uses `SignUtil.sign2`. Its request envelope is assembled in Java by `video.like.guj`; the signed input is not the same as the separate legacy `video.like.ifj` HTTP signing path.
-
-For the profile-puller route, the Java layer builds the body from `qqa.marshallJson()`, obtains a service token from `vbs.G().Cf()`, reads elapsed realtime, and computes the signature over the UTF-8 bytes of:
+The profile-puller HTTP fallback in the inspected Likee APK uses `SignUtil.sign2`. The Java layer builds the body from `qqa.marshallJson()`, obtains a service token from `vbs.G().Cf()`, reads elapsed realtime, and signs the UTF-8 bytes of:
 
 ```
 body || token || elapsedRealtime
 ```
 
-The native method returns bytes which the Java layer hex-encodes. This describes the Java call boundary; it does not identify the native algorithm.
+The native method returns bytes which Java hex-encodes. This describes the Java call boundary; it does not identify the complete native algorithm.
 
 ## Confirmed native components
 
-- `getSignVersion()` returns 2 in the inspected APK.
-- `getSignLen()` returns 64.
+- `getSignVersion()` returns 2; `getSignLen()` returns 64.
 - The selected digest-provider descriptor is SHA-384 (48-byte standard digest mode).
-- The native library also has a custom-IV SHA-512-width operation at `0x31948`: it installs one of two embedded 64-byte initial states, hashes the supplied input, and writes 64 output bytes.
-- The segment helper `0x2bbd8` frames data as one-byte tag, one-byte effective length, then data. Inputs of 65 bytes or more are first transformed through custom-IV variant 0 and represented as 64 bytes.
-- `0x2bc7c` iterates 20-byte segment records and invokes their callbacks into a 128-byte scratch buffer.
-- `0x2bb88` registers a callback at Thumb address `0x2be48`. Its resolved literals are `/dev/urandom` and `rb`; it reads the requested number of random bytes with `fread`.
-- `0x2bd3c` processes the registered segments, finalizes an aggregate digest, then performs a separate custom-IV transform of a zero-filled 64-byte block before returning its working output.
+- `0x31948` implements a custom-IV SHA-512-width operation with 64-byte output.
+- The segment helper `0x2bbd8` frames data as tag, effective length, then data; inputs of 65 bytes or more are transformed through custom-IV variant 0 and represented as 64 bytes.
+- `0x2bc7c` iterates 20-byte segment records into a 128-byte scratch buffer.
+- `0x2bb88` registers a callback at `0x2be48`; its literals resolve to `/dev/urandom` and `rb`.
+- `0x2bd3c` processes registered segments, finalizes an aggregate digest, then performs a separate custom-IV transform of a zero-filled 64-byte block.
+
+## Asset-backed dispatcher input
+
+The sign2 core uses `std::__call_once` to load `assets/libwbtable` into global object `0x55a44`. Constructor `0x24704` allocates a `0x55400)-byte backing buffer at object offset `+0x0c`; parser `0x24754` copies the complete asset payload after its four-byte header into that buffer.
+
+All three identified calls to dispatcher `0x24d98` pass `r1=0x55a44`. The two principal calls also build their 48-byte descriptor payloads from the same visible local source block.
+
+## New finding: exact inline source address
+
+Dispatcher branches at `0x25648` and `0x25cf8` pass the saved input pointer to helper `0x26fa4`. The helper calculates an inline flag from the object's tag. For tag `8`, the calculation yields inline mode, and `0x2748c–0x27498` selects `object+1` rather than the pointer at `object+8`.
+
+The parser contains tag-write handlers that assign `8` to the object. Thus the statically identified valid representation selects the 64-byte range:
+
+```
+[0x55a45, 0x55a85)
+```
+
+The helper copies those 64 bytes into scratch and invokes `0x31948` in place with variant 0.
+
+The range crosses the global object's fields and includes the runtime heap pointer at `0x55a50` (object offset +0x0c), which points to the allocated table buffer. The bytes after the first 16 bytes lie in adjacent BSS. The pointer's runtime value and any runtime mutations to adjacent BSS have not been sampled. It is therefore too early to claim a complete static 64-byte vector or a deterministic cross-process result.
+
+Full evidence: [sign2 inline 64-byte source selection](sign2-inline-64-byte-source-selection-2026-12-22.md).
 
 ## Interpretation limits
 
-These facts do **not** establish that the overall construction is HMAC-SHA-384. The static evidence does not yet show the complete key/data flow, the semantic purpose of the random segment, the full assembly of the 64-byte block transformed in `0x26fa4`, or how the segment accumulator output is combined with the rest of `sign2`.
-
-The earlier shorthand that described the embedded constants as message prefixes, secret keys, or HMAC pads is withdrawn. They are custom initial-state material. The random callback is an entropy source, not a persistent credential file.
+- These facts do not establish that the overall construction is HMAC-SHA-384.
+- The semantic purpose of the random segment and its relationship to final output remain unresolved.
+- The custom-IV 64-byte transform has not yet been connected byte-for-byte to the provider's 128-byte second-pass block.
+- The final 40-character signature has not been reproduced.
+- The old-sign/exchange-key mode switch has not been mapped to a runtime-selected branch.
 
 ## Remaining reverse-engineering targets
 
-1. Recover every caller of the segment-registration helper and identify all registered callback sources.
-2. Trace the record fields at offsets `+0x0c` and `+0x10` to determine chunk limits and record semantics.
-3. Reconstruct the complete caller-side data flow into `0x26fa4`, including the pointer-versus-inline representation and the later block copies.
-4. Trace the return value of `0x2bd3c` into the final `sign2` result.
-5. Map the old-sign/exchange-key mode switch to the exact native branch selected at runtime.
+1. Reconstruct the exact parser branch sequence and metadata bytes written at object offsets +1..+5.
+2. Resolve the 64-byte source window, including runtime heap-pointer value and any adjacent BSS writes.
+3. Trace the transformed block into the dispatcher work area and onward to provider/segment assembly.
+4. Recover the exact 128-byte provider working block and final 20-byte/40-hex output.
+5. Validate against native test vectors; none have been run.
 
 ## Delivery status
 
-No signer implementation has been added to the Android client. No APK has been built from this analysis. The current evidence is static reverse engineering only; a byte-for-byte compatible signer is not yet available.
+No signer implementation has been added to the Android client. No APK has been built from this analysis. Evidence remains static reverse engineering only; a byte-for-byte compatible signer is not yet available.
