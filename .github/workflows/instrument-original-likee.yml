@@ -47,9 +47,9 @@ jobs:
               raise SystemExit('Could not locate video.like.guj$z smali class')
           target=candidates[0]
           lines=target.read_text(errors='replace').splitlines()
-          method_sig='.method public final onResponse(Lvideo/like/ge2;Lvideo/like/m8m;)V'
-          try: start=next(i for i,x in enumerate(lines) if x.strip()==method_sig)
-          except StopIteration: raise SystemExit('Expected guj$z.onResponse signature not found')
+          starts=[i for i,x in enumerate(lines) if x.strip().startswith('.method ') and ' onResponse(' in x]
+          if not starts: raise SystemExit('Expected guj$z.onResponse method not found')
+          start=starts[0]
           end=next((i for i in range(start+1,len(lines)) if lines[i].startswith('.end method')),None)
           if end is None: raise SystemExit('Could not find end of guj$z.onResponse')
           inserted=False
