@@ -502,3 +502,5 @@ jobs:
             out/profile-exchangekey-signature-functions-thumb.txt
             analysis/original-likee-yyservice-core-source.md
           retention-days: 14
+
+# Trigger PCS token producer export after adding its dedicated trace step.
