@@ -1,31 +1,30 @@
-# Likee share-page media URL fallback — 2026-12-22
+# Likee share-page media URL path — corrected audit, 2026-12-22
 
-## Finding
+## Confirmed distinction: profile feed vs share page
 
-A separate public extraction path exists for genuine Likee share URLs. The archived `tailsjs/likee-api-wrapper` implementation does not call `videoApi/getVideoInfo` to resolve these URLs. Instead, it fetches the supplied Likee share page, reads the final script element in the HTML head, parses the embedded JSON payload, and returns its `video_url`. The wrapper's `download()` method then uses that server-hosted MP4 URL.
+The profile-feed endpoint `videoApi/getUserVideo` returns creator metadata and post IDs, but current independent scraper documentation says creator feeds do not include Share links or direct video files. A separate recent Apify scraper explicitly describes its output as: direct media URL only for Share-link inputs; creator-feed records have neither a Share link nor a video file. Another independent scraper documents the same separation. These are third-party observations, not an official Likee contract, but they agree with the project's own REST diagnostics.
 
-This is materially different from the canonical profile URL route already tested by this project. The wrapper's documented example uses a short URL of the form `https://l.likee.video/v/<token>`. It does not show how to derive that opaque token from a numeric post ID.
+Sources:
+- https://apify.com/cleanscrape/likee-scraper — says creator feeds have no Share links or video files; Share-link input can yield direct media URL.
+- https://apify.com/steadyscrape/likee-scraper — reports public creator-feed API returns no playable `videoUrl` in its tested sample.
+- https://fetchdata.me/a/likee-scraper/ — says Share-link inputs yield `media.videoUrl`, while creator-profile video records have it empty.
 
-Evidence: archived wrapper source, `getVideoInfoURL` and `download` implementation (lines 2109–2184 in the GitHub-rendered source): https://github.com/tailsjs/likee-api-wrapper/blob/main/index.js
+## What the repository already supports
 
-## Change made
+`MainActivity.search()` already treats any URL pasted into the search field as a playback input and launches `PlayerActivity` with the `shareUrl` extra. `PlayerActivity` calls `Api.resolveInputUrl(shareUrl)`, which delegates to the HTTPS-only `Api.resolveShareUrl()` implementation. That resolver follows Likee redirects and searches the resulting HTML for a direct MP4 URL.
 
-The app's `Api.Video` model now retains a server-supplied `shareUrl`/`share_url` field. During playback resolution, if no direct `videoUrl` exists and the server supplied a non-empty share URL, the app tries the existing HTTPS-only Share resolver. If the share page exposes an MP4 URL, that server URL is used.
+Therefore, the actual Share-link playback path existed before commit `dd6cff5`. The profile-feed `shareUrl` field addition in that commit was not supported by the observed current feed schema and did not establish a new working route.
 
-The app deliberately does not synthesize a short-link token from `postId`. There is no verified algorithm for doing so, and guessing one would create invalid URLs.
+## Correction applied
 
-Commit: `dd6cff5ea0ac0b6dcd2dc03a4f710e6b673e1aa0`.
+The unsupported `shareUrl` field and profile-item fallback were removed from `Api.Video`/`Api.resolve()` in commit `9cc4e92a51f282df63b483a587b16b6da921fd16`. The existing direct Share-link input path remains unchanged.
 
-## Limits
+## Current technical conclusion
 
-- The old public fixture has an empty `shareUrl`; it does not demonstrate that current `getUserVideo` responses populate this field.
-- The archived wrapper is from 2025 and is not proof that Likee's current share page still exposes the same head-script payload.
-- This change is a fallback for server-issued share links only. It does not solve the case where both `videoUrl` and `shareUrl` are absent.
-- The previous `getVideoInfo` endpoint error remains unresolved.
-- Build/runtime validation for this exact commit is pending.
-
-## Next technical target
-
-Inspect the actual current profile response schema and the share URL field behavior. If Likee returns a real share URL, the fallback can be validated without reconstructing the opaque token. If it returns an empty value, the remaining viable path is the original internal PCS/YY media RPC, not fabricated share URLs.
+- Profile enumeration: available, but media URL absent in current observed responses.
+- Share-link playback: an existing code path attempts to extract the server MP4 from the Share page; live validation of current Likee HTML remains outstanding.
+- Numeric `postId` to opaque short Share token: no verified derivation found.
+- `getVideoInfo`: still returns the previously observed `52010` error in this project.
+- Internal `PCS_KKBatchGetVideoPost` remains the strongest code-level route to investigate for automatic playback from profile results; it carries `VideoPost.videoUrl`, but its YY/PCS transport and service-token setup are not restored.
 
 No local-cache route is used or proposed.
