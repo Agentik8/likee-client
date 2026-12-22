@@ -13981,3 +13981,758 @@ Matches: 0
 
 ## RpcRequest
 Matches: 0
+
+## vbs.A()
+Matches: 2
+
+### video/like/bpk.java lines 397-436
+~~~java
+        }
+        if (TextUtils.isEmpty(string)) {
+            return;
+        }
+        HashMap map = new HashMap(2);
+        if (z) {
+            map.put("set_new_cover", "1");
+        }
+        map.put("user_cover", string);
+        try {
+            hrp.u("PrepareCoverManager", "updateCoverUrl user_cover: " + string);
+            C12855y c12855y = new C12855y(interfaceC12852v, str, str2, str3);
+            mba mbaVarA = vbs.A();
+            if (mbaVarA == null) {
+                c12855y.onOpFailed(9);
+            } else {
+                mbaVarA.V6(0, map, new t7b(c12855y));
+            }
+        } catch (YYServiceUnboundException | RemoteException unused2) {
+        }
+    }
+
+    /* renamed from: i */
+    public final void m38814i(String str, InterfaceC12852v interfaceC12852v) {
+        byte[] bArrT;
+        qcp.z("uploadCoverPhoto path:", str, "PrepareCoverManager");
+        try {
+            bArrT = yk3.t();
+        } catch (YYServiceUnboundException unused) {
+            bArrT = null;
+        }
+        if (bArrT == null) {
+            return;
+        }
+        File file = new File(str);
+        y yVarY = y.y();
+        C12856z c12856z = new C12856z(interfaceC12852v, str);
+        yVarY.getClass();
+        y.z(file, 20, c12856z);
+    }
+~~~
+
+### sg/bigo/maillogin/bind/C12520v.java lines 76-115
+~~~java
+        }
+        if (lhVar instanceof AbstractC12524z.z) {
+            AbstractC12524z.z zVar = (AbstractC12524z.z) lhVar;
+            EmailBusinessType emailBusinessTypeM36742y = zVar.m36742y();
+            String strM36741x = zVar.m36741x();
+            String strM36740w = zVar.m36740w();
+            String strM36738u = zVar.m36738u();
+            String strM36739v = zVar.m36739v();
+            try {
+                Result.z zVar2 = Result.Companion;
+                byte value = emailBusinessTypeM36742y.getValue();
+                C12519u c12519u = new C12519u(this, emailBusinessTypeM36742y, strM36741x, strM36740w);
+                mba mbaVarA = vbs.A();
+                boolean z2 = false;
+                if (mbaVarA == null) {
+                    kvd.Q(9, c12519u, false);
+                } else {
+                    try {
+                        mbaVarA.cd(strM36741x, strM36740w, strM36738u, strM36739v, value, new z8m(c12519u));
+                        z2 = true;
+                    } catch (RemoteException unused) {
+                        kvd.Q(9, c12519u, false);
+                    }
+                }
+                obj = Result.constructor-impl(Boolean.valueOf(z2));
+            } catch (Throwable th) {
+                Result.z zVar3 = Result.Companion;
+                obj = Result.constructor-impl(kotlin.u.z(th));
+            }
+            if (Result.exceptionOrNull-impl(obj) != null) {
+                this.f35898w.b(new v5m(emailBusinessTypeM36742y, false, 13, strM36741x, strM36740w));
+            }
+        }
+    }
+
+    @NotNull
+    /* renamed from: Zj */
+    protected final List<yh> m36732Zj() {
+        return this.f35900y;
+    }
+~~~
+
+## vbs.A(
+Matches: 2
+
+### video/like/bpk.java lines 397-436
+~~~java
+        }
+        if (TextUtils.isEmpty(string)) {
+            return;
+        }
+        HashMap map = new HashMap(2);
+        if (z) {
+            map.put("set_new_cover", "1");
+        }
+        map.put("user_cover", string);
+        try {
+            hrp.u("PrepareCoverManager", "updateCoverUrl user_cover: " + string);
+            C12855y c12855y = new C12855y(interfaceC12852v, str, str2, str3);
+            mba mbaVarA = vbs.A();
+            if (mbaVarA == null) {
+                c12855y.onOpFailed(9);
+            } else {
+                mbaVarA.V6(0, map, new t7b(c12855y));
+            }
+        } catch (YYServiceUnboundException | RemoteException unused2) {
+        }
+    }
+
+    /* renamed from: i */
+    public final void m38814i(String str, InterfaceC12852v interfaceC12852v) {
+        byte[] bArrT;
+        qcp.z("uploadCoverPhoto path:", str, "PrepareCoverManager");
+        try {
+            bArrT = yk3.t();
+        } catch (YYServiceUnboundException unused) {
+            bArrT = null;
+        }
+        if (bArrT == null) {
+            return;
+        }
+        File file = new File(str);
+        y yVarY = y.y();
+        C12856z c12856z = new C12856z(interfaceC12852v, str);
+        yVarY.getClass();
+        y.z(file, 20, c12856z);
+    }
+~~~
+
+### sg/bigo/maillogin/bind/C12520v.java lines 76-115
+~~~java
+        }
+        if (lhVar instanceof AbstractC12524z.z) {
+            AbstractC12524z.z zVar = (AbstractC12524z.z) lhVar;
+            EmailBusinessType emailBusinessTypeM36742y = zVar.m36742y();
+            String strM36741x = zVar.m36741x();
+            String strM36740w = zVar.m36740w();
+            String strM36738u = zVar.m36738u();
+            String strM36739v = zVar.m36739v();
+            try {
+                Result.z zVar2 = Result.Companion;
+                byte value = emailBusinessTypeM36742y.getValue();
+                C12519u c12519u = new C12519u(this, emailBusinessTypeM36742y, strM36741x, strM36740w);
+                mba mbaVarA = vbs.A();
+                boolean z2 = false;
+                if (mbaVarA == null) {
+                    kvd.Q(9, c12519u, false);
+                } else {
+                    try {
+                        mbaVarA.cd(strM36741x, strM36740w, strM36738u, strM36739v, value, new z8m(c12519u));
+                        z2 = true;
+                    } catch (RemoteException unused) {
+                        kvd.Q(9, c12519u, false);
+                    }
+                }
+                obj = Result.constructor-impl(Boolean.valueOf(z2));
+            } catch (Throwable th) {
+                Result.z zVar3 = Result.Companion;
+                obj = Result.constructor-impl(kotlin.u.z(th));
+            }
+            if (Result.exceptionOrNull-impl(obj) != null) {
+                this.f35898w.b(new v5m(emailBusinessTypeM36742y, false, 13, strM36741x, strM36740w));
+            }
+        }
+    }
+
+    @NotNull
+    /* renamed from: Zj */
+    protected final List<yh> m36732Zj() {
+        return this.f35900y;
+    }
+~~~
+
+## mbaVarA.cd(
+Matches: 1
+
+### sg/bigo/maillogin/bind/C12520v.java lines 82-121
+~~~java
+            String strM36738u = zVar.m36738u();
+            String strM36739v = zVar.m36739v();
+            try {
+                Result.z zVar2 = Result.Companion;
+                byte value = emailBusinessTypeM36742y.getValue();
+                C12519u c12519u = new C12519u(this, emailBusinessTypeM36742y, strM36741x, strM36740w);
+                mba mbaVarA = vbs.A();
+                boolean z2 = false;
+                if (mbaVarA == null) {
+                    kvd.Q(9, c12519u, false);
+                } else {
+                    try {
+                        mbaVarA.cd(strM36741x, strM36740w, strM36738u, strM36739v, value, new z8m(c12519u));
+                        z2 = true;
+                    } catch (RemoteException unused) {
+                        kvd.Q(9, c12519u, false);
+                    }
+                }
+                obj = Result.constructor-impl(Boolean.valueOf(z2));
+            } catch (Throwable th) {
+                Result.z zVar3 = Result.Companion;
+                obj = Result.constructor-impl(kotlin.u.z(th));
+            }
+            if (Result.exceptionOrNull-impl(obj) != null) {
+                this.f35898w.b(new v5m(emailBusinessTypeM36742y, false, 13, strM36741x, strM36740w));
+            }
+        }
+    }
+
+    @NotNull
+    /* renamed from: Zj */
+    protected final List<yh> m36732Zj() {
+        return this.f35900y;
+    }
+
+    @NotNull
+    /* renamed from: bk */
+    public final sg.bigo.arch.mvvm.w<v5m> m36733bk() {
+        return this.f35898w;
+    }
+~~~
+
+## LoginLbsAuthType
+Matches: 6
+
+### sg/bigo/maillogin/verifycode/MailLoginHelper.java lines 1-39
+~~~java
+package sg.bigo.maillogin.verifycode;
+
+import android.os.Bundle;
+import android.os.IBinder;
+import android.text.TextUtils;
+import android.view.View;
+import androidx.fragment.app.FragmentManager;
+import com.yy.iheima.CompatBaseActivity;
+import com.yy.iheima.login.nonormal.NonormalDeviceVerifyChannelActivity;
+import com.yy.iheima.login.utils.LoginCommonErrorDialogKt;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.sdk.proto.lbs.LoginLbsAuthType;
+import java.util.Map;
+import kotlin.Pair;
+import kotlin.Unit;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import m.x.common.utils.Utils;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.likee.login.EMailVerifyCodeEntrance;
+import sg.bigo.live.accountAuth.LoginForwardInterseptor;
+import sg.bigo.live.accountAuth.h0;
+import sg.bigo.live.login.b;
+import sg.bigo.live.pref.C10764z;
+import sg.bigo.live.setting.account.AccountDeletingDialog;
+import sg.bigo.live.setting.multiaccount.AccountSwitcher;
+import sg.bigo.live.util._ConstraintLayout;
+import sg.bigo.uicomponent.dialog.property.ButtonType;
+import sg.bigo.uicomponent.dialog.view.CommonDialog;
+import video.like.a92;
+import video.like.c8m;
+import video.like.cg5;
+import video.like.d6n;
+import video.like.dzd;
+~~~
+
+### sg/bigo/maillogin/verifycode/MailLoginHelper.java lines 184-223
+~~~java
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: b */
+    public final void m36823b(short s2) {
+        vca vcaVar = this.f35968z;
+        if (TextUtils.isEmpty(vcaVar.mo36864J0()) || TextUtils.isEmpty(vcaVar.mo36861G0())) {
+            pkp.z(2131891373, 1);
+            return;
+        }
+        CompatBaseActivity<?> compatBaseActivity = this.f35967y;
+        compatBaseActivity.mf(2131893378);
+        try {
+            s23.c(vcaVar.mo36861G0(), LoginLbsAuthType.PIN_CODE.intValue(), vcaVar.mo36864J0(), s2, new C12557w(s2));
+        } catch (YYServiceUnboundException unused) {
+            if (compatBaseActivity.m1()) {
+                return;
+            }
+            compatBaseActivity.S0();
+        }
+    }
+
+    /* renamed from: y */
+    public static final void m36827y(MailLoginHelper mailLoginHelper) {
+        new LoginForwardInterseptor(100, 2, false, mailLoginHelper.f35967y, (String) null).execute();
+    }
+
+    /* renamed from: z */
+    public static final void m36828z(MailLoginHelper mailLoginHelper) {
+        int iA;
+        mailLoginHelper.getClass();
+        try {
+            iA = yk3.A();
+        } catch (YYServiceUnboundException unused) {
+            iA = 0;
+        }
+        d6n.x(mailLoginHelper.f35967y.getApplicationContext(), iA, new C12571z(mailLoginHelper));
+    }
+
+    /* renamed from: a */
+    public final void m36829a() {
+~~~
+
+### sg/bigo/maillogin/pwdLogin/C12551u.java lines 1-33
+~~~java
+package sg.bigo.maillogin.pwdLogin;
+
+import android.os.IBinder;
+import android.os.RemoteException;
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.sdk.proto.lbs.LoginLbsAuthType;
+import java.util.HashMap;
+import java.util.List;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sg.bigo.arch.mvvm.PublishData;
+import sg.bigo.likee.login.EmailBusinessType;
+import sg.bigo.maillogin.pwdLogin.AbstractC12553w;
+import video.like.d9n;
+import video.like.dqa;
+import video.like.h0k;
+import video.like.hra;
+import video.like.hw2;
+import video.like.i0k;
+import video.like.iwf;
+import video.like.j0k;
+import video.like.ki3;
+import video.like.ktd;
+import video.like.kvd;
+import video.like.lh;
+import video.like.r29;
+import video.like.rd8;
+import video.like.s23;
+import video.like.t19;
+import video.like.vbs;
+~~~
+
+### sg/bigo/maillogin/pwdLogin/C12551u.java lines 177-216
+~~~java
+                if (hraVarY == null) {
+                    kvd.z(c12549a, 9, strM49216z, 100);
+                } else {
+                    try {
+                        hraVarY.od(strM49216z, 100, new hw2(c12549a));
+                    } catch (RemoteException unused) {
+                        kvd.z(c12549a, 9, strM49216z, 100);
+                    }
+                }
+            } else {
+                if (lhVar instanceof AbstractC12553w.b) {
+                    i0k i0kVarM36808y = ((AbstractC12553w.b) lhVar).m36808y();
+                    s23.b(i0kVarM36808y.m43072z(), LoginLbsAuthType.PASSWD.intValue(), i0kVarM36808y.m43070x(), i0kVarM36808y.m43071y(), "", new C12550b(i0kVarM36808y, this));
+                    return;
+                }
+                if (lhVar instanceof AbstractC12553w.v) {
+                    this.f35945v.b(Boolean.TRUE);
+                    return;
+                }
+                if (!(lhVar instanceof AbstractC12553w.u)) {
+                    if (lhVar instanceof AbstractC12553w.x) {
+                        m36792fk(((AbstractC12553w.x) lhVar).m36810y());
+                        return;
+                    } else {
+                        super.Xj(lhVar);
+                        return;
+                    }
+                }
+                r29 r29Var2 = new r29(((AbstractC12553w.u) lhVar).m36809y().m49216z(), 0, false, 4, null);
+                String strM49216z2 = r29Var2.m49216z();
+                C12549a c12549a2 = new C12549a(this, r29Var2);
+                hra hraVarY2 = vbs.Y();
+                if (hraVarY2 == null) {
+                    kvd.z(c12549a2, 9, strM49216z2, 100);
+                } else {
+                    try {
+                        hraVarY2.od(strM49216z2, 100, new hw2(c12549a2));
+                    } catch (RemoteException unused2) {
+                        kvd.z(c12549a2, 9, strM49216z2, 100);
+                    }
+~~~
+
+### sg/bigo/maillogin/pwdLogin/C12556z.java lines 1-31
+~~~java
+package sg.bigo.maillogin.pwdLogin;
+
+import com.yy.iheima.outlets.YYServiceUnboundException;
+import com.yy.sdk.proto.lbs.LoginLbsAuthType;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import sg.bigo.arch.mvvm.PublishData;
+import sg.bigo.likee.login.EmailBusinessType;
+import sg.bigo.maillogin.pwdLogin.AbstractC12553w;
+import video.like.d9n;
+import video.like.enf;
+import video.like.iwf;
+import video.like.ktd;
+import video.like.lh;
+import video.like.rd8;
+import video.like.s23;
+import video.like.t19;
+import video.like.t6m;
+import video.like.u29;
+import video.like.xmn;
+
+/* renamed from: sg.bigo.maillogin.pwdLogin.z */
+/* loaded from: /tmp/dex1/classes13.dex */
+final class C12556z extends xmn<rd8> implements rd8 {
+
+    /* renamed from: y */
+    @NotNull
+    private final sg.bigo.arch.mvvm.w<Boolean> f35965y = new sg.bigo.arch.mvvm.w<>();
+
+    /* renamed from: x */
+~~~
+
+### sg/bigo/maillogin/pwdLogin/C12556z.java lines 77-116
+~~~java
+            if (lhVar instanceof AbstractC12553w.y) {
+                u29 u29VarM36811y = ((AbstractC12553w.y) lhVar).m36811y();
+                ktd.x(u29VarM36811y.m51365z(), EmailBusinessType.TYPE_FORGET_PASSWORD.getValue(), new C12554x(u29VarM36811y, this));
+            } else {
+                if (!(lhVar instanceof AbstractC12553w.z)) {
+                    return;
+                }
+                t6m t6mVarM36812y = ((AbstractC12553w.z) lhVar).m36812y();
+                enf enfVarY = enf.y();
+                enfVarY.o("auto_fill_from", "3");
+                enfVarY.w(338);
+                this.f35964x.b(new d9n(true, 2131890675));
+                s23.b(t6mVarM36812y.m50870z(), LoginLbsAuthType.PINCODE_RESET.intValue(), t6mVarM36812y.m50868x(), t6mVarM36812y.m50869y(), t6mVarM36812y.m50867w(), new C12555y(t6mVarM36812y, this));
+            }
+        } catch (YYServiceUnboundException unused) {
+        }
+    }
+
+    @NotNull
+    /* renamed from: Zj */
+    public final sg.bigo.arch.mvvm.w<Integer> m36819Zj() {
+        return this.f35961u;
+    }
+
+    @NotNull
+    /* renamed from: ak */
+    public final sg.bigo.arch.mvvm.w<d9n> m36820ak() {
+        return this.f35964x;
+    }
+
+    @NotNull
+    /* renamed from: bk */
+    public final sg.bigo.arch.mvvm.w<t19> m36821bk() {
+        return this.f35963w;
+    }
+
+    @NotNull
+    /* renamed from: ck */
+    public final sg.bigo.arch.mvvm.w<iwf> m36822ck() {
+        return this.f35962v;
+~~~
+
+## getSecPass()
+Matches: 1
+
+### video/like/jgh.java lines 656-695
+~~~java
+        }
+        hrp.u("imsdk-message", "MyMessageManager, allUnreadWithType type=" + i + " count=" + iC + ", use time=" + (SystemClock.elapsedRealtime() - jElapsedRealtime));
+        return iC;
+    }
+
+    /* renamed from: l */
+    public static jgh m44195l() {
+        return f46510e;
+    }
+
+    /* renamed from: a */
+    public final String m44196a() {
+        return new String(SignUtil.getSecPass());
+    }
+
+    /* renamed from: b */
+    public final sg.bigo.sdk.message.service.z m44197b() {
+        try {
+            return vbs.g0();
+        } catch (YYServiceUnboundException unused) {
+            return null;
+        }
+    }
+
+    /* renamed from: h */
+    public final pm4 m44198h() {
+        return this.f46512a;
+    }
+
+    /* renamed from: i */
+    public final qlg m44199i() {
+        return this.f46517v;
+    }
+
+    /* renamed from: j */
+    public final ze9 m44200j() {
+        return this.f46519x;
+    }
+
+    /* renamed from: k */
+~~~
+
+## getClientInfo
+Matches: 0
+
+## antibanClient
+Matches: 3
+
+### video/like/ghi.java lines 210-249
+~~~java
+        String str = this.f43371y;
+        int i2 = this.f43370x;
+        byte[] bArr = this.f43369w;
+        String str2 = this.f43368v;
+        String str3 = this.f43367u;
+        String str4 = this.f43357b;
+        int i3 = this.f43358c;
+        int i4 = this.f43359d;
+        int i5 = this.f43360f;
+        short s2 = this.f43361g;
+        String str5 = this.f43362h;
+        byte b = this.f43363i;
+        return " PCS_64EmailLoginReq{seqId=" + i + ",email=" + str + ",authtype=" + i2 + ",salt=" + bArr + ",encryptedPasswd=" + str2 + ",pinCode=" + str3 + ",devName=" + str4 + ",clientVersionCode=" + i3 + ",sdkVersion=" + i4 + ",userFlag=" + i5 + ",auxFlag=" + ((int) s2) + ",auxData=" + str5 + ",linkedStep=" + ((int) b) + ",clientInfo=" + this.f43364j + ",antibanClient=" + this.f43365k + ",extraClientInfo=" + this.f43366l + "}";
+    }
+
+    /* renamed from: u */
+    public final short m42035u() {
+        return this.f43361g;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f43372z = byteBuffer.getInt();
+            this.f43371y = b1l.z(byteBuffer);
+            this.f43370x = byteBuffer.getInt();
+            byte[] bArrK = h1l.k(byteBuffer);
+            Intrinsics.checkNotNullExpressionValue(bArrK, "unMarshallByteArray(...)");
+            this.f43369w = bArrK;
+            this.f43368v = b1l.z(byteBuffer);
+            this.f43367u = b1l.z(byteBuffer);
+            this.f43357b = b1l.z(byteBuffer);
+            this.f43358c = byteBuffer.getInt();
+            this.f43359d = byteBuffer.getInt();
+            this.f43360f = byteBuffer.getInt();
+            this.f43361g = byteBuffer.getShort();
+            this.f43362h = b1l.z(byteBuffer);
+            this.f43363i = byteBuffer.get();
+            this.f43364j.unmarshall(byteBuffer);
+~~~
+
+### video/like/ihi.java lines 152-191
+~~~java
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + IProtocolCompat32.z.z(this.f45435d, true) + 4 + IProtocolCompat32.z.z(this.f45437g, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        int i = this.f45443z;
+        String str = this.f45442y;
+        String str2 = this.f45441x;
+        String str3 = this.f45440w;
+        String str4 = this.f45439v;
+        byte[] bArr = this.f45438u;
+        byte b = this.f45433b;
+        return " PCS_64EmailRegisterReq{seqId=" + i + ",email=" + str + ",devName=" + str2 + ",pincodeCookie=" + str3 + ",userPasswd=" + str4 + ",salt=" + bArr + ",linkedStep=" + ((int) b) + ",clientInfo=" + this.f45434c + ",extraClientInfo=" + this.f45435d + ",clientVersionCode=" + this.f45436f + ",antibanClient=" + this.f45437g + "}";
+    }
+
+    /* renamed from: u */
+    public final void m43423u(@NotNull bd0 bd0Var) {
+        Intrinsics.checkNotNullParameter(bd0Var, "<set-?>");
+        this.f45437g = bd0Var;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f45443z = byteBuffer.getInt();
+            this.f45442y = b1l.z(byteBuffer);
+            this.f45441x = b1l.z(byteBuffer);
+            this.f45440w = b1l.z(byteBuffer);
+            this.f45439v = b1l.z(byteBuffer);
+            byte[] bArrK = h1l.k(byteBuffer);
+            Intrinsics.checkNotNullExpressionValue(bArrK, "unMarshallByteArray(...)");
+            this.f45438u = bArrK;
+            this.f45433b = byteBuffer.get();
+            this.f45434c.unmarshall(byteBuffer);
+            this.f45435d.unmarshall(byteBuffer);
+            this.f45436f = byteBuffer.getInt();
+            this.f45437g.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+~~~
+
+### video/like/chi.java lines 127-166
+~~~java
+        zVar.getClass();
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + 4 + IProtocolCompat32.z.z(this.f38836d, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        String str = this.f38842z;
+        int i = this.f38841y;
+        String str2 = this.f38840x;
+        byte b = this.f38839w;
+        byte b2 = this.f38838v;
+        byte b3 = this.f38837u;
+        return " PCS_64CheckEmailPinCodeReq{email=" + str + ",seqId=" + i + ",pinCode=" + str2 + ",businesstype=" + ((int) b) + ",needSalt=" + ((int) b2) + ",linkedStep=" + ((int) b3) + ",clientInfo=" + this.f38834b + ",clientVersionCode=" + this.f38835c + ",antibanClient=" + this.f38836d + "}";
+    }
+
+    /* renamed from: u */
+    public final void m39330u(@NotNull bd0 bd0Var) {
+        Intrinsics.checkNotNullParameter(bd0Var, "<set-?>");
+        this.f38836d = bd0Var;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f38842z = b1l.z(byteBuffer);
+            this.f38841y = byteBuffer.getInt();
+            this.f38840x = b1l.z(byteBuffer);
+            this.f38839w = byteBuffer.get();
+            this.f38838v = byteBuffer.get();
+            this.f38837u = byteBuffer.get();
+            this.f38834b.unmarshall(byteBuffer);
+            this.f38835c = byteBuffer.getInt();
+            this.f38836d.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+        }
+    }
+
+    public final int uri() {
+~~~
+
+## extraClientInfo
+Matches: 2
+
+### video/like/ghi.java lines 210-249
+~~~java
+        String str = this.f43371y;
+        int i2 = this.f43370x;
+        byte[] bArr = this.f43369w;
+        String str2 = this.f43368v;
+        String str3 = this.f43367u;
+        String str4 = this.f43357b;
+        int i3 = this.f43358c;
+        int i4 = this.f43359d;
+        int i5 = this.f43360f;
+        short s2 = this.f43361g;
+        String str5 = this.f43362h;
+        byte b = this.f43363i;
+        return " PCS_64EmailLoginReq{seqId=" + i + ",email=" + str + ",authtype=" + i2 + ",salt=" + bArr + ",encryptedPasswd=" + str2 + ",pinCode=" + str3 + ",devName=" + str4 + ",clientVersionCode=" + i3 + ",sdkVersion=" + i4 + ",userFlag=" + i5 + ",auxFlag=" + ((int) s2) + ",auxData=" + str5 + ",linkedStep=" + ((int) b) + ",clientInfo=" + this.f43364j + ",antibanClient=" + this.f43365k + ",extraClientInfo=" + this.f43366l + "}";
+    }
+
+    /* renamed from: u */
+    public final short m42035u() {
+        return this.f43361g;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f43372z = byteBuffer.getInt();
+            this.f43371y = b1l.z(byteBuffer);
+            this.f43370x = byteBuffer.getInt();
+            byte[] bArrK = h1l.k(byteBuffer);
+            Intrinsics.checkNotNullExpressionValue(bArrK, "unMarshallByteArray(...)");
+            this.f43369w = bArrK;
+            this.f43368v = b1l.z(byteBuffer);
+            this.f43367u = b1l.z(byteBuffer);
+            this.f43357b = b1l.z(byteBuffer);
+            this.f43358c = byteBuffer.getInt();
+            this.f43359d = byteBuffer.getInt();
+            this.f43360f = byteBuffer.getInt();
+            this.f43361g = byteBuffer.getShort();
+            this.f43362h = b1l.z(byteBuffer);
+            this.f43363i = byteBuffer.get();
+            this.f43364j.unmarshall(byteBuffer);
+~~~
+
+### video/like/ihi.java lines 152-191
+~~~java
+        return iZ + IProtocolCompat32.z.z(t13Var, true) + IProtocolCompat32.z.z(this.f45435d, true) + 4 + IProtocolCompat32.z.z(this.f45437g, true);
+    }
+
+    @NotNull
+    public final String toString() {
+        int i = this.f45443z;
+        String str = this.f45442y;
+        String str2 = this.f45441x;
+        String str3 = this.f45440w;
+        String str4 = this.f45439v;
+        byte[] bArr = this.f45438u;
+        byte b = this.f45433b;
+        return " PCS_64EmailRegisterReq{seqId=" + i + ",email=" + str + ",devName=" + str2 + ",pincodeCookie=" + str3 + ",userPasswd=" + str4 + ",salt=" + bArr + ",linkedStep=" + ((int) b) + ",clientInfo=" + this.f45434c + ",extraClientInfo=" + this.f45435d + ",clientVersionCode=" + this.f45436f + ",antibanClient=" + this.f45437g + "}";
+    }
+
+    /* renamed from: u */
+    public final void m43423u(@NotNull bd0 bd0Var) {
+        Intrinsics.checkNotNullParameter(bd0Var, "<set-?>");
+        this.f45437g = bd0Var;
+    }
+
+    /* JADX INFO: Thrown type has an unknown type hierarchy: sg.bigo.svcapi.proto.InvalidProtocolData */
+    public final void unmarshall(@NotNull ByteBuffer byteBuffer) throws InvalidProtocolData {
+        Intrinsics.checkNotNullParameter(byteBuffer, "inByteBuffer");
+        try {
+            this.f45443z = byteBuffer.getInt();
+            this.f45442y = b1l.z(byteBuffer);
+            this.f45441x = b1l.z(byteBuffer);
+            this.f45440w = b1l.z(byteBuffer);
+            this.f45439v = b1l.z(byteBuffer);
+            byte[] bArrK = h1l.k(byteBuffer);
+            Intrinsics.checkNotNullExpressionValue(bArrK, "unMarshallByteArray(...)");
+            this.f45438u = bArrK;
+            this.f45433b = byteBuffer.get();
+            this.f45434c.unmarshall(byteBuffer);
+            this.f45435d.unmarshall(byteBuffer);
+            this.f45436f = byteBuffer.getInt();
+            this.f45437g.unmarshall(byteBuffer);
+        } catch (BufferUnderflowException e) {
+            throw new InvalidProtocolData(e);
+~~~
