@@ -91,8 +91,8 @@ Java.perform(function () {
     log('hooked OkHttp Request.Builder.build');
   } catch (e) { log('OkHttp request hook unavailable: ' + e); }
 
-  // Retrofit/OkHttp JSON body, only inspect relevant field names; never dump
-  // arbitrary response bodies, headers, cookies, or account data.
+  // Retrofit/OkHttp JSON body. Cover both string() and bytes(): some converters
+  // consume bytes directly. The original return value is passed through unchanged.
   try {
     const Body = Java.use('okhttp3.ResponseBody');
     const stringMethod = Body.string.overload();
@@ -103,6 +103,44 @@ Java.perform(function () {
     };
     log('hooked OkHttp ResponseBody.string');
   } catch (e) { log('OkHttp response hook unavailable: ' + e); }
+
+  try {
+    const Body = Java.use('okhttp3.ResponseBody');
+    const bytesMethod = Body.bytes.overload();
+    bytesMethod.implementation = function () {
+      const data = bytesMethod.call(this);
+      try {
+        const JString = Java.use('java.lang.String');
+        extractVideoFields(String(JString.$new(data, 'UTF-8')), 'OkHttp.ResponseBody.bytes');
+      } catch (_) {}
+      return data;
+    };
+    log('hooked OkHttp ResponseBody.bytes');
+  } catch (e) { log('OkHttp bytes hook unavailable: ' + e); }
+
+  // Cronet is a common alternative transport in Chromium-based Android apps.
+  // Log the request URL at construction; do not intercept TLS or body buffers.
+  try {
+    const Engine = Java.use('org.chromium.net.CronetEngine');
+    const create = Engine.newUrlRequestBuilder.overload(
+      'java.lang.String', 'org.chromium.net.UrlRequest$Callback', 'java.util.concurrent.Executor');
+    create.implementation = function (url, callback, executor) {
+      inspectRequest(url, 'Cronet.newUrlRequestBuilder');
+      return create.call(this, url, callback, executor);
+    };
+    log('hooked CronetEngine.newUrlRequestBuilder');
+  } catch (e) { log('Cronet hook unavailable: ' + e); }
+
+  // WebView embedded pages can issue their own requests outside the app API client.
+  try {
+    const WebView = Java.use('android.webkit.WebView');
+    const loadUrl = WebView.loadUrl.overload('java.lang.String');
+    loadUrl.implementation = function (url) {
+      inspectRequest(url, 'WebView.loadUrl');
+      return loadUrl.call(this, url);
+    };
+    log('hooked WebView.loadUrl');
+  } catch (e) { log('WebView hook unavailable: ' + e); }
 
   // Android MediaPlayer final source URI.
   try {
@@ -117,22 +155,15 @@ Java.perform(function () {
 
   // ExoPlayer / Media3 HTTP data source. DataSpec.uri is the URL actually
   // passed to the media transport, often after manifest resolution.
-  [
-    'com.google.android.exoplayer2.upstream.DefaultHttpDataSource',
-    'androidx.media3.datasource.DefaultHttpDataSource'
-  ].forEach(function (name) {
-    try {
-      const C = Java.use(name);
-      const open = C.open.overload('com.google.android.exoplayer2.upstream.DataSpec');
-      open.implementation = function (spec) {
-        try { inspectMedia(spec.uri.toString(), name + '.open'); } catch (_) {}
-        return open.call(this, spec);
-      };
-      log('hooked ' + name);
-    } catch (_) {
-      // Media3 uses a different DataSpec class; handled below.
-    }
-  });
+  try {
+    const C = Java.use('com.google.android.exoplayer2.upstream.DefaultHttpDataSource');
+    const open = C.open.overload('com.google.android.exoplayer2.upstream.DataSpec');
+    open.implementation = function (spec) {
+      try { inspectMedia(spec.uri.toString(), 'ExoPlayer.DefaultHttpDataSource.open'); } catch (_) {}
+      return open.call(this, spec);
+    };
+    log('hooked ExoPlayer DefaultHttpDataSource');
+  } catch (e) { log('ExoPlayer hook unavailable: ' + e); }
 
   // Media3 DataSpec overload.
   try {
