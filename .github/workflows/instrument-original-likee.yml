@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "instrumentation/**"
+      - "tools/likee-runtime-inspector.js"
+      - "docs/rooted-runtime-inspection.md"
       - ".github/workflows/instrument-original-likee.yml"
 
 permissions:
