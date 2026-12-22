@@ -1,0 +1,67 @@
+# Server-hosted Likee video URL path audit — 2026-12-22
+
+## Executive finding
+
+The available evidence points to a server-side limitation in Likee's public REST path, not a missing MP4 field name alone.
+
+The current client has these observed results:
+
+- `videoApi/getUserVideo`: returns profile video metadata, but the tested response has `videoUrl: null`.
+- `videoApi/getVideoInfo`: tested with a post ID; returns Likee error code `52010` (`system busy`).
+- `videoApi/getSquareVideos`: tested; also returns `52010`.
+- `RecommendApi/getProducerList`: succeeds, but provides author/profile data rather than a playable media URL.
+- Public video HTML page: tested with iPhone and Android user agents; generic unavailable page and no extractable MP4.
+
+The app's current resolver already tries the detail endpoint and both public HTML variants. Therefore adding more aliases for `videoUrl` cannot fix the confirmed null/error responses.
+
+## Independent corroboration
+
+The public `yt-dlp` Likee extractor uses `getUserVideo` to enumerate post IDs, then delegates each post to the video-page extractor. Its current source does not establish a second public API route that reliably returns MP4 URLs.
+
+A third-party Apify Likee scraper page, last modified around October 2026 and describing tests on 2026-09-20, reports that the public website JSON API still returns metadata but no playable `videoUrl`; it specifically says `getVideoInfo` returns an error for every tested video. This is independent community evidence, not an official Likee statement and not a substitute for testing the target account.
+
+Historical evidence must be kept separate: the 2021 `likee.cr` fixtures contain working `videoUrl` and `download_url` values from old `getUserVideo` responses. They prove that these fields existed historically; they do not prove that the current service still populates them.
+
+## Newly added parser coverage
+
+The REST list parser previously inspected only top-level fields:
+
+- `videoUrl`, `video_url`
+- `videoWaterUrl`, `video_water_url`
+- `videoNoWaterUrl`, `video_no_water_url`
+- `playUrl`, `play_url`
+
+The parser now also checks `downloadUrl` and `download_url`, and recursively checks nested objects for the same known media fields. This is a safe compatibility improvement for any response shape that actually includes a media URL.
+
+It does not fabricate a URL and does not synthesize CDN paths from a post ID. If Likee omits the media field or returns `null`, the parser still returns no playable URL.
+
+Commit: `cd3fff5a42779f7911d38eb7909a794a893d5b8e`.
+
+## Candidate routes found in older public wrappers
+
+An archived community wrapper documents these public routes:
+
+- `videoApi/getEventVideo`
+- `videoApi/getMusicVideo`
+- `searchApi/searchVideo`
+- `official_website/WebView/getProfileDetail`
+- `official_website/WebView/getTopicDetail`
+
+The wrapper documents them as discovery/metadata methods, not as a guaranteed media-URL resolver. No current evidence shows that they return playable URLs when `getUserVideo` omits them. The old wrapper also demonstrates that a Likee short share page can embed a `video_url` value in a head script, but the short share URL/hash is not derivable from a numeric post ID based on the checked evidence.
+
+These routes should not be wired as a guessed fallback until an actual current response demonstrates a server-hosted MP4 URL.
+
+## Decision
+
+The public REST-only route has not yielded a server-hosted video URL under the tested conditions. The next technically credible route remains the original app's internal media RPC path, `PCS_KKBatchGetVideoPost`, whose response model contains `VideoPost.videoUrl`. That requires restoring its YY/PCS transport/session context and the signing/session dependencies; it is not equivalent to adding another public REST path.
+
+No local-cache route is considered here.
+
+## Status
+
+- Current REST endpoint behavior: observed in the project diagnostics.
+- Expanded nested-field parser: committed; CI build pending.
+- Independent public evidence of current REST URL omission: found, community source, not official.
+- Working current public REST MP4 route: not identified.
+- Original internal PCS media RPC: protocol identified, transport not restored.
+- Runtime verification of the new parser against a live current Likee response: not performed.
