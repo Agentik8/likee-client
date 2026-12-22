@@ -123,3 +123,17 @@ The second factory export resolves the exact branch logic in `video.like.ttd.F(.
 The app-side setup log labels `std.w` as `isEnableProtoX` and assigns it from `e2l.y()`; the factory's process type argument is supplied from `tip.r()` by `sg.bigo.titan.w.c(std)`.
 
 This proves the selector logic and identifies the ProtoX implementation for the (enabled, processType=1, ProtoX-loaded) branch. It does **not** prove which branch was active in a particular run: static APK analysis does not reveal the runtime value of `e2l.y()`, `tip.r()`, or `ProtoXImpl.K()`. Therefore the actual selected provider for the captured app process remains unconfirmed without runtime state/logs. The app code also obtains `qtd.o()` from the returned `qtd`; the ProtoX wrapper is the concrete `asa` sender used by the ProtoX implementation, but the selected `qtd.o()` instance is branch-dependent.
+
+
+## ProtoX enablement default and configuration source (2026-12-22)
+
+The completed Titan factory trace also exports the static initializer of `video.like.e2l`:
+
+- It reads integer configuration `v_app_status/use_protox_config` through `video.like.mgn.z(...)`.
+- The default value passed to the configuration lookup is integer `0`.
+- `e2l.y()` returns true only when the resolved integer equals `2`; otherwise it returns false.
+- `cas` places `e2l.y()` into `std.w` as `isEnableProtoX`, and `ttd.F` uses that boolean to choose the legacy `el0` path or a ProtoX branch.
+
+This establishes the **static default** as ProtoX disabled unless the configuration provider supplies value 2. It does not establish the effective value in a real app process: `mgn.z` may resolve a remotely or locally overridden configuration, and the static APK does not contain the runtime result. The process type is separately passed from `tip.r()`; its effective value also remains unknown.
+
+Next static target: trace `mgn.z` and the config key `v_app_status/use_protox_config` to determine its persistence/remote-update sources, and trace the builder that populates `tip.v` (the process type). No runtime branch is claimed.
