@@ -36,6 +36,74 @@ jobs:
           mkdir -p out
           apktool d -f /tmp/likee.apk -o out/apktool
           /opt/jadx/bin/jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk || test -d out/jadx/sources
+      - name: Export original manifest and YY/PCS service SDK inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p analysis
+          cp out/apktool/AndroidManifest.xml analysis/original-likee-AndroidManifest.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('out/jadx/sources')
+          patterns=[
+            re.compile(r'YYService|YYServiceUnboundException|onYYServiceBound|onYYServiceUnbound'),
+            re.compile(r'PCS_KKBatchGetVideoPost|welog_http2yy_ex|IProtocolCompat32|ProtocolCompat'),
+            re.compile(r'\b(bindService|ServiceConnection|unbindService)\b'),
+            re.compile(r'\b(vbs|ktd|s23|mba|bmk|enh|yk3)\.(A|G|x|z|c|v|w|D|W)\s*\('),
+            re.compile(r'com\.yy\.iheima\.outlets|sg\.bigo\.svcapi|sg\.bigo\.sdk\.protox'),
+          ]
+          hits=[]
+          for p in root.rglob('*.java'):
+            try: s=p.read_text(errors='ignore')
+            except OSError: continue
+            matched=[x.pattern for x in patterns if x.search(s)]
+            if matched: hits.append((p,s,matched))
+          out=['# Original Likee APK: manifest and YY/PCS service SDK inventory','',
+               'Reference APK: Likee 5.52.1 (versionCode 7347)','',
+               '## Manifest component inventory','']
+          import xml.etree.ElementTree as ET
+          manifest=ET.parse('out/apktool/AndroidManifest.xml').getroot()
+          ns={'a':'http://schemas.android.com/apk/res/android'}
+          app=manifest.find('application')
+          for tag in ['activity','activity-alias','service','receiver','provider']:
+            for el in app.findall(tag):
+              name=el.get('{http://schemas.android.com/apk/res/android}name','')
+              exported=el.get('{http://schemas.android.com/apk/res/android}exported','(implicit)')
+              actions=[x.get('{http://schemas.android.com/apk/res/android}name','') for f in el.findall('intent-filter') for x in f.findall('action')]
+              out.append(f'- {tag}: {name}; exported={exported}; actions={actions}')
+          out += ['',f'## Decompiled source matches ({len(hits)} files)','']
+          for p,s,matched in sorted(hits,key=lambda x:str(x[0])):
+            out += [f'### {p.relative_to(root)}','Matched: '+', '.join(matched),'~~~java']
+            lines=s.splitlines()
+            selected=set()
+            for i,line in enumerate(lines):
+              if any(rx.search(line) for rx in patterns):
+                selected.update(range(max(0,i-8),min(len(lines),i+18)))
+            last=-2
+            for i in sorted(selected):
+              if i>last+1: out.append('...')
+              out.append(lines[i][:500]); last=i
+            out += ['~~~','']
+          out += ['## Exact bridge class files','']
+          for name in ['vbs.java','ktd.java','s23.java','mba.java','bmk.java','d6n.java','enh.java','yk3.java']:
+            found=list(root.rglob(name))
+            out.append(f'### {name}: {len(found)} definition file(s)')
+            for p in found:
+              out += [f'- {p.relative_to(root)}']
+              if name in {'vbs.java','ktd.java','s23.java','mba.java','enh.java'}:
+                out += ['~~~java',p.read_text(errors='ignore')[:40000],'~~~']
+            out.append('')
+          Path('analysis/original-likee-service-sdk-inventory.md').write_text('\n'.join(out)[:1800000])
+          print(f'Exported manifest and {len(hits)} source match groups')
+          PY
+      - name: Commit original service SDK inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/original-likee-AndroidManifest.xml analysis/original-likee-service-sdk-inventory.md
+          git commit -m "Export original Likee manifest and service SDK inventory" || exit 0
+          git push
       - name: Export Java and smali signing call chain
         shell: bash
         run: |
