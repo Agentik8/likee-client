@@ -8,7 +8,11 @@ not modify requests, responses, TLS, player state, or authentication.
 
 - Likee API request paths used by the original app.
 - Selected JSON fields when OkHttp exposes a response through
-  `ResponseBody.string()` (for example `videoUrl`, `video_url`, `playUrl`).
+  `ResponseBody.string()` or `ResponseBody.bytes()` (for example `videoUrl`,
+  `video_url`, `playUrl`).
+- Cronet request URLs at `CronetEngine.newUrlRequestBuilder` (URL only; no
+  response-body capture).
+- WebView top-level `loadUrl` navigations.
 - The media URL handed to Android MediaPlayer or supported ExoPlayer /
   Media3 HTTP data sources.
 
@@ -64,8 +68,9 @@ Signed URLs can expire and may be bound to a device/session.
 
 ## Coverage limits
 
-This first pass hooks common Java paths: OkHttp, Android MediaPlayer,
-ExoPlayer/Media3 HTTP data sources, and URLConnection. It will not see native
-C/C++ networking, Cronet, custom JNI transports, or every obfuscated player
-wrapper. A missing log line is not proof that the original app did not make
+This first pass hooks common Java paths: OkHttp, Cronet request construction,
+WebView top-level navigation, Android MediaPlayer, ExoPlayer/Media3 HTTP data
+sources, and URLConnection. It does not capture Cronet response bodies or
+WebView subresource requests. It will not see native C/C++ networking, custom
+JNI transports, or every obfuscated player wrapper. A missing log line is not proof that the original app did not make
 the request. The script is diagnostic, not an extractor and not an APK patch.
