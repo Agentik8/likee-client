@@ -108,3 +108,18 @@ The concrete-class export reveals a second, app-side Linkd implementation that m
 - Separately, `sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y` directly implements `asa` and sends through `sg.bigo.protox.y.p(...)`.
 
 Therefore, the earlier statement that the ProtoX wrapper is a concrete compatible sender remains true, but it does not establish that it is the selected sender. The Titan factory `ttd.F(...)` must be inspected to distinguish direct ProtoX wrapper from the app-side `q5e/lh1` path. The second focused factory export is run `51004284726`.
+
+
+## Titan factory branch condition recovered (2026-12-22)
+
+The second factory export resolves the exact branch logic in `video.like.ttd.F(..., std, ..., processType)`. The returned `qtd` implementation is selected as follows:
+
+- If `std.w == false` (the `isEnableProtoX` configuration flag), the factory constructs `video.like.el0` (legacy LBS/Linkd path).
+- If `std.w == true` and `processType == 1`, it calls `ProtoXImpl.K()`. When that gate is true, it constructs `sg.bigo.titan.lbslinkd.protox.ProtoXImpl`; when false, it logs `createLbsLinkd but protox so load fail` and falls back to `el0`.
+- If `std.w == true` and `processType == 2`, it constructs `sg.bigo.titan.lbslinkd.protoxipc.ProtoXIpcUiImpl`.
+- If `std.w == true` and `processType == 3`, it checks `ProtoXImpl.K()`; on true it constructs `video.like.g2l`, otherwise falls back to `el0`.
+- Any other process type throws an unknown-process-type exception.
+
+The app-side setup log labels `std.w` as `isEnableProtoX` and assigns it from `e2l.y()`; the factory's process type argument is supplied from `tip.r()` by `sg.bigo.titan.w.c(std)`.
+
+This proves the selector logic and identifies the ProtoX implementation for the (enabled, processType=1, ProtoX-loaded) branch. It does **not** prove which branch was active in a particular run: static APK analysis does not reveal the runtime value of `e2l.y()`, `tip.r()`, or `ProtoXImpl.K()`. Therefore the actual selected provider for the captured app process remains unconfirmed without runtime state/logs. The app code also obtains `qtd.o()` from the returned `qtd`; the ProtoX wrapper is the concrete `asa` sender used by the ProtoX implementation, but the selected `qtd.o()` instance is branch-dependent.
