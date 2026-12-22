@@ -65,3 +65,10 @@ No local-cache route is considered here.
 - Working current public REST MP4 route: not identified.
 - Original internal PCS media RPC: protocol identified, transport not restored.
 - Runtime verification of the new parser against a live current Likee response: not performed.
+
+
+## Share-link route correction — 2026-12-22
+
+A fresh review of current third-party Likee scraper documentation distinguishes creator-feed records from Share-link records. Creator feeds provide metadata/post IDs but do not include Share URLs or direct video files; Share-link inputs can expose a direct MP4. This is consistent across multiple independent scraper descriptions, but remains third-party evidence rather than an official Likee contract. The repository already supports pasting a Likee URL into the main input: `MainActivity.search()` passes it to `PlayerActivity` as `shareUrl`, and the player calls `Api.resolveInputUrl()` / `Api.resolveShareUrl()`. The attempted extra `shareUrl` property on profile-feed records was therefore unsupported by the observed schema and was removed in commit `9cc4e92a51f282df63b483a587b16b6da921fd16`. See [corrected Share-link audit](share-url-server-media-fallback-2026-12-22.md).
+
+The full authentication DEX export workflow also completed successfully. Its inventory confirms that the concrete `ktd`, `s23`, `vbs`, and `mba` bridge definitions are absent from both checked-in DEX archives, despite many UI call sites. This leaves the original internal PCS/YY media RPC as the most promising automatic profile-playback path, but its transport/service bootstrap remains a hard blocker. See [PCS/LBS bridge boundary audit](pcs-lbs-binder-bridge-boundary-2026-12-22.md).
