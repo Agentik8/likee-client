@@ -99,10 +99,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
           git add analysis/original-likee-AndroidManifest.xml analysis/original-likee-service-sdk-inventory.md
-          git commit -m "Export original Likee manifest and service SDK inventory" || exit 0
-          git pull --rebase origin main
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Export original Likee manifest and service SDK inventory"
+            git push
+          fi
       - name: Export exact YYService and profile PCS source definitions
         shell: bash
         run: |
@@ -142,10 +145,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
           git add analysis/original-likee-yyservice-core-source.md
-          git commit -m "Export YYService and profile PCS source extracts" || exit 0
-          git pull --rebase origin main
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Export YYService and profile PCS source extracts"
+            git push
+          fi
       - name: Export PCS dispatcher smali and VideoPost media fields
         shell: bash
         run: |
@@ -195,10 +201,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
           git add analysis/profile-video-dispatch-followup-2026-12-22.md
-          git commit -m "Export PCS dispatcher smali and VideoPost media fields" || exit 0
-          git pull --rebase origin main
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Export PCS dispatcher smali and VideoPost media fields"
+            git push
+          fi
       - name: Export Java and smali signing call chain
         shell: bash
         run: |
