@@ -4546,6 +4546,1109 @@ final class f9a implements doh {
 
 ~~~
 
+### video/like/h6a.java
+~~~java
+package video.like;
+
+import android.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+import m.x.common.utils.Utils;
+import video.like.khg;
+import video.like.l4m;
+import video.like.o8a;
+import video.like.sd8;
+
+/* loaded from: classes8.dex */
+public final class h6a {
+
+    /* renamed from: x, reason: collision with root package name */
+    public static final /* synthetic */ int f13951x = 0;
+    private static qjl y;
+    private static final khg z;
+
+    static {
+        khg.v.getClass();
+        khg.z.y("text/plain; charset=utf-8");
+        z = khg.z.y("application/json");
+        khg.z.y("image/jpeg");
+        khg.z.y("video/mp4");
+        khg.z.y("image/webp");
+        khg.z.y("audio/mpeg3");
+    }
+
+    public static void w(String str, b5i b5iVar) {
+        long currentTimeMillis = System.currentTimeMillis() / 1000;
+        String w = sr4.w("http://data.calldev.bigo.sg/Statistic/statistic.php?signature=", Utils.Y("12da478c-079a-11e7-93ae-92361f002671:MTJkYTQ3OGMtMDc5YS0xMWU3LTkzYWUtOTIzNjFmMDAyNjcx:" + currentTimeMillis));
+        String encodeToString = Base64.encodeToString(("12da478c-079a-11e7-93ae-92361f002671:" + currentTimeMillis).getBytes(), 2);
+        HashMap hashMap = new HashMap(1);
+        hashMap.put("Authorization", encodeToString);
+        ((sp9) s7n.z(sp9.class)).g(w, q4m.create(z, str), hashMap, new g6a(b5iVar));
+    }
+
+    public static void x(HashMap hashMap, b5i b5iVar) {
+        sd8.z zVar = new sd8.z();
+        if (!u7e.x(hashMap)) {
+            for (Map.Entry entry : hashMap.entrySet()) {
+                String str = (String) entry.getValue();
+                String str2 = (String) entry.getKey();
+                if (str == null) {
+                    str = "";
+                }
+                zVar.y(str2, str);
+            }
+        }
+        l4m.z e = new a5m().e("https://likee.video/app/music/submit");
+        e.v("User-Agent", hx4.z);
+        e.b(zVar.x());
+        qjl z2 = ((sp9) s7n.z(sp9.class)).a().z(e.y());
+        y = z2;
+        z2.h(new f6a(b5iVar));
+    }
+
+    public static void y() {
+        qjl qjlVar = y;
+        if (qjlVar == null) {
+            return;
+        }
+        if (qjlVar.p()) {
+            y = null;
+        } else {
+            if (y.isCanceled()) {
+                return;
+            }
+            y.cancel();
+            y = null;
+        }
+    }
+
+    public static l4m z(String str, String str2, o8a.z zVar) {
+        q4m create = q4m.create(z, str2);
+        l4m.z e = new a5m().e(str);
+        e.d(Object.class, zVar);
+        e.v("User-Agent", hx4.z);
+        e.b(create);
+        return e.y();
+    }
+}
+
+~~~
+
+### video/like/sp9.java
+~~~java
+package video.like;
+
+import androidx.annotation.NonNull;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+/* loaded from: classes8.dex */
+public interface sp9 extends p9b {
+    t2i a();
+
+    void b(@NonNull String str, @NonNull f6h f6hVar, b5i b5iVar);
+
+    t2i d();
+
+    m8m f(@NonNull String str) throws IOException;
+
+    void g(@NonNull String str, @NonNull q4m q4mVar, Map<String, String> map, @NonNull ue2 ue2Var);
+
+    void i(@NonNull String str, b5i b5iVar);
+
+    t2i j();
+
+    t2i l();
+
+    m8m v(@NonNull p4m p4mVar) throws IOException;
+
+    void w(@NonNull String str, @NonNull ue2 ue2Var);
+
+    void x(int i, @NonNull HashMap hashMap);
+
+    m8m y(@NonNull t2i t2iVar, @NonNull String str, @NonNull p4m p4mVar, Map map) throws IOException;
+}
+
+~~~
+
+### video/like/mba.java
+~~~java
+package video.like;
+
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.yy.sdk.protocol.userinfo.AppUserInfoMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import video.like.dma;
+import video.like.dqa;
+import video.like.kba;
+import video.like.lwa;
+import video.like.nma;
+import video.like.o7b;
+import video.like.pdb;
+import video.like.s7b;
+import video.like.vla;
+
+/* loaded from: classes3.dex */
+public interface mba extends IInterface {
+
+    public static abstract class z extends Binder implements mba {
+
+        /* renamed from: video.like.mba$z$z, reason: collision with other inner class name */
+        private static class C1404z implements mba {
+            private IBinder z;
+
+            C1404z(IBinder iBinder) {
+                this.z = iBinder;
+            }
+
+            @Override // video.like.mba
+            public final void B6(int i, int i2, String str, int[] iArr, String[] strArr, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeInt(i);
+                    obtain.writeInt(i2);
+                    obtain.writeString(str);
+                    obtain.writeIntArray(iArr);
+                    obtain.writeStringArray(strArr);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(10, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void D6(int i, int i2, String str, String str2, String str3, int i3, String str4, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeInt(i);
+                    obtain.writeInt(i2);
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    obtain.writeString(str3);
+                    obtain.writeInt(i3);
+                    obtain.writeString(str4);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(13, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void Ha(int i, int i2, String str, String str2, String str3, int i3, String str4, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeInt(i);
+                    obtain.writeInt(i2);
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    obtain.writeString(str3);
+                    obtain.writeInt(i3);
+                    obtain.writeString(str4);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(15, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void K6(String str, lwa lwaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeString(str);
+                    obtain.writeStrongInterface(lwaVar);
+                    this.z.transact(34, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void P3(int[] iArr, ArrayList arrayList, lwa lwaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeIntArray(iArr);
+                    obtain.writeList(arrayList);
+                    obtain.writeStrongInterface(lwaVar);
+                    this.z.transact(24, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void Qb(int[] iArr, lwa lwaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeIntArray(iArr);
+                    obtain.writeStrongInterface(lwaVar);
+                    this.z.transact(14, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void S6(AppUserInfoMap appUserInfoMap) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    if (appUserInfoMap != null) {
+                        obtain.writeInt(1);
+                        appUserInfoMap.writeToParcel(obtain, 0);
+                    } else {
+                        obtain.writeInt(0);
+                    }
+                    this.z.transact(28, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void V6(int i, HashMap hashMap, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeInt(0);
+                    obtain.writeMap(hashMap);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(23, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void aa(int i) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeInt(i);
+                    this.z.transact(30, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // android.os.IInterface
+            public final IBinder asBinder() {
+                return this.z;
+            }
+
+            @Override // video.like.mba
+            public final void c3(long j, int i, byte b, byte b2, pdb pdbVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeLong(j);
+                    obtain.writeInt(i);
+                    obtain.writeByte((byte) 0);
+                    obtain.writeByte(b2);
+                    obtain.writeStrongInterface(pdbVar);
+                    this.z.transact(7, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void cd(String str, String str2, String str3, String str4, byte b, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeString(str);
+                    obtain.writeString(str2);
+                    obtain.writeString(str3);
+                    obtain.writeString(str4);
+                    obtain.writeByte(b);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(33, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void id(o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(27, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void jg(int i, byte b, long j, dma dmaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeInt(i);
+                    obtain.writeByte(b);
+                    obtain.writeLong(j);
+                    obtain.writeStrongInterface(dmaVar);
+                    this.z.transact(11, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void l9(String str, byte[] bArr, byte b, byte[] bArr2, byte[] bArr3, int i, byte b2, int i2, HashMap hashMap, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeString(str);
+                    obtain.writeByteArray(bArr);
+                    obtain.writeByte(b);
+                    obtain.writeByteArray(bArr2);
+                    obtain.writeByteArray(bArr3);
+                    obtain.writeInt(i);
+                    obtain.writeByte(b2);
+                    obtain.writeInt(i2);
+                    obtain.writeMap(hashMap);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(3, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void md(byte b, int i, long j, nma nmaVar, boolean z, boolean z2) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeLong(j);
+                    obtain.writeInt(1);
+                    obtain.writeByte(b);
+                    obtain.writeInt(z2 ? 1 : 0);
+                    obtain.writeInt(i);
+                    obtain.writeStrongInterface(nmaVar);
+                    this.z.transact(6, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void r3(String str) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeString(str);
+                    this.z.transact(29, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void r5(String[] strArr, String[] strArr2, byte b, String str, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeStringArray(strArr);
+                    obtain.writeStringArray(strArr2);
+                    obtain.writeByte(b);
+                    obtain.writeString(str);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(21, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void re(String str, int i, int i2, int i3, String str2, String str3, String str4, HashMap hashMap, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeString(str);
+                    obtain.writeInt(100);
+                    obtain.writeInt(i2);
+                    obtain.writeInt(i3);
+                    obtain.writeString(str2);
+                    obtain.writeString(str3);
+                    obtain.writeString(str4);
+                    obtain.writeMap(hashMap);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(32, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void u3(String str, String str2, vla vlaVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeString(str);
+                    obtain.writeString(null);
+                    obtain.writeStrongInterface(vlaVar);
+                    this.z.transact(9, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void va(String[] strArr, String[] strArr2, String[] strArr3, String[] strArr4, boolean z, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeStringArray(strArr);
+                    obtain.writeStringArray(strArr2);
+                    obtain.writeStringArray(strArr3);
+                    obtain.writeStringArray(strArr4);
+                    obtain.writeInt(z ? 1 : 0);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(4, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void xd(String[] strArr, lwa lwaVar, int i) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeStringArray(strArr);
+                    obtain.writeStrongInterface(lwaVar);
+                    obtain.writeInt(i);
+                    this.z.transact(26, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+
+            @Override // video.like.mba
+            public final void yg(Map map, o7b o7bVar) throws RemoteException {
+                Parcel obtain = Parcel.obtain();
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    obtain.writeInterfaceToken("com.yy.sdk.module.userinfo.IAppUserManager");
+                    obtain.writeMap(map);
+                    obtain.writeStrongInterface(o7bVar);
+                    this.z.transact(25, obtain, obtain2, 0);
+                    obtain2.readException();
+                } finally {
+                    obtain2.recycle();
+                    obtain.recycle();
+                }
+            }
+        }
+
+        public z() {
+            attachInterface(this, "com.yy.sdk.module.userinfo.IAppUserManager");
+        }
+
+        public static mba z(IBinder iBinder) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.yy.sdk.module.userinfo.IAppUserManager");
+            return (queryLocalInterface == null || !(queryLocalInterface instanceof mba)) ? new C1404z(iBinder) : (mba) queryLocalInterface;
+        }
+
+        @Override // android.os.IInterface
+        public final IBinder asBinder() {
+            return this;
+        }
+
+        @Override // android.os.Binder
+        public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
+            if (i >= 1 && i <= 16777215) {
+                parcel.enforceInterface("com.yy.sdk.module.userinfo.IAppUserManager");
+            }
+            if (i == 1598968902) {
+                parcel2.writeString("com.yy.sdk.module.userinfo.IAppUserManager");
+                return true;
+            }
+            kba kbaVar = null;
+            oba obaVar = null;
+            gma fmaVar = null;
+            dma c1285z = null;
+            pdb c1449z = null;
+            switch (i) {
+                case 1:
+                    ((jm0) this).t(parcel.readString(), parcel.readString(), lwa.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 2:
+                    String readString = parcel.readString();
+                    parcel.readString();
+                    lwa.z.z(parcel.readStrongBinder());
+                    ((jm0) this).H(readString);
+                    parcel2.writeNoException();
+                    return true;
+                case 3:
+                    ((jm0) this).l9(parcel.readString(), parcel.createByteArray(), parcel.readByte(), parcel.createByteArray(), parcel.createByteArray(), parcel.readInt(), parcel.readByte(), parcel.readInt(), parcel.readHashMap(getClass().getClassLoader()), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 4:
+                    ((jm0) this).va(parcel.createStringArray(), parcel.createStringArray(), parcel.createStringArray(), parcel.createStringArray(), parcel.readInt() != 0, o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 5:
+                    String readString2 = parcel.readString();
+                    IBinder readStrongBinder = parcel.readStrongBinder();
+                    if (readStrongBinder != null) {
+                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.yy.sdk.module.userinfo.IAppUserInfoListener");
+                        kbaVar = (queryLocalInterface == null || !(queryLocalInterface instanceof kba)) ? new kba.z.C1387z(readStrongBinder) : (kba) queryLocalInterface;
+                    }
+                    ((jm0) this).K(readString2, kbaVar);
+                    parcel2.writeNoException();
+                    return true;
+                case 6:
+                    ((jm0) this).md(parcel.readByte(), parcel.readInt(), parcel.readLong(), nma.z.z(parcel.readStrongBinder()), parcel.readInt() != 0, parcel.readInt() != 0);
+                    parcel2.writeNoException();
+                    return true;
+                case 7:
+                    long readLong = parcel.readLong();
+                    int readInt = parcel.readInt();
+                    byte readByte = parcel.readByte();
+                    byte readByte2 = parcel.readByte();
+                    IBinder readStrongBinder2 = parcel.readStrongBinder();
+                    if (readStrongBinder2 != null) {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.yy.sdk.module.userinfo.IUpdateTelephoneResultListener");
+                        c1449z = (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof pdb)) ? new pdb.z.C1449z(readStrongBinder2) : (pdb) queryLocalInterface2;
+                    }
+                    ((jm0) this).c3(readLong, readInt, readByte, readByte2, c1449z);
+                    parcel2.writeNoException();
+                    return true;
+                case 8:
+                    ((jm0) this).o(vla.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 9:
+                    ((jm0) this).u3(parcel.readString(), parcel.readString(), vla.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 10:
+                    ((jm0) this).B6(parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.createIntArray(), parcel.createStringArray(), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 11:
+                    int readInt2 = parcel.readInt();
+                    byte readByte3 = parcel.readByte();
+                    long readLong2 = parcel.readLong();
+                    IBinder readStrongBinder3 = parcel.readStrongBinder();
+                    if (readStrongBinder3 != null) {
+                        IInterface queryLocalInterface3 = readStrongBinder3.queryLocalInterface("com.yy.sdk.module.userinfo.IGetFollowCountListener");
+                        c1285z = (queryLocalInterface3 == null || !(queryLocalInterface3 instanceof dma)) ? new dma.z.C1285z(readStrongBinder3) : (dma) queryLocalInterface3;
+                    }
+                    ((jm0) this).jg(readInt2, readByte3, readLong2, c1285z);
+                    parcel2.writeNoException();
+                    return true;
+                case 12:
+                    ArrayList readArrayList = parcel.readArrayList(getClass().getClassLoader());
+                    byte readByte4 = parcel.readByte();
+                    long readLong3 = parcel.readLong();
+                    IBinder readStrongBinder4 = parcel.readStrongBinder();
+                    if (readStrongBinder4 != null) {
+                        IInterface queryLocalInterface4 = readStrongBinder4.queryLocalInterface("com.yy.sdk.module.userinfo.IGetFollowsCountListener");
+                        fmaVar = (queryLocalInterface4 == null || !(queryLocalInterface4 instanceof gma)) ? new fma(readStrongBinder4) : (gma) queryLocalInterface4;
+                    }
+                    ((jm0) this).q(readArrayList, readByte4, readLong3, fmaVar);
+                    parcel2.writeNoException();
+                    return true;
+                case 13:
+                    ((jm0) this).D6(parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readInt(), parcel.readString(), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 14:
+                    ((jm0) this).Qb(parcel.createIntArray(), lwa.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 15:
+                    ((jm0) this).Ha(parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readInt(), parcel.readString(), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 16:
+                    ((jm0) this).i(parcel.readString(), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 17:
+                    String[] createStringArray = parcel.createStringArray();
+                    IBinder readStrongBinder5 = parcel.readStrongBinder();
+                    if (readStrongBinder5 != null) {
+                        IInterface queryLocalInterface5 = readStrongBinder5.queryLocalInterface("com.yy.sdk.module.userinfo.IAppUserQueryListener");
+                        obaVar = (queryLocalInterface5 == null || !(queryLocalInterface5 instanceof oba)) ? new nba(readStrongBinder5) : (oba) queryLocalInterface5;
+                    }
+                    ((jm0) this).J(createStringArray, obaVar);
+                    parcel2.writeNoException();
+                    return true;
+                case 18:
+                    ((jm0) this).s(dqa.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 19:
+                    ((jm0) this).M(dqa.z.z(parcel.readStrongBinder()));
+                    return true;
+                case 20:
+                    ((jm0) this).p(parcel.createIntArray(), lwa.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 21:
+                    ((jm0) this).r5(parcel.createStringArray(), parcel.createStringArray(), parcel.readByte(), parcel.readString(), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 22:
+                    ((jm0) this).k(parcel.readInt(), s7b.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 23:
+                    ((jm0) this).V6(parcel.readInt(), parcel.readHashMap(getClass().getClassLoader()), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 24:
+                    ((jm0) this).P3(parcel.createIntArray(), parcel.readArrayList(getClass().getClassLoader()), lwa.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 25:
+                    ((jm0) this).yg(parcel.readHashMap(getClass().getClassLoader()), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 26:
+                    ((jm0) this).xd(parcel.createStringArray(), lwa.z.z(parcel.readStrongBinder()), parcel.readInt());
+                    parcel2.writeNoException();
+                    return true;
+                case 27:
+                    ((jm0) this).id(o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 28:
+                    ((jm0) this).S6(parcel.readInt() != 0 ? AppUserInfoMap.CREATOR.createFromParcel(parcel) : null);
+                    parcel2.writeNoException();
+                    return true;
+                case 29:
+                    ((jm0) this).r3(parcel.readString());
+                    parcel2.writeNoException();
+                    return true;
+                case 30:
+                    ((jm0) this).aa(parcel.readInt());
+                    parcel2.writeNoException();
+                    return true;
+                case 31:
+                    ((jm0) this).A(vla.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 32:
+                    ((jm0) this).re(parcel.readString(), parcel.readInt(), parcel.readInt(), parcel.readInt(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readHashMap(getClass().getClassLoader()), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 33:
+                    ((jm0) this).cd(parcel.readString(), parcel.readString(), parcel.readString(), parcel.readString(), parcel.readByte(), o7b.y.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                case 34:
+                    ((jm0) this).K6(parcel.readString(), lwa.z.z(parcel.readStrongBinder()));
+                    parcel2.writeNoException();
+                    return true;
+                default:
+                    return super.onTransact(i, parcel, parcel2, i2);
+            }
+        }
+    }
+
+    void B6(int i, int i2, String str, int[] iArr, String[] strArr, o7b o7bVar) throws RemoteException;
+
+    void D6(int i, int i2, String str, String str2, String str3, int i3, String str4, o7b o7bVar) throws RemoteException;
+
+    void Ha(int i, int i2, String str, String str2, String str3, int i3, String str4, o7b o7bVar) throws RemoteException;
+
+    void K6(String str, lwa lwaVar) throws RemoteException;
+
+    void P3(int[] iArr, ArrayList arrayList, lwa lwaVar) throws RemoteException;
+
+    void Qb(int[] iArr, lwa lwaVar) throws RemoteException;
+
+    void S6(AppUserInfoMap appUserInfoMap) throws RemoteException;
+
+    void V6(int i, HashMap hashMap, o7b o7bVar) throws RemoteException;
+
+    void aa(int i) throws RemoteException;
+
+    void c3(long j, int i, byte b, byte b2, pdb pdbVar) throws RemoteException;
+
+    void cd(String str, String str2, String str3, String str4, byte b, o7b o7bVar) throws RemoteException;
+
+    void id(o7b o7bVar) throws RemoteException;
+
+    void jg(int i, byte b, long j, dma dmaVar) throws RemoteException;
+
+    void l9(String str, byte[] bArr, byte b, byte[] bArr2, byte[] bArr3, int i, byte b2, int i2, HashMap hashMap, o7b o7bVar) throws RemoteException;
+
+    void md(byte b, int i, long j, nma nmaVar, boolean z2, boolean z3) throws RemoteException;
+
+    void r3(String str) throws RemoteException;
+
+    void r5(String[] strArr, String[] strArr2, byte b, String str, o7b o7bVar) throws RemoteException;
+
+    void re(String str, int i, int i2, int i3, String str2, String str3, String str4, HashMap hashMap, o7b o7bVar) throws RemoteException;
+
+    void u3(String str, String str2, vla vlaVar) throws RemoteException;
+
+    void va(String[] strArr, String[] strArr2, String[] strArr3, String[] strArr4, boolean z2, o7b o7bVar) throws RemoteException;
+
+    void xd(String[] strArr, lwa lwaVar, int i) throws RemoteException;
+
+    void yg(Map map, o7b o7bVar) throws RemoteException;
+}
+
+~~~
+
+### video/like/azc.java
+~~~java
+package video.like;
+
+import com.huawei.hms.support.hianalytics.HiAnalyticsConstant;
+
+/* loaded from: classes8.dex */
+public final class azc {
+    public static String z(int i) {
+        return ((i >> 8) & 4294967295L) + HiAnalyticsConstant.REPORT_VAL_SEPARATOR + (i & 255);
+    }
+}
+
+~~~
+
+### video/like/o8a.java
+~~~java
+package video.like;
+
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
+import javax.net.ssl.SSLException;
+import m.x.common.utils.Utils;
+import sg.bigo.sdk.network.extra.NetworkReceiver;
+
+/* loaded from: classes8.dex */
+public final class o8a {
+
+    /* renamed from: x, reason: collision with root package name */
+    private static o8a f16856x;
+    private final f8a z = new f8a();
+    private final tqf<String, z> y = new tqf<>(100);
+
+    public static class z implements doh {
+        public boolean b;
+        public int c = -1;
+        public int d;
+        public int f;
+        public int g;
+        public int h;
+        public long i;
+        public long j;
+        public String k;
+        public boolean u;
+        public boolean v;
+        public boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        public boolean f16857x;
+        public boolean y;
+        public boolean z;
+
+        @Override // video.like.doh
+        public final void onNetworkStateChanged(boolean z) {
+            this.v = true;
+        }
+
+        public final String toString() {
+            StringBuilder sb = new StringBuilder();
+            sb.append("#mStatType: " + (this.c & 4294967295L) + "\n");
+            sb.append("#mClientIp: " + (((long) this.d) & 4294967295L) + "\n");
+            sb.append("#mServerIp: " + (((long) this.f) & 4294967295L) + "\n");
+            sb.append("#mStatusCode: " + (((long) this.g) & 4294967295L) + "\n");
+            sb.append("#mProtoErrCode: " + (((long) this.h) & 4294967295L) + "\n");
+            StringBuilder y = hr0.y(new StringBuilder("#mExceptionClassName: "), this.k, "\n", sb, "#mStartUtcTs: ");
+            y.append(this.i);
+            y.append("\n");
+            sb.append(y.toString());
+            sb.append("#mDuring: " + this.j + "\n");
+            sb.append("#mHasStarted: " + this.z + "\n");
+            sb.append("#mBodyReadFinish: " + this.y + "\n");
+            sb.append("#mHasRetry: false\n");
+            sb.append("#mHasUpdateToken: " + this.f16857x + "\n");
+            sb.append("#mIsInvalid: " + this.v + "\n");
+            sb.append("#mIsJsonProtoInVaild: " + this.b + "\n");
+            return sb.toString();
+        }
+
+        public final boolean y() {
+            return (this.v || this.c == -1) ? false : true;
+        }
+
+        /* renamed from: z, reason: merged with bridge method [inline-methods] */
+        public final z clone() {
+            z zVar = new z();
+            zVar.z = this.z;
+            zVar.y = this.y;
+            zVar.f16857x = this.f16857x;
+            zVar.w = this.w;
+            zVar.v = this.v;
+            zVar.u = this.u;
+            zVar.b = this.b;
+            zVar.c = this.c;
+            zVar.d = this.d;
+            zVar.f = this.f;
+            zVar.g = this.g;
+            zVar.h = this.h;
+            zVar.i = this.i;
+            zVar.j = this.j;
+            zVar.k = TextUtils.isEmpty(this.k) ? "" : this.k;
+            return zVar;
+        }
+    }
+
+    public static o8a y() {
+        o8a o8aVar = f16856x;
+        if (o8aVar == null) {
+            synchronized (o8a.class) {
+                try {
+                    o8aVar = f16856x;
+                    if (o8aVar == null) {
+                        o8aVar = new o8a();
+                        f16856x = o8aVar;
+                    }
+                } finally {
+                }
+            }
+        }
+        return o8aVar;
+    }
+
+    public static z z(int i) {
+        z zVar = new z();
+        zVar.c = i;
+        zVar.d = yk3.e();
+        System.currentTimeMillis();
+        zVar.i = SystemClock.elapsedRealtime();
+        return zVar;
+    }
+
+    public final void a(boolean z2) {
+        this.z.w(z2);
+    }
+
+    public final void b(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        synchronized (this.y) {
+            this.y.remove(str);
+        }
+    }
+
+    public final void c(String str, z zVar) {
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        synchronized (this.y) {
+            try {
+                z zVar2 = this.y.get(str);
+                if (zVar2 != null) {
+                    if (zVar2.u) {
+                    }
+                }
+                this.y.put(str, zVar);
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    public final void u(Context context, z zVar) {
+        zVar.getClass();
+        NetworkReceiver.w().a(zVar);
+        zVar.w = false;
+        zVar.y = false;
+        zVar.g = 1005;
+        zVar.j = SystemClock.elapsedRealtime() - zVar.i;
+        if (!Utils.L(context)) {
+            zVar.v = true;
+        }
+        tjf.x("HttpStatManager", "mark->onUpdateTokenFailure->statType:" + zVar.c + ", vaild:" + zVar.y());
+        if (zVar.z && zVar.y()) {
+            this.z.x(zVar);
+        }
+    }
+
+    public final void v(Context context, z zVar, int i, int i2, boolean z2) {
+        zVar.getClass();
+        NetworkReceiver.w().a(zVar);
+        if (!Utils.L(context)) {
+            zVar.v = true;
+        }
+        if (zVar.z && zVar.y() && !zVar.u) {
+            zVar.y = true;
+            zVar.g = i;
+            zVar.j = SystemClock.elapsedRealtime() - zVar.i;
+            zVar.h = i2;
+            zVar.b = z2;
+            if (zVar.z && zVar.y() && !zVar.u) {
+                zVar.u = true;
+                this.z.x(zVar);
+            }
+        }
+    }
+
+    public final void w(Context context, z zVar, Throwable th, boolean z2) {
+        String str;
+        zVar.getClass();
+        NetworkReceiver.w().a(zVar);
+        if (!Utils.L(context)) {
+            zVar.v = true;
+        }
+        if (zVar.z && zVar.y() && !zVar.u) {
+            zVar.y = false;
+            if (th != null) {
+                try {
+                    zVar.k = th.getClass().getSimpleName();
+                } catch (Exception unused) {
+                }
+            }
+            if (z2) {
+                zVar.g = 1006;
+                str = "ReadBodyException";
+            } else if (th instanceof UnknownHostException) {
+                zVar.g = 1001;
+                str = "UnknownHostException";
+            } else if (th instanceof SocketTimeoutException) {
+                zVar.g = 1002;
+                str = "SocketTimeoutException";
+            } else if (th instanceof SSLException) {
+                zVar.g = 1003;
+                str = "SSLException";
+            } else {
+                zVar.g = 1000;
+                str = "UnknownException";
+            }
+            zVar.j = SystemClock.elapsedRealtime() - zVar.i;
+            StringBuilder sb = new StringBuilder("mark->onFailure->statType:");
+            ar4.y(zVar.c, ", exception:", str, ", vaild:", sb);
+            sb.append(zVar.y());
+            tjf.x("HttpStatManager", sb.toString());
+            zVar.u = true;
+            this.z.x(zVar);
+        }
+    }
+
+    public final z x(String str) {
+        z zVar;
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        synchronized (this.y) {
+            zVar = this.y.get(str);
+        }
+        return zVar;
+    }
+}
+
+~~~
+
+### video/like/ue2.java
+~~~java
+package video.like;
+
+import java.io.IOException;
+import org.jetbrains.annotations.NotNull;
+
+/* loaded from: classes8.dex */
+public interface ue2 {
+    void onFailure(@NotNull ge2 ge2Var, @NotNull IOException iOException);
+
+    void onResponse(@NotNull ge2 ge2Var, @NotNull m8m m8mVar) throws IOException;
+}
+
+~~~
+
 ### additional: video/like/ltb.java
 ~~~java
 package video.like;
@@ -22818,871 +23921,4 @@ public final class ResourceNetWorker implements m7b {
                 newBuilder.b(i8);
                 newBuilder.y(i7);
                 newBuilder.z(l);
-                final FetchVolcEffectConfig$FetchVolcEffectConfigRequest build = newBuilder.build();
-                final String str2 = "welog.effect/EffectServer/FetchVolcEffectConfig";
-                Intrinsics.checkNotNullExpressionValue(s1l.v(), "getInstance(...)");
-                Intrinsics.checkNotNull(build);
-                frame.L$0 = resourceNetWorker;
-                frame.L$1 = "welog.effect/EffectServer/FetchVolcEffectConfig";
-                frame.L$2 = build;
-                frame.I$0 = i9;
-                frame.J$0 = j2;
-                frame.label = 2;
-                final fmm fmmVar = new fmm(kotlin.coroutines.intrinsics.z.x(frame));
-                if (vbs.L() == null) {
-                    ProtocolTool.z.getClass();
-                    ProtocalBufferSeqIdDetectorKt.y(build);
-                    new Function0<Boolean>() { // from class: sg.bigo.likee.vlog.produce.network.ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1
-                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                        {
-                            super(0);
-                        }
-
-                        /* JADX WARN: Can't rename method to resolve collision */
-                        @Override // kotlin.jvm.functions.Function0
-                        @NotNull
-                        public final Boolean invoke() {
-                            qtd L = vbs.L();
-                            final String str3 = str2;
-                            GeneratedMessageLite generatedMessageLite = build;
-                            final Continuation continuation = fmmVar;
-                            return Boolean.valueOf(L.t(str3, generatedMessageLite, new PBRequestCallback<FetchVolcEffectConfig$FetchVolcEffectConfigResponse>() { // from class: sg.bigo.likee.vlog.produce.network.ResourceNetWorker$getServerResourceConfig$$inlined$ensureSendProtoBufCoroutine$1.1
-                                @Override // sg.bigo.protox.api.PBRequestCallback
-                                public void onError(int i14) {
-                                    Continuation continuation2 = continuation;
-                                    Result.z zVar2 = Result.Companion;
-                                    continuation2.resumeWith(Result.m558constructorimpl(new wb2.z(new Exception(yh4.x(i14, "error code ")))));
-                                }
-
-                                @Override // sg.bigo.protox.api.PBRequestCallback
-                                public void onResponse(FetchVolcEffectConfig$FetchVolcEffectConfigResponse fetchVolcEffectConfig$FetchVolcEffectConfigResponse2) {
-                                    ProtocolTool.z.getClass();
-                                    Continuation continuation2 = continuation;
-                                    Result.z zVar2 = Result.Companion;
-                                    l.v(fetchVolcEffectConfig$FetchVolcEffectConfigResponse2, continuation2);
-                                }
-                            }));
-                        }
-                    }.invoke();
-                } else {
-                    Result.z zVar2 = Result.Companion;
-                    fmmVar.resumeWith(Result.m558constructorimpl(new wb2.z(new Exception("protobuf client not ready yet!!!"))));
-                }
-                obj = fmmVar.z();
-                if (obj == coroutineSingletons) {
-                    Intrinsics.checkNotNullParameter(frame, "frame");
-                }
-                if (obj != coroutineSingletons) {
-                    return coroutineSingletons;
-                }
-                j3 = j2;
-                i10 = i9;
-                resourceNetWorker2 = resourceNetWorker;
-                zVar = (wb2) obj;
-                fetchVolcEffectConfig$FetchVolcEffectConfigResponse = (FetchVolcEffectConfig$FetchVolcEffectConfigResponse) xb2.z(zVar);
-                if (fetchVolcEffectConfig$FetchVolcEffectConfigResponse != null) {
-                }
-            }
-        }
-        frame = new ResourceNetWorker$getServerResourceConfig$1(this, continuationImpl);
-        obj = frame.result;
-        coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
-        i5 = frame.label;
-        if (i5 != 0) {
-        }
-        LinkedHashMap n2 = r.n(map2);
-        w = dc0.w();
-        if (w != null) {
-        }
-        String str3 = "1";
-        n2.put("phone_type", str3);
-        String MODEL2 = Build.MODEL;
-        Intrinsics.checkNotNullExpressionValue(MODEL2, "MODEL");
-        n2.put("phone_model", MODEL2);
-        String x22 = ca5.x();
-        Intrinsics.checkNotNullExpressionValue(x22, "getCPUModel(...)");
-        n2.put("cpu_model", x22);
-        gpuParameters = GpuUtil.getGpuParameters(gn0.w());
-        if (gpuParameters != null) {
-        }
-        n2.put("gpu_model", gpuParameters);
-        n2.put("cpu_cores", String.valueOf(ca5.v()));
-        n2.put("cpu_max_freq", String.valueOf(ca5.y()));
-        n2.put("ram", String.valueOf(ca5.u()));
-        Map l2 = r.l(n2);
-        FetchVolcEffectConfig$FetchVolcEffectConfigRequest.z newBuilder2 = FetchVolcEffectConfig$FetchVolcEffectConfigRequest.newBuilder();
-        newBuilder2.j(s1l.v().u());
-        newBuilder2.k(x.z().longValue());
-        newBuilder2.w(i9);
-        newBuilder2.i();
-        newBuilder2.x(fvj.a());
-        newBuilder2.v(Utils.o(gn0.w(), false));
-        newBuilder2.a(Utils.k(gn0.w()));
-        newBuilder2.c(z3);
-        newBuilder2.u(j2);
-        newBuilder2.d(i6);
-        newBuilder2.b(i8);
-        newBuilder2.y(i7);
-        newBuilder2.z(l2);
-        final GeneratedMessageLite build2 = newBuilder2.build();
-        final String str22 = "welog.effect/EffectServer/FetchVolcEffectConfig";
-        Intrinsics.checkNotNullExpressionValue(s1l.v(), "getInstance(...)");
-        Intrinsics.checkNotNull(build2);
-        frame.L$0 = resourceNetWorker;
-        frame.L$1 = "welog.effect/EffectServer/FetchVolcEffectConfig";
-        frame.L$2 = build2;
-        frame.I$0 = i9;
-        frame.J$0 = j2;
-        frame.label = 2;
-        final Continuation fmmVar2 = new fmm(kotlin.coroutines.intrinsics.z.x(frame));
-        if (vbs.L() == null) {
-        }
-        obj = fmmVar2.z();
-        if (obj == coroutineSingletons) {
-        }
-        if (obj != coroutineSingletons) {
-        }
-    }
-
-    private static ArrayList c(List list) {
-        List list2 = list;
-        int i = 10;
-        ArrayList arrayList = new ArrayList(CollectionsKt.l(list2, 10));
-        Iterator it = list2.iterator();
-        while (it.hasNext()) {
-            FetchVolcEffectConfig$ResourceItem fetchVolcEffectConfig$ResourceItem = (FetchVolcEffectConfig$ResourceItem) it.next();
-            long volcEffectId = fetchVolcEffectConfig$ResourceItem.getVolcEffectId();
-            String title = fetchVolcEffectConfig$ResourceItem.getTitle();
-            Intrinsics.checkNotNullExpressionValue(title, "getTitle(...)");
-            String tips = fetchVolcEffectConfig$ResourceItem.getTips();
-            String subTitle = fetchVolcEffectConfig$ResourceItem.getSubTitle();
-            Intrinsics.checkNotNullExpressionValue(subTitle, "getSubTitle(...)");
-            String iconUrl = fetchVolcEffectConfig$ResourceItem.getIconUrl();
-            String builtInIcon = fetchVolcEffectConfig$ResourceItem.getBuiltInIcon();
-            String videoUrl = fetchVolcEffectConfig$ResourceItem.getVideoUrl();
-            String builtInVideo = fetchVolcEffectConfig$ResourceItem.getBuiltInVideo();
-            String md5 = fetchVolcEffectConfig$ResourceItem.getMd5();
-            String relativePath = fetchVolcEffectConfig$ResourceItem.getRelativePath();
-            int online = fetchVolcEffectConfig$ResourceItem.getOnline();
-            int defaultOn = fetchVolcEffectConfig$ResourceItem.getDefaultOn();
-            List<FetchVolcEffectConfig$ResourceItem> subItemsList = fetchVolcEffectConfig$ResourceItem.getSubItemsList();
-            Intrinsics.checkNotNullExpressionValue(subItemsList, "getSubItemsList(...)");
-            ArrayList c = c(subItemsList);
-            Map<String, String> paramMap = fetchVolcEffectConfig$ResourceItem.getParamMap();
-            Map<String, String> extraMap = fetchVolcEffectConfig$ResourceItem.getExtraMap();
-            List<FetchVolcEffectConfig$ResourceRequirement> requirementsList = fetchVolcEffectConfig$ResourceItem.getRequirementsList();
-            Intrinsics.checkNotNullExpressionValue(requirementsList, "getRequirementsList(...)");
-            List<FetchVolcEffectConfig$ResourceRequirement> list3 = requirementsList;
-            Iterator it2 = it;
-            ArrayList arrayList2 = new ArrayList(CollectionsKt.l(list3, i));
-            Iterator it3 = list3.iterator();
-            while (it3.hasNext()) {
-                FetchVolcEffectConfig$ResourceRequirement fetchVolcEffectConfig$ResourceRequirement = (FetchVolcEffectConfig$ResourceRequirement) it3.next();
-                Iterator it4 = it3;
-                String resourceId = fetchVolcEffectConfig$ResourceRequirement.getResourceId();
-                ArrayList arrayList3 = arrayList;
-                Intrinsics.checkNotNullExpressionValue(resourceId, "getResourceId(...)");
-                String md52 = fetchVolcEffectConfig$ResourceRequirement.getMd5();
-                String str = builtInVideo;
-                Intrinsics.checkNotNullExpressionValue(md52, "getMd5(...)");
-                String type = fetchVolcEffectConfig$ResourceRequirement.getType();
-                String str2 = videoUrl;
-                Intrinsics.checkNotNullExpressionValue(type, "getType(...)");
-                String relativePath2 = fetchVolcEffectConfig$ResourceRequirement.getRelativePath();
-                Intrinsics.checkNotNullExpressionValue(relativePath2, "getRelativePath(...)");
-                String resourceUrl = fetchVolcEffectConfig$ResourceRequirement.getResourceUrl();
-                Intrinsics.checkNotNullExpressionValue(resourceUrl, "getResourceUrl(...)");
-                arrayList2.add(new ResResourceRequirement(resourceId, md52, type, relativePath2, resourceUrl));
-                it3 = it4;
-                arrayList = arrayList3;
-                builtInVideo = str;
-                videoUrl = str2;
-                builtInIcon = builtInIcon;
-            }
-            arrayList = arrayList;
-            arrayList.add(new ResResourceItem(null, volcEffectId, title, tips, subTitle, iconUrl, builtInIcon, videoUrl, builtInVideo, md5, relativePath, online, defaultOn, c, paramMap, extraMap, arrayList2, fetchVolcEffectConfig$ResourceItem.getResourceUrl(), 1, null));
-            it = it2;
-            i = 10;
-        }
-        return arrayList;
-    }
-
-    private static void v(ResponseData responseData, List list) {
-        LinkedHashMap linkedHashMap;
-        String str;
-        if (list != null) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                ResResourceItem resResourceItem = (ResResourceItem) it.next();
-                Iterator<T> it2 = responseData.getData().getTabs().iterator();
-                while (it2.hasNext()) {
-                    List<ResResourceItem> subItems = ((ResResourceItem) it2.next()).getSubItems();
-                    if (subItems != null) {
-                        for (ResResourceItem resResourceItem2 : subItems) {
-                            if (resResourceItem.getVolcEffectId() == resResourceItem2.getVolcEffectId()) {
-                                hrp.u("ResourceNetWorker", "before item params:" + resResourceItem2.getParams());
-                                Map<String, String> params = resResourceItem2.getParams();
-                                if (params != null) {
-                                    linkedHashMap = r.n(params);
-                                    Map<String, String> params2 = resResourceItem.getParams();
-                                    if (params2 != null && (str = params2.get("localIntensity")) != null) {
-                                        linkedHashMap.put("localIntensity", str);
-                                    }
-                                } else {
-                                    linkedHashMap = null;
-                                }
-                                resResourceItem2.setParams(linkedHashMap);
-                                hrp.u("ResourceNetWorker", "after item params:" + resResourceItem2.getParams());
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x003d  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0026  */
-    @Nullable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(int i, boolean z2, long j, int i2, int i3, int i4, @NotNull Map map, @Nullable List list, @NotNull ContinuationImpl continuationImpl) {
-        ResourceNetWorker$getServerResourceConfigAndCopy$1 resourceNetWorker$getServerResourceConfigAndCopy$1;
-        int i5;
-        List list2;
-        ResourceNetWorker resourceNetWorker;
-        ResponseData responseData;
-        if (continuationImpl instanceof ResourceNetWorker$getServerResourceConfigAndCopy$1) {
-            resourceNetWorker$getServerResourceConfigAndCopy$1 = (ResourceNetWorker$getServerResourceConfigAndCopy$1) continuationImpl;
-            int i6 = resourceNetWorker$getServerResourceConfigAndCopy$1.label;
-            if ((i6 & Integer.MIN_VALUE) != 0) {
-                resourceNetWorker$getServerResourceConfigAndCopy$1.label = i6 - Integer.MIN_VALUE;
-                ResourceNetWorker$getServerResourceConfigAndCopy$1 resourceNetWorker$getServerResourceConfigAndCopy$12 = resourceNetWorker$getServerResourceConfigAndCopy$1;
-                Object obj = resourceNetWorker$getServerResourceConfigAndCopy$12.result;
-                CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
-                i5 = resourceNetWorker$getServerResourceConfigAndCopy$12.label;
-                if (i5 != 0) {
-                    u.y(obj);
-                    resourceNetWorker$getServerResourceConfigAndCopy$12.L$0 = this;
-                    list2 = list;
-                    resourceNetWorker$getServerResourceConfigAndCopy$12.L$1 = list2;
-                    resourceNetWorker$getServerResourceConfigAndCopy$12.label = 1;
-                    obj = a(i, z2, j, i2, i3, i4, map, resourceNetWorker$getServerResourceConfigAndCopy$12);
-                    if (obj == coroutineSingletons) {
-                        return coroutineSingletons;
-                    }
-                    resourceNetWorker = this;
-                } else {
-                    if (i5 != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    }
-                    List list3 = (List) resourceNetWorker$getServerResourceConfigAndCopy$12.L$1;
-                    resourceNetWorker = (ResourceNetWorker) resourceNetWorker$getServerResourceConfigAndCopy$12.L$0;
-                    u.y(obj);
-                    list2 = list3;
-                }
-                responseData = (ResponseData) obj;
-                if (responseData != null) {
-                    resourceNetWorker.getClass();
-                    v(responseData, list2);
-                }
-                return obj;
-            }
-        }
-        resourceNetWorker$getServerResourceConfigAndCopy$1 = new ResourceNetWorker$getServerResourceConfigAndCopy$1(this, continuationImpl);
-        ResourceNetWorker$getServerResourceConfigAndCopy$1 resourceNetWorker$getServerResourceConfigAndCopy$122 = resourceNetWorker$getServerResourceConfigAndCopy$1;
-        Object obj2 = resourceNetWorker$getServerResourceConfigAndCopy$122.result;
-        CoroutineSingletons coroutineSingletons2 = CoroutineSingletons.COROUTINE_SUSPENDED;
-        i5 = resourceNetWorker$getServerResourceConfigAndCopy$122.label;
-        if (i5 != 0) {
-        }
-        responseData = (ResponseData) obj2;
-        if (responseData != null) {
-        }
-        return obj2;
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(18:0|1|(2:3|(14:5|6|(1:(1:(6:10|11|12|13|14|(5:16|(2:19|17)|20|21|22)(1:24))(2:28|29))(1:30))(2:61|(1:63)(1:64))|31|(1:60)|37|(1:39)(1:59)|40|41|42|(1:44)(1:57)|45|(2:50|51)|(1:48)(4:49|13|14|(0)(0))))|65|6|(0)(0)|31|(1:33)|60|37|(0)(0)|40|41|42|(0)(0)|45|(0)|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x016c, code lost:
-    
-        r12 = e;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x01a8  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0210 A[ORIG_RETURN, RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x015b A[Catch: YYServiceUnboundException -> 0x016c, TryCatch #2 {YYServiceUnboundException -> 0x016c, blocks: (B:42:0x0138, B:44:0x015b, B:45:0x0184, B:57:0x016f), top: B:41:0x0138 }] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0196 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0197  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x018a A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x016f A[Catch: YYServiceUnboundException -> 0x016c, TryCatch #2 {YYServiceUnboundException -> 0x016c, blocks: (B:42:0x0138, B:44:0x015b, B:45:0x0184, B:57:0x016f), top: B:41:0x0138 }] */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0055  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    @Nullable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object u(@NotNull List<Long> list, int i, @NotNull Map<String, String> map, @NotNull Continuation<? super ResourceItemResponseData> continuation) {
-        ResourceNetWorker$getResourceItemConfig$1 frame;
-        Object obj;
-        CoroutineSingletons coroutineSingletons;
-        int i2;
-        ResourceNetWorker resourceNetWorker;
-        hia w;
-        String gpuParameters;
-        ResourceNetWorker resourceNetWorker2;
-        EOResLevel j;
-        wb2 zVar;
-        BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse;
-        if (continuation instanceof ResourceNetWorker$getResourceItemConfig$1) {
-            frame = (ResourceNetWorker$getResourceItemConfig$1) continuation;
-            int i3 = frame.label;
-            if ((i3 & Integer.MIN_VALUE) != 0) {
-                frame.label = i3 - Integer.MIN_VALUE;
-                obj = frame.result;
-                coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
-                i2 = frame.label;
-                if (i2 != 0) {
-                    u.y(obj);
-                    frame.L$0 = this;
-                    frame.L$1 = list;
-                    frame.L$2 = map;
-                    frame.I$0 = i;
-                    frame.label = 1;
-                    if (LinkdHelperKt.y(frame) == coroutineSingletons) {
-                        return coroutineSingletons;
-                    }
-                    resourceNetWorker = this;
-                } else {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        }
-                        resourceNetWorker2 = (ResourceNetWorker) frame.L$0;
-                        try {
-                            u.y(obj);
-                            zVar = (wb2) obj;
-                        } catch (YYServiceUnboundException e) {
-                            e = e;
-                            zVar = new wb2.z(e);
-                            batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse = (BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse) xb2.z(zVar);
-                            if (batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse != null) {
-                            }
-                        }
-                        batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse = (BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse) xb2.z(zVar);
-                        if (batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse != null) {
-                            return null;
-                        }
-                        int resCode = batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse.getResCode();
-                        List<BatchGetVolcEffectConfig$VolcEffectInfo> volcEffectInfosList = batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse.getVolcEffectInfosList();
-                        Intrinsics.checkNotNullExpressionValue(volcEffectInfosList, "getVolcEffectInfosList(...)");
-                        List<BatchGetVolcEffectConfig$VolcEffectInfo> list2 = volcEffectInfosList;
-                        ArrayList arrayList = new ArrayList(CollectionsKt.l(list2, 10));
-                        for (BatchGetVolcEffectConfig$VolcEffectInfo batchGetVolcEffectConfig$VolcEffectInfo : list2) {
-                            Intrinsics.checkNotNull(batchGetVolcEffectConfig$VolcEffectInfo);
-                            resourceNetWorker2.getClass();
-                            arrayList.add(new EOVolcEffectInfo(batchGetVolcEffectConfig$VolcEffectInfo.getVolcEffectId(), (ResResourceItem) CollectionsKt.C(c(CollectionsKt.S(batchGetVolcEffectConfig$VolcEffectInfo.getResourceItem()))), batchGetVolcEffectConfig$VolcEffectInfo.getGroupId(), batchGetVolcEffectConfig$VolcEffectInfo.getTypeValue()));
-                        }
-                        List<Long> removeEffectIdsList = batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse.getRemoveEffectIdsList();
-                        Intrinsics.checkNotNullExpressionValue(removeEffectIdsList, "getRemoveEffectIdsList(...)");
-                        return new ResourceItemResponseData(resCode, arrayList, removeEffectIdsList);
-                    }
-                    i = frame.I$0;
-                    map = (Map) frame.L$2;
-                    list = (List) frame.L$1;
-                    resourceNetWorker = (ResourceNetWorker) frame.L$0;
-                    u.y(obj);
-                }
-                LinkedHashMap n = r.n(map);
-                w = dc0.w();
-                if (w != null || (j = w.j()) == null || (r14 = new Integer(j.getValue()).toString()) == null) {
-                    String str = "1";
-                }
-                n.put("phone_type", str);
-                String MODEL = Build.MODEL;
-                Intrinsics.checkNotNullExpressionValue(MODEL, "MODEL");
-                n.put("phone_model", MODEL);
-                String x2 = ca5.x();
-                Intrinsics.checkNotNullExpressionValue(x2, "getCPUModel(...)");
-                n.put("cpu_model", x2);
-                gpuParameters = GpuUtil.getGpuParameters(gn0.w());
-                if (gpuParameters != null) {
-                    gpuParameters = "";
-                } else {
-                    Intrinsics.checkNotNull(gpuParameters);
-                }
-                n.put("gpu_model", gpuParameters);
-                n.put("cpu_cores", String.valueOf(ca5.v()));
-                n.put("cpu_max_freq", String.valueOf(ca5.y()));
-                n.put("ram", String.valueOf(ca5.u()));
-                Map l = r.l(n);
-                BatchGetVolcEffectConfig$BatchGetVolcEffectConfigRequest.z newBuilder = BatchGetVolcEffectConfig$BatchGetVolcEffectConfigRequest.newBuilder();
-                newBuilder.b(s1l.v().u());
-                newBuilder.d(x.z().longValue());
-                newBuilder.a();
-                newBuilder.w(fvj.a());
-                newBuilder.v(Utils.o(gn0.w(), false));
-                newBuilder.u(Utils.k(gn0.w()));
-                newBuilder.z(list);
-                newBuilder.x(i);
-                newBuilder.y(l);
-                final BatchGetVolcEffectConfig$BatchGetVolcEffectConfigRequest build = newBuilder.build();
-                final String str2 = "welog.effect/EffectServer/BatchGetVolcEffectConfig";
-                Intrinsics.checkNotNullExpressionValue(s1l.v(), "getInstance(...)");
-                Intrinsics.checkNotNull(build);
-                frame.L$0 = resourceNetWorker;
-                frame.L$1 = "welog.effect/EffectServer/BatchGetVolcEffectConfig";
-                frame.L$2 = build;
-                frame.label = 2;
-                final fmm fmmVar = new fmm(kotlin.coroutines.intrinsics.z.x(frame));
-                if (vbs.L() == null) {
-                    ProtocolTool.z.getClass();
-                    ProtocalBufferSeqIdDetectorKt.y(build);
-                    new Function0<Boolean>() { // from class: sg.bigo.likee.vlog.produce.network.ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1
-                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                        {
-                            super(0);
-                        }
-
-                        /* JADX WARN: Can't rename method to resolve collision */
-                        @Override // kotlin.jvm.functions.Function0
-                        @NotNull
-                        public final Boolean invoke() {
-                            qtd L = vbs.L();
-                            final String str3 = str2;
-                            GeneratedMessageLite generatedMessageLite = build;
-                            final Continuation continuation2 = fmmVar;
-                            return Boolean.valueOf(L.t(str3, generatedMessageLite, new PBRequestCallback<BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse>() { // from class: sg.bigo.likee.vlog.produce.network.ResourceNetWorker$getResourceItemConfig$$inlined$ensureSendProtoBufCoroutine$1.1
-                                @Override // sg.bigo.protox.api.PBRequestCallback
-                                public void onError(int i4) {
-                                    Continuation continuation3 = continuation2;
-                                    Result.z zVar2 = Result.Companion;
-                                    continuation3.resumeWith(Result.m558constructorimpl(new wb2.z(new Exception(yh4.x(i4, "error code ")))));
-                                }
-
-                                @Override // sg.bigo.protox.api.PBRequestCallback
-                                public void onResponse(BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse2) {
-                                    ProtocolTool.z.getClass();
-                                    Continuation continuation3 = continuation2;
-                                    Result.z zVar2 = Result.Companion;
-                                    l.v(batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse2, continuation3);
-                                }
-                            }));
-                        }
-                    }.invoke();
-                } else {
-                    Result.z zVar2 = Result.Companion;
-                    fmmVar.resumeWith(Result.m558constructorimpl(new wb2.z(new Exception("protobuf client not ready yet!!!"))));
-                }
-                obj = fmmVar.z();
-                if (obj == coroutineSingletons) {
-                    try {
-                        Intrinsics.checkNotNullParameter(frame, "frame");
-                    } catch (YYServiceUnboundException e2) {
-                        e = e2;
-                        resourceNetWorker2 = resourceNetWorker;
-                        zVar = new wb2.z(e);
-                        batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse = (BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse) xb2.z(zVar);
-                        if (batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse != null) {
-                        }
-                    }
-                }
-                if (obj != coroutineSingletons) {
-                    return coroutineSingletons;
-                }
-                resourceNetWorker2 = resourceNetWorker;
-                zVar = (wb2) obj;
-                batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse = (BatchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse) xb2.z(zVar);
-                if (batchGetVolcEffectConfig$BatchGetVolcEffectConfigResponse != null) {
-                }
-            }
-        }
-        frame = new ResourceNetWorker$getResourceItemConfig$1(this, continuation);
-        obj = frame.result;
-        coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
-        i2 = frame.label;
-        if (i2 != 0) {
-        }
-        LinkedHashMap n2 = r.n(map);
-        w = dc0.w();
-        if (w != null) {
-        }
-        String str3 = "1";
-        n2.put("phone_type", str3);
-        String MODEL2 = Build.MODEL;
-        Intrinsics.checkNotNullExpressionValue(MODEL2, "MODEL");
-        n2.put("phone_model", MODEL2);
-        String x22 = ca5.x();
-        Intrinsics.checkNotNullExpressionValue(x22, "getCPUModel(...)");
-        n2.put("cpu_model", x22);
-        gpuParameters = GpuUtil.getGpuParameters(gn0.w());
-        if (gpuParameters != null) {
-        }
-        n2.put("gpu_model", gpuParameters);
-        n2.put("cpu_cores", String.valueOf(ca5.v()));
-        n2.put("cpu_max_freq", String.valueOf(ca5.y()));
-        n2.put("ram", String.valueOf(ca5.u()));
-        Map l2 = r.l(n2);
-        BatchGetVolcEffectConfig$BatchGetVolcEffectConfigRequest.z newBuilder2 = BatchGetVolcEffectConfig$BatchGetVolcEffectConfigRequest.newBuilder();
-        newBuilder2.b(s1l.v().u());
-        newBuilder2.d(x.z().longValue());
-        newBuilder2.a();
-        newBuilder2.w(fvj.a());
-        newBuilder2.v(Utils.o(gn0.w(), false));
-        newBuilder2.u(Utils.k(gn0.w()));
-        newBuilder2.z(list);
-        newBuilder2.x(i);
-        newBuilder2.y(l2);
-        final GeneratedMessageLite build2 = newBuilder2.build();
-        final String str22 = "welog.effect/EffectServer/BatchGetVolcEffectConfig";
-        Intrinsics.checkNotNullExpressionValue(s1l.v(), "getInstance(...)");
-        Intrinsics.checkNotNull(build2);
-        frame.L$0 = resourceNetWorker;
-        frame.L$1 = "welog.effect/EffectServer/BatchGetVolcEffectConfig";
-        frame.L$2 = build2;
-        frame.label = 2;
-        final Continuation fmmVar2 = new fmm(kotlin.coroutines.intrinsics.z.x(frame));
-        if (vbs.L() == null) {
-        }
-        obj = fmmVar2.z();
-        if (obj == coroutineSingletons) {
-        }
-        if (obj != coroutineSingletons) {
-        }
-    }
-
-    @Override // video.like.m7b
-    public final void x(@NotNull String url, @NotNull String savePath, @NotNull Object data, @Nullable g8e g8eVar) {
-        Intrinsics.checkNotNullParameter(url, "url");
-        Intrinsics.checkNotNullParameter(savePath, "savePath");
-        Intrinsics.checkNotNullParameter(data, "data");
-        q66.x(url, savePath, 55, false, new y(g8eVar, data, url));
-    }
-
-    @Override // video.like.m7b
-    @Nullable
-    public final Object y(int i, boolean z2, long j, int i2, int i3, int i4, @NotNull Map map, @Nullable List list, @NotNull ContinuationImpl continuationImpl) {
-        hia w = dc0.w();
-        File file = new File(w != null ? w.f() : null, j01.z(i, ".txt"));
-        hia w2 = dc0.w();
-        if (w2 == null || j != w2.h() || !file.exists()) {
-            return b(i, z2, j, i2, i3, i4, map, list, continuationImpl);
-        }
-        try {
-            Object fromJson = zj9.z().fromJson(ot7.a(file), (Class<Object>) ResponseData.class);
-            ResponseData responseData = (ResponseData) fromJson;
-            if (responseData != null) {
-                try {
-                    Intrinsics.checkNotNull(responseData);
-                    v(responseData, list);
-                } catch (Throwable th) {
-                    th = th;
-                    hrp.w("ResourceNetWorker", "getResourceConfig exception!", th);
-                    Object b = b(i, z2, j, i2, i3, i4, map, list, continuationImpl);
-                    return b == CoroutineSingletons.COROUTINE_SUSPENDED ? b : (ResponseData) b;
-                }
-            }
-            a.x(dsm.z(), null, null, new ResourceNetWorker$getResourceConfig$2$1(this, i, z2, j, i2, i3, i4, map, null), 3);
-            return (ResponseData) fromJson;
-        } catch (Throwable th2) {
-            th = th2;
-        }
-    }
-
-    @Override // video.like.m7b
-    @Nullable
-    public final Object z(int i, boolean z2, long j, int i2, int i3, int i4, @NotNull Map<String, String> map, @Nullable List<ResResourceItem> list, @NotNull Continuation<? super ResponseData> continuation) {
-        return b(i, z2, j, i2, i3, i4, map, list, (ContinuationImpl) continuation);
-    }
-}
-
-~~~
-
-### additional: sg/bigo/mediasdk/autoHardEncode/HardEncodeAdaptDetection$startDetectionProcess$1.java
-~~~java
-package sg.bigo.mediasdk.autoHardEncode;
-
-import android.os.SystemClock;
-import com.yy.iheima.h;
-import com.yy.sdk.call.MediaSdkManager;
-import com.yysdk.mobile.hwAdapter.HWAdapterWrapper;
-import java.io.File;
-import kotlin.Metadata;
-import kotlin.Unit;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.CoroutineSingletons;
-import kotlin.coroutines.jvm.internal.SuspendLambda;
-import kotlin.jvm.functions.Function2;
-import kotlin.u;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import video.like.ew3;
-import video.like.gn4;
-import video.like.hrp;
-import video.like.ll2;
-import video.like.lxi;
-import video.like.mgn;
-import video.like.n8o;
-import video.like.ot7;
-import video.like.q9q;
-import video.like.qcp;
-import video.like.sr4;
-import video.like.xp9;
-
-@gn4(c = "sg.bigo.mediasdk.autoHardEncode.HardEncodeAdaptDetection$startDetectionProcess$1", f = "HardEncodeAdaptDetection.kt", l = {287, 312, 337, 348}, m = "invokeSuspend")
-@Metadata
-/* loaded from: classes6.dex */
-final class HardEncodeAdaptDetection$startDetectionProcess$1 extends SuspendLambda implements Function2<ew3, Continuation<? super Unit>, Object> {
-    long J$0;
-    Object L$0;
-    Object L$1;
-    Object L$2;
-    Object L$3;
-    int label;
-    final /* synthetic */ HardEncodeAdaptDetection this$0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    HardEncodeAdaptDetection$startDetectionProcess$1(HardEncodeAdaptDetection hardEncodeAdaptDetection, Continuation<? super HardEncodeAdaptDetection$startDetectionProcess$1> continuation) {
-        super(2, continuation);
-        this.this$0 = hardEncodeAdaptDetection;
-    }
-
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    @NotNull
-    public final Continuation<Unit> create(@Nullable Object obj, @NotNull Continuation<?> continuation) {
-        return new HardEncodeAdaptDetection$startDetectionProcess$1(this.this$0, continuation);
-    }
-
-    @Override // kotlin.jvm.functions.Function2
-    @Nullable
-    /* renamed from: invoke, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
-    public final Object mo0invoke(@NotNull ew3 ew3Var, @Nullable Continuation<? super Unit> continuation) {
-        return ((HardEncodeAdaptDetection$startDetectionProcess$1) create(ew3Var, continuation)).invokeSuspend(Unit.z);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x02a8  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x02d9  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0261  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x02ee  */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    @Nullable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(@NotNull Object obj) {
-        boolean z;
-        String x2;
-        Object E;
-        String str;
-        Object w;
-        String str2;
-        String str3;
-        int i;
-        String str4;
-        String str5;
-        String str6;
-        long elapsedRealtime;
-        String str7;
-        Object k;
-        String str8;
-        String str9;
-        String str10;
-        String str11;
-        String str12;
-        String str13;
-        long j;
-        String str14;
-        int i2;
-        int i3;
-        Object m2;
-        String str15;
-        String str16;
-        String str17;
-        String str18;
-        int i4;
-        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
-        int i5 = this.label;
-        if (i5 == 0) {
-            u.y(obj);
-            if (!this.this$0.H()) {
-                return Unit.z;
-            }
-            if (!MediaSdkManager.K1()) {
-                hrp.u("HardEncodeAdaptDetection", "cancel Detection Process because media sdk so is not loaded");
-                return Unit.z;
-            }
-            xp9 xp9Var = new xp9(HWAdapterWrapper.getInstance().checkIfNeededHWAdaption());
-            if (!xp9Var.y()) {
-                hrp.u("HardEncodeAdaptDetection", "hwAdaptionInfo from sdk is null");
-                this.this$0.z = true;
-                return Unit.z;
-            }
-            this.this$0.y = xp9Var.z();
-            z = this.this$0.y;
-            if (!z) {
-                hrp.u("HardEncodeAdaptDetection", "can not detection from sdk");
-                this.this$0.z = true;
-                return Unit.z;
-            }
-            x2 = xp9Var.x();
-            String[] l = HardEncodeAdaptDetection.l(this.this$0, (String) mgn.z("pref_hard_encode_adapter", x2, "", 3));
-            String obj2 = l != null ? l.toString() : null;
-            if (obj2 == null) {
-                obj2 = "";
-            }
-            hrp.u("HardEncodeAdaptDetection", "adaptorValueFromLocal:".concat(obj2));
-            if (l != null) {
-                this.this$0.z = true;
-                this.this$0.c = l[1];
-                String str19 = l[0];
-                str = this.this$0.c;
-                q9q.z(ll2.y("had detection for this device from local sp, colorFormat:", str19, " hWQuality:", str, ", bitrateDiffRatio:"), l[2], "HardEncodeAdaptDetection");
-                return Unit.z;
-            }
-            HardEncodeAdaptDetection hardEncodeAdaptDetection = this.this$0;
-            this.L$0 = x2;
-            this.label = 1;
-            E = hardEncodeAdaptDetection.E(x2, this);
-            if (E == coroutineSingletons) {
-                return coroutineSingletons;
-            }
-        } else if (i5 == 1) {
-            x2 = (String) this.L$0;
-            u.y(obj);
-            E = obj;
-        } else {
-            if (i5 != 2) {
-                if (i5 != 3) {
-                    if (i5 != 4) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    }
-                    long j2 = this.J$0;
-                    str18 = (String) this.L$3;
-                    str15 = (String) this.L$2;
-                    str16 = (String) this.L$1;
-                    str17 = (String) this.L$0;
-                    u.y(obj);
-                    j = j2;
-                    m2 = obj;
-                    if (((Boolean) m2).booleanValue()) {
-                        hrp.u("HardEncodeAdaptDetection", "checkQualityAvaliable fail,  send server fail");
-                        HardEncodeAdaptDetection hardEncodeAdaptDetection2 = this.this$0;
-                        i4 = hardEncodeAdaptDetection2.f;
-                        hardEncodeAdaptDetection2.f = i4 + 1;
-                        n8o.y(446);
-                    } else {
-                        this.this$0.z = true;
-                        mgn.w("pref_hard_encode_adapter", str17, str16 + "_" + str18 + "_" + str15, 3);
-                        n8o.x(446, (int) ((SystemClock.elapsedRealtime() - j) / ((long) 10)));
-                    }
-                    return Unit.z;
-                }
-                long j3 = this.J$0;
-                str8 = (String) this.L$0;
-                u.y(obj);
-                elapsedRealtime = j3;
-                k = obj;
-                String[] strArr = (String[]) k;
-                str12 = strArr[0];
-                j = elapsedRealtime;
-                str11 = strArr[2];
-                str13 = strArr[1];
-                str14 = str8;
-                if (!HardEncodeAdaptDetection.y(this.this$0, str13)) {
-                    qcp.z("checkQualityAvaliable fail, qualityFromSDK:", str13, "HardEncodeAdaptDetection");
-                    HardEncodeAdaptDetection hardEncodeAdaptDetection3 = this.this$0;
-                    i3 = hardEncodeAdaptDetection3.f;
-                    hardEncodeAdaptDetection3.f = i3 + 1;
-                    n8o.y(446);
-                    return Unit.z;
-                }
-                this.this$0.c = str13;
-                File file = new File(HardEncodeAdaptDetection.x(this.this$0));
-                if (file.exists()) {
-                    ot7.w(file);
-                }
-                HardEncodeAdaptDetection hardEncodeAdaptDetection4 = this.this$0;
-                this.L$0 = str14;
-                this.L$1 = str12;
-                this.L$2 = str11;
-                this.L$3 = str13;
-                this.J$0 = j;
-                this.label = 4;
-                String str20 = str14;
-                String str21 = str13;
-                m2 = HardEncodeAdaptDetection.m(hardEncodeAdaptDetection4, str14, str12, str13, str11, this);
-                if (m2 == coroutineSingletons) {
-                    return coroutineSingletons;
-                }
-                str15 = str11;
-                str16 = str12;
-                str17 = str20;
-                str18 = str21;
-                if (((Boolean) m2).booleanValue()) {
-                }
-                return Unit.z;
-            }
-            x2 = (String) this.L$0;
-            u.y(obj);
-            w = obj;
-            str3 = (String) w;
-            if (str3 != null || str3.length() == 0) {
-                hrp.u("HardEncodeAdaptDetection", "videoFilePath isNullOrEmpty");
-                HardEncodeAdaptDetection hardEncodeAdaptDetection5 = this.this$0;
-                i = hardEncodeAdaptDetection5.f;
-                hardEncodeAdaptDetection5.f = i + 1;
-                return Unit.z;
-            }
-            str4 = this.this$0.c;
-            str5 = HardEncodeAdaptDetection.l;
-            hrp.u("HardEncodeAdaptDetection", "pushStreamPathToHWAdapter cur hWQuality:" + str4 + ", adapterSettingValueToSdk:" + str5);
-            str6 = HardEncodeAdaptDetection.l;
-            if (str6.length() == 0) {
-                hrp.u("HardEncodeAdaptDetection", "adapterSettingConfigToSdk is empty");
-                HardEncodeAdaptDetection hardEncodeAdaptDetection6 = this.this$0;
-                i2 = hardEncodeAdaptDetection6.f;
-                hardEncodeAdaptDetection6.f = i2 + 1;
-                return Unit.z;
-            }
-            if (!this.this$0.H()) {
-                hrp.u("HardEncodeAdaptDetection", "download video , before pushStreamPathToSdk, is not support ");
-                return Unit.z;
-            }
-            elapsedRealtime = SystemClock.elapsedRealtime();
-            str7 = this.this$0.c;
-            if (str7 != null && str7.length() != 0) {
-                HardEncodeAdaptDetection hardEncodeAdaptDetection7 = this.this$0;
-                str9 = hardEncodeAdaptDetection7.c;
-                if (HardEncodeAdaptDetection.y(hardEncodeAdaptDetection7, str9)) {
-                    str10 = this.this$0.c;
-                    str11 = "";
-                    str12 = str11;
-                    str13 = str10;
-                    j = elapsedRealtime;
-                    str14 = x2;
-                    if (!HardEncodeAdaptDetection.y(this.this$0, str13)) {
-                    }
-                }
-            }
-            HardEncodeAdaptDetection hardEncodeAdaptDetection8 = this.this$0;
-            this.L$0 = x2;
-            this.J$0 = elapsedRealtime;
-            this.label = 3;
-            k = HardEncodeAdaptDetection.k(hardEncodeAdaptDetection8, str3, this);
-            if (k == coroutineSingletons) {
-                return coroutineSingletons;
-            }
-            str8 = x2;
-            String[] strArr2 = (String[]) k;
-            str12 = strArr2[0];
-            j = elapsedRealtime;
-            str11 = strArr2[2];
-            str13 = strArr2[1];
-            str14 = str8;
-            if (!HardEncodeAdaptDetection.y(this.this$0, str13)) {
-            }
-        }
-        lxi lxiVar = (lxi) E;
-        if (lxiVa
+                final FetchVolcEffectConfig$FetchVolcEffectConfigRequest build = newBuilder
