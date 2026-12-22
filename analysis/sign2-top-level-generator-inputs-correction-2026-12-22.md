@@ -4,53 +4,57 @@
 
 The two top-level calls to `0x24d98` do **not** pass the same second argument.
 
-The first call at `0x23730` passes a PC-relative address derived from literal `0x00031623` at `0x23830`. The second call at `0x23ed8` passes `0x55a44`, the asset-backed `libwbtable` global object.
+- First call at `0x23730`: `r1 = 0x54d51`.
+- Second call at `0x23ed8`: `r1 = 0x55a44`, the asset-backed `libwbtable` global object.
 
-The previous report `sign2-two-call-statefulness-proof-boundary-2026-12-22.md` incorrectly stated that both calls pass `0x55a42`. That claim is withdrawn.
+The previous identical-input/statefulness conclusion is withdrawn.
 
 ## First call at 0x23730
 
 Raw instructions:
 - `0x23722: ldr r1, [pc, #0x10c]` loads the word at `0x23830`;
-- raw bytes at `0x23830`: `23 16 03 00` = `0x00031623`;
-- `0x2372a: add r1, pc`;
-- Thumb PC read for this high-register ADD is `0x2372e`;
-- computed address: `0x2372e + 0x31623 = 0x54d51`;
-- `0x23730: bl 0x24d98`, with `r0=r4`, `r1=0x54d51`, `r2=r5`.
+- bytes at `0x23830`: `23 16 03 00` = `0x00031623`;
+- `0x2372a: add r1, pc`, Thumb PC = `0x2372e`;
+- result: `0x2372e + 0x31623 = 0x54d51`;
+- `0x23730: bl 0x24d98`, with `r0=r4`, `r1=0x54d51`, `r2=r5).
 
-The descriptor in `r5` is prepared immediately before the call:
-- tag byte `0x41` at offset +0;
-- length `0x30` (48) at offset +4;
-- pointer at offset +8 to the copied 48-byte local span.
+The descriptor in `r5` is pointer-backed: tag `0x41), length `0x30` (48), data pointer at +8, and a 48-byte copied payload.
 
-Address `0x54d51` lies inside the ELF `.relro_padding` NOBITS range `[0x548ac, 0x55000)`. Its odd low bit and exact runtime object interpretation are not resolved here; do not silently normalize it to `0x54d50` or label it as a particular key/config object without tracing its use and initialization.
+### New identification of 0x54d51
+
+The pointer is retained by dispatcher `0x24d98` and later passed as `r0` to helper `0x26fa4` at call site `0x2564a`.
+
+Helper `0x26fa4` interprets it as a tagged compact-string-like object:
+- byte at +0: representation/tag byte;
+- word at +4: length-like field;
+- word at +8: heap data pointer;
+- inline payload begins at +1 on the inline branch.
+
+The object resides in ELF `.relro_padding` NOBITS range `[0x548ac,0x55000)`; no relocation entry directly initializes address `0x54d51`. Its active tag, length, payload and producer are still unresolved.
+
+Detailed register and helper evidence: [first generator input tagged object](sign2-first-generator-input-tagged-object-2026-12-22.md).
 
 ## Second call at 0x23ed8
 
 Raw instructions:
 - `0x23ed0: ldr r1, [pc, #0x250]` loads the word at `0x24124`;
-- raw bytes at `0x24124`: `6e 1b 03 00` = `0x00031b6e`;
-- `0x23ed2: add r1, pc`;
-- Thumb PC read is `0x23ed6`;
-- computed address: `0x23ed6 + 0x31b6e = 0x55a44`;
-- `0x23ed8: bl 0x24d98`, with `r0=r9`, `r1=0x55a44`, `r2=r11).
+- bytes at `0x24124`: `6e 1b 03 00` = `0x00031b6e`;
+- `0x23ed2: add r1, pc`, Thumb PC = `0x23ed6`;
+- result: `0x23ed6 + 0x31b6e = 0x55a44`;
+- `0x23ed8: bl 0x24d98`, with `r0=r9`, `r1=0x55a44`, `r2=r11`.
 
-The descriptor in `r11` is also prepared as tag `0x41`, length `0x30` (48), with a pointer to a copied 48-byte local span. The second call therefore shares the same descriptor shape and visible local source span, but it does not share the same second argument as the first call.
+This is the asset-backed `libwbtable` object initialized by the constructor/parser path.
 
-## What this changes
+## Consequence
 
-1. The two top-level generator invocations have different second arguments: `0x54d51` and `0x55a44`.
-2. The second call's input object is the asset-backed `libwbtable` global object, initialized by the constructor/parser path.
-3. The first call's input points into `.relro_padding`; its object layout, initialization, and semantic role remain unresolved.
-4. The claim that the two calls are identical-input invocations is invalid.
-5. The previous equality/statefulness discussion must be reframed as a comparison of two distinct generator inputs. Output equality or inequality is still not established.
+The calls have matching descriptor shapes and visible 48-byte source provenance, but different second arguments:
+1. `0x54d51`: tagged compact-string-like object in `.relro_padding`;
+2. `0x55a44`: global table object populated from `assets/libwbtable`.
+
+They are not identical-input invocations. Output equality or inequality is not established.
 
 ## Next target
 
-Resolve the first-call object at `0x54d51`:
-- inspect all ELF relocations and constructor references that can initialize the `.relro_padding` address range;
-- map the exact bytes/fields read from `0x54d51` by dispatcher `0x24d98`;
-- determine whether the low-bit tag is meaningful and whether the pointer is an inline/compact representation;
-- compare the first and second descriptors' full 48-byte payload provenance.
+Identify the producer/writer of the compact-string object at `0x54d51), recover its active tag/length/data, and trace the 64-byte transformation performed by `0x26fa4`. Then continue with the state-machine dataflow into the two provider adapter calls.
 
-The corrected global object base `0x55a44` is documented in `sign2-global-address-reconciliation-2026-12-22.md`. This report is static instruction analysis only; no runtime execution or signature-vector validation was performed.
+Static analysis only; no runtime execution or signature-vector validation was performed.
