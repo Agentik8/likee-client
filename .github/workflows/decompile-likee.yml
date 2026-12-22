@@ -200,6 +200,53 @@ jobs:
           Path('analysis/likee-http-provider-token-implementation-2026-12-22.md').write_text('\\n'.join(out)[:900000])
           print('Focused Java source files exported:',len(seen))
           PY
+      - name: Trace SDKUserData token population and persistence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('out/jadx/sources')
+          out=['# SDKUserData token population and persistence trace','',
+               'Reference APK: Likee 5.52.1, SHA-256 verified.','',
+               'Exports SDKUserData itself plus every source class that references SDKUserData and writes a token field, along with related login/session persistence classes.','']
+          selected={}
+          for p in root.rglob('*.java'):
+            try: body=p.read_text(errors='replace')
+            except OSError: continue
+            rel=str(p.relative_to(root))
+            if p.name == 'SDKUserData.java' or ('SDKUserData' in body and re.search(r'\\.token\\s*=|token\\s*=',body)):
+              selected[rel]=body
+          for rel,body in sorted(selected.items()):
+            out += [f'## {rel}','~~~java',body[:100000],'~~~','']
+          out += ['## Smali writes to SDKUserData.token','']
+          for base in sorted(Path('out/apktool').glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: body=p.read_text(errors='replace')
+              except OSError: continue
+              if 'Lcom/yy/sdk/config/SDKUserData;->token:[B' in body:
+                out += [f'### {base.name}/{p.relative_to(base)}','~~~smali']
+                lines=body.splitlines()
+                hits=[i for i,line in enumerate(lines) if 'SDKUserData;->token:[B' in line]
+                for i in hits:
+                  out += lines[max(0,i-18):min(len(lines),i+19)] + ['']
+                out += ['~~~','']
+          out += [f'## Summary','',f'Java source files exported: {len(selected)}','']
+          Path('analysis/sdkuserdata-token-population-trace-2026-12-22.md').write_text('\\n'.join(out)[:900000])
+          print('SDKUserData/token writer source files:',len(selected))
+          PY
+      - name: Commit SDKUserData token population trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
+          git add analysis/sdkuserdata-token-population-trace-2026-12-22.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace SDKUserData token population and persistence"
+            git push
+          fi
       - name: Commit focused HTTP provider and token implementation
         run: |
           git config user.name "github-actions[bot]"
