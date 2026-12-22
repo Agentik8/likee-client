@@ -273,6 +273,71 @@ jobs:
           Path('analysis/pcs-token-callback-producer-trace-2026-12-22.md').write_text('\\n'.join(out)[:900000])
           print('Exported PCS token callback payload/producer cross-references')
           PY
+      - name: Trace PCS token request model and callback adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          apk=Path('out/apktool')
+          src=Path('out/jadx/sources')
+          targets={'b3j','jm0$o','e5b','t4m','k5b','p1l','n1l','h1l','c3j'}
+          needles=[
+            'Lvideo/like/b3j;','Lvideo/like/jm0$o;','Lvideo/like/jm0;->v',
+            'Lvideo/like/jm0;->id','Lvideo/like/c3j;','0x13f71d',
+            'IAppUserManager','Lvideo/like/e5b;->x'
+          ]
+          out=['# PCS service-token request model and callback adapter trace','',
+               'Reference APK: Likee 5.52.1, SHA-256 verified.','',
+               'Static cross-reference export; no runtime values inferred.','']
+          count=0
+          for base in sorted(apk.glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: body=p.read_text(errors='replace')
+              except OSError: continue
+              hits=[n for n in needles if n in body]
+              if p.stem not in targets and not hits:
+                continue
+              count+=1
+              rel=f'{base.name}/{p.relative_to(base)}'
+              out += [f'## {rel}',f'Matched: {", ".join(hits) if hits else "target class"}','~~~smali']
+              if p.stem in targets:
+                out += body.splitlines()
+              else:
+                lines=body.splitlines()
+                idx=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
+                emitted=set()
+                for i in idx:
+                  lo=max(0,i-35); hi=min(len(lines),i+55)
+                  for j in range(lo,hi):
+                    if j not in emitted:
+                      out.append(lines[j]); emitted.add(j)
+                  out.append('...')
+              out += ['~~~','']
+          out += ['## Focused Java source exports','']
+          jcount=0
+          for p in sorted(src.rglob('*.java')):
+            try: body=p.read_text(errors='replace')
+            except OSError: continue
+            if p.stem in targets or any(n in body for n in ['jm0$o','video.like.b3j','video.like.c3j','0x13f71d']):
+              jcount+=1
+              out += [f'### {p.relative_to(src)}','~~~java',body[:100000],'~~~','']
+          out += [f'Smali files included: {count}',f'Java files included: {jcount}','']
+          Path('analysis/pcs-service-token-request-callback-detail-2026-12-22.md').write_text('\\n'.join(out)[:1200000])
+          print('PCS token request/callback files exported:',count,'Java:',jcount)
+          PY
+      - name: Commit PCS token request and callback detail
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
+          git add analysis/pcs-service-token-request-callback-detail-2026-12-22.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace PCS service token request model and callback adapter"
+            git push
+          fi
       - name: Commit PCS token callback producer trace
         run: |
           git config user.name "github-actions[bot]"
