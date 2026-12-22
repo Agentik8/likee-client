@@ -22,3 +22,16 @@ The above statically confirms the Binder entry point, request model, callback re
 It does **not yet** prove the URI of request model `b3j`, the exact implementation of `jm0$o`, or the transport's matching of the response URI to this callback. Those require exporting `b3j.smali`, `jm0$o.smali`, and the relevant `e5b` dispatcher / callback adapter. Do not equate `0x13f71d` with the request URI: it is the response model's URI.
 
 No live service-token value or live response was captured. This is static analysis only.
+
+
+## Additional callback confirmation
+
+The exported `jm0` Java source and Smali confirm the callback class:
+
+- `jm0.id(o7b)` creates `b3j`, sets request field `x=48`, sets `z=hbs.D()`, sets `w=hbs.A5()`, then calls `e5b.x(b3j, new jm0$o(listener))`.
+- `jm0$o` extends `t4m<c3j>`.
+- `jm0$o.onResponse(c3j)` directly calls `jm0.v(jm0, c3j, listener)`.
+- `jm0$o.onTimeout()` reports operation failure 13.
+- The Binder proxy method `mba.id(o7b)` transacts code 27 with descriptor `com.yy.sdk.module.userinfo.IAppUserManager`; the Binder stub's case 27 invokes `jm0.id(...)`.
+
+This closes the request-to-response callback identity. The request URI and the actual `e5b` transport implementation remain pending the focused model/adapter export. The response URI remains `0x13f71d`; it must not be mistaken for the request URI.
