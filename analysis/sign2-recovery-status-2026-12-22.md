@@ -66,3 +66,12 @@ No signer implementation has been added to the Android client. No APK has been b
 ## New collector/finalizer boundary
 
 Static disassembly now documents the segment collector path: `0x2bbd8` registers tagged spans, normalizing any span of 65 bytes or more through custom-IV `0x31948` to 64 bytes; `0x2bc7c` iterates the 20-byte records and invokes their callbacks; `0x2bd3c` validates the record list, runs aggregate processing, clears/resets context, and applies a separate custom-IV transform to a zero-filled 64-byte block before copying output. This further rules out treating the native construction as one ordinary HMAC call. Full details: [segment collector and finalization boundary](sign2-segment-collector-finalization-boundary-2026-12-22.md).
+
+
+## Bypass strategy: native signer reuse may avoid algorithm reimplementation
+
+A feasibility assessment was added for two alternatives to a from-scratch sign2 implementation. Preferred first experiment: package the original ARM32 `libexchangekey.so`, its `libc++_shared.so` dependency, and exact `assets/libwbtable`; declare the original JNI class/method signatures; call native `setContext(applicationContext)` and configure `setUseOldSign` before `sign2`. This could reuse the original signer without reproducing the white-box algorithm. It remains untested; ARM32-only ABI support, missing `libc++_shared.so` in the trace archive, and mode/runtime prerequisites remain blockers.
+
+A second option is the original YY/Linkd transport, which bypasses the HTTP fallback signature but requires the full SDK transport and authentication bootstrap. Neither option removes the service-token blocker. The current REST login reads `data.cookie`; the original PCS/LBS email-login response model has a distinct `serviceToken` field. There is no evidence that these values are interchangeable. Existing PCS/LBS notes identify `PCS_64EmailLoginReq` (URI 1060884) and a response carrying `serviceToken`, but the SDK service binding/transport remains unavailable in this client.
+
+Assessment: pause deep sign2 algorithm reconstruction long enough to test native-library reuse and determine whether PCS/LBS auth can supply the service token. Details: [sign2 bypass feasibility](sign2-bypass-native-library-and-linkd-feasibility-2026-12-22.md).
