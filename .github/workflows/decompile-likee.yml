@@ -327,6 +327,71 @@ jobs:
           Path('analysis/pcs-service-token-request-callback-detail-2026-12-22.md').write_text('\\n'.join(out)[:1200000])
           print('PCS token request/callback files exported:',count,'Java:',jcount)
           PY
+      - name: Trace concrete PCS transport provider and protocol registration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          apk=Path('out/apktool')
+          src=Path('out/jadx/sources')
+          target={'asa','ira','q8n','cas','p1l','n1l','bds','h1l','o2g','u2l','t4m','jm0','pl3','k5b'}
+          out=['# PCS token transport provider and protocol registration follow-up','',
+               'Reference APK: Likee 5.52.1, SHA-256 verified.','',
+               'Static export. No runtime values inferred.','']
+          smali_count=0
+          for base in sorted(apk.glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: body=p.read_text(errors='replace')
+              except OSError: continue
+              declaration=bool(re.search(r'^\\.implements Lvideo/like/e5b;',body,re.M))
+              focused=p.stem in target
+              refs=('Lvideo/like/e5b;' in body or 'Lvideo/like/asa;' in body or
+                    'Lvideo/like/ira;' in body or '0x13f61d' in body or
+                    '0x13f71d' in body)
+              if not (declaration or focused or (refs and p.stem in {'cas','jm0','pl3','hbs'})):
+                continue
+              smali_count+=1
+              out += [f'## {base.name}/{p.relative_to(base)}',
+                      'Concrete e5b implementor: '+str(declaration),'~~~smali']
+              lines=body.splitlines()
+              if declaration or focused:
+                out += lines
+              else:
+                hits=[i for i,line in enumerate(lines) if any(x in line for x in
+                      ['Lvideo/like/e5b;','Lvideo/like/asa;','Lvideo/like/ira;','0x13f61d','0x13f71d'])]
+                emitted=set()
+                for i in hits:
+                  for j in range(max(0,i-45),min(len(lines),i+65)):
+                    if j not in emitted: out.append(lines[j]); emitted.add(j)
+                  out.append('...')
+              out += ['~~~','']
+          java_count=0
+          for p in sorted(src.rglob('*.java')):
+            rel=str(p.relative_to(src))
+            if not (rel.startswith('video/like/') and
+                    (p.stem in target or p.stem in {'asa','ira','q8n','cas','jm0','pl3'})):
+              continue
+            try: body=p.read_text(errors='replace')
+            except OSError: continue
+            java_count+=1
+            out += [f'## Java {rel}','~~~java',body[:80000],'~~~','']
+          out += [f'Smali classes included: {smali_count}',f'Java classes included: {java_count}','']
+          Path('analysis/pcs-token-transport-provider-registration-2026-12-22.md').write_text('\\n'.join(out)[:1400000])
+          print('PCS transport provider export:',smali_count,'smali classes;',java_count,'Java classes')
+          PY
+      - name: Commit PCS transport provider registration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
+          git add analysis/pcs-token-transport-provider-registration-2026-12-22.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace PCS service token transport provider registration"
+            git push
+          fi
       - name: Commit PCS token request and callback detail
         run: |
           git config user.name "github-actions[bot]"
