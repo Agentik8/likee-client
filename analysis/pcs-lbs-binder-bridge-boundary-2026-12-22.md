@@ -66,3 +66,10 @@ The next useful source target is the original APK's manifest and class inventory
 - Service component/action and Binder transaction details: unresolved.
 - Standalone PCS login implementation: not feasible from current source export alone.
 - No runtime validation performed.
+
+
+## Recheck after complete DEX export
+
+The `Export Likee auth sources` workflow completed successfully (run `50962278050`) and committed `analysis/auth-sources.md`, `analysis/otp-transport-trace.md`, and `analysis/otp-sdk-dependency-inventory.md`. The dependency inventory explicitly reports zero definition files for `video.like.ktd`, `video.like.s23`, `video.like.vbs`, and `video.like.mba` in the exported source tree. The transport trace finds many `YYServiceUnboundException` references and the concrete UI call sites, but no `sendRequest` or `sendPacket` implementation matching the PCS bridge. The repository root contains only `dex1.zip` and `dex2.zip` as DEX archives; no additional DEX archive or bundled JAR/AAR is checked in.
+
+This strengthens the boundary conclusion: the bridge is not merely omitted from the earlier filtered report; its concrete class definitions are absent from the full decompilation of the two supplied DEX archives. It still does not establish whether the bridge lives in a dynamically delivered split, an external SDK/native component, or an omitted original APK asset. No Binder action, component name, transaction code, or PCS envelope can be responsibly inferred from the current files.
