@@ -1,0 +1,84 @@
+name: Trace Likee service-token ingress
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/trace-token-ingress.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify Likee APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
+          echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
+      - name: Decode original APK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool unzip
+          curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip -o /tmp/jadx.zip
+          unzip -q /tmp/jadx.zip -d /opt/jadx
+          chmod +x /opt/jadx/bin/jadx
+          mkdir -p out
+          apktool d -f /tmp/likee.apk -o out/apktool
+          /opt/jadx/bin/jadx --show-bad-code -j 2 -d out/jadx /tmp/likee.apk || test -d out/jadx/sources
+      - name: Export token ingress classes and callers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('out/jadx/sources')
+          targets={'jm0.java','c3j.java','pl3.java','hbs.java','SDKUserData.java'}
+          files={}
+          for p in root.rglob('*.java'):
+            try: s=p.read_text(errors='replace')
+            except OSError: continue
+            rel=str(p.relative_to(root))
+            if p.name in targets or re.search(r'\\b(jm0|pl3|c3j)\\b',s):
+              files[rel]=s
+          out=['# Likee internal service-token ingress trace','',
+               'Reference: SHA-256 verified Likee 5.52.1 APK.','',
+               'Goal: resolve where the byte array assigned to SDKUserData.token originates and how its callback/setter is reached.','',
+               f'Java files exported: {len(files)}','']
+          for rel,s in sorted(files.items()):
+            out += [f'## {rel}','~~~java',s[:80000],'~~~','']
+          out += ['## Smali references and call-site context','']
+          for base in sorted(Path('out/apktool').glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: lines=p.read_text(errors='replace').splitlines()
+              except OSError: continue
+              hits=[i for i,line in enumerate(lines) if any(x in line for x in ('Lvideo/like/jm0;','Lvideo/like/pl3;','Lvideo/like/c3j;'))]
+              if hits:
+                out += [f'### {base.name}/{p.relative_to(base)}','~~~smali']
+                selected=set()
+                for i in hits:
+                  selected.update(range(max(0,i-12),min(len(lines),i+20)))
+                last=-2
+                for i in sorted(selected):
+                  if i>last+1: out.append('...')
+                  out.append(lines[i]); last=i
+                out += ['~~~','']
+          Path('analysis/service-token-ingress-trace-2026-12-22.md').write_text('\\n'.join(out)[:1500000])
+          print('Exported Java files:',len(files))
+          PY
+      - name: Commit token ingress trace
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
+          git add analysis/service-token-ingress-trace-2026-12-22.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace Likee internal service-token ingress"
+            git push
+          fi
