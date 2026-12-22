@@ -84,3 +84,10 @@ A repository audit confirms that the current custom `javac`/DEX/`aapt` build has
 The authentication boundary is independent and remains decisive: the current client persists the REST `cookie` as `X-Auth-Token`, whereas the internal profile fallback expects the service token returned by the Likee/YY service context. The PCS email-login response model contains a distinct binary `serviceToken`, but the PCS/LBS binder/transport bootstrap is absent. Do not equate the REST cookie with this field.
 
 Detailed repository audit and decision: [native signer reuse and service-token gate](native-signer-reuse-and-service-token-gate-2026-12-22.md). No JNI integration, PCS login transport, or runtime validation has been performed.
+
+
+## PCS/LBS Binder bridge boundary confirmed
+
+The extracted DEX contains the existing-account PIN login call `s23.c(...)` and the email bind path that obtains a service interface via `vbs.A()` before invoking `mba.cd(...)`. The concrete `s23`, `ktd`, `vbs`, and `mba` bridge definitions are absent from the exported source set. This confirms a Binder/service bootstrap dependency, but does not establish whether the missing implementation resides in another DEX, a separately packaged SDK, or a generated/native wrapper.
+
+Detailed evidence: [PCS/LBS Binder bridge boundary audit](pcs-lbs-binder-bridge-boundary-2026-12-22.md). Do not invent Binder component names, transaction codes, or a raw PCS transport. No runtime validation was performed.
