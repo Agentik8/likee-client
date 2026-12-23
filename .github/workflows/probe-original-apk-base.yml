@@ -34,11 +34,12 @@ jobs:
         run: |
           set -euo pipefail
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          python3 -m pip install --upgrade pip maturin
+          python3 -m venv /tmp/axml-venv
+          /tmp/axml-venv/bin/pip install --upgrade pip maturin
           git clone --depth 1 https://github.com/androguard/axml-parser.git /tmp/axml-parser
           mkdir -p /tmp/axml-wheels
-          (cd /tmp/axml-parser && maturin build --release --features python --out /tmp/axml-wheels)
-          python3 -m pip install /tmp/axml-wheels/*.whl
+          (cd /tmp/axml-parser && /tmp/axml-venv/bin/maturin build --release --features python --out /tmp/axml-wheels)
+          /tmp/axml-venv/bin/pip install /tmp/axml-wheels/*.whl
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
 
       - name: Download and verify reference Likee APK
@@ -56,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          python3 - <<'PY'
+          /tmp/axml-venv/bin/python - <<'PY'
           import re
           import zipfile
           import xml.etree.ElementTree as ET
