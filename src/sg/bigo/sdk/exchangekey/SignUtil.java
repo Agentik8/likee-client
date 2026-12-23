@@ -2,12 +2,7 @@ package sg.bigo.sdk.exchangekey;
 
 import android.content.Context;
 
-/**
- * JNI-compatible entry point for the original Likee 5.52.1 signer.
- * Native binaries and assets are extracted from the hash-verified reference APK at build time.
- *
- * The old-sign mode must be selected to match the original runtime before calling sign2().
- */
+/** JNI-compatible bridge to the signer shipped in the hash-verified Likee 5.52.1 APK. */
 public final class SignUtil {
     private static boolean initialized;
 
@@ -30,6 +25,11 @@ public final class SignUtil {
         setContext(context.getApplicationContext());
         setUseOldSign(oldSignMode);
         initialized = true;
+    }
+
+    public static void setOldSignMode(boolean enabled) {
+        if (!initialized) throw new IllegalStateException("SignUtil is not initialized");
+        setUseOldSign(enabled);
     }
 
     public static byte[] sign(byte[] input) {
