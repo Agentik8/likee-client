@@ -95,7 +95,7 @@ Java.perform(function () {
         } catch (e) { log('RESPONSE_INSPECTION_ERROR source=' + source + ' error=' + e); }
     }
 
-    log('probe revision=0e2cf43; initializing; read-only; sensitive values are not logged');
+    log('probe revision=media-transport-v1; initializing; read-only; sensitive values are not logged');
 
     try {
         var Call = Java.use('video.like.qjl');
@@ -131,5 +131,54 @@ Java.perform(function () {
         log('HOOKED MediaPlayer.setDataSource(String)');
     } catch (e) { log('HOOK_ERROR MediaPlayer: ' + e); }
 
-    log('ready; open a video in original Likee and wait for REQUEST / MEDIA_SOURCE lines');
+
+    // Cronet can carry media traffic outside the obfuscated OkHttp-compatible stack.
+    try {
+        var Cronet = Java.use('org.chromium.net.CronetEngine');
+        var cronetBuild = Cronet.newUrlRequestBuilder.overload(
+            'java.lang.String',
+            'org.chromium.net.UrlRequest$Callback',
+            'java.util.concurrent.Executor'
+        );
+        cronetBuild.implementation = function (url, callback, executor) {
+            var p = safeUrl(String(url));
+            if (p.host !== '(unknown)') {
+                log('CRONET_REQUEST host=' + p.host + ' path=' + p.path +
+                    ' queryKeys=' + JSON.stringify(p.queryKeys));
+            }
+            return cronetBuild.call(this, url, callback, executor);
+        };
+        log('HOOKED CronetEngine.newUrlRequestBuilder');
+    } catch (e) { log('HOOK_UNAVAILABLE Cronet: ' + e); }
+
+    // ExoPlayer 2 and AndroidX Media3 expose the URI at the HTTP data-source boundary.
+    function hookDataSource(className, dataSpecName, label) {
+        try {
+            var C = Java.use(className);
+            var open = C.open.overload(dataSpecName);
+            open.implementation = function (spec) {
+                try {
+                    var uri = String(spec.uri.toString());
+                    var p = safeUrl(uri);
+                    log(label + ' host=' + p.host + ' path=' + p.path +
+                        ' queryKeys=' + JSON.stringify(p.queryKeys));
+                } catch (e) { log(label + '_URI_ERROR=' + e); }
+                return open.call(this, spec);
+            };
+            log('HOOKED ' + label);
+        } catch (e) { log('HOOK_UNAVAILABLE ' + label + ': ' + e); }
+    }
+
+    hookDataSource(
+        'com.google.android.exoplayer2.upstream.DefaultHttpDataSource',
+        'com.google.android.exoplayer2.upstream.DataSpec',
+        'EXOPLAYER_MEDIA_REQUEST'
+    );
+    hookDataSource(
+        'androidx.media3.datasource.DefaultHttpDataSource',
+        'androidx.media3.datasource.DataSpec',
+        'MEDIA3_MEDIA_REQUEST'
+    );
+
+    log('ready; open a video in original Likee and wait for REQUEST / CRONET_REQUEST / *_MEDIA_REQUEST lines');
 });
