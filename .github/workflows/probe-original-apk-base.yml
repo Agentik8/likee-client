@@ -89,6 +89,8 @@ jobs:
           app = root.find("application")
           if app is None:
               raise SystemExit("Original manifest has no application element")
+          if app.get(android + "name") != "com.yy.iheima.MyApplication":
+              raise SystemExit("Original Application class was not preserved")
           app.set(android + "label", "Likee Viewer (experimental)")
 
           activities = {
@@ -162,8 +164,34 @@ jobs:
           keytool -genkeypair -keystore out/probe.jks -storepass android -keypass android -alias probe -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Viewer Experimental"
           "$BT/apksigner" sign --ks out/probe.jks --ks-pass pass:android --out out/LikeeViewer-OriginalBase-Experimental.apk out/aligned.apk
           "$BT/apksigner" verify --verbose out/LikeeViewer-OriginalBase-Experimental.apk
-          "$BT/aapt" dump badging out/LikeeViewer-OriginalBase-Experimental.apk | head -n 8
-          unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'AndroidManifest.xml|classes([0-9]+)?\.dex$'
+          "$BT/aapt2" dump xmltree out/LikeeViewer-OriginalBase-Experimental.apk --file AndroidManifest.xml | head -n 50
+
+          ORIG_RES="$(unzip -p /tmp/likee-original.apk resources.arsc | sha256sum | cut -d' ' -f1)"
+          NEW_RES="$(unzip -p out/rebuilt.apk resources.arsc | sha256sum | cut -d' ' -f1)"
+          test "$ORIG_RES" = "$NEW_RES"
+          while IFS= read -r dex; do
+            cmp <(unzip -p /tmp/likee-original.apk "$dex") <(unzip -p out/rebuilt.apk "$dex")
+          done < <(unzip -Z1 /tmp/likee-original.apk | grep -E '^classes([0-9]+)?\.dex          ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
+
+      - name: Upload experimental APK (not a public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-OriginalBase-Experimental
+          path: out/LikeeViewer-OriginalBase-Experimental.apk
+          if-no-files-found: error
+          retention-days: 14
+)
+          echo "Original resources.arsc and all original DEX files are byte-identical."
+          unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'AndroidManifest.xml|classes([0-9]+)?\.dex          ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
+
+      - name: Upload experimental APK (not a public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-OriginalBase-Experimental
+          path: out/LikeeViewer-OriginalBase-Experimental.apk
+          if-no-files-found: error
+          retention-days: 14
+
           ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
 
       - name: Upload experimental APK (not a public release)
