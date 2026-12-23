@@ -13,15 +13,15 @@ Java.perform(function () {
     function safeUrl(value) {
         var s = '';
         try { s = String(value); } catch (_) {}
-        var m = s.match(/https?:\\/\\/[^\\s"'<>\\]]+/i);
+        var m = s.match(/https?:\/\/[^\s"'<>]+/i);
         if (!m) return null;
         var u = m[0].replace(/[),;]+$/, '');
-        var p = u.match(/^https?:\\/\\/([^/?#]+)([^?#]*)(?:\\?([^#]*))?/i);
+        var p = u.match(/^https?:\/\/([^/?#]+)([^?#]*)(?:\?([^#]*))?/i);
         if (!p) return null;
         var keys = [];
         if (p[3]) p[3].split('&').forEach(function (part) {
             var k = part.split('=')[0];
-            try { k = decodeURIComponent(k.replace(/\\+/g, ' ')); } catch (_) {}
+            try { k = decodeURIComponent(k.replace(/\+/g, ' ')); } catch (_) {}
             if (k && keys.indexOf(k) < 0) keys.push(k);
         });
         return { host: p[1], path: p[2] || '/', keys: keys };
