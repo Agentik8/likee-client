@@ -68,6 +68,7 @@ public class AccountActivity extends Activity {
         text("Ключ хранится на устройстве в зашифрованном виде (Android Keystore) и передаётся только api.interapi.dev в заголовке X-API-Key. Ключ Likee не используется.", 13);
         interApiKeyField = field("InterAPI API key (пусто — удалить)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         interApiKeyField.setText("");
+        text(Session.hasInterApiKey(this) ? "Сохранённый ключ: есть (значение скрыто)." : "Сохранённый ключ: отсутствует.", 13);
         button("Сохранить ключ InterAPI", new View.OnClickListener() {
             public void onClick(View v) {
                 final String value = interApiKeyField.getText().toString().trim();
