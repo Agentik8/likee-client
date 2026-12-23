@@ -10,6 +10,8 @@ import org.json.*;
 public class Api {
     public static String apiBase = "https://api.like-video.com";
     public static String siteBase = "https://likee.video";
+    /** Public Likee resolver fallback; free tier is rate-limited by the provider. */
+    public static String interApiBase = "https://api.interapi.dev/api/v1/likee";
     static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36";
     // Likee отдаёт данные отдельного ролика в window.data при iOS-представлении страницы.
     static final String VIDEO_PAGE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148";
@@ -189,8 +191,96 @@ public class Api {
     /** Разрешает как прямой MP4, так и короткую Share-ссылку. */
     public static String resolveInputUrl(String value) throws IOException {
         String url = https(value == null ? "" : value.trim());
-        if (url.matches("(?i)^https://[^\\s]+\\.mp4(?:\\?[^\\s]*)?$")) return url;
-        return resolveShareUrl(url);
+        if (url.matches("(?i)^https://[^\\s]+\\.mp4(?:\\?[^\\s]*)?$")) {
+            if (!validLikeeMediaUrl(url)) throw new IOException("MP4-ссылка ведёт на неподдерживаемый домен");
+            return url;
+        }
+        try {
+            return resolveShareUrl(url);
+        } catch (IOException directError) {
+            try {
+                return resolveShareUrlWithInterApi(url);
+            } catch (IOException providerError) {
+                throw new IOException("Не удалось получить MP4 напрямую (" + directError.getMessage()
+                        + "); резервный сервис: " + providerError.getMessage());
+            }
+        }
+    }
+
+    /**
+     * Получает серверный MP4 по публичной Share-ссылке через независимый InterAPI.
+     * Без ключа действует ограниченный бесплатный лимит; ключи аккаунта Likee сюда не передаются.
+     */
+    public static String resolveShareUrlWithInterApi(String shareUrl) throws IOException {
+        if (shareUrl == null || shareUrl.trim().length() == 0) throw new IOException("Пустая Share-ссылка");
+        URL input;
+        try { input = new URL(shareUrl.trim()); }
+        catch (Exception e) { throw new IOException("Некорректная Share-ссылка"); }
+        String host = input.getHost().toLowerCase(Locale.US);
+        if (!"https".equalsIgnoreCase(input.getProtocol())
+                || !(host.equals("likee.video") || host.equals("www.likee.video") || host.equals("l.likee.video")))
+            throw new IOException("Разрешены только HTTPS-ссылки Likee");
+        HttpURLConnection c = (HttpURLConnection) new URL(interApiBase + "?url="
+                + URLEncoder.encode(shareUrl.trim(), "UTF-8")).openConnection();
+        c.setRequestMethod("GET");
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(60000);
+        c.setInstanceFollowRedirects(false);
+        c.setRequestProperty("User-Agent", UA);
+        c.setRequestProperty("Accept", "application/json");
+        try {
+            int status = c.getResponseCode();
+            if (status != 200) {
+                Diag.add("InterAPI resolver: HTTP " + status);
+                if (status == 401 || status == 403) throw new IOException("InterAPI требует API-ключ или доступ ограничен");
+                if (status == 429) throw new IOException("Исчерпан бесплатный лимит InterAPI (до 30 запросов в час)");
+                throw new IOException("InterAPI ответил HTTP " + status);
+            }
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) > 0;) {
+                out.write(buf, 0, n);
+                if (out.size() > 1000000) throw new IOException("Ответ InterAPI слишком большой");
+            }
+            in.close();
+            JSONObject json = new JSONObject(out.toString("UTF-8"));
+            String candidate = json.optString("video_hd_url", "");
+            if (!validLikeeMediaUrl(candidate)) candidate = json.optString("video_url", "");
+            if (!validLikeeMediaUrl(candidate)) {
+                JSONArray media = json.optJSONArray("media");
+                for (int i = 0; media != null && i < media.length(); i++) {
+                    JSONObject item = media.optJSONObject(i);
+                    if (item == null || !"video".equalsIgnoreCase(item.optString("type", "video"))) continue;
+                    candidate = item.optString("url", "");
+                    if (!validLikeeMediaUrl(candidate)) candidate = item.optString("download_url", "");
+                    if (validLikeeMediaUrl(candidate)) break;
+                }
+            }
+            if (!validLikeeMediaUrl(candidate)) {
+                String message = json.optString("message", "");
+                throw new IOException(message.length() == 0
+                        ? "Сервис не вернул прямой MP4 для этого ролика" : Diag.cut(message, 160));
+            }
+            Diag.add("InterAPI resolver: получен серверный MP4 URL");
+            return candidate;
+        } catch (JSONException e) {
+            throw new IOException("InterAPI вернул некорректный JSON");
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    private static boolean validLikeeMediaUrl(String value) {
+        try {
+            URL u = new URL(value);
+            String h = u.getHost().toLowerCase(Locale.US);
+            return "https".equalsIgnoreCase(u.getProtocol())
+                    && (h.equals("video.like.video") || h.endsWith(".video.like.video"))
+                    && u.getPath().toLowerCase(Locale.US).endsWith(".mp4");
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /**
@@ -571,6 +661,18 @@ public class Api {
     /** Если список не содержит MP4, пробуем API детализации поста, затем HTML-страницу. */
     public static String resolve(Video v) throws IOException {
         if (v.videoUrl.length() > 0) return v.videoUrl;
+        IOException providerError = null;
+        if (v.postId != null && v.postId.matches("\\d+") && v.likeeId != null && v.likeeId.length() > 0) {
+            try {
+                String share = profileUrl(v.likeeId) + "/video/" + v.postId;
+                String fromProvider = resolveShareUrlWithInterApi(share);
+                v.videoUrl = fromProvider;
+                return fromProvider;
+            } catch (IOException e) {
+                providerError = e;
+                Diag.add("InterAPI resolver не сработал: " + e.getMessage());
+            }
+        }
         if (v.postId != null && v.postId.length() > 0) {
             String fromApi = resolveByPostId(v);
             if (fromApi != null) { v.videoUrl = fromApi; return fromApi; }
@@ -586,7 +688,7 @@ public class Api {
                 diagnoseVideoPage(page, v);
                 diagnoseVideoPage(androidPage, v);
                 Diag.add("  Итог: getVideoInfo и два варианта HTML не содержат извлекаемого MP4");
-                throw new IOException("Likee не выдал MP4; диагностика двух вариантов HTML сохранена");
+                throw new IOException("Likee не выдал MP4; диагностика двух вариантов HTML сохранена" + (providerError == null ? "" : ". InterAPI: " + providerError.getMessage()));
             }
             Diag.add("  MP4 извлечён из HTML в Android-представлении страницы");
         }
