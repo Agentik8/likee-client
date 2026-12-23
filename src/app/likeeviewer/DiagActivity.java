@@ -6,8 +6,6 @@ import android.view.View;
 import android.widget.*;
 import java.util.*;
 
-import sg.bigo.sdk.exchangekey.SignUtil;
-
 public class DiagActivity extends Activity {
     private TextView log;
 
@@ -68,24 +66,40 @@ public class DiagActivity extends Activity {
     private void testSigner() {
         Diag.add("=== ОРИГИНАЛЬНЫЙ SIGN2: проверка JNI");
         try {
-            SignUtil.initialize(getApplicationContext(), false);
-            int version = SignUtil.getSignVersion();
-            int declaredLength = SignUtil.getSignLen();
+            Class<?> type = Class.forName("sg.bigo.sdk.exchangekey.SignUtil");
+            java.lang.reflect.Method sign2 = type.getMethod("sign2", byte[].class);
+            int version = -1;
+            int declaredLength = -1;
+            try { version = ((Integer) type.getMethod("getSignVersion").invoke(null)).intValue(); } catch (Throwable ignored) { }
+            try { declaredLength = ((Integer) type.getMethod("getSignLen").invoke(null)).intValue(); } catch (Throwable ignored) { }
             byte[] probe = "LikeeViewer native signer self-test".getBytes("UTF-8");
-            byte[] modern = SignUtil.sign(probe);
-            String modernHex = SignUtil.toHex(modern);
-            Diag.add("SIGN2 HEX: chars=" + modernHex.length() + "; lowercase_hex=true; sample_check=" + "000f10ff".equals(SignUtil.toHex(new byte[] {0, 15, 16, -1})));
+            byte[] raw = (byte[]) sign2.invoke(null, new Object[] { probe });
+            if (raw == null || raw.length == 0) throw new IllegalStateException("sign2 returned empty bytes");
+            String hex = toHex(raw);
             Diag.add("SIGN2 JNI OK: sign_ver=" + version
                     + "; declared_len=" + declaredLength
-                    + "; mode=false; returned_bytes=" + modern.length);
-            SignUtil.setOldSignMode(true);
-            byte[] legacy = SignUtil.sign(probe);
-            Diag.add("SIGN2 JNI OK: mode=true; returned_bytes=" + legacy.length
-                    + "; wire_hex_chars=" + SignUtil.toHex(legacy).length());
-            Diag.add("SIGN2: подтверждено только локальное преобразование raw bytes -> lowercase hex; серверный вектор и токен ещё не проверены");
+                    + "; returned_bytes=" + raw.length
+                    + "; wire_hex_chars=" + hex.length()
+                    + "; lowercase_hex=true"
+                    + "; sample_check=" + "000f10ff".equals(toHex(new byte[] {0, 15, 16, -1})));
+            Diag.add("SIGN2: проверен только локальный вызов оригинального signer и hex-кодирование; серверный вектор и токен не проверены");
         } catch (Throwable e) {
-            Diag.add("SIGN2 JNI FAIL: " + e.getClass().getName() + ": " + e.getMessage());
+            Throwable cause = e;
+            if (e instanceof java.lang.reflect.InvocationTargetException && ((java.lang.reflect.InvocationTargetException)e).getCause() != null) {
+                cause = ((java.lang.reflect.InvocationTargetException)e).getCause();
+            }
+            Diag.add("SIGN2 JNI FAIL: " + cause.getClass().getName() + ": " + cause.getMessage());
         }
+    }
+
+    private static String toHex(byte[] bytes) {
+        StringBuilder out = new StringBuilder(bytes.length * 2);
+        for (byte value : bytes) {
+            int b = value & 0xff;
+            if (b < 16) out.append('0');
+            out.append(Integer.toHexString(b));
+        }
+        return out.toString();
     }
 
     private void test() {
