@@ -166,7 +166,7 @@ jobs:
           set -euo pipefail
           cp /tmp/likee-original.apk out/rebuilt.apk
           zip -q -d out/rebuilt.apk AndroidManifest.xml
-          (cd out && zip -q rebuilt.apk AndroidManifest.xml)
+          (cd out && zip -q -0 rebuilt.apk AndroidManifest.xml)
 
           SDK="$ANDROID_HOME/platforms/android-35/android.jar"
           BT="$ANDROID_HOME/build-tools/35.0.0"
@@ -312,7 +312,7 @@ jobs:
           zip -q -d out/clone-rebuilt.apk AndroidManifest.xml
           mkdir -p out/clone
           cp out/clone-manifest.xml out/clone/AndroidManifest.xml
-          (cd out/clone && zip -q ../clone-rebuilt.apk AndroidManifest.xml)
+          (cd out/clone && zip -q -0 ../clone-rebuilt.apk AndroidManifest.xml)
           BT="$ANDROID_HOME/build-tools/35.0.0"
           "$BT/zipalign" -f 4 out/clone-rebuilt.apk out/clone-aligned.apk
           "$BT/apksigner" sign --ks out/probe.jks --ks-pass pass:android --out out/LikeeViewer-Clone-Experimental.apk out/clone-aligned.apk
