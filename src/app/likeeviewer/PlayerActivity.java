@@ -13,6 +13,7 @@ import android.widget.*;
 
 public class PlayerActivity extends Activity {
     private VideoView videoView;
+    private TextView statusView;
     private String shareUrl;
     private boolean apifyPromptShown;
 
@@ -28,6 +29,11 @@ public class PlayerActivity extends Activity {
         root.setBackgroundColor(0xFF000000);
         videoView = new VideoView(this);
         root.addView(videoView, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        statusView = new TextView(this);
+        statusView.setTextColor(0xFFFFFFFF);
+        statusView.setGravity(Gravity.CENTER);
+        statusView.setText("Получение серверного MP4…");
+        root.addView(statusView, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         setContentView(root);
         MediaController mc = new MediaController(this);
         mc.setAnchorView(videoView);
@@ -49,6 +55,33 @@ public class PlayerActivity extends Activity {
     }
 
     private void resolve(final Api.Video video) {
+        if (video.videoUrl != null && video.videoUrl.trim().length() > 0) {
+            startPlayback(video.videoUrl);
+            return;
+        }
+        final String profileUid = getIntent().getStringExtra("profileUid");
+        if (shareUrl == null && profileUid != null && profileUid.matches("\\d+")
+                && video.postId != null && video.postId.matches("\\d+")) {
+            if (statusView != null) statusView.setText("Запрос оригинального серверного API Likee…");
+            Diag.add("Playback: trying original Likee profile RPC for post " + video.postId);
+            OriginalSdkBridge.resolveProfileVideo(profileUid, video.postId, new OriginalSdkBridge.VideoResult() {
+                @Override public void onResult(String url, String error) {
+                    if (isDestroyed()) return;
+                    if (url != null && url.length() > 0) {
+                        startPlayback(url);
+                    } else {
+                        Diag.add("Original profile RPC did not return this post: " + error);
+                        resolveFallback(video, error);
+                    }
+                }
+            });
+            return;
+        }
+        resolveFallback(video, null);
+    }
+
+    private void resolveFallback(final Api.Video video, final String previousError) {
+        if (statusView != null) statusView.setText("Проверка резервного серверного resolver…");
         new Thread() {
             public void run() {
                 try {
@@ -59,8 +92,10 @@ public class PlayerActivity extends Activity {
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() {
                         public void run() {
-                            if (!apifyPromptShown && !isDestroyed()) promptShareUrl(e.getMessage());
-                            else fail(e.getMessage());
+                            String message = previousError == null ? e.getMessage()
+                                    : previousError + "\\n" + e.getMessage();
+                            if (!apifyPromptShown && !isDestroyed()) promptShareUrl(message);
+                            else fail(message);
                         }
                     });
                 }
@@ -145,6 +180,7 @@ public class PlayerActivity extends Activity {
 
     private void startPlayback(String url) {
         if (isDestroyed()) return;
+        if (statusView != null) statusView.setVisibility(View.GONE);
         videoView.setVideoURI(Uri.parse(url));
         videoView.start();
     }
