@@ -78,6 +78,12 @@ class Session {
         }
     }
 
+    static boolean hasInterApiKey(Context c) {
+        String encrypted = prefs(c).getString("interapi_key", null);
+        String iv = prefs(c).getString("interapi_iv", null);
+        return encrypted != null && encrypted.length() > 0 && iv != null && iv.length() > 0;
+    }
+
     static String uid(Context c) {
         return prefs(c).getString("uid", null);
     }
