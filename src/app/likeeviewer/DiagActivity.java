@@ -62,9 +62,7 @@ public class DiagActivity extends Activity {
     }
 
     private void show() {
-        log.setText("Долгий тап по тексту — скопировать всё.
-
-" + Diag.text());
+        log.setText("Долгий тап по тексту — скопировать всё.\n\n" + Diag.text());
     }
 
     private void testSigner() {
