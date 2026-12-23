@@ -51,7 +51,6 @@ jobs:
           test "$DEX_COUNT" -gt 0
           echo "Original DEX count: $DEX_COUNT"
           echo "NEXT_DEX=$((DEX_COUNT + 1))" >> "$GITHUB_ENV"
-          cp /tmp/likee-original.apk out-original.apk
 
       - name: Patch binary manifest without rebuilding resources
         run: |
@@ -172,27 +171,9 @@ jobs:
           test "$ORIG_RES" = "$NEW_RES"
           while IFS= read -r dex; do
             cmp <(unzip -p /tmp/likee-original.apk "$dex") <(unzip -p out/rebuilt.apk "$dex")
-          done < <(unzip -Z1 /tmp/likee-original.apk | grep -E '^classes([0-9]+)?\.dex          ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
-
-      - name: Upload experimental APK (not a public release)
-        uses: actions/upload-artifact@v4
-        with:
-          name: LikeeViewer-OriginalBase-Experimental
-          path: out/LikeeViewer-OriginalBase-Experimental.apk
-          if-no-files-found: error
-          retention-days: 14
-)
+          done < <(unzip -Z1 /tmp/likee-original.apk | grep -E '^classes([0-9]+)?\.dex$')
           echo "Original resources.arsc and all original DEX files are byte-identical."
-          unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'AndroidManifest.xml|classes([0-9]+)?\.dex          ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
-
-      - name: Upload experimental APK (not a public release)
-        uses: actions/upload-artifact@v4
-        with:
-          name: LikeeViewer-OriginalBase-Experimental
-          path: out/LikeeViewer-OriginalBase-Experimental.apk
-          if-no-files-found: error
-          retention-days: 14
-
+          unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'AndroidManifest.xml|classes([0-9]+)?\.dex$'
           ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
 
       - name: Upload experimental APK (not a public release)
