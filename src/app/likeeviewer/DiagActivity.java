@@ -62,7 +62,9 @@ public class DiagActivity extends Activity {
     }
 
     private void show() {
-        log.setText("Долгий тап по тексту — скопировать всё.\n\n" + Diag.text());
+        log.setText("Долгий тап по тексту — скопировать всё.
+
+" + Diag.text());
     }
 
     private void testSigner() {
@@ -73,12 +75,15 @@ public class DiagActivity extends Activity {
             int declaredLength = SignUtil.getSignLen();
             byte[] probe = "LikeeViewer native signer self-test".getBytes("UTF-8");
             byte[] modern = SignUtil.sign(probe);
-            String modernHex = SignUtil.toHex(modern);\n            Diag.add("SIGN2 HEX: chars=" + modernHex.length() + "; lowercase_hex=true; sample_check=" + "000f10ff".equals(SignUtil.toHex(new byte[] {0, 15, 16, -1})));\n            Diag.add("SIGN2 JNI OK: sign_ver=" + version
+            String modernHex = SignUtil.toHex(modern);
+            Diag.add("SIGN2 HEX: chars=" + modernHex.length() + "; lowercase_hex=true; sample_check=" + "000f10ff".equals(SignUtil.toHex(new byte[] {0, 15, 16, -1})));
+            Diag.add("SIGN2 JNI OK: sign_ver=" + version
                     + "; declared_len=" + declaredLength
                     + "; mode=false; returned_bytes=" + modern.length);
             SignUtil.setOldSignMode(true);
             byte[] legacy = SignUtil.sign(probe);
-            Diag.add("SIGN2 JNI OK: mode=true; returned_bytes=" + legacy.length\n                    + "; wire_hex_chars=" + SignUtil.toHex(legacy).length());
+            Diag.add("SIGN2 JNI OK: mode=true; returned_bytes=" + legacy.length
+                    + "; wire_hex_chars=" + SignUtil.toHex(legacy).length());
             Diag.add("SIGN2: подтверждено только локальное преобразование raw bytes -> lowercase hex; серверный вектор и токен ещё не проверены");
         } catch (Throwable e) {
             Diag.add("SIGN2 JNI FAIL: " + e.getClass().getName() + ": " + e.getMessage());
