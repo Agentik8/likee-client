@@ -56,7 +56,7 @@ jobs:
       - name: Decode original resources and manifest
         run: |
           set -euo pipefail
-          apktool d -f -s -r /tmp/likee-original.apk -o out/original
+          apktool d -f -s /tmp/likee-original.apk -o out/original
 
       - name: Add Viewer entry points and preserve original SDK application
         run: |
