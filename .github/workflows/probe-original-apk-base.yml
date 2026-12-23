@@ -92,6 +92,24 @@ jobs:
               raise SystemExit("Original Application class was not preserved")
           app.set(android + "label", "Likee Viewer (experimental)")
 
+          # Replace the original Likee launcher entry with the Viewer launcher.
+          main_action = "android.intent.action.MAIN"
+          launcher_category = "android.intent.category.LAUNCHER"
+          for component in list(app):
+              if component.tag not in ("activity", "activity-alias"):
+                  continue
+              for intent_filter in list(component.findall("intent-filter")):
+                  actions = {
+                      item.get(android + "name")
+                      for item in intent_filter.findall("action")
+                  }
+                  categories = {
+                      item.get(android + "name")
+                      for item in intent_filter.findall("category")
+                  }
+                  if main_action in actions and launcher_category in categories:
+                      component.remove(intent_filter)
+
           activities = {
               "app.likeeviewer.MainActivity": {
                   "exported": "true",
