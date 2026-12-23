@@ -152,7 +152,7 @@ jobs:
           SDK="$ANDROID_HOME/platforms/android-35/android.jar"
           BT="$ANDROID_HOME/build-tools/35.0.0"
           mkdir -p out/viewer-classes out/viewer-dex
-          javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/viewer-classes $(find src -name '*.java' -print)
+          javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/viewer-classes $(find src/app/likeeviewer -name '*.java' -print)
           jar cf out/viewer.jar -C out/viewer-classes .
           "$BT/d8" --min-api 24 --lib "$SDK" --output out/viewer-dex out/viewer.jar
           cp out/viewer-dex/classes.dex "out/classes$NEXT_DEX.dex"
