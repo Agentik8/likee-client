@@ -176,6 +176,116 @@ jobs:
           unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'AndroidManifest.xml|classes([0-9]+)?\.dex$'
           ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
 
+      - name: Build side-by-side package variant
+        run: |
+          set -euo pipefail
+          /tmp/axml-venv/bin/python - <<'PY'
+          import zipfile
+          import xml.etree.ElementTree as ET
+          from axml_parser import AXMLPrinter, encode_xml
+
+          source_apk = "out/rebuilt.apk"
+          with zipfile.ZipFile(source_apk, "r") as z:
+              raw = z.read("AndroidManifest.xml")
+
+          printer = AXMLPrinter(raw)
+          if not printer.is_valid():
+              raise SystemExit("Base manifest is invalid")
+          old_package = printer.package
+          new_package = "app.likeeviewer"
+          root = ET.fromstring(printer.get_xml(True))
+          android = "{http://schemas.android.com/apk/res/android}"
+
+          component_tags = {
+              "activity", "activity-alias", "service", "receiver",
+              "provider", "instrumentation"
+          }
+          class_attrs = {
+              "targetActivity", "parentActivityName", "backupAgent",
+              "appComponentFactory", "manageSpaceActivity", "zygotePreloadName"
+          }
+          permission_tags = {
+              "permission", "permission-tree", "permission-group",
+              "uses-permission", "uses-permission-sdk-23",
+              "uses-permission-sdk-m"
+          }
+
+          def qualify_class(value):
+              if not value:
+                  return value
+              if value.startswith("."):
+                  return old_package + value
+              if "." not in value:
+                  return old_package + "." + value
+              return value
+
+          # Keep every original component class resolvable after changing the APK package.
+          for element in root.iter():
+              if element.tag in component_tags:
+                  name = element.get(android + "name")
+                  if name:
+                      element.set(android + "name", qualify_class(name))
+              for attr in class_attrs:
+                  key = android + attr
+                  value = element.get(key)
+                  if value:
+                      element.set(key, qualify_class(value))
+
+              for attr in (
+                  "authorities", "permission", "readPermission",
+                  "writePermission", "process", "taskAffinity", "targetPackage"
+              ):
+                  key = android + attr
+                  value = element.get(key)
+                  if value and (value == old_package or value.startswith(old_package + ".") or value.startswith(old_package + ":")):
+                      element.set(key, value.replace(old_package, new_package))
+
+              if element.tag in permission_tags:
+                  value = element.get(android + "name")
+                  if value and (value == old_package or value.startswith(old_package + ".")):
+                      element.set(android + "name", value.replace(old_package, new_package))
+
+          # A shared UID cannot be reused with the experimental signing certificate.
+          for attr in ("sharedUserId", "sharedUserMaxSdkVersion"):
+              root.attrib.pop(android + attr, None)
+
+          root.set("package", new_package)
+          app = root.find("application")
+          if app is None:
+              raise SystemExit("Clone manifest has no application")
+          app.set(android + "label", "Likee Viewer (experimental clone)")
+
+          encoded = encode_xml(ET.tostring(root, encoding="utf-8", xml_declaration=True))
+          check = AXMLPrinter(encoded)
+          if not check.is_valid() or check.package != new_package:
+              raise SystemExit("Side-by-side manifest validation failed")
+          with open("out/clone-manifest.xml", "wb") as f:
+              f.write(encoded)
+          print("Clone package:", check.package)
+          print("Original Application:", app.get(android + "name"))
+          PY
+
+          cp out/rebuilt.apk out/clone-rebuilt.apk
+          zip -q -d out/clone-rebuilt.apk AndroidManifest.xml
+          mkdir -p out/clone
+          cp out/clone-manifest.xml out/clone/AndroidManifest.xml
+          (cd out/clone && zip -q ../clone-rebuilt.apk AndroidManifest.xml)
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -f 4 out/clone-rebuilt.apk out/clone-aligned.apk
+          "$BT/apksigner" sign --ks out/probe.jks --ks-pass pass:android --out out/LikeeViewer-Clone-Experimental.apk out/clone-aligned.apk
+          "$BT/apksigner" verify --verbose out/LikeeViewer-Clone-Experimental.apk
+          "$BT/aapt2" dump xmltree out/LikeeViewer-Clone-Experimental.apk --file AndroidManifest.xml > out/clone-manifest-tree.txt
+          head -n 35 out/clone-manifest-tree.txt
+          ls -lh out/LikeeViewer-Clone-Experimental.apk
+
+      - name: Upload side-by-side clone APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-Clone-Experimental
+          path: out/LikeeViewer-Clone-Experimental.apk
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload experimental APK (not a public release)
         uses: actions/upload-artifact@v4
         with:
