@@ -1,4 +1,4 @@
-name: Build Likee Viewer 0.6.6 APK
+name: Build Likee Viewer 0.6.7 (original signer integration)
 
 on:
   push:
@@ -14,21 +14,41 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
+      - name: Extract original Likee signer and asset from release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_URL="https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk"
+          curl -fL --retry 3 "$APK_URL" -o /tmp/likee-original.apk
+          echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee-original.apk" | sha256sum -c -
+          LIB_PATH="$(unzip -Z1 /tmp/likee-original.apk | grep -E '^lib/[^/]+/libexchangekey\.so$' | head -n 1)"
+          test -n "$LIB_PATH" || { echo "libexchangekey.so not found in reference APK"; exit 1; }
+          ABI="$(printf '%s' "$LIB_PATH" | cut -d/ -f2)"
+          CXX_PATH="lib/$ABI/libc++_shared.so"
+          unzip -Z1 /tmp/likee-original.apk | grep -Fx "$CXX_PATH" >/dev/null || {
+            echo "Matching libc++_shared.so missing for ABI $ABI"; exit 1;
+          }
+          mkdir -p "out/native/$ABI" out/assets
+          unzip -p /tmp/likee-original.apk "$LIB_PATH" > "out/native/$ABI/libexchangekey.so"
+          unzip -p /tmp/likee-original.apk "$CXX_PATH" > "out/native/$ABI/libc++_shared.so"
+          unzip -p /tmp/likee-original.apk assets/libwbtable > out/assets/libwbtable
+          test -s "out/native/$ABI/libexchangekey.so"
+          test -s "out/native/$ABI/libc++_shared.so"
+          test -s out/assets/libwbtable
+          echo "Original ABI: $ABI"
+          sha256sum "out/native/$ABI/"*.so out/assets/libwbtable
+          file "out/native/$ABI/"*.so
       - name: Compile and package APK
         shell: bash
         run: |
@@ -36,23 +56,26 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           SDK="$ANDROID_HOME/platforms/android-35/android.jar"
           BT="$ANDROID_HOME/build-tools/35.0.0"
-          mkdir -p out/classes out/dex
-          javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/classes src/app/likeeviewer/*.java
+          mkdir -p out/classes out/dex out/stage/assets
+          javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$SDK" -d out/classes $(find src -name '*.java' -print)
           jar cf out/classes.jar -C out/classes .
           "$BT/d8" --min-api 24 --lib "$SDK" --output out/dex out/classes.jar
           "$BT/aapt" package -f -M AndroidManifest.xml -S res -I "$SDK" --min-sdk-version 24 --target-sdk-version 34 -F out/unsigned.apk
           cp out/dex/classes.dex out/classes.dex
           (cd out && "$BT/aapt" add unsigned.apk classes.dex)
+          cp -R out/native out/stage/lib
+          cp out/assets/libwbtable out/stage/assets/libwbtable
+          (cd out/stage && zip -q -r ../unsigned.apk lib assets)
           "$BT/zipalign" -f 4 out/unsigned.apk out/aligned.apk
           keytool -genkeypair -keystore out/build-key.jks -storepass android -keypass android -alias likeeviewer -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LikeeViewer CI"
-          "$BT/apksigner" sign --ks out/build-key.jks --ks-pass pass:android --out out/LikeeViewer-0.6.6.apk out/aligned.apk
-          "$BT/apksigner" verify --verbose out/LikeeViewer-0.6.6.apk
-          ls -lh out/LikeeViewer-0.6.6.apk
-
+          "$BT/apksigner" sign --ks out/build-key.jks --ks-pass pass:android --out out/LikeeViewer-0.6.7.apk out/aligned.apk
+          "$BT/apksigner" verify --verbose out/LikeeViewer-0.6.7.apk
+          unzip -l out/LikeeViewer-0.6.7.apk | grep -E 'lib/(armeabi-v7a|arm64-v8a)/|assets/libwbtable'
+          ls -lh out/LikeeViewer-0.6.7.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: LikeeViewer-0.6.6
-          path: out/LikeeViewer-0.6.6.apk
+          name: LikeeViewer-0.6.7
+          path: out/LikeeViewer-0.6.7.apk
           if-no-files-found: error
           retention-days: 30
