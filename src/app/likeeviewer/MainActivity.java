@@ -110,6 +110,7 @@ public class MainActivity extends Activity {
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         Session.restore(this);
+        OriginalSdkBridge.bind();
         String mine = getIntent().getStringExtra("uid");
         if (mine != null && mine.matches("\\d+")) { input.setText(mine); search(); }
     }
