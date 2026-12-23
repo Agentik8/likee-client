@@ -12,6 +12,8 @@ public class Api {
     public static String siteBase = "https://likee.video";
     /** Public Likee resolver fallback; free tier is rate-limited by the provider. */
     public static String interApiBase = "https://api.interapi.dev/api/v1/likee";
+    private static volatile String interApiKey = "";
+    public static void setInterApiKey(String value) { interApiKey = value == null ? "" : value.trim(); }
     static final String UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36";
     // Likee отдаёт данные отдельного ролика в window.data при iOS-представлении страницы.
     static final String VIDEO_PAGE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148";
@@ -228,11 +230,13 @@ public class Api {
         c.setInstanceFollowRedirects(false);
         c.setRequestProperty("User-Agent", UA);
         c.setRequestProperty("Accept", "application/json");
+        String providerKey = interApiKey;
+        if (providerKey != null && providerKey.length() > 0) c.setRequestProperty("X-API-Key", providerKey);
         try {
             int status = c.getResponseCode();
             if (status != 200) {
-                Diag.add("InterAPI resolver: HTTP " + status);
-                if (status == 401 || status == 403) throw new IOException("InterAPI требует API-ключ или доступ ограничен");
+                Diag.add("InterAPI resolver: HTTP " + status + (providerKey.length() > 0 ? " (API key скрыт)" : ""));
+                if (status == 401 || status == 403) throw new IOException(providerKey.length() == 0 ? "InterAPI отклонил запрос без ключа; добавьте API-ключ в настройках аккаунта" : "InterAPI отклонил API-ключ (HTTP " + status + ")");
                 if (status == 429) throw new IOException("Исчерпан бесплатный лимит InterAPI (до 30 запросов в час)");
                 throw new IOException("InterAPI ответил HTTP " + status);
             }
@@ -423,15 +427,11 @@ public class Api {
 
     /** Запрос к API. При 52010 (system busy) повторяем ещё два раза с паузой. body == null означает GET. */
     static JSONObject call(String method, String path, String body) throws IOException, JSONException {
-        for (int attempt = 1; ; attempt++) {
-            JSONObject r = new JSONObject(http(apiBase + "/likee-activity-flow-micro/" + path, body));
-            int code = r.optInt("code", -1);
-            if (code == 0) return r;
-            if (code != 52010 || attempt == 3) throw new LikeeException(code, method, r.optString("message"));
-            Diag.add("  52010, повтор " + attempt);
-            try { Thread.sleep(retryDelay * attempt); }
-            catch (InterruptedException e) { throw new InterruptedIOException(); }
-        }
+        JSONObject r = new JSONObject(http(apiBase + "/likee-activity-flow-micro/" + path, body));
+        int code = r.optInt("code", -1);
+        if (code == 0) return r;
+        if (code == 52010) Diag.add("  52010: повтор отключён — Likee стабильно возвращает system busy");
+        throw new LikeeException(code, method, r.optString("message"));
     }
 
     private static List<Video> videoList(String method, JSONObject req) throws IOException, JSONException {
