@@ -56,7 +56,7 @@ jobs:
       - name: Decode original resources and manifest
         run: |
           set -euo pipefail
-          apktool d -f -s /tmp/likee-original.apk -o out/original
+          apktool d -f -s -r /tmp/likee-original.apk -o out/original
 
       - name: Add Viewer entry points and preserve original SDK application
         run: |
@@ -110,7 +110,7 @@ jobs:
       - name: Rebuild original APK with Viewer activities
         run: |
           set -euo pipefail
-          apktool b out/original -o out/rebuilt.apk
+          apktool b -f -r out/original -o out/rebuilt.apk
           # apktool -s preserves DEX as opaque files; replace them with byte-identical originals.
           while IFS= read -r dex; do
             zip -qd out/rebuilt.apk "$dex" || true
