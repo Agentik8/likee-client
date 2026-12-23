@@ -49,11 +49,41 @@ class Session {
         Api.session(uid, token, device(c));
     }
 
+    static void saveInterApiKey(Context c, String value) throws Exception {
+        if (value == null || value.trim().length() == 0) {
+            prefs(c).edit().remove("interapi_iv").remove("interapi_key").apply();
+            Api.setInterApiKey("");
+            return;
+        }
+        Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
+        x.init(Cipher.ENCRYPT_MODE, key());
+        byte[] encrypted = x.doFinal(value.trim().getBytes("UTF-8"));
+        prefs(c).edit().putString("interapi_iv", Base64.encodeToString(x.getIV(), Base64.NO_WRAP))
+                .putString("interapi_key", Base64.encodeToString(encrypted, Base64.NO_WRAP)).apply();
+        Api.setInterApiKey(value.trim());
+    }
+
+    private static void restoreInterApiKey(Context c) {
+        try {
+            String encrypted = prefs(c).getString("interapi_key", null);
+            String iv = prefs(c).getString("interapi_iv", null);
+            if (encrypted == null || iv == null) { Api.setInterApiKey(""); return; }
+            Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
+            x.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)));
+            Api.setInterApiKey(new String(x.doFinal(Base64.decode(encrypted, Base64.NO_WRAP)), "UTF-8"));
+        } catch (Exception e) {
+            Diag.add("Не удалось расшифровать ключ InterAPI; сохранённый ключ удалён");
+            prefs(c).edit().remove("interapi_iv").remove("interapi_key").apply();
+            Api.setInterApiKey("");
+        }
+    }
+
     static String uid(Context c) {
         return prefs(c).getString("uid", null);
     }
 
     static void restore(Context c) {
+        restoreInterApiKey(c);
         String id = uid(c);
         String deviceId = device(c);
         // В гостевом режиме тоже инициализируем deviceId: иначе getSquareVideos
