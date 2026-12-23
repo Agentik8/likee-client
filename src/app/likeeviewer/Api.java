@@ -237,7 +237,8 @@ public class Api {
             if (status != 200) {
                 Diag.add("InterAPI resolver: HTTP " + status + (providerKey.length() > 0 ? " (API key скрыт)" : ""));
                 if (status == 401 || status == 403) throw new IOException(providerKey.length() == 0 ? "InterAPI отклонил запрос без ключа; добавьте API-ключ в настройках аккаунта" : "InterAPI отклонил API-ключ (HTTP " + status + ")");
-                if (status == 429) throw new IOException("Исчерпан бесплатный лимит InterAPI (до 30 запросов в час)");
+                if (status == 404) throw new IOException("InterAPI: публикация не найдена (HTTP 404). Ключ передан; проверьте Share-ссылку и доступность ролика.");
+                if (status == 429) throw new IOException("Исчерпан лимит запросов InterAPI (HTTP 429)");
                 throw new IOException("InterAPI ответил HTTP " + status);
             }
             InputStream in = c.getInputStream();
