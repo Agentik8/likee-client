@@ -196,6 +196,11 @@ jobs:
           root = ET.fromstring(printer.get_xml(True))
           android = "{http://schemas.android.com/apk/res/android}"
 
+          app = root.find("application")
+          if app is None:
+              raise SystemExit("Clone manifest has no application")
+          app_elements = set(app.iter())
+
           component_tags = {
               "activity", "activity-alias", "service", "receiver",
               "provider", "instrumentation"
@@ -209,6 +214,11 @@ jobs:
               "uses-permission", "uses-permission-sdk-23",
               "uses-permission-sdk-m"
           }
+          declared_permissions = {
+              e.get(android + "name")
+              for e in root.findall("permission")
+              if e.get(android + "name")
+          }
 
           def qualify_class(value):
               if not value:
@@ -219,31 +229,46 @@ jobs:
                   return old_package + "." + value
               return value
 
-          # Keep every original component class resolvable after changing the APK package.
+          # Keep original component class names absolute; package-relative names
+          # would otherwise resolve to app.likeeviewer.original after cloning.
           for element in root.iter():
-              if element.tag in component_tags:
-                  name = element.get(android + "name")
-                  if name:
-                      element.set(android + "name", qualify_class(name))
-              for attr in class_attrs:
-                  key = android + attr
-                  value = element.get(key)
-                  if value:
-                      element.set(key, qualify_class(value))
+              if element in app_elements:
+                  if element.tag in component_tags:
+                      name = element.get(android + "name")
+                      if name:
+                          element.set(android + "name", qualify_class(name))
+                  for attr in class_attrs:
+                      key = android + attr
+                      value = element.get(key)
+                      if value:
+                          element.set(key, qualify_class(value))
 
-              for attr in (
-                  "authorities", "permission", "readPermission",
-                  "writePermission", "process", "taskAffinity", "targetPackage"
-              ):
-                  key = android + attr
-                  value = element.get(key)
-                  if value and (value == old_package or value.startswith(old_package + ".") or value.startswith(old_package + ":")):
-                      element.set(key, value.replace(old_package, new_package))
+                  authorities = element.get(android + "authorities")
+                  if authorities and old_package in authorities:
+                      element.set(android + "authorities", authorities.replace(old_package, new_package))
+
+                  process = element.get(android + "process")
+                  if process and process.startswith(old_package + ":"):
+                      element.set(android + "process", process.replace(old_package, new_package, 1))
+
+                  affinity = element.get(android + "taskAffinity")
+                  if affinity and (affinity == old_package or affinity.startswith(old_package + ".")):
+                      element.set(android + "taskAffinity", affinity.replace(old_package, new_package, 1))
+
+                  for attr in ("permission", "readPermission", "writePermission"):
+                      key = android + attr
+                      value = element.get(key)
+                      if value in declared_permissions:
+                          element.set(key, value.replace(old_package, new_package, 1))
+
+                  target_package = element.get(android + "targetPackage")
+                  if target_package == old_package:
+                      element.set(android + "targetPackage", new_package)
 
               if element.tag in permission_tags:
                   value = element.get(android + "name")
-                  if value and (value == old_package or value.startswith(old_package + ".")):
-                      element.set(android + "name", value.replace(old_package, new_package))
+                  if value in declared_permissions:
+                      element.set(android + "name", value.replace(old_package, new_package, 1))
 
           # A shared UID cannot be reused with the experimental signing certificate.
           for attr in ("sharedUserId", "sharedUserMaxSdkVersion"):
