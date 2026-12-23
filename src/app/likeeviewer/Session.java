@@ -54,20 +54,27 @@ class Session {
     }
 
     static void restore(Context c) {
-        String uid = uid(c);
-        if (uid == null) return;
+        String id = uid(c);
+        String deviceId = device(c);
+        // В гостевом режиме тоже инициализируем deviceId: иначе getSquareVideos
+        // уходит без обязательного поля и API отвечает 40004.
+        if (id == null) {
+            Api.session(null, null, deviceId);
+            return;
+        }
         try {
             Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
             x.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, Base64.decode(prefs(c).getString("iv", ""), 0)));
-            Api.session(uid, new String(x.doFinal(Base64.decode(prefs(c).getString("token", ""), 0)), "UTF-8"), device(c));
+            Api.session(id, new String(x.doFinal(Base64.decode(prefs(c).getString("token", ""), 0)), "UTF-8"), deviceId);
         } catch (Exception e) {
             Diag.add("Не удалось расшифровать сессию, нужен повторный вход");
             clear(c);
+            Api.session(null, null, deviceId);
         }
     }
 
     static void clear(Context c) {
         prefs(c).edit().remove("uid").remove("iv").remove("token").apply();
-        Api.session(null, null, null);
+        Api.session(null, null, device(c));
     }
 }
