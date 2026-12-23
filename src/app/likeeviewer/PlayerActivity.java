@@ -19,9 +19,9 @@ public class PlayerActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Api.Video video = new Api.Video();
-        video.videoUrl = String.valueOf(getIntent().getStringExtra("url"));
-        video.likeeId = String.valueOf(getIntent().getStringExtra("likeeId"));
-        video.postId = String.valueOf(getIntent().getStringExtra("postId"));
+        video.videoUrl = emptyIfNull(getIntent().getStringExtra("url"));
+        video.likeeId = emptyIfNull(getIntent().getStringExtra("likeeId"));
+        video.postId = emptyIfNull(getIntent().getStringExtra("postId"));
         shareUrl = getIntent().getStringExtra("shareUrl");
         if (shareUrl != null && shareUrl.trim().length() == 0) shareUrl = null;
         FrameLayout root = new FrameLayout(this);
@@ -42,6 +42,10 @@ public class PlayerActivity extends Activity {
             }
         });
         resolve(video);
+    }
+
+    private static String emptyIfNull(String value) {
+        return value == null ? "" : value;
     }
 
     private void resolve(final Api.Video video) {
