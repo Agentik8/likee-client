@@ -103,6 +103,7 @@ public class MainActivity extends Activity {
             public void onItemClick(AdapterView<?> a, View v, int i, long id) {
                 if (i < items.size()) startActivity(new Intent(MainActivity.this, PlayerActivity.class)
                         .putExtra("url", items.get(i).videoUrl).putExtra("likeeId", items.get(i).likeeId)
+                        .putExtra("postId", items.get(i).postId)
                         .putExtra("postId", items.get(i).postId));
             }
         });
