@@ -46,13 +46,13 @@ jobs:
           "$BT/zipalign" -f 4 out/unsigned.apk out/aligned.apk
           keytool -genkeypair -keystore out/build-key.jks -storepass android -keypass android -alias likeeviewer -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LikeeViewer CI"
           "$BT/apksigner" sign --ks out/build-key.jks --ks-pass pass:android --out out/LikeeViewer-0.6.6.apk out/aligned.apk
-          "$BT/apksigner" verify --verbose out/LikeeViewer-0.6.5.apk
-          ls -lh out/LikeeViewer-0.6.5.apk
+          "$BT/apksigner" verify --verbose out/LikeeViewer-0.6.6.apk
+          ls -lh out/LikeeViewer-0.6.6.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LikeeViewer-0.6.6
-          path: out/LikeeViewer-0.6.5.apk
+          path: out/LikeeViewer-0.6.6.apk
           if-no-files-found: error
           retention-days: 30
