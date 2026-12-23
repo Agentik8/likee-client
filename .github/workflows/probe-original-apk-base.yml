@@ -73,7 +73,7 @@ jobs:
           # preserves their original numeric identity instead of treating them as names.
           for element in root.iter():
               for key, value in list(element.attrib.items()):
-                  match = re.fullmatch(r"@(\\d+)", value)
+                  match = re.fullmatch(r"@(\d+)", value)
                   if match:
                       element.set(key, "@0x%08x" % int(match.group(1)))
           app = root.find("application")
