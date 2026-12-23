@@ -1,4 +1,4 @@
-name: Build Likee Viewer 0.7.0 (original signer integration)
+name: Build Likee Viewer 0.7.1 (original signer integration)
 
 on:
   push:
@@ -68,24 +68,24 @@ jobs:
           (cd out/stage && zip -q -r ../unsigned.apk lib assets)
           "$BT/zipalign" -f 4 out/unsigned.apk out/aligned.apk
           keytool -genkeypair -keystore out/build-key.jks -storepass android -keypass android -alias likeeviewer -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LikeeViewer CI"
-          "$BT/apksigner" sign --ks out/build-key.jks --ks-pass pass:android --out out/LikeeViewer-0.7.0.apk out/aligned.apk
-          "$BT/apksigner" verify --verbose out/LikeeViewer-0.7.0.apk
-          unzip -l out/LikeeViewer-0.7.0.apk | grep -E 'lib/(armeabi-v7a|arm64-v8a)/|assets/libwbtable'
-          ls -lh out/LikeeViewer-0.7.0.apk
+          "$BT/apksigner" sign --ks out/build-key.jks --ks-pass pass:android --out out/LikeeViewer-0.7.1.apk out/aligned.apk
+          "$BT/apksigner" verify --verbose out/LikeeViewer-0.7.1.apk
+          unzip -l out/LikeeViewer-0.7.1.apk | grep -E 'lib/(armeabi-v7a|arm64-v8a)/|assets/libwbtable'
+          ls -lh out/LikeeViewer-0.7.1.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: LikeeViewer-0.7.0
-          path: out/LikeeViewer-0.7.0.apk
+          name: LikeeViewer-0.7.1
+          path: out/LikeeViewer-0.7.1.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish versioned APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: viewer-0.7.0
-          name: Likee Viewer 0.7.0
-          files: out/LikeeViewer-0.7.0.apk
+          tag_name: viewer-0.7.1
+          name: Likee Viewer 0.7.1
+          files: out/LikeeViewer-0.7.1.apk
           generate_release_notes: true
           make_latest: false
         env:
