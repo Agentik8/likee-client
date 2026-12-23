@@ -102,7 +102,6 @@ jobs:
               "app.likeeviewer.FeedActivity": {
                   "exported": "false",
                   "screenOrientation": "portrait",
-                  "theme": "@android:style/Theme.Material.NoActionBar.Fullscreen",
               },
               "app.likeeviewer.DiagActivity": {"exported": "false"},
               "app.likeeviewer.AccountActivity": {"exported": "false"},
