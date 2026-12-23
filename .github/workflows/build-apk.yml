@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -79,3 +79,14 @@ jobs:
           path: out/LikeeViewer-0.6.7.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish versioned APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: viewer-0.6.7
+          name: Likee Viewer 0.6.7
+          files: out/LikeeViewer-0.6.7.apk
+          generate_release_notes: true
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
