@@ -192,7 +192,7 @@ jobs:
           if not printer.is_valid():
               raise SystemExit("Base manifest is invalid")
           old_package = printer.package
-          new_package = "app.likeeviewer"
+          new_package = "app.likeeviewer.original"
           root = ET.fromstring(printer.get_xml(True))
           android = "{http://schemas.android.com/apk/res/android}"
 
