@@ -74,7 +74,11 @@ Changing the package name can still affect SDK package/signature checks and the 
 - Binary manifest patch and AAPT2 validation: CI passed.
 - Original resources and DEX preservation: CI passed.
 - Original-package experimental APK: built.
-- Side-by-side clone APK: built.
+- Side-by-side clone APK: built and downloaded for inspection.
+  - Package: `app.likeeviewer.original`.
+  - Size: 123,209,236 bytes.
+  - SHA-256: `d2515ba75fcd38beecfd94d6b02375d6daeabc2ccb60de46fbfab9d9f961a190`.
+  - CI artifact: `LikeeViewer-Clone-Experimental` from run `51414063046` (temporary artifact, not a public release).
 - Original SDK profile RPC resolver: compiled into Viewer DEX.
 - Runtime YYService bind: not yet tested on a device.
 - Live service token: not yet confirmed in the clone.
