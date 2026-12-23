@@ -2,85 +2,86 @@
 
 ## Decision
 
-Do not place the reference APK in Viewer assets and attempt to load it as a nested application. Instead, test the opposite packaging model: use the verified Likee 5.52.1 APK as the base APK, preserve its original Application/SDK/runtime/resources/native libraries, and inject the existing Viewer Java code as an additional DEX plus manifest activities.
-
-This is the most direct way to retain the original app's private YYService inside the same Android package/process boundary as the SDK caller.
-
-## Evidence from the reference APK
+The reference Likee APK is used as the base application, rather than stored as an asset inside Viewer. This keeps the original Application class, SDK runtime, private YYService, protocol models, native libraries and resources in one Android package boundary.
 
 Reference APK:
-- Version: Likee 5.52.1, versionCode 7347.
-- SHA-256: ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7.
-- Manifest package: video.like.
-- Application class: com.yy.iheima.MyApplication.
-- Service: com.yy.sdk.service.YYService, process :service; android:exported is omitted, so it is not exported by default.
+- Likee 5.52.1, versionCode 7347.
+- SHA-256: `ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7`.
+- Original package: `video.like`.
+- Application class: `com.yy.iheima.MyApplication`.
+- Private service: `com.yy.sdk.service.YYService`, process `:service`.
 
-### Service binding is package-local
+## Why the original base is needed
 
-The decompiled video.like.vbs implementation constructs the explicit component using new Intent(gn0.w(), YYService.class) and calls gn0.w().bindService(intent, connection, 65).
+The original SDK constructs an explicit local Intent for `YYService` and binds through `vbs`. The service is not exported, so a separate `app.likeeviewer` process cannot bind to it through ordinary cross-app IPC.
 
-The service's onBind() obtains the service-side cas object from vbs.E() and returns its Binder. This means the SDK does not need an exported cross-app endpoint when the service implementation and caller are packaged together.
+The original `MyApplication` is retained. It initializes the app/SDK runtime before Viewer activities start. The private service and its Binder facade remain in the same package as the SDK caller.
 
-### SDK startup is not just the service class
+## Packaging implementation
 
-The original MyApplication extends BaseApplication. Its attachBaseContext() initializes process-specific application components and SDK prerequisites. Its onCreate() registers service providers, initializes the process component and starts application initialization.
+The workflow uses a binary Android XML encoder to patch only `AndroidManifest.xml`; it does not rebuild the original resource table.
 
-After binding, vbs initializes its manager proxies, invokes service callbacks, starts network/runtime components and calls guj.a().b(context). Copying only YYService, vbs, or the request models would therefore be incomplete.
-
-### Token and profile request path
-
-- vbs.A() returns the app-user-manager Binder facade.
-- vbs.G() returns the YY config facade.
-- guj requests token refresh through vbs.A().id(callback) when the HTTP RPC has no token.
-- The profile RPC uses PCS_KKBatchGetVideoPost (t9j) and parses VideoPost.video_url from the response model u9j.
-
-The current Viewer REST cookie is not a substitute for this SDK token.
-
-## Why the first experiment uses the original package
-
-The first probe deliberately retains package video.like. This preserves package-dependent startup behavior and the SDK's original application identity while testing whether Viewer code can coexist in an additional DEX and call the private service locally.
-
-The probe adds:
-- Viewer activities to the original manifest;
-- Viewer Java classes as the next DEX after the original multidex set;
-- a reflection-only OriginalSdkBridge that requests a local YYService bind and logs only connection status.
-
-It does not print, persist, or transmit the token. It does not change the existing REST authentication path or enable local-cache playback.
-
-## Important installation limitation
-
-The experimental APK retains package video.like. It cannot be installed side-by-side with the official Likee app. Because the probe is re-signed, it cannot update the official installation in place either; installing it on a physical device would require removing the official app first and could lose its private app data.
-
-Therefore the CI artifact is for packaging/inspection only at this stage. Do not install it over the user's existing Likee installation.
-
-A later side-by-side build would need to rename the package to app.likeeviewer and validate all package/signature-dependent checks, authorities, device identity inputs and server acceptance. That is a separate compatibility gate, not assumed to work.
-
-## Probe workflow
-
-.github/workflows/probe-original-apk-base.yml:
+The build:
 1. Downloads the reference APK and verifies its SHA-256.
-2. Decodes its binary manifest/resources while keeping original DEX opaque.
-3. Adds Viewer activities while preserving com.yy.iheima.MyApplication.
-4. Rebuilds the APK and restores the original DEX files byte-for-byte.
-5. Compiles Viewer source into the next DEX.
-6. Aligns/signs the experimental artifact and uploads it as a short-lived CI artifact, not a public release.
+2. Decodes the original binary manifest, adds Viewer activities and makes Viewer the only launcher entry.
+3. Re-encodes the manifest while preserving numeric resource references.
+4. Copies the original APK byte-for-byte, replaces only its manifest, and adds Viewer code as the next DEX (`classes42.dex`).
+5. Verifies that `resources.arsc` and all 41 original DEX files are byte-identical to the reference APK.
+6. Aligns and signs the experimental package.
+7. Runs AAPT2 manifest validation and APK signature verification.
 
-## Success criteria
+The original Java signer class already exists in the base APK. Viewer therefore calls `sg.bigo.sdk.exchangekey.SignUtil` reflectively and does not add a duplicate class to DEX 42.
 
-Packaging success alone is not a playback fix. The next runtime checks are:
-1. Viewer launcher activity starts under the original Application class.
-2. OriginalSdkBridge receives onYYServiceBound(true).
-3. The SDK can obtain a nonempty service token (only length/status may be logged).
-4. A PCS_KKBatchGetVideoPost request for a known public post returns a nonempty video_url.
-5. The URL is fetched as MP4 and played by the Viewer player.
+## Runtime bridge and server-side video resolution
 
-No step beyond static source confirmation has been runtime-validated yet.
+`src/app/likeeviewer/OriginalSdkBridge.java` now:
 
-## Current status
+- Registers a callback with `video.like.vbs` and requests local `YYService` binding.
+- Checks the SDK's bound state without reading or logging token contents.
+- Calls `sg.bigo.live.manager.video.x.W(...)` for `USER_POST_VIDEO` (tab type 0), count 30, and the selected profile UID.
+- Uses the original SDK callback interface `video.like.b0d` through a reflection proxy.
+- Scans returned `m.x.common.pdata.VideoPost` objects for the selected `post_id`.
+- Reads `VideoPost.video_url` (`h`), then `urls` (`n`), then `video_water_url` (`j`).
+- Paginates using the last returned post ID, up to 10 pages.
+- Accepts only an HTTPS server URL and never uses local-cache data.
 
-- Original APK manifest/Application/YYService: confirmed.
-- Local service-binding implementation: confirmed in source.
-- Viewer-in-original-APK packaging probe: implemented on experimental branch; CI build pending.
-- Runtime YYService bind: not yet tested.
-- Live service token: not obtained in Viewer.
-- Server MP4 and playback: not verified.
+The profile request is the original mode-0 HTTP fallback path through `enh.x().w(0,...)` and `guj`; the original SDK retains responsibility for its own token refresh, request envelope and signing. The Viewer does not copy a token into its own preferences or logs.
+
+`MainActivity` passes the numeric profile UID to `PlayerActivity`. If the REST list has no MP4 URL, playback first tries the original profile RPC. Only if that request cannot provide the selected post does the existing server-side resolver fallback run. The local-cache playback entry point is removed from the experimental Viewer UI.
+
+## Two experimental APK variants
+
+### Original-package variant
+
+- Package remains `video.like`.
+- Useful for static inspection and controlled testing only.
+- Re-signed, so it cannot update the official Likee installation in place.
+- Must not be installed over the user's existing Likee app.
+
+### Side-by-side clone variant
+
+- Package: `app.likeeviewer.original`.
+- Preserves original component class names as fully qualified `video.like.*` / `com.yy.*` names after package rename.
+- Rewrites only package-local authorities and permissions; external queried package/provider names are retained.
+- Removes the original launcher filter and makes Viewer MainActivity the only launcher entry.
+- Intended to install alongside both official Likee (`video.like`) and the existing Viewer (`app.likeeviewer`).
+
+Changing the package name can still affect SDK package/signature checks and the server's service-token policy. Successful packaging does not establish that the clone will receive a token.
+
+## Build and verification status
+
+- Original APK manifest/Application/YYService: confirmed from the reference APK.
+- Binary manifest patch and AAPT2 validation: CI passed.
+- Original resources and DEX preservation: CI passed.
+- Original-package experimental APK: built.
+- Side-by-side clone APK: built.
+- Original SDK profile RPC resolver: compiled into Viewer DEX.
+- Runtime YYService bind: not yet tested on a device.
+- Live service token: not yet confirmed in the clone.
+- Server response containing a matching MP4 URL: not yet confirmed.
+- Actual video playback: not yet verified.
+
+The latest CI run after the launcher-filter adjustment is `51414063046`:
+https://github.com/Agentik8/likee-client/actions/runs/51414063046
+
+No experimental APK is published as a public release until runtime binding, a live server MP4 URL and actual playback are verified.
