@@ -32,6 +32,23 @@ public final class SignUtil {
         setUseOldSign(enabled);
     }
 
+    /** Exact wire encoding used by Likee's video.like.mnq.y(int, byte[]): lowercase hex. */
+    public static String toHex(byte[] bytes) {
+        if (bytes == null) throw new IllegalArgumentException("bytes == null");
+        StringBuilder out = new StringBuilder(bytes.length * 2);
+        for (byte value : bytes) {
+            int b = value & 0xff;
+            if (b < 16) out.append('0');
+            out.append(Integer.toHexString(b));
+        }
+        return out.toString();
+    }
+
+    /** Runs the original signer and applies the same byte-to-string conversion as Likee. */
+    public static String signHex(byte[] input) {
+        return toHex(sign(input));
+    }
+
     public static byte[] sign(byte[] input) {
         if (!initialized) throw new IllegalStateException("SignUtil.initialize() must be called first");
         if (input == null) throw new IllegalArgumentException("input == null");
