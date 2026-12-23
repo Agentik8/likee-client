@@ -164,7 +164,8 @@ jobs:
           keytool -genkeypair -keystore out/probe.jks -storepass android -keypass android -alias probe -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Likee Viewer Experimental"
           "$BT/apksigner" sign --ks out/probe.jks --ks-pass pass:android --out out/LikeeViewer-OriginalBase-Experimental.apk out/aligned.apk
           "$BT/apksigner" verify --verbose out/LikeeViewer-OriginalBase-Experimental.apk
-          "$BT/aapt2" dump xmltree out/LikeeViewer-OriginalBase-Experimental.apk --file AndroidManifest.xml | head -n 50
+          "$BT/aapt2" dump xmltree out/LikeeViewer-OriginalBase-Experimental.apk --file AndroidManifest.xml > out/manifest-tree.txt
+          head -n 50 out/manifest-tree.txt
 
           ORIG_RES="$(unzip -p /tmp/likee-original.apk resources.arsc | sha256sum | cut -d' ' -f1)"
           NEW_RES="$(unzip -p out/rebuilt.apk resources.arsc | sha256sum | cut -d' ' -f1)"
