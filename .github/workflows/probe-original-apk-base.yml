@@ -43,12 +43,12 @@ jobs:
           mkdir -p out/original-dex
           while IFS= read -r dex; do
             unzip -p /tmp/likee-original.apk "$dex" > "out/original-dex/$dex"
-          done < <(unzip -Z1 /tmp/likee-original.apk | grep -E '^classes([0-9]+)?\\.dex$' | sort -V)
+          done < <(unzip -Z1 /tmp/likee-original.apk | grep -E '^classes([0-9]+)?\.dex$' | sort -V)
           DEX_COUNT="$(find out/original-dex -maxdepth 1 -name 'classes*.dex' | wc -l)"
           test "$DEX_COUNT" -gt 0
           echo "Original DEX count: $DEX_COUNT"
           echo "NEXT_DEX=$((DEX_COUNT + 1))" >> "$GITHUB_ENV"
-          unzip -Z1 /tmp/likee-original.apk | grep -E '^lib/[^/]+/.*\\.so$' | cut -d/ -f2 | sort -u
+          unzip -Z1 /tmp/likee-original.apk | grep -E '^lib/[^/]+/.*\.so$' | cut -d/ -f2 | sort -u
 
       - name: Decode original resources and manifest
         run: |
@@ -111,7 +111,7 @@ jobs:
           # apktool -s preserves DEX as opaque files; replace them with byte-identical originals.
           while IFS= read -r dex; do
             zip -qd out/rebuilt.apk "$dex" || true
-          done < <(zipinfo -1 out/rebuilt.apk | grep -E '^classes([0-9]+)?\\.dex$' || true)
+          done < <(zipinfo -1 out/rebuilt.apk | grep -E '^classes([0-9]+)?\.dex$' || true)
           (cd out/original-dex && zip -q -r ../rebuilt.apk classes*.dex)
 
       - name: Compile Viewer and inject it as the next DEX
@@ -130,7 +130,7 @@ jobs:
           "$BT/apksigner" sign --ks out/probe.jks --ks-pass pass:android --out out/LikeeViewer-OriginalBase-Experimental.apk out/aligned.apk
           "$BT/apksigner" verify --verbose out/LikeeViewer-OriginalBase-Experimental.apk
           "$BT/aapt" dump badging out/LikeeViewer-OriginalBase-Experimental.apk | head -n 8
-          unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'classes([0-9]+)?\\.dex$'
+          unzip -l out/LikeeViewer-OriginalBase-Experimental.apk | grep -E 'classes([0-9]+)?\.dex$'
           ls -lh out/LikeeViewer-OriginalBase-Experimental.apk
 
       - name: Upload experimental APK (not a public release)
