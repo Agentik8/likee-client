@@ -15,6 +15,7 @@ public class AccountActivity extends Activity {
     private CheckBox terms;
     private Button loginButton;
     private TextView status;
+    private EditText interApiKeyField;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -63,6 +64,21 @@ public class AccountActivity extends Activity {
 
     private void render(String message) {
         root.removeAllViews();
+        text("Resolver MP4 (InterAPI)", 18);
+        text("Ключ хранится на устройстве в зашифрованном виде (Android Keystore) и передаётся только api.interapi.dev в заголовке X-API-Key. Ключ Likee не используется.", 13);
+        interApiKeyField = field("InterAPI API key (пусто — удалить)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        interApiKeyField.setText("");
+        button("Сохранить ключ InterAPI", new View.OnClickListener() {
+            public void onClick(View v) {
+                final String value = interApiKeyField.getText().toString().trim();
+                try {
+                    Session.saveInterApiKey(AccountActivity.this, value);
+                    render(value.length() == 0 ? "Ключ InterAPI удалён." : "Ключ InterAPI сохранён зашифрованным.");
+                } catch (Exception e) {
+                    render("Не удалось сохранить ключ InterAPI: " + e.getClass().getSimpleName());
+                }
+            }
+        });
         final String uid = Session.uid(this);
         if (uid != null) {
             text("API-сессия сохранена. UID: " + uid, 16);
