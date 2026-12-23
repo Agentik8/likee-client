@@ -97,7 +97,7 @@ public class MainActivity extends Activity {
                 if (i < items.size()) startActivity(new Intent(MainActivity.this, PlayerActivity.class)
                         .putExtra("url", items.get(i).videoUrl).putExtra("likeeId", items.get(i).likeeId)
                         .putExtra("postId", items.get(i).postId)
-                        .putExtra("postId", items.get(i).postId));
+                        .putExtra("profileUid", uid));
             }
         });
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
