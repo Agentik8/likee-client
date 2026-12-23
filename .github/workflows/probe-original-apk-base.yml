@@ -94,11 +94,9 @@ jobs:
               "app.likeeviewer.MainActivity": {
                   "exported": "true",
                   "label": "Likee Viewer",
-                  "theme": "@android:style/Theme.Material.Light.NoActionBar",
               },
               "app.likeeviewer.PlayerActivity": {
                   "exported": "false",
-                  "theme": "@android:style/Theme.Material.NoActionBar.Fullscreen",
               },
               "app.likeeviewer.FeedActivity": {
                   "exported": "false",
