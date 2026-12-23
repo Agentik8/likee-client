@@ -14,16 +14,16 @@ Java.perform(function () {
 
     function safeUrl(raw) {
         var s = String(raw || '');
-        var m = s.match(/https?:\\/\\/[^\\s}\\]]+/i);
+        var m = s.match(/https?:\/\/[^\s}\]]+/i);
         if (!m) return { host: '(unknown)', path: '(unknown)', queryKeys: [] };
         var clean = m[0].replace(/[),;]+$/, '');
-        var p = clean.match(/^https?:\\/\\/([^/?#]+)([^?#]*)(?:\\?([^#]*))?/i);
+        var p = clean.match(/^https?:\/\/([^/?#]+)([^?#]*)(?:\?([^#]*))?/i);
         if (!p) return { host: '(unknown)', path: '(unknown)', queryKeys: [] };
         var keys = [];
         if (p[3]) p[3].split('&').forEach(function (part) {
             if (!part) return;
             var key = part.split('=')[0];
-            try { key = decodeURIComponent(key.replace(/\\+/g, ' ')); } catch (_) {}
+            try { key = decodeURIComponent(key.replace(/\+/g, ' ')); } catch (_) {}
             if (keys.indexOf(key) < 0) keys.push(key);
         });
         return { host: p[1], path: p[2] || '/', queryKeys: keys };
@@ -64,7 +64,7 @@ Java.perform(function () {
                     var rms = req.getClass().getDeclaredMethods();
                     for (var k = 0; k < rms.length; k++) log('REQUEST_METHOD ' + rms[k].toString());
                     // OkHttp Request.toString() contains method and URL, but no headers/body.
-                    log('REQUEST_TOSTRING=' + reqText.replace(/https?:\\/\\/[^\\s}\\]]+/ig, function (v) {
+                    log('REQUEST_TOSTRING=' + reqText.replace(/https?:\/\/[^\s}\]]+/ig, function (v) {
                         var z = safeUrl(v); return z.host + z.path;
                     }));
                 } catch (e) { log('REQUEST_CLASS_INSPECT_ERROR=' + e); }
