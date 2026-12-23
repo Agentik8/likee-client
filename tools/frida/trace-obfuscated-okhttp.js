@@ -95,7 +95,7 @@ Java.perform(function () {
         } catch (e) { log('RESPONSE_INSPECTION_ERROR source=' + source + ' error=' + e); }
     }
 
-    log('initializing; read-only; sensitive values are not logged');
+    log('probe revision=0e2cf43; initializing; read-only; sensitive values are not logged');
 
     try {
         var Call = Java.use('video.like.qjl');
