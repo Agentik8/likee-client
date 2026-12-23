@@ -32,8 +32,11 @@ jobs:
         run: |
           set -euo pipefail
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-          sudo apt-get update
-          sudo apt-get install -y apktool zip
+          curl -fL --retry 3 "https://bitbucket.org/iBotPeaches/Apktool/downloads/apktool_2.11.1.jar" -o /tmp/apktool.jar
+          printf '#!/bin/sh\nexec java -jar /tmp/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
+          sudo chmod +x /usr/local/bin/apktool
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+          command -v zip
 
       - name: Download and verify reference Likee APK
         run: |
