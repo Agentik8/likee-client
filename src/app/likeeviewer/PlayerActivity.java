@@ -93,7 +93,7 @@ public class PlayerActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             String message = previousError == null ? e.getMessage()
-                                    : previousError + "\\n" + e.getMessage();
+                                    : previousError + "\n" + e.getMessage();
                             if (!apifyPromptShown && !isDestroyed()) promptShareUrl(message);
                             else fail(message);
                         }
