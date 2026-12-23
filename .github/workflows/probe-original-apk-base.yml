@@ -119,7 +119,7 @@ jobs:
       - name: Rebuild original APK with Viewer activities
         run: |
           set -euo pipefail
-          apktool b -f -r out/original -o out/rebuilt.apk
+          apktool b -f -r -a "$ANDROID_HOME/build-tools/35.0.0/aapt" out/original -o out/rebuilt.apk
           # apktool -s preserves DEX as opaque files; replace them with byte-identical originals.
           while IFS= read -r dex; do
             zip -qd out/rebuilt.apk "$dex" || true
