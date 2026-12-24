@@ -318,7 +318,12 @@ jobs:
           "$BT/apksigner" sign --ks out/probe.jks --ks-pass pass:android --out out/LikeeViewer-Clone-Experimental.apk out/clone-aligned.apk
           "$BT/apksigner" verify --verbose out/LikeeViewer-Clone-Experimental.apk
           "$BT/aapt2" dump xmltree out/LikeeViewer-Clone-Experimental.apk --file AndroidManifest.xml > out/clone-manifest-tree.txt
-          head -n 35 out/clone-manifest-tree.txt
+          "$BT/aapt2" dump resources out/LikeeViewer-Clone-Experimental.apk > out/clone-resources.txt
+          echo "=== CLONE MANIFEST PACKAGE ==="
+          head -n 8 out/clone-manifest-tree.txt
+          echo "=== RESOURCE TABLE PACKAGE DECLARATIONS ==="
+          grep -m 12 -E "Package name|packageName|Package ID|package id" out/clone-resources.txt || true
+          head -n 25 out/clone-resources.txt
           ls -lh out/LikeeViewer-Clone-Experimental.apk
 
       - name: Upload side-by-side clone APK
