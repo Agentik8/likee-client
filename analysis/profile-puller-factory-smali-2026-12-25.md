@@ -7902,3 +7902,6795 @@ Reference: Likee 5.52.1; SHA-256 verified.
     :cond_3
     new-instance v3, Lsg/bigo/live/community/mediashare/puller/c0;
 ~~~
+
+## All direct UserVideosListFragment subclasses
+
+### smali_classes6/sg/bigo/live/user/profile/repost/ProfileRepostsTabFragment.smali
+~~~smali
+.class public final Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;
+.super Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$z;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+    value = {
+        "SMAP\nProfileRepostsTabFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ProfileRepostsTabFragment.kt\nsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 Composable.kt\nsg/bigo/live/util/ComposableKt\n+ 4 ViewExt.kt\nsg/bigo/live/model/component/ViewExtKt\n+ 5 DisplayUtils.kt\nsg/bigo/kt/common/DisplayUtilsKt\n+ 6 ViewUtils.kt\nsg/bigo/kt/common/ViewUtilsKt\n*L\n1#1,192:1\n1#2:193\n189#3,2:194\n110#4,2:196\n99#4:198\n112#4:199\n58#5:200\n58#5:201\n58#5:202\n58#5:203\n58#5:204\n31#6,7:205\n*S KotlinDebug\n*F\n+ 1 ProfileRepostsTabFragment.kt\nsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment\n*L\n99#1:194,2\n102#1:196,2\n102#1:198\n102#1:199\n111#1:200\n112#1:201\n113#1:202\n114#1:203\n116#1:204\n121#1:205,7\n*E\n"
+    }
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$z;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private static final KEY_IS_IN_MAIN:Ljava/lang/String; = "is_in_main"
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+
+# instance fields
+.field private entranceTextView:Landroid/widget/TextView;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+.field private final privacySettingEntranceId:I
+
+.field private profileViewModel:Lvideo/like/ozk;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$z;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$z;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->Companion:Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$z;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 1
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;-><init>()V
+
+    const v0, 0x7f0a1519
+
+    iput v0, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->privacySettingEntranceId:I
+
+    return-void
+.end method
+
+.method public static final synthetic access$updateEntranceText(Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;I)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->updateEntranceText(I)V
+
+    return-void
+.end method
+
+.method private final checkAndShowPrivacySettingEntrance()V
+    .locals 9
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    invoke-static {}, Lsg/bigo/live/pref/z;->A()Lvideo/like/ekq;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lvideo/like/ekq;->a7:Lvideo/like/enk;
+
+    invoke-virtual {v0}, Lvideo/like/enk;->v()Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    new-instance v0, Landroid/widget/TextView;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    iget v1, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->privacySettingEntranceId:I
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setId(I)V
+
+    const v1, 0x7f0603eb
+
+    invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Landroid/content/res/Resources;->getColor(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+
+    iget-object v1, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->profileViewModel:Lvideo/like/ozk;
+
+    const/4 v7, 0x1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v1}, Lvideo/like/ozk;->Uj()Landroidx/lifecycle/LiveData;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Landroidx/lifecycle/LiveData;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    if-nez v1, :cond_1
+
+    :cond_0
+    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    :cond_1
+    invoke-static {v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {v1}, Ljava/lang/Number;->intValue()I
+
+    move-result v1
+
+    invoke-direct {p0, v1}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->getEntranceText(I)Ljava/lang/CharSequence;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    new-instance v8, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$y;
+
+    const-wide/16 v3, 0xc8
+
+    move-object v1, v8
+
+    move-object v2, v0
+
+    move-object v5, p0
+
+    move-object v6, v0
+
+    invoke-direct/range {v1 .. v6}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$y;-><init>(Landroid/view/View;JLsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;Landroid/widget/TextView;)V
+
+    invoke-virtual {v0, v8}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    const/16 v1, 0x11
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+
+    const/16 v1, 0xc
+
+    int-to-float v1, v1
+
+    invoke-static {v1}, Lvideo/like/zl5;->x(F)I
+
+    move-result v1
+
+    invoke-static {v1, v0}, Lvideo/like/omr;->e(ILandroid/view/View;)V
+
+    const/16 v1, 0x10
+
+    int-to-float v1, v1
+
+    invoke-static {v1}, Lvideo/like/zl5;->x(F)I
+
+    move-result v2
+
+    invoke-static {v2, v0}, Lvideo/like/omr;->d(ILandroid/view/View;)V
+
+    invoke-static {v1}, Lvideo/like/zl5;->x(F)I
+
+    move-result v1
+
+    invoke-static {v1, v0}, Lvideo/like/omr;->c(ILandroid/view/View;)V
+
+    const/4 v1, 0x4
+
+    int-to-float v1, v1
+
+    invoke-static {v1}, Lvideo/like/zl5;->x(F)I
+
+    move-result v1
+
+    invoke-static {v1, v0}, Lvideo/like/omr;->b(ILandroid/view/View;)V
+
+    iput-object v0, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->entranceTextView:Landroid/widget/TextView;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mContainer:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    if-eqz v1, :cond_2
+
+    new-instance v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;
+
+    const/4 v3, 0x0
+
+    int-to-float v4, v3
+
+    invoke-static {v4}, Lvideo/like/zl5;->x(F)I
+
+    move-result v4
+
+    const/4 v5, -0x2
+
+    invoke-direct {v2, v4, v5}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;-><init>(II)V
+
+    iput v3, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->k:I
+
+    iput v3, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->m:I
+
+    iput v3, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->b:I
+
+    sget-object v4, Lkotlin/Unit;->z:Lkotlin/Unit;
+
+    invoke-virtual {v1, v0, v3, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_2
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz v0, :cond_4
+
+    invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    if-nez v1, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    invoke-static {v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    move-object v2, v1
+
+    check-cast v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;
+
+    const/4 v3, -0x1
+
+    iput v3, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->b:I
+
+    iget v3, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->privacySettingEntranceId:I
+
+    iput v3, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->c:I
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    :cond_4
+    :goto_0
+    sget-object v0, Lvideo/like/wvk;->z:Lvideo/like/wvk$z;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/16 v0, 0x176
+
+    invoke-static {v0}, Lvideo/like/wvk$z;->z(I)Lvideo/like/wvk;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v7, v1, v2}, Lvideo/like/wvk;->z(ZLandroid/content/Context;Lvideo/like/peb;)V
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    :cond_5
+    return-void
+.end method
+
+.method private final getEntranceText(I)Ljava/lang/CharSequence;
+    .locals 5
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x1
+
+    if-eq p1, v1, :cond_2
+
+    const/4 v2, 0x2
+
+    if-eq p1, v2, :cond_1
+
+    const/4 v2, 0x3
+
+    if-eq p1, v2, :cond_0
+
+    const p1, 0x7f121710
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    invoke-static {p1, v2}, Lvideo/like/oqh;->a(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_0
+    const p1, 0x7f121713
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    invoke-static {p1, v2}, Lvideo/like/oqh;->a(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_1
+    const p1, 0x7f121712
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    invoke-static {p1, v2}, Lvideo/like/oqh;->a(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_2
+    const p1, 0x7f121711
+
+    new-array v2, v0, [Ljava/lang/Object;
+
+    invoke-static {p1, v2}, Lvideo/like/oqh;->a(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    :goto_0
+    const v2, 0x7f121714
+
+    new-array v3, v1, [Ljava/lang/Object;
+
+    aput-object p1, v3, v0
+
+    invoke-static {v2, v3}, Lvideo/like/oqh;->a(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v2, " "
+
+    invoke-static {p1, v2}, Lvideo/like/j90;->z(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const v2, 0x7f121715
+
+    new-array v3, v0, [Ljava/lang/Object;
+
+    invoke-static {v2, v3}, Lvideo/like/oqh;->a(I[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "getString(...)"
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v3, "originalText"
+
+    invoke-static {p1, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v3, "colorText"
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v3, Landroid/text/style/ForegroundColorSpan;
+
+    const v4, 0x7f0603ad
+
+    invoke-static {v4}, Lvideo/like/c8m;->y(I)I
+
+    move-result v4
+
+    invoke-direct {v3, v4}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
+
+    new-instance v4, Landroid/text/SpannableStringBuilder;
+
+    invoke-direct {v4}, Landroid/text/SpannableStringBuilder;-><init>()V
+
+    invoke-virtual {v4, p1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+
+    new-array p1, v1, [Ljava/lang/Object;
+
+    aput-object v3, p1, v0
+
+    const/16 v0, 0x21
+
+    invoke-static {v4, v2, p1, v0}, Lvideo/like/jxn;->x(Landroid/text/SpannableStringBuilder;Ljava/lang/CharSequence;[Ljava/lang/Object;I)V
+
+    new-instance p1, Landroid/text/SpannedString;
+
+    invoke-direct {p1, v4}, Landroid/text/SpannedString;-><init>(Ljava/lang/CharSequence;)V
+
+    return-object p1
+.end method
+
+.method private final updateEntranceText(I)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->entranceTextView:Landroid/widget/TextView;
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-direct {p0, p1}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->getEntranceText(I)Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :goto_0
+    return-void
+.end method
+
+
+# virtual methods
+.method protected initArguments(Landroid/os/Bundle;)V
+    .locals 2
+    .param p1    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_0
+
+    const-string v1, "is_in_main"
+
+    invoke-virtual {p1, v1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+
+    move-result p1
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_0
+    move-object p1, v0
+
+    :goto_0
+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-static {p1, v1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_1
+
+    invoke-static {p1}, Lsg/bigo/live/main/vm/a$z;->z(Landroidx/fragment/app/FragmentActivity;)Lvideo/like/p0g;
+
+    move-result-object v0
+
+    :cond_1
+    iput-object v0, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->profileViewModel:Lvideo/like/ozk;
+
+    :cond_2
+    return-void
+.end method
+
+.method protected initOnCreateView(Landroid/view/View;)V
+    .locals 3
+    .param p1    # Landroid/view/View;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "root"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-direct {p0}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->checkAndShowPrivacySettingEntrance()V
+
+    iget-object p1, p0, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->profileViewModel:Lvideo/like/ozk;
+
+    if-eqz p1, :cond_0
+
+    invoke-interface {p1}, Lvideo/like/ozk;->Uj()Landroidx/lifecycle/LiveData;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getViewLifecycleOwner()Lvideo/like/bxd;
+
+    move-result-object v0
+
+    new-instance v1, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$initOnCreateView$1;
+
+    invoke-direct {v1, p0}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$initOnCreateView$1;-><init>(Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;)V
+
+    new-instance v2, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$x;
+
+    invoke-direct {v2, v1}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment$x;-><init>(Lkotlin/jvm/functions/Function1;)V
+
+    invoke-virtual {p1, v0, v2}, Landroidx/lifecycle/LiveData;->observe(Lvideo/like/bxd;Lvideo/like/g1i;)V
+
+    :cond_0
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p1}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object p1
+
+    const-string v0, ".action.NOTIFY_RECOMMEND_TO_FRIEND_ACTION"
+
+    filled-new-array {v0}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    check-cast p1, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {p1, p0, v0}, Lsg/bigo/core/eventbus/LocalBus;->x(Lsg/bigo/core/eventbus/y$z;[Ljava/lang/String;)V
+
+    :cond_1
+    return-void
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x32
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.user.profile.repost.RepostVideoPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/user/profile/repost/RepostVideoPuller;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    const-string v2, "mUid"
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/user/profile/repost/RepostVideoPuller;->z0(Lsg/bigo/live/uid/Uid;)V
+
+    return-object v0
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 7
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const-string v0, ".action.NOTIFY_RECOMMEND_TO_FRIEND_ACTION"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    const/4 p1, 0x0
+
+    if-eqz p2, :cond_0
+
+    const-string v0, "key_recommend_to_friends_post_id"
+
+    invoke-virtual {p2, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, p1
+
+    :goto_0
+    if-eqz p2, :cond_1
+
+    const-string v1, "key_is_recommend_or_cancel"
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p2, v1, v2}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    goto :goto_1
+
+    :cond_1
+    move-object v1, p1
+
+    :goto_1
+    if-eqz v0, :cond_5
+
+    const-wide/16 v2, 0x0
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v4
+
+    cmp-long v6, v4, v2
+
+    if-eqz v6, :cond_5
+
+    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    const-string v0, "key_recommend_to_friends_post_info"
+
+    invoke-virtual {p2, v0}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+
+    move-result-object p2
+
+    check-cast p2, Lcom/yy/sdk/protocol/garble/DataStructWrapper;
+
+    if-eqz p2, :cond_2
+
+    invoke-virtual {p2}, Lcom/yy/sdk/protocol/garble/DataStructWrapper;->getDataStruct()Lvideo/like/f5n;
+
+    move-result-object p2
+
+    goto :goto_2
+
+    :cond_2
+    move-object p2, p1
+
+    :goto_2
+    instance-of v0, p2, Lm/x/common/pdata/VideoPost;
+
+    if-eqz v0, :cond_3
+
+    move-object p1, p2
+
+    check-cast p1, Lm/x/common/pdata/VideoPost;
+
+    :cond_3
+    if-eqz p1, :cond_5
+
+    invoke-virtual {p1, v2}, Lm/x/common/pdata/VideoPost;->N0(Ljava/lang/Boolean;)V
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {p2, p1}, Lsg/bigo/live/community/mediashare/puller/j;->r0(Lm/x/common/pdata/VideoPost;)V
+
+    goto :goto_3
+
+    :cond_4
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v0
+
+    invoke-virtual {p1, v0, v1}, Lsg/bigo/live/community/mediashare/puller/j;->d0(J)V
+
+    :cond_5
+    :goto_3
+    return-void
+.end method
+
+.method protected onVideoItemsChangedCallBack(ZI)V
+    .locals 2
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const-string v1, "getVideoItems(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->updateEmptyViewState()V
+
+    return-void
+.end method
+
+.method public bridge synthetic onVideoPullSuccess(ZIZ)V
+    .locals 0
+
+    return-void
+.end method
+
+.method protected setupCaseHelper()V
+    .locals 2
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->setupCaseHelper()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f12170f
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f0809ab
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->o(I)V
+
+    return-void
+.end method
+
+.method public showEmptyView(I)V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0, p1}, Lvideo/like/ul2;->z(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method protected updateEmptyViewState()V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    const-string v1, "mListAdapter"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lvideo/like/veb;->z(Lvideo/like/ueb;)Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/16 v0, 0xe
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/user/profile/repost/ProfileRepostsTabFragment;->showEmptyView(I)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->hideEmptyView()V
+
+    :goto_0
+    return-void
+.end method
+~~~
+
+### smali_classes6/sg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment.smali
+~~~smali
+.class public final Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment;
+.super Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment$z;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment$z;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private static final TAG:Ljava/lang/String; = "UserFavouriteVideosListFragment"
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment$z;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment$z;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment;->Companion:Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment$z;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected initArguments(Landroid/os/Bundle;)V
+    .locals 1
+    .param p1    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "arguments"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method protected initOnCreateView(Landroid/view/View;)V
+    .locals 0
+    .param p1    # Landroid/view/View;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    return-void
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x2e
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.user.profile.favorite.video.FavouriteVideoPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/user/profile/favorite/video/FavouriteVideoPuller;
+
+    return-object v0
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 7
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const-string v0, "video.like.action.NOTIFY_FAVORITES_VIDEO_CHANGE"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_8
+
+    const/4 p1, 0x0
+
+    if-eqz p2, :cond_0
+
+    const-string v0, "key_favorites_video_change_post_id"
+
+    invoke-virtual {p2, v0}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, p1
+
+    :goto_0
+    if-eqz p2, :cond_1
+
+    const-string v1, "key_favorites_video_action"
+
+    const/4 v2, -0x1
+
+    invoke-virtual {p2, v1, v2}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;I)I
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    goto :goto_1
+
+    :cond_1
+    move-object v1, p1
+
+    :goto_1
+    if-eqz v0, :cond_7
+
+    const-wide/16 v2, 0x0
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v4
+
+    cmp-long v6, v4, v2
+
+    if-eqz v6, :cond_7
+
+    if-nez v1, :cond_2
+
+    goto :goto_2
+
+    :cond_2
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v1
+
+    invoke-virtual {p1, v1, v2}, Lsg/bigo/live/community/mediashare/puller/j;->d0(J)V
+
+    goto :goto_4
+
+    :cond_3
+    :goto_2
+    if-nez v1, :cond_4
+
+    goto :goto_4
+
+    :cond_4
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_7
+
+    const-string v1, "key_favorites_video_change_post_info"
+
+    invoke-virtual {p2, v1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+
+    move-result-object p2
+
+    check-cast p2, Lcom/yy/sdk/protocol/garble/DataStructWrapper;
+
+    if-eqz p2, :cond_5
+
+    invoke-virtual {p2}, Lcom/yy/sdk/protocol/garble/DataStructWrapper;->getDataStruct()Lvideo/like/f5n;
+
+    move-result-object p2
+
+    goto :goto_3
+
+    :cond_5
+    move-object p2, p1
+
+    :goto_3
+    instance-of v1, p2, Lm/x/common/pdata/VideoPost;
+
+    if-eqz v1, :cond_6
+
+    move-object p1, p2
+
+    check-cast p1, Lm/x/common/pdata/VideoPost;
+
+    :cond_6
+    if-eqz p1, :cond_7
+
+    sget-object p2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-virtual {p1, p2}, Lm/x/common/pdata/VideoPost;->L0(Ljava/lang/Boolean;)V
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {p2, p1}, Lsg/bigo/live/community/mediashare/puller/j;->r0(Lm/x/common/pdata/VideoPost;)V
+
+    :cond_7
+    :goto_4
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    const-string p2, ">>>>Broadcast.NOTIFY_FAVORITES_VIDEO_CHANGE postId:"
+
+    invoke-direct {p1, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p2, "                                                                                                                                                                                                                                                                                                                                                                                                                                                     "
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string p2, "UserFavouriteVideosListFragment"
+
+    invoke-static {p2, p1}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_8
+    return-void
+.end method
+
+.method public onDestroy()V
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/core/eventbus/LocalBus;->u(Lsg/bigo/core/eventbus/y$z;)V
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onDestroy()V
+
+    return-void
+.end method
+
+.method public onDestroyView()V
+    .locals 1
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onDestroyView()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lvideo/like/p6e;->b()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public onResume()V
+    .locals 3
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onResume()V
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->isBottomShow()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->u()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onLoadMore()V
+
+    :cond_0
+    sget-object v0, Lvideo/like/wvk;->z:Lvideo/like/wvk$z;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/16 v0, 0x11f
+
+    invoke-static {v0}, Lvideo/like/wvk$z;->z(I)Lvideo/like/wvk;
+
+    move-result-object v0
+
+    const-string v1, "favorite_tab"
+
+    const-string v2, "1"
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->with(Ljava/lang/String;Ljava/lang/Object;)Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/bigostat/info/shortvideo/LikeBaseReporter;->report()V
+
+    return-void
+.end method
+
+.method protected onVideoItemsChangedCallBack(ZI)V
+    .locals 2
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const-string v1, "getVideoItems(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment;->updateEmptyViewState()V
+
+    return-void
+.end method
+
+.method public bridge synthetic onVideoPullSuccess(ZIZ)V
+    .locals 0
+
+    return-void
+.end method
+
+.method protected onYYCreate()V
+    .locals 2
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onYYCreate()V
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    const-string v1, "video.like.action.NOTIFY_FAVORITES_VIDEO_CHANGE"
+
+    filled-new-array {v1}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0, v1}, Lsg/bigo/core/eventbus/LocalBus;->x(Lsg/bigo/core/eventbus/y$z;[Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method protected setupCaseHelper()V
+    .locals 2
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->setupCaseHelper()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f120622
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f0809ab
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->o(I)V
+
+    return-void
+.end method
+
+.method public showEmptyView(I)V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mNewVersion:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mCanShowPromoteTip:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Lvideo/like/ul2;->Q(I)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, p1}, Lvideo/like/ul2;->z(I)V
+
+    :cond_1
+    return-void
+.end method
+
+.method protected updateEmptyViewState()V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    const-string v1, "mListAdapter"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lvideo/like/veb;->z(Lvideo/like/ueb;)Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/16 v0, 0xe
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment;->showEmptyView(I)V
+
+    goto :goto_0
+
+    :cond_0
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-interface {v0}, Lvideo/like/ueb;->S()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-interface {v0}, Lvideo/like/ueb;->getCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->hideEmptyView()V
+
+    :goto_0
+    return-void
+.end method
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment.smali
+~~~smali
+.class public final Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;
+.super Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$z;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+.annotation build Lkotlin/jvm/internal/SourceDebugExtension;
+    value = {
+        "SMAP\nUserPostVideosListFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 UserPostVideosListFragment.kt\nsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment\n+ 2 FragmentViewModelLazy.kt\nandroidx/fragment/app/FragmentViewModelLazyKt\n+ 3 DisplayUtils.kt\nsg/bigo/kt/common/DisplayUtilsKt\n*L\n1#1,607:1\n106#2,15:608\n58#3:623\n*S KotlinDebug\n*F\n+ 1 UserPostVideosListFragment.kt\nsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment\n*L\n138#1:608,15\n387#1:623\n*E\n"
+    }
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$z;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private static final TAG:Ljava/lang/String; = "UserPostVideosListFragment"
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+
+# instance fields
+.field private final inspirationTopicBean$delegate:Lvideo/like/kqd;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private isTopCountReport:Z
+
+.field private justWatchLoader:Lvideo/like/sqa;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+.field private mCanShowSuperFollowSettingEntrance:Z
+
+.field private mTip:Lvideo/like/yio;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+.field private mVideoReturn:Z
+
+.field private profileAdViewModel:Lsg/bigo/live/user/profile/vm/ProfileAdViewModel;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+.field private final profileCollectionEntranceViewModel$delegate:Lvideo/like/kqd;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private profileViewModel:Lvideo/like/ozk;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+.field private requestTimes:I
+
+.field private superFollowVideModel:Lsg/bigo/live/user/profile/vm/UserProfileSuperFollowVideModel;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$z;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$z;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->Companion:Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$z;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 5
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;-><init>()V
+
+    const/4 v0, 0x1
+
+    iput v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->requestTimes:I
+
+    new-instance v0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$1;
+
+    invoke-direct {v0, p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$1;-><init>(Landroidx/fragment/app/Fragment;)V
+
+    sget-object v1, Lkotlin/LazyThreadSafetyMode;->NONE:Lkotlin/LazyThreadSafetyMode;
+
+    new-instance v2, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$2;
+
+    invoke-direct {v2, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$2;-><init>(Lkotlin/jvm/functions/Function0;)V
+
+    invoke-static {v1, v2}, Lkotlin/x;->z(Lkotlin/LazyThreadSafetyMode;Lkotlin/jvm/functions/Function0;)Lvideo/like/kqd;
+
+    move-result-object v0
+
+    const-class v1, Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    invoke-static {v1}, Lkotlin/jvm/internal/Reflection;->getOrCreateKotlinClass(Ljava/lang/Class;)Lkotlin/reflect/KClass;
+
+    move-result-object v1
+
+    new-instance v2, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$3;
+
+    invoke-direct {v2, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$3;-><init>(Lvideo/like/kqd;)V
+
+    new-instance v3, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$4;
+
+    const/4 v4, 0x0
+
+    invoke-direct {v3, v4, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$4;-><init>(Lkotlin/jvm/functions/Function0;Lvideo/like/kqd;)V
+
+    new-instance v4, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$5;
+
+    invoke-direct {v4, p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$special$$inlined$viewModels$default$5;-><init>(Landroidx/fragment/app/Fragment;Lvideo/like/kqd;)V
+
+    invoke-static {p0, v1, v2, v3, v4}, Lvideo/like/vj8;->z(Landroidx/fragment/app/Fragment;Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Landroidx/lifecycle/ViewModelLazy;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileCollectionEntranceViewModel$delegate:Lvideo/like/kqd;
+
+    sget-object v0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$inspirationTopicBean$2;->INSTANCE:Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$inspirationTopicBean$2;
+
+    invoke-static {v0}, Lkotlin/x;->y(Lkotlin/jvm/functions/Function0;)Lvideo/like/kqd;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->inspirationTopicBean$delegate:Lvideo/like/kqd;
+
+    return-void
+.end method
+
+.method public static final synthetic access$getProfileCollectionEntranceViewModel(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;)Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getProfileCollectionEntranceViewModel()Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private final addHeaderTipsIfNeed()V
+    .locals 5
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/personalpage/d;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/personalpage/d;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v1, v2
+
+    :goto_0
+    const/4 v3, 0x0
+
+    if-nez v1, :cond_3
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/personalpage/list/UserVideosListAdapterV2;
+
+    if-eqz v1, :cond_1
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/personalpage/list/UserVideosListAdapterV2;
+
+    goto :goto_1
+
+    :cond_1
+    move-object v0, v2
+
+    :goto_1
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/personalpage/list/UserVideosListAdapterV2;->x0()Lsg/bigo/live/community/mediashare/personalpage/list/z;
+
+    move-result-object v1
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getInspirationTopicBean()Lsg/bigo/live/community/mediashare/personalpage/list/y$w;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Lsg/bigo/live/community/mediashare/personalpage/list/z;->b(Lsg/bigo/live/community/mediashare/personalpage/list/y$w;)V
+
+    const/4 v1, 0x3
+
+    invoke-static {v0, v3, v2, v1}, Lsg/bigo/live/community/mediashare/personalpage/list/UserVideosListAdapterV2;->y0(Lsg/bigo/live/community/mediashare/personalpage/list/UserVideosListAdapterV2;ZLkotlin/jvm/functions/Function0;I)V
+
+    :cond_2
+    return-void
+
+    :cond_3
+    invoke-static {}, Lvideo/like/ywk;->z()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/personalpage/d;->D0()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz v0, :cond_4
+
+    invoke-virtual {v0, v3}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
+
+    :cond_4
+    return-void
+
+    :cond_5
+    invoke-static {}, Lsg/bigo/live/pref/z;->A()Lvideo/like/ekq;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lvideo/like/ekq;->b6:Lvideo/like/jnk;
+
+    invoke-virtual {v0}, Lvideo/like/jnk;->v()I
+
+    move-result v0
+
+    const/4 v2, 0x2
+
+    if-ne v0, v2, :cond_7
+
+    invoke-static {}, Lsg/bigo/live/pref/z;->A()Lvideo/like/ekq;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lvideo/like/ekq;->b4:Lvideo/like/enk;
+
+    invoke-virtual {v0}, Lvideo/like/enk;->v()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v0, :cond_7
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/personalpage/d;->H0()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz v0, :cond_6
+
+    invoke-virtual {v0, v3}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
+
+    :cond_6
+    return-void
+
+    :cond_7
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/personalpage/d;->I0()Lwelog/welog_task_brpc/ReportAppInstallSrc$GetProfileProduceGuideResponse;
+
+    move-result-object v0
+
+    const-string v2, "getInspirationGuideInfo(...)"
+
+    invoke-static {v0, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lvideo/like/ywk;->y(Lwelog/welog_task_brpc/ReportAppInstallSrc$GetProfileProduceGuideResponse;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/personalpage/d;->E0()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz v0, :cond_8
+
+    invoke-virtual {v0, v3}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
+
+    :cond_8
+    return-void
+
+    :cond_9
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    invoke-static {v0}, Lvideo/like/ywk;->w(Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v0, :cond_a
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->updateEmptyViewState()V
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/personalpage/d;->F0()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz v0, :cond_a
+
+    invoke-virtual {v0, v3}, Landroidx/recyclerview/widget/RecyclerView;->smoothScrollToPosition(I)V
+
+    :cond_a
+    return-void
+.end method
+
+.method private final checkVideoDraft()V
+    .locals 5
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {p0}, Lsg/bigo/arch/mvvm/LifeCycleExtKt;->x(Lvideo/like/bxd;)Lvideo/like/ew3;
+
+    move-result-object v0
+
+    invoke-static {}, Lsg/bigo/kt/coroutine/AppDispatchers;->y()Lkotlinx/coroutines/g;
+
+    move-result-object v1
+
+    new-instance v2, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$checkVideoDraft$1;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, p0, v3}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$checkVideoDraft$1;-><init>(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;Lkotlin/coroutines/Continuation;)V
+
+    const/4 v4, 0x2
+
+    invoke-static {v0, v1, v3, v2, v4}, Lkotlinx/coroutines/a;->x(Lvideo/like/ew3;Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/CoroutineStart;Lkotlin/jvm/functions/Function2;I)Lkotlinx/coroutines/h0;
+
+    return-void
+.end method
+
+.method private final getInspirationTopicBean()Lsg/bigo/live/community/mediashare/personalpage/list/y$w;
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->inspirationTopicBean$delegate:Lvideo/like/kqd;
+
+    invoke-interface {v0}, Lvideo/like/kqd;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/personalpage/list/y$w;
+
+    return-object v0
+.end method
+
+.method private final getLiveInfo()Lsg/bigo/live/aidl/UserInfoStruct;
+    .locals 1
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mProfileHandle:Lvideo/like/n4b;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/n4b;->g0()Lsg/bigo/live/aidl/UserInfoStruct;
+
+    move-result-object v0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return-object v0
+.end method
+
+.method private final getProfileCollectionEntranceViewModel()Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileCollectionEntranceViewModel$delegate:Lvideo/like/kqd;
+
+    invoke-interface {v0}, Lvideo/like/kqd;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    return-object v0
+.end method
+
+.method private final hidePromoteTips()V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->mTip:Lvideo/like/yio;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/yio;->isUnsubscribed()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/yio;->unsubscribe()V
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->mTip:Lvideo/like/yio;
+
+    return-void
+.end method
+
+.method private final hideRecordBubble()V
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->hidePromoteTips()V
+
+    return-void
+.end method
+
+.method private final initObserver()V
+    .locals 4
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v0
+
+    instance-of v0, v0, Lcom/yy/iheima/startup/MainActivity;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-static {v0}, Lsg/bigo/live/main/vm/a$z;->z(Landroidx/fragment/app/FragmentActivity;)Lvideo/like/p0g;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lvideo/like/p0g;->a3()Landroidx/lifecycle/LiveData;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getViewLifecycleOwner()Lvideo/like/bxd;
+
+    move-result-object v1
+
+    new-instance v2, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$initObserver$1;
+
+    invoke-direct {v2, p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$initObserver$1;-><init>(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;)V
+
+    new-instance v3, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$y;
+
+    invoke-direct {v3, v2}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$y;-><init>(Lkotlin/jvm/functions/Function1;)V
+
+    invoke-virtual {v0, v1, v3}, Landroidx/lifecycle/LiveData;->observe(Lvideo/like/bxd;Lvideo/like/g1i;)V
+
+    :cond_0
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->addHeaderTipsIfNeed()V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getProfileCollectionEntranceViewModel()Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v1}, Lsg/bigo/live/uid/Uid;->longValue()J
+
+    move-result-wide v1
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;->bk(J)V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getProfileCollectionEntranceViewModel()Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;->Zj()Lsg/bigo/arch/mvvm/w;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getViewLifecycleOwner()Lvideo/like/bxd;
+
+    move-result-object v1
+
+    const-string v2, "getViewLifecycleOwner(...)"
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v2, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$initObserver$2;
+
+    invoke-direct {v2, p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$initObserver$2;-><init>(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;)V
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/arch/mvvm/PublishData;->w(Lvideo/like/bxd;Lkotlin/jvm/functions/Function1;)Lsg/bigo/arch/disposables/RunnableDisposable;
+
+    return-void
+.end method
+
+.method private final isEmptyExceptPlaceHolder()Z
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0}, Lvideo/like/ueb;->v()Z
+
+    move-result v0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
+.end method
+
+.method private final justWatchLoadIfNeed()V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoader:Lvideo/like/sqa;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p0}, Lvideo/like/sqa;->w(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method private final justWatchLoadSuccess(ZI)V
+    .locals 8
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, v2
+
+    :goto_0
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/i0;->F0()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_1
+
+    :cond_1
+    move-object v0, v2
+
+    :goto_1
+    const-string v1, "1"
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    const/4 v3, 0x1
+
+    if-nez v0, :cond_2
+
+    iget-object v4, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    if-eqz v4, :cond_2
+
+    invoke-virtual {v4}, Lsg/bigo/live/community/mediashare/puller/s0;->u()Z
+
+    move-result v4
+
+    if-nez v4, :cond_2
+
+    const/4 v4, 0x1
+
+    goto :goto_2
+
+    :cond_2
+    const/4 v4, 0x0
+
+    :goto_2
+    iput-boolean v4, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->isAllLoaded:Z
+
+    if-nez v0, :cond_3
+
+    if-nez p2, :cond_3
+
+    const/4 v5, 0x1
+
+    goto :goto_3
+
+    :cond_3
+    const/4 v5, 0x0
+
+    :goto_3
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    const-string v7, "newIsAllLoaded:"
+
+    invoke-direct {v6, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v4, ", oldIsAllLoaded:"
+
+    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "UserPostVideosListFragment"
+
+    invoke-static {v5, v4}, Lvideo/like/hrp;->u(Ljava/lang/String;Ljava/lang/String;)I
+
+    if-nez p1, :cond_4
+
+    if-eqz v0, :cond_4
+
+    const/4 v1, 0x1
+
+    :cond_4
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoader:Lvideo/like/sqa;
+
+    if-eqz p1, :cond_7
+
+    invoke-interface {p1}, Lvideo/like/sqa;->x()Z
+
+    move-result p1
+
+    if-ne p1, v3, :cond_7
+
+    if-lez p2, :cond_7
+
+    if-eqz v1, :cond_7
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz p1, :cond_5
+
+    invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$i;
+
+    move-result-object p1
+
+    goto :goto_4
+
+    :cond_5
+    move-object p1, v2
+
+    :goto_4
+    instance-of v0, p1, Landroidx/recyclerview/widget/GridLayoutManager;
+
+    if-eqz v0, :cond_6
+
+    move-object v2, p1
+
+    check-cast v2, Landroidx/recyclerview/widget/GridLayoutManager;
+
+    :cond_6
+    if-eqz v2, :cond_7
+
+    sub-int/2addr p2, v3
+
+    const/16 p1, 0x8
+
+    int-to-float p1, p1
+
+    invoke-static {p1}, Lvideo/like/zl5;->x(F)I
+
+    move-result p1
+
+    invoke-virtual {v2, p2, p1}, Landroidx/recyclerview/widget/LinearLayoutManager;->scrollToPositionWithOffset(II)V
+
+    :cond_7
+    return-void
+.end method
+
+.method private final resetJustWatchParams()V
+    .locals 3
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->allowPullUp:Z
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, v2
+
+    :goto_0
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, v2, v2}, Lsg/bigo/live/community/mediashare/puller/i0;->K0(Lm/x/common/pdata/VideoPost;Ljava/lang/String;)V
+
+    :cond_1
+    const/4 v0, -0x1
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->setPullUpLoadStatus(I)V
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    if-eqz v1, :cond_2
+
+    new-instance v2, Lsg/bigo/live/user/profile/vm/z$h;
+
+    invoke-direct {v2, v0}, Lsg/bigo/live/user/profile/vm/z$h;-><init>(I)V
+
+    invoke-interface {v1, v2}, Lvideo/like/yh;->e9(Lvideo/like/lh;)V
+
+    :cond_2
+    return-void
+.end method
+
+.method private final showEmptyPromoteIfNeed()V
+    .locals 1
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->isResumed()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mResultReturn:Z
+
+    if-eqz v0, :cond_1
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mNewVersion:Z
+
+    if-eqz v0, :cond_1
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_1
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mCanShowPromoteTip:Z
+
+    if-eqz v0, :cond_1
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->isEmptyExceptPlaceHolder()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-interface {v0}, Lvideo/like/ueb;->S()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-interface {v0}, Lvideo/like/ueb;->getCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    :cond_0
+    sget-object v0, Lsg/bigo/live/main/component/homebottomtab/guide/z;->z:Lsg/bigo/live/main/component/homebottomtab/guide/z;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Lsg/bigo/live/main/component/homebottomtab/guide/z;->i()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    invoke-static {}, Lsg/bigo/live/user/profile/ProfileConfigHelperKt;->b()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->showRecordButtonPromote()V
+
+    :cond_1
+    return-void
+.end method
+
+.method private final showRecordButtonPromote()V
+    .locals 7
+
+    const/4 v0, 0x0
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->mTip:Lvideo/like/yio;
+
+    if-nez v1, :cond_7
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v1}, Lvideo/like/ul2;->hide()V
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/yy/iheima/CompatBaseFragment;->context()Lcom/yy/iheima/CompatBaseActivity;
+
+    move-result-object v1
+
+    const-string v2, "<this>"
+
+    invoke-static {p0, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v2, 0x7f0a0255
+
+    const/4 v3, 0x0
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v1, v2}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v4
+
+    goto :goto_0
+
+    :cond_1
+    move-object v4, v3
+
+    :goto_0
+    if-nez v4, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    sget-object v5, Ls/b/p/a/statistic/ProfileDataConstructStatistic;->Companion:Ls/b/p/a/statistic/ProfileDataConstructStatistic$z;
+
+    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {}, Ls/b/p/a/statistic/ProfileDataConstructStatistic$z;->y()V
+
+    new-instance v5, Lsg/bigo/live/community/mediashare/personalpage/PromoteEmptyVideoTipKt$showRecordButtonPromote$1;
+
+    invoke-direct {v5, v1}, Lsg/bigo/live/community/mediashare/personalpage/PromoteEmptyVideoTipKt$showRecordButtonPromote$1;-><init>(Lcom/yy/iheima/CompatBaseActivity;)V
+
+    const/4 v6, 0x1
+
+    new-array v6, v6, [Landroid/view/View;
+
+    aput-object v4, v6, v0
+
+    aget-object v4, v6, v0
+
+    invoke-static {v4}, Lvideo/like/qgr;->J(Landroid/view/View;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_6
+
+    invoke-static {v4}, Lvideo/like/qgr;->K(Landroid/view/View;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_6
+
+    invoke-static {}, Lvideo/like/dxm;->v()Lvideo/like/u4b;
+
+    move-result-object v4
+
+    if-eqz v4, :cond_3
+
+    invoke-interface {v4}, Lvideo/like/u4b;->o()I
+
+    move-result v0
+
+    :cond_3
+    invoke-virtual {v1, v0}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/widget/RenderMeasureFrameLayout;
+
+    if-nez v0, :cond_4
+
+    goto :goto_1
+
+    :cond_4
+    invoke-virtual {v1, v2}, Landroidx/appcompat/app/AppCompatActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v2
+
+    if-nez v2, :cond_5
+
+    goto :goto_1
+
+    :cond_5
+    new-instance v3, Lsg/bigo/live/list/guide/view/RecordAnimateView;
+
+    invoke-direct {v3, v1, v0}, Lsg/bigo/live/list/guide/view/RecordAnimateView;-><init>(Landroid/content/Context;Landroid/view/View;)V
+
+    const v4, 0x7f121ba6
+
+    invoke-virtual {v1, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v4, "getString(...)"
+
+    invoke-static {v1, v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v3, v1}, Lsg/bigo/live/list/guide/view/RecordAnimateView;->setText(Ljava/lang/CharSequence;)V
+
+    invoke-interface {v5, v3}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    new-instance v1, Lvideo/like/u0l;
+
+    invoke-direct {v1, v0, v3, v2}, Lvideo/like/u0l;-><init>(Lsg/bigo/live/widget/RenderMeasureFrameLayout;Lsg/bigo/live/list/guide/view/RecordAnimateView;Landroid/view/View;)V
+
+    invoke-static {v1}, Lvideo/like/q0i;->x(Lvideo/like/q0i$z;)Lvideo/like/q0i;
+
+    move-result-object v0
+
+    new-instance v1, Lvideo/like/v0l;
+
+    invoke-direct {v1, v3}, Lvideo/like/v0l;-><init>(Lsg/bigo/live/list/guide/view/RecordAnimateView;)V
+
+    new-instance v2, Lvideo/like/pbi;
+
+    invoke-direct {v2, v1}, Lvideo/like/pbi;-><init>(Lvideo/like/ih;)V
+
+    invoke-virtual {v0, v2}, Lvideo/like/q0i;->j(Lvideo/like/q0i$y;)Lvideo/like/q0i;
+
+    move-result-object v3
+
+    :cond_6
+    :goto_1
+    if-eqz v3, :cond_7
+
+    new-instance v0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$x;
+
+    invoke-direct {v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment$x;-><init>()V
+
+    invoke-virtual {v3, v0}, Lvideo/like/q0i;->B(Lvideo/like/sio;)Lvideo/like/yio;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->mTip:Lvideo/like/yio;
+
+    :cond_7
+    return-void
+.end method
+
+.method private final updateJustWatchPullUpLoadStatus()V
+    .locals 4
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, v2
+
+    :goto_0
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/i0;->F0()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_1
+
+    :cond_1
+    move-object v0, v2
+
+    :goto_1
+    const-string v1, "1"
+
+    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    instance-of v3, v1, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    if-eqz v3, :cond_2
+
+    move-object v2, v1
+
+    check-cast v2, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    :cond_2
+    if-eqz v2, :cond_3
+
+    invoke-virtual {v2}, Lsg/bigo/live/community/mediashare/puller/i0;->I0()Z
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_3
+
+    const/4 v0, 0x3
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->setPullUpLoadStatus(I)V
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    if-eqz v1, :cond_6
+
+    new-instance v2, Lsg/bigo/live/user/profile/vm/z$h;
+
+    invoke-direct {v2, v0}, Lsg/bigo/live/user/profile/vm/z$h;-><init>(I)V
+
+    invoke-interface {v1, v2}, Lvideo/like/yh;->e9(Lvideo/like/lh;)V
+
+    goto :goto_3
+
+    :cond_3
+    if-eqz v0, :cond_6
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    if-eqz v0, :cond_5
+
+    invoke-interface {v0}, Lvideo/like/ozk;->c6()Landroidx/lifecycle/LiveData;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_5
+
+    invoke-virtual {v0}, Landroidx/lifecycle/LiveData;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    if-nez v0, :cond_4
+
+    goto :goto_2
+
+    :cond_4
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    goto :goto_3
+
+    :cond_5
+    :goto_2
+    const/4 v0, 0x2
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->setPullUpLoadStatus(I)V
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    if-eqz v1, :cond_6
+
+    new-instance v2, Lsg/bigo/live/user/profile/vm/z$h;
+
+    invoke-direct {v2, v0}, Lsg/bigo/live/user/profile/vm/z$h;-><init>(I)V
+
+    invoke-interface {v1, v2}, Lvideo/like/yh;->e9(Lvideo/like/lh;)V
+
+    :cond_6
+    :goto_3
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getGuideState()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method protected hideEmptyView()V
+    .locals 0
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->hideEmptyView()V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->hideRecordBubble()V
+
+    return-void
+.end method
+
+.method protected initArguments(Landroid/os/Bundle;)V
+    .locals 2
+    .param p1    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "arguments"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "show_superfollow_entrance"
+
+    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+
+    move-result p1
+
+    iput-boolean p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->mCanShowSuperFollowSettingEntrance:Z
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_0
+
+    invoke-static {p0, v0}, Landroidx/lifecycle/r;->z(Landroidx/fragment/app/Fragment;Landroidx/lifecycle/q$y;)Landroidx/lifecycle/q;
+
+    move-result-object p1
+
+    const-class v1, Lsg/bigo/live/user/profile/vm/UserProfileSuperFollowVideModel;
+
+    invoke-virtual {p1, v1}, Landroidx/lifecycle/q;->z(Ljava/lang/Class;)Landroidx/lifecycle/o;
+
+    move-result-object p1
+
+    check-cast p1, Lsg/bigo/live/user/profile/vm/UserProfileSuperFollowVideModel;
+
+    iput-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->superFollowVideModel:Lsg/bigo/live/user/profile/vm/UserProfileSuperFollowVideModel;
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p1}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    invoke-static {}, Lvideo/like/wlo;->y()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->superFollowVideModel:Lsg/bigo/live/user/profile/vm/UserProfileSuperFollowVideModel;
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Lsg/bigo/live/user/profile/vm/UserProfileSuperFollowVideModel;->ak()V
+
+    :cond_0
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p1}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object p1
+
+    if-nez p1, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-static {p1, v0}, Landroidx/lifecycle/r;->y(Landroidx/fragment/app/FragmentActivity;Landroidx/lifecycle/q$y;)Landroidx/lifecycle/q;
+
+    move-result-object p1
+
+    const-class v0, Lsg/bigo/live/user/profile/vm/ProfileAdViewModel;
+
+    invoke-virtual {p1, v0}, Landroidx/lifecycle/q;->z(Ljava/lang/Class;)Landroidx/lifecycle/o;
+
+    move-result-object p1
+
+    check-cast p1, Lsg/bigo/live/user/profile/vm/ProfileAdViewModel;
+
+    iput-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileAdViewModel:Lsg/bigo/live/user/profile/vm/ProfileAdViewModel;
+
+    goto :goto_0
+
+    :cond_2
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getProfileCollectionEntranceViewModel()Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->longValue()J
+
+    move-result-wide v0
+
+    invoke-virtual {p1, v0, v1}, Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;->bk(J)V
+
+    :goto_0
+    return-void
+.end method
+
+.method protected initOnCreateView(Landroid/view/View;)V
+    .locals 1
+    .param p1    # Landroid/view/View;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getLiveInfo()Lsg/bigo/live/aidl/UserInfoStruct;
+
+    move-result-object v0
+
+    invoke-interface {p1, v0}, Lvideo/like/ueb;->L(Lsg/bigo/live/aidl/UserInfoStruct;)V
+
+    new-instance p1, Lsg/bigo/live/utils/LoginStateObserver;
+
+    invoke-direct {p1, p0, p0}, Lsg/bigo/live/utils/LoginStateObserver;-><init>(Lsg/bigo/live/utils/LoginStateObserver$z;Lvideo/like/bxd;)V
+
+    return-void
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x17
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.UserVideoPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/i0;->L0(Lsg/bigo/live/uid/Uid;)V
+
+    return-object v0
+.end method
+
+.method public final justWatchPullUpLoad()V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoader:Lvideo/like/sqa;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p0}, Lvideo/like/sqa;->z(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public onAttach(Landroid/content/Context;)V
+    .locals 1
+    .param p1    # Landroid/content/Context;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onAttach(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 2
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const-string v0, "video.like.action.NOTIFY_KANKAN_VIDEO_PUBLISH"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const-string v1, "UserPostVideosListFragment"
+
+    if-nez v0, :cond_a
+
+    const-string v0, "video.like.action.NOTIFY_KANKAN_ATLAS_PUBLISH"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto/16 :goto_2
+
+    :cond_0
+    const-string v0, "action_update_user_live_info"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    if-nez p2, :cond_1
+
+    return-void
+
+    :cond_1
+    const-string p1, "key_live_uid"
+
+    invoke-virtual {p2, p1}, Landroid/os/BaseBundle;->getInt(Ljava/lang/String;)I
+
+    move-result p1
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p2}, Lsg/bigo/live/uid/Uid;->uintValue()I
+
+    move-result p2
+
+    if-ne p2, p1, :cond_d
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_d
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mProfileHandle:Lvideo/like/n4b;
+
+    if-eqz p1, :cond_d
+
+    invoke-interface {p1}, Lvideo/like/n4b;->g0()Lsg/bigo/live/aidl/UserInfoStruct;
+
+    move-result-object p1
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v0, ">>>>update user live info>>>> "
+
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {v1, p2}, Lvideo/like/hrp;->z(Ljava/lang/String;Ljava/lang/String;)I
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz p2, :cond_2
+
+    invoke-interface {p2, p1}, Lvideo/like/ueb;->D(Lsg/bigo/live/aidl/UserInfoStruct;)V
+
+    :cond_2
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->updateEmptyViewState()V
+
+    goto/16 :goto_4
+
+    :cond_3
+    const-string p2, "action_set_top_video"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_9
+
+    const-string p2, "action_cancel_top_video"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_4
+
+    goto :goto_1
+
+    :cond_4
+    const-string p2, ".action.NOTIFY_USER_OWNER_COLLECTION_CHANGE"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_8
+
+    const-string p2, ".action.NOTIFY_COLLECTION_DELETE"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_5
+
+    goto :goto_0
+
+    :cond_5
+    const-string p2, "video.like.action.NOTIFY_PAID_VIDEO_PAID"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_6
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->refreshWhenResume()V
+
+    goto :goto_4
+
+    :cond_6
+    const-string p2, "video.like.action.LOCAL_EVENT_EFFECT_ONE_DRAFT_CHANGED"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_7
+
+    const-string p2, "video.like.action.LOCAL_EVENT_AI_MAGIC_GEN_CHANGED"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_d
+
+    :cond_7
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->checkVideoDraft()V
+
+    goto :goto_4
+
+    :cond_8
+    :goto_0
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->getProfileCollectionEntranceViewModel()Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;
+
+    move-result-object p1
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p2}, Lsg/bigo/live/uid/Uid;->longValue()J
+
+    move-result-wide v0
+
+    invoke-virtual {p1, v0, v1}, Lsg/bigo/live/community/mediashare/personalpage/ProfileCollectionEntranceViewModel;->bk(J)V
+
+    goto :goto_4
+
+    :cond_9
+    :goto_1
+    const/4 p1, 0x0
+
+    iput-boolean p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->isTopCountReport:Z
+
+    goto :goto_4
+
+    :cond_a
+    :goto_2
+    if-eqz p2, :cond_b
+
+    const-string p1, "key_post_item"
+
+    invoke-virtual {p2, p1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/yy/sdk/module/videocommunity/data/VideoSimpleItem;
+
+    goto :goto_3
+
+    :cond_b
+    const/4 p1, 0x0
+
+    :goto_3
+    if-eqz p1, :cond_c
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {p1}, Lcom/yy/sdk/module/videocommunity/data/VideoSimpleItem;->toVideoPost()Lm/x/common/pdata/VideoPost;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0}, Lsg/bigo/live/community/mediashare/puller/j;->r0(Lm/x/common/pdata/VideoPost;)V
+
+    :cond_c
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v0, ">>>>Broadcast.NOTIFY_KANKAN_VIDEO_PUBLISH user live info>>>> "
+
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v1, p1}, Lvideo/like/hrp;->z(Ljava/lang/String;Ljava/lang/String;)I
+
+    :cond_d
+    :goto_4
+    return-void
+.end method
+
+.method public onDestroy()V
+    .locals 1
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/core/eventbus/LocalBus;->u(Lsg/bigo/core/eventbus/y$z;)V
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onDestroy()V
+
+    return-void
+.end method
+
+.method public onDestroyView()V
+    .locals 1
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onDestroyView()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lvideo/like/p6e;->b()V
+
+    :cond_0
+    return-void
+.end method
+
+.method public onDetach()V
+    .locals 0
+
+    invoke-super {p0}, Lcom/yy/iheima/CompatBaseFragment;->onDetach()V
+
+    return-void
+.end method
+
+.method protected onLoadMore()V
+    .locals 4
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, v2
+
+    :goto_0
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, v2, v2}, Lsg/bigo/live/community/mediashare/puller/i0;->K0(Lm/x/common/pdata/VideoPost;Ljava/lang/String;)V
+
+    :cond_1
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mStatistic:Ls/b/p/a/statistic/ProfileDataConstructStatistic;
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->s()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mStatistic:Ls/b/p/a/statistic/ProfileDataConstructStatistic;
+
+    sget-object v1, Ls/b/p/a/statistic/ProfileDataConstructStatistic$RequestType;->LoadMore:Ls/b/p/a/statistic/ProfileDataConstructStatistic$RequestType;
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->tabTypeOf()Ls/b/p/a/statistic/ProfileDataConstructStatistic$TabType;
+
+    move-result-object v2
+
+    const-string v3, "tabTypeOf(...)"
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v3, 0xca31d
+
+    invoke-virtual {v0, v3, v1, v2}, Ls/b/p/a/statistic/ProfileDataConstructStatistic;->reportListRequestStart(ILs/b/p/a/statistic/ProfileDataConstructStatistic$RequestType;Ls/b/p/a/statistic/ProfileDataConstructStatistic$TabType;)V
+
+    :cond_2
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1, p0}, Lsg/bigo/live/community/mediashare/puller/s0;->Z(ZLsg/bigo/live/community/mediashare/puller/s0$b;)Z
+
+    return-void
+.end method
+
+.method public onLoginStateChanged(I)V
+    .locals 0
+
+    const/4 p1, 0x1
+
+    iput p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->requestTimes:I
+
+    return-void
+.end method
+
+.method public onPause()V
+    .locals 0
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onPause()V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->hideRecordBubble()V
+
+    return-void
+.end method
+
+.method protected onPullUpLoadMore()V
+    .locals 4
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onPullUpLoadMore()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_2
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v0
+
+    instance-of v2, v0, Lsg/bigo/live/user/UserProfileActivity;
+
+    if-eqz v2, :cond_0
+
+    check-cast v0, Lsg/bigo/live/user/UserProfileActivity;
+
+    goto :goto_0
+
+    :cond_0
+    move-object v0, v1
+
+    :goto_0
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-static {v0}, Lvideo/like/ozk$z;->z(Landroidx/fragment/app/FragmentActivity;)Lvideo/like/ozk;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    :cond_2
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoader:Lvideo/like/sqa;
+
+    if-eqz v0, :cond_4
+
+    invoke-interface {v0}, Lvideo/like/sqa;->y()Z
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    if-ne v0, v2, :cond_4
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->getPuller()Lsg/bigo/live/community/mediashare/puller/j;
+
+    move-result-object v0
+
+    instance-of v3, v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    if-eqz v3, :cond_3
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    :cond_3
+    if-eqz v1, :cond_4
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/puller/i0;->I0()Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->profileViewModel:Lvideo/like/ozk;
+
+    if-eqz v0, :cond_4
+
+    new-instance v1, Lsg/bigo/live/user/profile/vm/z$h;
+
+    invoke-direct {v1, v2}, Lsg/bigo/live/user/profile/vm/z$h;-><init>(I)V
+
+    invoke-interface {v0, v1}, Lvideo/like/yh;->e9(Lvideo/like/lh;)V
+
+    :cond_4
+    return-void
+.end method
+
+.method public onRefresh()V
+    .locals 5
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->isAdded()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->resetJustWatchParams()V
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    invoke-static {}, Lvideo/like/boh;->z()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    const/4 v0, 0x2
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->showEmptyView(I)V
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mStatistic:Ls/b/p/a/statistic/ProfileDataConstructStatistic;
+
+    const/4 v1, 0x1
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->s()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mStatistic:Ls/b/p/a/statistic/ProfileDataConstructStatistic;
+
+    invoke-virtual {p0, v1}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->loadState(Z)Ls/b/p/a/statistic/ProfileDataConstructStatistic$RequestType;
+
+    move-result-object v2
+
+    const-string v3, "loadState(...)"
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->tabTypeOf()Ls/b/p/a/statistic/ProfileDataConstructStatistic$TabType;
+
+    move-result-object v3
+
+    const-string v4, "tabTypeOf(...)"
+
+    invoke-static {v3, v4}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const v4, 0xca31d
+
+    invoke-virtual {v0, v4, v2, v3}, Ls/b/p/a/statistic/ProfileDataConstructStatistic;->reportListRequestStart(ILs/b/p/a/statistic/ProfileDataConstructStatistic$RequestType;Ls/b/p/a/statistic/ProfileDataConstructStatistic$TabType;)V
+
+    :cond_2
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0, v1, p0}, Lsg/bigo/live/community/mediashare/puller/s0;->Z(ZLsg/bigo/live/community/mediashare/puller/s0$b;)Z
+
+    :goto_0
+    return-void
+.end method
+
+.method public onResume()V
+    .locals 0
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onResume()V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->checkVideoDraft()V
+
+    return-void
+.end method
+
+.method protected onVideoItemsChangedCallBack(ZI)V
+    .locals 2
+
+    const/4 p2, 0x1
+
+    iput-boolean p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->mVideoReturn:Z
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->isAdded()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->isTopCountReport:Z
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mProfileHandle:Lvideo/like/n4b;
+
+    if-eqz v0, :cond_0
+
+    iput-boolean p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->isTopCountReport:Z
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.UserVideoPuller"
+
+    invoke-static {p2, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p2, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    invoke-virtual {p2}, Lsg/bigo/live/community/mediashare/puller/i0;->G0()I
+
+    move-result p2
+
+    invoke-interface {v0, p2}, Lvideo/like/n4b;->j0(I)V
+
+    :cond_0
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->updateJustWatchPullUpLoadStatus()V
+
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    sput-wide v0, Lvideo/like/m7r;->w:J
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const-string v1, "getVideoItems(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->updateEmptyViewState()V
+
+    return-void
+.end method
+
+.method public onVideoPullSuccess(ZI)V
+    .locals 3
+
+    if-nez p2, :cond_0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->updateJustWatchPullUpLoadStatus()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v1
+
+    const-string v2, "getVideoItems(...)"
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {v0, v1, p1}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    :cond_0
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onVideoPullSuccess(ZI)V
+
+    invoke-direct {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoadSuccess(ZI)V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoadIfNeed()V
+
+    return-void
+.end method
+
+.method public bridge synthetic onVideoPullSuccess(ZIZ)V
+    .locals 0
+
+    return-void
+.end method
+
+.method public onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+    .locals 1
+    .param p1    # Landroid/view/View;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    const-string v0, "view"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->initObserver()V
+
+    return-void
+.end method
+
+.method protected onYYCreate()V
+    .locals 3
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onYYCreate()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    const-string v1, "action_update_user_live_info"
+
+    const-string v2, "video.like.action.NOTIFY_PAID_VIDEO_PAID"
+
+    filled-new-array {v1, v2}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0, v1}, Lsg/bigo/core/eventbus/LocalBus;->x(Lsg/bigo/core/eventbus/y$z;[Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    const-string v1, "video.like.action.LOCAL_EVENT_EFFECT_ONE_DRAFT_CHANGED"
+
+    const-string v2, "video.like.action.LOCAL_EVENT_AI_MAGIC_GEN_CHANGED"
+
+    filled-new-array {v1, v2}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0, v1}, Lsg/bigo/core/eventbus/LocalBus;->x(Lsg/bigo/core/eventbus/y$z;[Ljava/lang/String;)V
+
+    :goto_0
+    invoke-static {}, Lvideo/like/khq;->w()Lvideo/like/khq;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0, v1}, Lvideo/like/khq;->e(Lsg/bigo/live/uid/Uid;)Ljava/util/List;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v1, :cond_1
+
+    if-eqz v0, :cond_1
+
+    check-cast v0, Ljava/util/Collection;
+
+    const/4 v2, 0x1
+
+    invoke-interface {v1, v0, v2}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public final setJustWatchLoaderAndLoad(Lvideo/like/sqa;)V
+    .locals 0
+    .param p1    # Lvideo/like/sqa;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    iput-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoader:Lvideo/like/sqa;
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->allowPullUp:Z
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoadIfNeed()V
+
+    return-void
+.end method
+
+.method public final setPullUpLoadStatus(I)V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p1}, Lvideo/like/ueb;->s(I)V
+
+    :cond_0
+    return-void
+.end method
+
+.method protected setupCaseHelper()V
+    .locals 3
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->setupCaseHelper()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    const v1, 0x7f080967
+
+    if-eqz v0, :cond_1
+
+    invoke-static {}, Lsg/bigo/live/user/profile/ProfileConfigHelperKt;->b()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mNewVersion:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->Q(I)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v2, 0x7f1203e7
+
+    invoke-virtual {v0, v2}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f1203e2
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->o(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f06070c
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->p(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f0800f8
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->l(I)V
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v2, 0x7f121319
+
+    invoke-virtual {v0, v2}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public showEmptyView(I)V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mNewVersion:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mCanShowPromoteTip:Z
+
+    if-eqz v0, :cond_0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->showEmptyPromoteIfNeed()V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, p1}, Lvideo/like/ul2;->z(I)V
+
+    :cond_1
+    return-void
+.end method
+
+.method public final smoothScrollToJustWatchPosition(I)V
+    .locals 3
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    if-eqz v0, :cond_1
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v1}, Lvideo/like/ueb;->n()I
+
+    move-result v1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    add-int/2addr p1, v1
+
+    invoke-virtual {v0}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lvideo/like/eei;->e(Landroid/content/Context;)I
+
+    move-result v2
+
+    mul-int/lit8 v2, v2, 0x4
+
+    div-int/lit8 v2, v2, 0x9
+
+    sub-int/2addr v1, v2
+
+    div-int/lit8 v1, v1, 0x2
+
+    invoke-static {v0, p1, v1}, Lvideo/like/rvl;->v(Landroidx/recyclerview/widget/RecyclerView;II)V
+
+    :cond_1
+    return-void
+.end method
+
+.method protected updateEmptyViewState()V
+    .locals 2
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->isEmptyExceptPlaceHolder()Z
+
+    move-result v0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    invoke-static {v0}, Lvideo/like/ywk;->w(Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->hideEmptyView()V
+
+    goto :goto_0
+
+    :cond_0
+    const/16 v0, 0xe
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->showEmptyView(I)V
+
+    goto :goto_0
+
+    :cond_1
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-interface {v0}, Lvideo/like/ueb;->S()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    invoke-interface {v0}, Lvideo/like/ueb;->getCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mRecyclerView:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->showEmptyPromoteIfNeed()V
+
+    goto :goto_0
+
+    :cond_2
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->hideEmptyView()V
+
+    :goto_0
+    return-void
+.end method
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment.smali
+~~~smali
+.class public final Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment;
+.super Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment$z;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment$z;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private static final TAG:Ljava/lang/String; = "UserSuperFollowVideosListFragment"
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment$z;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment$z;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment;->Companion:Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment$z;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected initArguments(Landroid/os/Bundle;)V
+    .locals 0
+    .param p1    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    return-void
+.end method
+
+.method protected initOnCreateView(Landroid/view/View;)V
+    .locals 0
+    .param p1    # Landroid/view/View;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    return-void
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x2d
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PostPuller<*>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/j;
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/puller/g0;
+
+    iget-object v2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    const-string v3, "mUid"
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Lsg/bigo/live/community/mediashare/puller/g0;->t0(Lsg/bigo/live/uid/Uid;)V
+
+    return-object v0
+.end method
+
+.method protected onVideoItemsChangedCallBack(ZI)V
+    .locals 2
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const-string v1, "getVideoItems(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment;->updateEmptyViewState()V
+
+    return-void
+.end method
+
+.method public bridge synthetic onVideoPullSuccess(ZIZ)V
+    .locals 0
+
+    return-void
+.end method
+
+.method protected setupCaseHelper()V
+    .locals 2
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->setupCaseHelper()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f121633
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f081950
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    return-void
+.end method
+
+.method public showEmptyView(I)V
+    .locals 1
+
+    invoke-super {p0, p1}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->showEmptyView(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mNewVersion:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mCanShowPromoteTip:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Lvideo/like/ul2;->Q(I)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, p1}, Lvideo/like/ul2;->z(I)V
+
+    :cond_1
+    return-void
+.end method
+
+.method protected updateEmptyViewState()V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    const-string v1, "mListAdapter"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lvideo/like/veb;->z(Lvideo/like/ueb;)Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/16 v0, 0xe
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment;->showEmptyView(I)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->hideEmptyView()V
+
+    :goto_0
+    return-void
+.end method
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment.smali
+~~~smali
+.class public final Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;
+.super Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$z;,
+        Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$y;
+    }
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+.end annotation
+
+
+# static fields
+.field public static final Companion:Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$z;
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field private static final TAG:Ljava/lang/String; = "UserLikeVideosListFragment"
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+
+# instance fields
+.field private mHasLikeVideo:Z
+
+.field private mLikeListVisibility:B
+
+.field private mLikeListVisibilityLoadedListener:Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$y;
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+.end field
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$z;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$z;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->Companion:Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$z;
+
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;-><init>()V
+
+    return-void
+.end method
+
+.method public static synthetic O0(Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;BZ)V
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->initPuller$lambda$0(Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;BZ)V
+
+    return-void
+.end method
+
+.method private static final initPuller$lambda$0(Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;BZ)V
+    .locals 1
+
+    const-string v0, "this$0"
+
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-boolean p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->mHasLikeVideo:Z
+
+    iput-byte p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->mLikeListVisibility:B
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz p1, :cond_1
+
+    if-eqz p2, :cond_0
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p1}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    iget-object p0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const p1, 0x7f120a5c
+
+    invoke-virtual {p0, p1}, Lvideo/like/ul2;->s(I)V
+
+    goto :goto_0
+
+    :cond_0
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const p2, 0x7f1203d8
+
+    invoke-virtual {p1, p2}, Lvideo/like/ul2;->s(I)V
+
+    iget-object p0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const p1, 0x7f08194f
+
+    invoke-virtual {p0, p1}, Lvideo/like/ul2;->r(I)V
+
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
+
+# virtual methods
+.method protected initArguments(Landroid/os/Bundle;)V
+    .locals 0
+    .param p1    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    return-void
+.end method
+
+.method protected initOnCreateView(Landroid/view/View;)V
+    .locals 0
+    .param p1    # Landroid/view/View;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    return-void
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x18
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PostPuller<*>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/j;
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/puller/e0;
+
+    iget-object v2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v1, v2}, Lsg/bigo/live/community/mediashare/puller/e0;->x0(Lsg/bigo/live/uid/Uid;)V
+
+    new-instance v2, Lvideo/like/oeg;
+
+    const/4 v3, 0x3
+
+    invoke-direct {v2, p0, v3}, Lvideo/like/oeg;-><init>(Ljava/lang/Object;I)V
+
+    invoke-virtual {v1, v2}, Lsg/bigo/live/community/mediashare/puller/e0;->w0(Lvideo/like/oeg;)V
+
+    return-object v0
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 6
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const-string v0, "action_relationship_changed"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    if-eqz p2, :cond_3
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {p1}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    iget-boolean p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->mHasLikeVideo:Z
+
+    if-eqz p1, :cond_9
+
+    iget-byte p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->mLikeListVisibility:B
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_9
+
+    const-string p1, "key_relationship_old"
+
+    invoke-virtual {p2, p1}, Landroid/os/Bundle;->getByte(Ljava/lang/String;)B
+
+    move-result p1
+
+    const-string v1, "key_relationship_new"
+
+    invoke-virtual {p2, v1}, Landroid/os/Bundle;->getByte(Ljava/lang/String;)B
+
+    move-result p2
+
+    if-eq p1, v0, :cond_1
+
+    if-eq p2, v0, :cond_2
+
+    :cond_1
+    if-ne p1, v0, :cond_9
+
+    if-eq p2, v0, :cond_9
+
+    :cond_2
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onRefresh()V
+
+    goto :goto_2
+
+    :cond_3
+    :goto_0
+    return-void
+
+    :cond_4
+    const-string v0, "video.like.action.NOTIFY_KANKAN_VIDEO_LIKE_CHANGED"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    if-nez p2, :cond_5
+
+    return-void
+
+    :cond_5
+    const-string p1, "key_like_id"
+
+    const-wide/16 v0, 0x0
+
+    invoke-virtual {p2, p1, v0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+
+    move-result-wide v2
+
+    const-string p1, "key_video_id"
+
+    invoke-virtual {p2, p1, v0, v1}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;J)J
+
+    move-result-wide v4
+
+    const-string p1, "key_video_post"
+
+    invoke-virtual {p2, p1}, Landroid/os/Bundle;->getParcelable(Ljava/lang/String;)Landroid/os/Parcelable;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/yy/sdk/protocol/garble/DataStructWrapper;
+
+    if-eqz p1, :cond_6
+
+    invoke-virtual {p1}, Lcom/yy/sdk/protocol/garble/DataStructWrapper;->getDataStruct()Lvideo/like/f5n;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_6
+
+    invoke-virtual {p1}, Lcom/yy/sdk/protocol/garble/DataStructWrapper;->getDataStruct()Lvideo/like/f5n;
+
+    move-result-object p1
+
+    goto :goto_1
+
+    :cond_6
+    const/4 p1, 0x0
+
+    :goto_1
+    check-cast p1, Lm/x/common/pdata/VideoPost;
+
+    cmp-long p2, v2, v0
+
+    if-eqz p2, :cond_7
+
+    if-eqz p1, :cond_9
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {p2, p1}, Lsg/bigo/live/community/mediashare/puller/j;->r0(Lm/x/common/pdata/VideoPost;)V
+
+    goto :goto_2
+
+    :cond_7
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {p1, v4, v5}, Lsg/bigo/live/community/mediashare/puller/j;->d0(J)V
+
+    goto :goto_2
+
+    :cond_8
+    const-string p2, "video.like.action.NOTIFY_PAID_VIDEO_PAID"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_9
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->refreshWhenResume()V
+
+    :cond_9
+    :goto_2
+    return-void
+.end method
+
+.method public onDestroy()V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    instance-of v1, v0, Lsg/bigo/live/community/mediashare/puller/e0;
+
+    if-eqz v1, :cond_0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.UserLikePuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/e0;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/e0;->w0(Lvideo/like/oeg;)V
+
+    :cond_0
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/core/eventbus/LocalBus;->u(Lsg/bigo/core/eventbus/y$z;)V
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onDestroy()V
+
+    return-void
+.end method
+
+.method protected onVideoItemsChangedCallBack(ZI)V
+    .locals 2
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const-string v1, "getVideoItems(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-interface {p2, v0, p1}, Lvideo/like/ueb;->R(Ljava/util/Collection;Z)V
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->updateEmptyViewState()V
+
+    return-void
+.end method
+
+.method public bridge synthetic onVideoPullSuccess(ZIZ)V
+    .locals 0
+
+    return-void
+.end method
+
+.method protected onYYCreate()V
+    .locals 3
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onYYCreate()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+    move-result-object v0
+
+    const-string v1, "action_relationship_changed"
+
+    const-string v2, "video.like.action.NOTIFY_PAID_VIDEO_PAID"
+
+    filled-new-array {v1, v2}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    check-cast v0, Lsg/bigo/core/eventbus/LocalBus;
+
+    invoke-virtual {v0, p0, v1}, Lsg/bigo/core/eventbus/LocalBus;->x(Lsg/bigo/core/eventbus/y$z;[Ljava/lang/String;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final setOnLikeListStatusLoadedListener(Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$y;)V
+    .locals 1
+    .param p1    # Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment$y;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "listener"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method protected setupCaseHelper()V
+    .locals 3
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->setupCaseHelper()V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    const v1, 0x7f08194f
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v2, 0x7f120405
+
+    invoke-virtual {v0, v2}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    goto :goto_0
+
+    :cond_0
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->mHasLikeVideo:Z
+
+    if-eqz v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v1, 0x7f120a5c
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->s(I)V
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const v2, 0x7f1203d8
+
+    invoke-virtual {v0, v2}, Lvideo/like/ul2;->s(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    invoke-virtual {v0, v1}, Lvideo/like/ul2;->r(I)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public showAccountDeletedView()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->mHasLikeVideo:Z
+
+    invoke-super {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->showAccountDeletedView()V
+
+    return-void
+.end method
+
+.method public showEmptyView(I)V
+    .locals 1
+
+    invoke-super {p0, p1}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->showEmptyView(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0}, Lsg/bigo/live/uid/Uid;->isMyself()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mNewVersion:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUsePromoteTipInstead:Z
+
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mCanShowPromoteTip:Z
+
+    if-eqz v0, :cond_0
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p1, v0}, Lvideo/like/ul2;->Q(I)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->caseHelper:Lvideo/like/ul2;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0, p1}, Lvideo/like/ul2;->z(I)V
+
+    :cond_1
+    return-void
+.end method
+
+.method protected updateEmptyViewState()V
+    .locals 2
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    const-string v1, "mListAdapter"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lvideo/like/veb;->z(Lvideo/like/ueb;)Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const/16 v0, 0xe
+
+    invoke-virtual {p0, v0}, Lsg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment;->showEmptyView(I)V
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->hideEmptyView()V
+
+    :goto_0
+    return-void
+.end method
+~~~
+
+## Every caller of puller factory s0.g
+
+### smali_classes23/video/like/v0r.smali
+~~~smali
+...
+
+    move-object/from16 v23, v11
+
+    move-object v4, v15
+
+    move-object v5, v4
+
+    goto :goto_4
+
+    :cond_6
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v5
+
+    invoke-static {v5, v4}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v2}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v6
+
+    invoke-static {v6, v4}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v4
+
+    instance-of v6, v4, Lsg/bigo/live/community/mediashare/puller/HotSpotPolyPuller;
+
+    if-eqz v6, :cond_7
+
+    move-object v6, v4
+
+    check-cast v6, Lsg/bigo/live/community/mediashare/puller/HotSpotPolyPuller;
+
+    invoke-virtual/range {p0 .. p0}, Lvideo/like/nc1;->h()Lvideo/like/bxd;
+
+    move-result-object v13
+
+    invoke-static {v13}, Lsg/bigo/live/community/mediashare/detail/viewmodel/n$z;->z(Lvideo/like/bxd;)Lsg/bigo/live/community/mediashare/detail/viewmodel/VideoDetailViewModelImpl;
+
+    move-result-object v13
+
+    move-object/from16 v23, v11
+
+    invoke-virtual {v13}, Lsg/bigo/live/community/mediashare/detail/viewmodel/VideoDetailViewModelImpl;->E1()J
+
+    move-result-wide v10
+
+    invoke-virtual {v6, v10, v11}, Lsg/bigo/live/community/mediashare/puller/HotSpotPolyPuller;->G0(J)V
+
+    goto :goto_3
+
+    :cond_7
+    move-object/from16 v23, v11
+
+    :goto_3
+    invoke-virtual {v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v6
+
+    invoke-virtual {v1, v3, v6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+
+    goto :goto_4
+
+    :cond_8
+    move-object/from16 v23, v11
+
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v4
+
+    invoke-static {v4, v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v2}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v4}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v6
+
+    invoke-static {v6, v5}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v5
+
+    instance-of v6, v5, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    if-eqz v6, :cond_9
+
+    move-object v6, v5
+
+    check-cast v6, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    invoke-virtual/range {p0 .. p0}, Lvideo/like/nc1;->h()Lvideo/like/bxd;
+
+    move-result-object v10
+
+    invoke-static {v10}, Lsg/bigo/live/community/mediashare/detail/viewmodel/n$z;->z(Lvideo/like/bxd;)Lsg/bigo/live/community/mediashare/detail/viewmodel/VideoDetailViewModelImpl;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Lsg/bigo/live/community/mediashare/detail/viewmodel/VideoDetailViewModelImpl;->E1()J
+
+    move-result-wide v10
+
+    invoke-virtual {v6, v10, v11}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    :cond_9
+    move-object/from16 v24, v5
+
+    move-object v5, v4
+
+    move-object/from16 v4, v24
+
+    :goto_4
+    if-eqz v5, :cond_a
+
+    invoke-virtual {v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v5
+
+~~~
+
+### smali_classes25/sg/bigo/live/search/video/VideoSearchFragment.smali
+~~~smali
+...
+
+    invoke-static {p1, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    iput-object p1, p0, Lsg/bigo/live/search/video/VideoSearchFragment;->dataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {p1, p0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->c(Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;)V
+
+    iget-object p1, p0, Lsg/bigo/live/search/video/VideoSearchFragment;->dataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    const/4 v1, 0x0
+
+    if-nez p1, :cond_0
+
+    const-string p1, "dataSource"
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    move-object p1, v1
+
+    :cond_0
+    invoke-virtual {p1}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result p1
+
+    invoke-static {p1, v0}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object p1
+
+    const-string v0, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.VideoSearchPuller"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p1, Lsg/bigo/live/community/mediashare/puller/a1;
+
+    iput-object p1, p0, Lsg/bigo/live/search/video/VideoSearchFragment;->videoPuller:Lsg/bigo/live/community/mediashare/puller/a1;
+
+    if-nez p1, :cond_1
+
+    const-string p1, "videoPuller"
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    move-object p1, v1
+
+    :cond_1
+    iget-object v0, p0, Lsg/bigo/live/search/video/VideoSearchFragment;->viewModel:Lvideo/like/mdr;
+
+    if-nez v0, :cond_2
+
+    const-string v0, "viewModel"
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_2
+    move-object v1, v0
+
+    :goto_0
+    invoke-virtual {p1, v1}, Lsg/bigo/live/community/mediashare/puller/a1;->y0(Lvideo/like/cgb;)V
+
+    :try_start_0
+    invoke-static {}, Lsg/bigo/core/eventbus/z;->y()Lsg/bigo/core/eventbus/y;
+
+~~~
+
+### smali_classes36/sg/bigo/videohistory/page/list/VideoHistoryListRepository.smali
+~~~smali
+...
+    iput-object v0, p0, Lsg/bigo/videohistory/page/list/VideoHistoryListRepository;->y:Lsg/bigo/videohistory/page/list/VideoHistoryListRepository$y;
+
+    invoke-direct {p0}, Lsg/bigo/videohistory/page/list/VideoHistoryListRepository;->w()Lsg/bigo/videohistory/page/puller/VideoHistoryPuller;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Lsg/bigo/live/community/mediashare/puller/s0;->x(Lsg/bigo/live/community/mediashare/puller/s0$u;)V
+
+    return-void
+.end method
+
+.method private final w()Lsg/bigo/videohistory/page/puller/VideoHistoryPuller;
+    .locals 2
+
+    invoke-virtual {p0}, Lsg/bigo/videohistory/page/list/VideoHistoryListRepository;->y()Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x31
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.videohistory.page.puller.VideoHistoryPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/videohistory/page/puller/VideoHistoryPuller;
+
+    return-object v0
+.end method
+
+.method public static final synthetic z(Lsg/bigo/videohistory/page/list/VideoHistoryListRepository;)Lsg/bigo/videohistory/page/puller/VideoHistoryPuller;
+    .locals 0
+
+    invoke-direct {p0}, Lsg/bigo/videohistory/page/list/VideoHistoryListRepository;->w()Lsg/bigo/videohistory/page/puller/VideoHistoryPuller;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final v(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    .locals 3
+    .param p2    # Lkotlin/coroutines/Continuation;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(Z",
+            "Lkotlin/coroutines/Continuation<",
+            "-",
+            "Lvideo/like/wb2<",
+            "+",
+            "Ljava/util/List<",
+            "Lvideo/like/a5r;",
+~~~
+
+### smali_classes6/sg/bigo/live/user/profile/repost/ProfileRepostsTabFragment.smali
+~~~smali
+...
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x32
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.user.profile.repost.RepostVideoPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/user/profile/repost/RepostVideoPuller;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    const-string v2, "mUid"
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/user/profile/repost/RepostVideoPuller;->z0(Lsg/bigo/live/uid/Uid;)V
+
+    return-object v0
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 7
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const-string v0, ".action.NOTIFY_RECOMMEND_TO_FRIEND_ACTION"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+~~~
+
+### smali_classes6/sg/bigo/live/user/profile/favorite/video/UserFavouriteVideosListFragment.smali
+~~~smali
+...
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x2e
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.user.profile.favorite.video.FavouriteVideoPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/user/profile/favorite/video/FavouriteVideoPuller;
+
+    return-object v0
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 7
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+    invoke-super {p0, p1, p2}, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+
+    const-string v0, "video.like.action.NOTIFY_FAVORITES_VIDEO_CHANGE"
+
+    invoke-static {v0, p1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_8
+
+    const/4 p1, 0x0
+
+    if-eqz p2, :cond_0
+
+    const-string v0, "key_favorites_video_change_post_id"
+
+~~~
+
+### smali_classes7/video/like/fzq.smali
+~~~smali
+...
+
+    move-object v5, v6
+
+    move-object v7, v5
+
+    goto :goto_a
+
+    :cond_20
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v5
+
+    invoke-static {v5, v12}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v4, v7, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    invoke-virtual {v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v7
+
+    invoke-static {v7, v12}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v7
+
+    instance-of v12, v7, Lsg/bigo/live/community/mediashare/detail/recommend/RepostFeedPuller;
+
+    if-eqz v12, :cond_23
+
+    move-object v12, v7
+
+    check-cast v12, Lsg/bigo/live/community/mediashare/detail/recommend/RepostFeedPuller;
+
+    iget-wide v13, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->u:J
+
+    invoke-virtual {v12, v13, v14}, Lsg/bigo/live/community/mediashare/detail/recommend/RepostFeedPuller;->B0(J)V
+
+    goto :goto_a
+
+    :cond_21
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v5
+
+    invoke-static {v5, v12}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v4, v7, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    invoke-virtual {v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v7
+
+    invoke-static {v7, v12}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v7
+
+    instance-of v12, v7, Lsg/bigo/live/community/mediashare/puller/HotSpotPolyPuller;
+
+    if-eqz v12, :cond_23
+
+    move-object v12, v7
+
+    check-cast v12, Lsg/bigo/live/community/mediashare/puller/HotSpotPolyPuller;
+
+    iget-wide v13, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->s:J
+
+    invoke-virtual {v12, v13, v14}, Lsg/bigo/live/community/mediashare/puller/HotSpotPolyPuller;->G0(J)V
+
+    goto :goto_a
+
+    :cond_22
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v5
+
+    invoke-static {v5, v14}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v4, v7, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    invoke-virtual {v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v7
+
+    invoke-static {v7, v14}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v7
+
+    instance-of v12, v7, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    if-eqz v12, :cond_23
+
+    move-object v12, v7
+
+    check-cast v12, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    iget-wide v13, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->s:J
+
+    invoke-virtual {v12, v13, v14}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    :cond_23
+    :goto_a
+    if-eqz v7, :cond_31
+
+    invoke-virtual {v7, v3, v6}, Lsg/bigo/live/community/mediashare/puller/s0;->X(ZLsg/bigo/live/community/mediashare/puller/s0$b;)V
+
+    goto/16 :goto_13
+
+    :pswitch_3
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v5
+
+    invoke-static {v5, v12}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v10, v11}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n0(J)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$DetailData;
+
+    goto/16 :goto_13
+
+    :pswitch_4
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+...
+    move v12, v7
+
+    if-ne v7, v5, :cond_25
+
+    iget-wide v6, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->E:J
+
+    cmp-long v16, v6, v8
+
+    if-eqz v16, :cond_25
+
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v6
+
+    invoke-static {v6, v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v6}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v7
+
+    invoke-static {v7, v5}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v5
+
+    instance-of v7, v5, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    if-eqz v7, :cond_24
+
+    check-cast v5, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    sget-object v7, Lsg/bigo/live/uid/Uid;->Companion:Lsg/bigo/live/uid/Uid$y;
+
+    iget-wide v8, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->E:J
+
+    invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v8, v9}, Lsg/bigo/live/uid/Uid$y;->y(J)Lsg/bigo/live/uid/Uid;
+
+    move-result-object v7
+
+    invoke-virtual {v5, v7}, Lsg/bigo/live/community/mediashare/puller/i0;->L0(Lsg/bigo/live/uid/Uid;)V
+
+    :goto_b
+    const/4 v5, 0x1
+
+    goto/16 :goto_e
+
+    :cond_24
+    const/4 v5, 0x0
+
+    goto/16 :goto_e
+
+    :cond_25
+    if-ne v12, v14, :cond_26
+
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v5
+
+    invoke-static {v5, v14}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v6}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v5
+
+    invoke-static {v5, v14}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v5
+
+    instance-of v7, v5, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    if-eqz v7, :cond_24
+
+    check-cast v5, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    iget-wide v7, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->s:J
+
+    invoke-virtual {v5, v7, v8}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    goto :goto_b
+
+    :cond_26
+    const/16 v5, 0x1f
+
+    if-eq v12, v5, :cond_28
+
+    const/16 v5, 0x22
+
+    if-eq v12, v5, :cond_28
+
+    if-ne v12, v3, :cond_27
+
+    goto :goto_c
+
+    :cond_27
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    goto :goto_e
+
+    :cond_28
+    :goto_c
+    const-string v5, "get(...)"
+
+...
+
+    invoke-static {v7, v5}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    goto :goto_d
+
+    :cond_29
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v6
+
+    iget v7, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->D:I
+
+    invoke-static {v6, v7}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v6}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v7
+
+    iget v8, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->D:I
+
+    invoke-static {v7, v8}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v7
+
+    invoke-static {v7, v5}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    :goto_d
+    instance-of v5, v7, Lsg/bigo/live/community/mediashare/puller/x;
+
+    if-eqz v5, :cond_2a
+
+    new-instance v5, Lsg/bigo/live/explore/news/NewsRecorder;
+
+    iget-wide v8, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->s:J
+
+    invoke-direct {v5, v8, v9}, Lsg/bigo/live/explore/news/NewsRecorder;-><init>(J)V
+
+    invoke-static {v5}, Lsg/bigo/live/explore/news/e;->z(Lsg/bigo/live/explore/news/NewsRecorder;)Lsg/bigo/live/explore/news/d;
+
+    move-result-object v5
+
+    check-cast v7, Lsg/bigo/live/community/mediashare/puller/x;
+
+    iget-wide v8, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->s:J
+
+    invoke-virtual {v7, v8, v9}, Lsg/bigo/live/community/mediashare/puller/x;->A0(J)V
+
+    invoke-virtual {v7, v5}, Lsg/bigo/live/community/mediashare/puller/x;->C0(Lsg/bigo/live/explore/news/d;)V
+
+    goto :goto_b
+
+    :cond_2a
+    instance-of v5, v7, Lsg/bigo/live/community/mediashare/puller/d0;
+
+    if-eqz v5, :cond_24
+
+    check-cast v7, Lsg/bigo/live/community/mediashare/puller/d0;
+
+    iget-wide v8, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->s:J
+
+...
+    iget v6, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->D:I
+
+    if-ne v6, v5, :cond_30
+
+    iget-wide v6, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->E:J
+
+    const-wide/16 v8, 0x0
+
+    cmp-long v12, v6, v8
+
+    if-eqz v12, :cond_30
+
+    iget v6, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->a:I
+
+    invoke-static {v6, v5}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v3}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->q0(Z)V
+
+    invoke-virtual {v6}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v7
+
+    invoke-static {v7, v5}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v5
+
+    instance-of v7, v5, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    if-eqz v7, :cond_2e
+
+    check-cast v5, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    sget-object v7, Lsg/bigo/live/uid/Uid;->Companion:Lsg/bigo/live/uid/Uid$y;
+
+    iget-wide v8, v2, Lsg/bigo/live/community/mediashare/detail/utils/VideoDetailBean;->E:J
+
+    invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v8, v9}, Lsg/bigo/live/uid/Uid$y;->y(J)Lsg/bigo/live/uid/Uid;
+
+    move-result-object v7
+
+    invoke-virtual {v5, v7}, Lsg/bigo/live/community/mediashare/puller/i0;->L0(Lsg/bigo/live/uid/Uid;)V
+
+    :cond_2e
+    :goto_10
+    move-object v5, v6
+
+    goto :goto_13
+
+    :pswitch_7
+    const-class v5, Lvideo/like/z9a;
+
+    invoke-static {v5}, Lvideo/like/gw1;->y(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lvideo/like/z9a;
+
+    if-eqz v5, :cond_2f
+
+    invoke-interface {v5, v3}, Lvideo/like/z9a;->J(Z)Lvideo/like/s5;
+~~~
+
+### smali_classes7/video/like/ic7.smali
+~~~smali
+...
+
+    if-eq p1, v2, :cond_2
+
+    const/16 v2, 0x8
+
+    if-ne p1, v2, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result p1
+
+    const/16 v2, 0x22
+
+    invoke-static {p1, v2}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v4
+
+    invoke-static {v4, v2}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v2
+
+    check-cast v2, Lsg/bigo/live/community/mediashare/puller/z;
+
+    instance-of v4, v2, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    if-eqz v4, :cond_1
+
+    move-object v4, v2
+
+    check-cast v4, Lsg/bigo/live/community/mediashare/puller/a0;
+
+    invoke-virtual {v4, v3}, Lsg/bigo/live/community/mediashare/puller/a0;->y0(Z)V
+
+    goto :goto_1
+
+    :cond_1
+    instance-of v4, v2, Lsg/bigo/live/community/mediashare/puller/d0;
+
+    if-eqz v4, :cond_3
+
+    move-object v4, v2
+
+    check-cast v4, Lsg/bigo/live/community/mediashare/puller/d0;
+
+    invoke-virtual {v4, v3}, Lsg/bigo/live/community/mediashare/puller/d0;->y0(Z)V
+
+    goto :goto_1
+
+    :cond_2
+    :goto_0
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v2
+
+    const/16 v4, 0x1b
+
+    invoke-static {v2, v4}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v5
+
+    invoke-static {v5, v4}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v4
+
+    check-cast v4, Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-virtual {v4, v3}, Lsg/bigo/live/community/mediashare/puller/i;->z0(Z)V
+
+    invoke-virtual {v4, p1}, Lsg/bigo/live/community/mediashare/puller/i;->B0(I)V
+
+    move-object p1, v2
+
+    move-object v2, v4
+
+    :cond_3
+    :goto_1
+    invoke-virtual {v2}, Lsg/bigo/live/community/mediashare/puller/z;->v0()V
+
+    invoke-virtual {v2, p2, p3}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    iget-object v3, p0, Lvideo/like/ic7;->y:Ljava/util/Map;
+
+    if-eqz v3, :cond_4
+
+    invoke-static {p2, p3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v4
+
+    invoke-interface {v3, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_4
+
+    invoke-virtual {v2}, Lsg/bigo/live/community/mediashare/puller/s0;->j()Ljava/util/ArrayList;
+
+    move-result-object v3
+
+    iget-object v4, p0, Lvideo/like/ic7;->y:Ljava/util/Map;
+
+~~~
+
+### smali_classes7/sg/bigo/live/list/follow/visitormode/ContactFollowFragment.smali
+~~~smali
+...
+    const/16 v1, 0x17
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;->userVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    new-instance v2, Ljava/util/HashSet;
+
+    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+
+    iput-object v2, p0, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;->exposedContactFriends:Ljava/util/HashSet;
+
+    new-instance v2, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment$x;
+
+    invoke-direct {v2, p0}, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment$x;-><init>(Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;)V
+
+    iput-object v2, p0, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;->dataLoader:Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment$x;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PostPuller<*>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/j;
+
+    new-instance v0, Lvideo/like/zo3;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, p0, v1}, Lvideo/like/zo3;-><init>(Landroidx/fragment/app/Fragment;I)V
+
+    iput-object v0, p0, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;->markPageStayTask:Ljava/lang/Runnable;
+
+    return-void
+.end method
+
+.method public static synthetic C(Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;Lsg/bigo/live/list/follow/visitormode/ContactFollowViewModel;Ljava/util/ArrayList;)V
+    .locals 0
+
+    invoke-static {p0, p1, p2}, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;->bindLiveData$lambda$7(Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;Lsg/bigo/live/list/follow/visitormode/ContactFollowViewModel;Ljava/util/ArrayList;)V
+
+    return-void
+.end method
+
+.method public static synthetic H(Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;Ljava/lang/Integer;)V
+    .locals 0
+
+    invoke-static {p0, p1}, Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;->observeTopSpaceChange$lambda$4(Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;Ljava/lang/Integer;)V
+
+    return-void
+.end method
+
+.method public static synthetic S(Lsg/bigo/live/list/follow/visitormode/ContactFollowFragment;Lsg/bigo/live/list/follow/visitormode/ContactFollowViewModel;Lkotlin/Pair;)V
+    .locals 0
+
+~~~
+
+### smali_classes7/sg/bigo/live/list/follow/viewholders/RecomInterestUserViewHolder$puller$2.smali
+~~~smali
+...
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "*>;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/list/follow/viewholders/RecomInterestUserViewHolder$puller$2;->this$0:Lsg/bigo/live/list/follow/viewholders/RecomInterestUserViewHolder;
+
+    invoke-static {v0}, Lsg/bigo/live/list/follow/viewholders/RecomInterestUserViewHolder;->T(Lsg/bigo/live/list/follow/viewholders/RecomInterestUserViewHolder;)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x17
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PostPuller<*>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/j;
+
+    return-object v0
+.end method
+~~~
+
+### smali_classes7/sg/bigo/live/follow/vm/FollowUserVideoListViewModelImpl.smali
+~~~smali
+...
+    invoke-interface {v2}, Lvideo/like/kqd;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;
+
+    invoke-virtual {v0, v2}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->c(Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;)V
+
+    iget-object v2, p0, Lsg/bigo/live/follow/vm/FollowUserVideoListViewModelImpl;->x:Lvideo/like/ueh;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v3
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Lvideo/like/ueh;->setValue(Ljava/lang/Object;)V
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v2
+
+    invoke-static {v2, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v1
+
+    const-string v2, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.UserVideoPuller"
+
+    invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    sget-object v2, Lsg/bigo/live/uid/Uid;->Companion:Lsg/bigo/live/uid/Uid$y;
+
+    check-cast p1, Lsg/bigo/live/follow/vm/z$y;
+
+    invoke-virtual {p1}, Lsg/bigo/live/follow/vm/z$y;->y()J
+
+    move-result-wide v3
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-static {v3, v4}, Lsg/bigo/live/uid/Uid$y;->y(J)Lsg/bigo/live/uid/Uid;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Lsg/bigo/live/community/mediashare/puller/i0;->L0(Lsg/bigo/live/uid/Uid;)V
+
+    invoke-virtual {v1}, Lsg/bigo/live/community/mediashare/puller/i0;->J0()V
+
+    iget-object p1, p0, Lsg/bigo/live/follow/vm/FollowUserVideoListViewModelImpl;->g:Lvideo/like/kqd;
+
+    invoke-interface {p1}, Lvideo/like/kqd;->getValue()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lsg/bigo/live/follow/vm/FollowUserVideoListViewModelImpl$onVideoItemsChangeListener$2$z;
+
+    invoke-virtual {v1, p1}, Lsg/bigo/live/community/mediashare/puller/s0;->x(Lsg/bigo/live/community/mediashare/puller/s0$u;)V
+
+    iput-object v1, p0, Lsg/bigo/live/follow/vm/FollowUserVideoListViewModelImpl;->c:Lsg/bigo/live/community/mediashare/puller/i0;
+
+~~~
+
+### smali_classes7/sg/bigo/live/explore/news/DailyNewsFragment.smali
+~~~smali
+...
+    iget-wide v1, p0, Lsg/bigo/live/explore/news/DailyNewsFragment;->topicId:J
+
+    invoke-direct {v0, v1, v2}, Lsg/bigo/live/explore/news/NewsRecorder;-><init>(J)V
+
+    iput-object v0, p0, Lsg/bigo/live/explore/news/DailyNewsFragment;->postRecorder:Lsg/bigo/live/explore/news/NewsRecorder;
+
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v0
+
+    const/16 v1, 0x1f
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/explore/news/DailyNewsFragment;->dataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-static {v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.DailyNewsPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/x;
+
+    iget-wide v1, p0, Lsg/bigo/live/explore/news/DailyNewsFragment;->topicId:J
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/puller/x;->A0(J)V
+
+    iget-object v1, p0, Lsg/bigo/live/explore/news/DailyNewsFragment;->postRecorder:Lsg/bigo/live/explore/news/NewsRecorder;
+
+    new-instance v2, Lsg/bigo/live/explore/news/d;
+
+    invoke-direct {v2, v1}, Lsg/bigo/live/explore/news/d;-><init>(Lsg/bigo/live/explore/news/NewsRecorder;)V
+
+    invoke-virtual {v0, v2}, Lsg/bigo/live/community/mediashare/puller/x;->C0(Lsg/bigo/live/explore/news/d;)V
+
+    iput-object v0, p0, Lsg/bigo/live/explore/news/DailyNewsFragment;->videoPuller:Lsg/bigo/live/community/mediashare/puller/s;
+
+    return-void
+.end method
+
+.method private final initData()V
+    .locals 5
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0x0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment.smali
+~~~smali
+...
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x17
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.UserVideoPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i0;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/i0;->L0(Lsg/bigo/live/uid/Uid;)V
+
+    return-object v0
+.end method
+
+.method public final justWatchPullUpLoad()V
+    .locals 1
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;->justWatchLoader:Lvideo/like/sqa;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p0}, Lvideo/like/sqa;->z(Lsg/bigo/live/community/mediashare/personalpage/UserPostVideosListFragment;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public onAttach(Landroid/content/Context;)V
+    .locals 1
+    .param p1    # Landroid/content/Context;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/personalpage/UserSuperFollowVideosListFragment.smali
+~~~smali
+...
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x2d
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PostPuller<*>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/j;
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/puller/g0;
+
+    iget-object v2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    const-string v3, "mUid"
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Lsg/bigo/live/community/mediashare/puller/g0;->t0(Lsg/bigo/live/uid/Uid;)V
+
+    return-object v0
+.end method
+
+.method protected onVideoItemsChangedCallBack(ZI)V
+    .locals 2
+
+    iget-object p2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mListAdapter:Lvideo/like/ueb;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/j;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->n()Ljava/util/ArrayList;
+
+    move-result-object v0
+
+    const-string v1, "getVideoItems(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment.smali
+~~~smali
+...
+.end method
+
+.method protected initPuller()Lsg/bigo/live/community/mediashare/puller/j;
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lsg/bigo/live/community/mediashare/puller/j<",
+            "Lm/x/common/pdata/VideoPost;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUserVideoDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x18
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PostPuller<*>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/j;
+
+    move-object v1, v0
+
+    check-cast v1, Lsg/bigo/live/community/mediashare/puller/e0;
+
+    iget-object v2, p0, Lsg/bigo/live/community/mediashare/personalpage/UserVideosListFragment;->mUid:Lsg/bigo/live/uid/Uid;
+
+    invoke-virtual {v1, v2}, Lsg/bigo/live/community/mediashare/puller/e0;->x0(Lsg/bigo/live/uid/Uid;)V
+
+    new-instance v2, Lvideo/like/oeg;
+
+    const/4 v3, 0x3
+
+    invoke-direct {v2, p0, v3}, Lvideo/like/oeg;-><init>(Ljava/lang/Object;I)V
+
+    invoke-virtual {v1, v2}, Lsg/bigo/live/community/mediashare/puller/e0;->w0(Lvideo/like/oeg;)V
+
+    return-object v0
+.end method
+
+.method public onBusEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+    .locals 6
+    .param p1    # Ljava/lang/String;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+    .param p2    # Landroid/os/Bundle;
+        .annotation build Lorg/jetbrains/annotations/Nullable;
+        .end annotation
+    .end param
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment.smali
+~~~smali
+...
+
+.method private initDataSource()V
+    .locals 3
+
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result v0
+
+    const/16 v1, 0x1a
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->c(Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/u;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/u;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mCountryCode:Ljava/lang/String;
+
+    iget-object v2, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mCountryFlagUrl:Ljava/lang/String;
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/puller/u;->A0(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/u;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/live/community/mediashare/puller/s0;->x(Lsg/bigo/live/community/mediashare/puller/s0$u;)V
+
+    return-void
+.end method
+
+.method private initRecyclerView()V
+    .locals 8
+
+    new-instance v0, Lsg/bigo/live/model/widget/StaggeredGridLayoutManagerWrapper;
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, v1, v2}, Lsg/bigo/live/model/widget/StaggeredGridLayoutManagerWrapper;-><init>(II)V
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mLayoutManager:Landroidx/recyclerview/widget/StaggeredGridLayoutManager;
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/staggeredgridview/MediaShareGlobalVideosFragment;->mDataBinding:Lvideo/like/b8d;
+
+    iget-object v0, v0, Lvideo/like/b8d;->y:Lsg/bigo/live/manager/video/frescocontrol/WebpCoverRecyclerView;
+
+    new-instance v2, Lvideo/like/ixn;
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/unitetopic/UniteTopicLatestFragment.smali
+~~~smali
+...
+    move-result-object v0
+
+    const-string v1, "getOrNew(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method public createPuller()Lsg/bigo/live/community/mediashare/puller/c0;
+    .locals 3
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/topic/unitetopic/BaseUniteTopicFragment;->getDataSource()Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x2a
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.TopicUniteLatestPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/c0;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    const-string v2, "post_id"
+
+    invoke-virtual {v1, v2}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+
+    move-result-wide v1
+
+    goto :goto_0
+
+    :cond_0
+    const-wide/16 v1, 0x0
+
+    :goto_0
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/puller/c0;->z0(J)V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic createPuller()Lsg/bigo/live/community/mediashare/puller/z;
+    .locals 1
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/topic/unitetopic/UniteTopicLatestFragment;->createPuller()Lsg/bigo/live/community/mediashare/puller/c0;
+
+    move-result-object v0
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/unitetopic/UniteTopicPopularFragment.smali
+~~~smali
+...
+    move-result-object v0
+
+    const-string v1, "getOrNew(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method public createPuller()Lsg/bigo/live/community/mediashare/puller/d0;
+    .locals 3
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/topic/unitetopic/BaseUniteTopicFragment;->getDataSource()Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/unitetopic/UniteTopicPopularFragment;->type:I
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.TopicUnitePuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/d0;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    const-string v2, "post_id"
+
+    invoke-virtual {v1, v2}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+
+    move-result-wide v1
+
+    goto :goto_0
+
+    :cond_0
+    const-wide/16 v1, 0x0
+
+    :goto_0
+    invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/d0;->z0(Ljava/lang/Long;)V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic createPuller()Lsg/bigo/live/community/mediashare/puller/z;
+    .locals 1
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/unitetopic/UniteTopicFeedFragment.smali
+~~~smali
+...
+    move-result-object v0
+
+    const-string v1, "getOrNew(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method public createPuller()Lsg/bigo/live/community/mediashare/puller/d0;
+    .locals 3
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/topic/unitetopic/BaseUniteTopicFragment;->getDataSource()Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/unitetopic/UniteTopicFeedFragment;->type:I
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.TopicUnitePuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/d0;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    const-string v2, "post_id"
+
+    invoke-virtual {v1, v2}, Landroid/os/BaseBundle;->getLong(Ljava/lang/String;)J
+
+    move-result-wide v1
+
+    goto :goto_0
+
+    :cond_0
+    const-wide/16 v1, 0x0
+
+    :goto_0
+    invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/d0;->z0(Ljava/lang/Long;)V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic createPuller()Lsg/bigo/live/community/mediashare/puller/z;
+    .locals 1
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment.smali
+~~~smali
+...
+    move-result v1
+
+    invoke-static {v1, v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->c(Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;)V
+
+    return-void
+.end method
+
+.method private initVideoPuller()V
+    .locals 3
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x1b
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget-wide v1, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mEffectId:J
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mEffectType:I
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/i;->B0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    const/4 v1, 0x3
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/z;->x0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->hashCode()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/z;->w0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget-object v1, p0, Lsg/bigo/live/community/mediashare/topic/effects/EffectsTopicFragment;->mPullerChangedListener:Lsg/bigo/live/community/mediashare/puller/s0$a;
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->x(Lsg/bigo/live/community/mediashare/puller/s0$u;)V
+
+    return-void
+.end method
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/poi/PoiTopicVideoListFragment.smali
+~~~smali
+...
+    move-result-object v0
+
+    const-string v1, "getOrNew(...)"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method public createPuller()Lsg/bigo/live/community/mediashare/puller/PoiTopicPuller;
+    .locals 3
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/topic/unitetopic/BaseUniteTopicFragment;->getDataSource()Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/poi/PoiTopicVideoListFragment;->type:I
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const-string v1, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.PoiTopicPuller"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/PoiTopicPuller;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getArguments()Landroid/os/Bundle;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_0
+
+    const-string v2, "key_poi_id"
+
+    invoke-virtual {v1, v2}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/PoiTopicPuller;->z0(Ljava/lang/String;)V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic createPuller()Lsg/bigo/live/community/mediashare/puller/z;
+    .locals 1
+
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/topic/poi/PoiTopicVideoListFragment;->createPuller()Lsg/bigo/live/community/mediashare/puller/PoiTopicPuller;
+
+    move-result-object v0
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment.smali
+~~~smali
+...
+    .locals 5
+
+    iget v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mTabIndex:I
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x2
+
+    if-eq v0, v1, :cond_2
+
+    if-eq v0, v2, :cond_1
+
+    const/4 v1, 0x3
+
+    if-eq v0, v1, :cond_0
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x15
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/z;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x1c
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/z;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mEventSubtype:I
+
+    const/4 v3, 0x7
+
+    if-ne v1, v3, :cond_3
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mEventType:I
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/i;->B0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget-wide v3, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mEventOwner:J
+
+    invoke-virtual {v0, v3, v4}, Lsg/bigo/live/community/mediashare/puller/i;->A0(J)V
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x16
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/z;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    goto :goto_0
+
+    :cond_2
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x19
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/z;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    :cond_3
+    :goto_0
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_4
+
+    instance-of v0, v0, Lsg/bigo/live/produce/record/duet/DuetTopicActivity;
+
+    if-eqz v0, :cond_4
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    invoke-virtual {v0, v2}, Lsg/bigo/live/community/mediashare/puller/z;->x0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->hashCode()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/z;->w0(I)V
+
+    :cond_4
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+
+    iget-wide v1, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mTopicId:J
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/TopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/z;
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment.smali
+~~~smali
+...
+    move-result v1
+
+    invoke-static {v1, v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0, p0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->c(Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;)V
+
+    return-void
+.end method
+
+.method private initVideoPuller()V
+    .locals 3
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mDataSource:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result v0
+
+    const/16 v1, 0x1b
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    check-cast v0, Lsg/bigo/live/community/mediashare/puller/i;
+
+    iput-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget-wide v1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mTopicId:J
+
+    invoke-virtual {v0, v1, v2}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    const/4 v1, 0x4
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/z;->x0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->hashCode()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lsg/bigo/live/community/mediashare/puller/z;->w0(I)V
+
+    iget-object v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mVideoPuller:Lsg/bigo/live/community/mediashare/puller/i;
+
+    iget v1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListFragment;->mTopicType:I
+
+    const/4 v2, 0x3
+
+    if-ne v1, v2, :cond_0
+
+    const/4 v1, 0x6
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x5
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel.smali
+~~~smali
+...
+
+    :cond_0
+    invoke-static {}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->P()I
+
+    move-result p1
+
+    const/16 v0, 0x1b
+
+    invoke-static {p1, v0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->o(II)Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->p:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-virtual {p1, p0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->c(Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource$y;)V
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->p:Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {p1}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->n()I
+
+    move-result p1
+
+    invoke-static {p1, v0}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object p1
+
+    const-string v0, "null cannot be cast to non-null type sg.bigo.live.community.mediashare.puller.MusicTopicVideoPuller"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+
+    check-cast p1, Lsg/bigo/live/community/mediashare/puller/i;
+
+    iput-object p1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->o:Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    iget-wide v0, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->i:J
+
+    invoke-virtual {p1, v0, v1}, Lsg/bigo/live/community/mediashare/puller/z;->u0(J)V
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->o:Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    const/4 v0, 0x4
+
+    invoke-virtual {p1, v0}, Lsg/bigo/live/community/mediashare/puller/z;->x0(I)V
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->o:Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Lsg/bigo/live/community/mediashare/puller/z;->w0(I)V
+
+    iget-object p1, p0, Lsg/bigo/live/community/mediashare/topic/list/MusicTopicVideoListViewModel;->o:Lsg/bigo/live/community/mediashare/puller/i;
+
+    invoke-static {p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+~~~
+
+### smali_classes7/sg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource.smali
+~~~smali
+...
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_0
+    sget v0, Lsg/bigo/live/community/mediashare/puller/s0;->h:I
+
+    iget v0, p0, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->z:I
+
+    if-ltz v0, :cond_1
+
+    const/16 v1, 0x14
+
+    if-ge v0, v1, :cond_1
+
+    invoke-static {v0}, Lsg/bigo/live/community/mediashare/puller/s0;->f(I)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_1
+    iget v1, p0, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->y:I
+
+    invoke-static {v0, v1}, Lsg/bigo/live/community/mediashare/puller/s0;->g(II)Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public final V(Ljava/lang/Long;Lsg/bigo/live/community/mediashare/detail/model/y;)V
+    .locals 2
+    .param p2    # Lsg/bigo/live/community/mediashare/detail/model/y;
+        .annotation build Landroidx/annotation/Nullable;
+        .end annotation
+    .end param
+
+    iget-boolean v0, p0, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->x:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    if-nez p1, :cond_1
+
+    invoke-virtual {p0, p2}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->W(Lsg/bigo/live/community/mediashare/detail/model/y;)V
+
+    return-void
+
+    :cond_1
+    invoke-virtual {p0}, Lsg/bigo/live/community/mediashare/detail/model/VideoDetailDataSource;->U()Lsg/bigo/live/community/mediashare/puller/s0;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1, p1, p2}, Lsg/bigo/live/community/mediashare/puller/s0;->Y(ZLjava/lang/Object;Lsg/bigo/live/community/mediashare/puller/s0$b;)Z
+
+    return-void
+.end method
+
+.method public final W(Lsg/bigo/live/community/mediashare/detail/model/y;)V
+~~~
