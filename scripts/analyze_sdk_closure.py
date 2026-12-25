@@ -109,9 +109,9 @@ while queue:
 # More selective method-level call graph. Root classes contribute all methods;
 # manifest startup components contribute only Android lifecycle entry points.
 method_map, method_calls, method_types = {}, {}, {}
-method_header_re = re.compile(r"(?m)^\\.method\\s+([^\\n]+)")
-method_block_re = re.compile(r"(?ms)^\\.method[^\\n]*\\n.*?^\\.end method\\s*$")
-method_ref_re = re.compile(r"(L[^;]+;)->([^\\s(]+)(\\([^)]*\\)[^\\s,]+)")
+method_header_re = re.compile(r"(?m)^\.method\s+([^\n]+)")
+method_block_re = re.compile(r"(?ms)^\.method[^\n]*\n.*?^\.end method\s*$")
+method_ref_re = re.compile(r"(L[^;]+;)->([^\s(]+)(\([^)]*\)[^\s,]+)")
 lifecycle_names = {"attachBaseContext", "onCreate", "onBind", "onStartCommand",
                    "onReceive", "onTaskRemoved", "query", "insert", "update",
                    "delete", "call", "onTerminate"}
@@ -147,7 +147,7 @@ while method_queue:
             method_queue.append(target)
     # Static field reads can trigger a class initializer even without an invoke.
     block = method_map.get(key, "")
-    for owner in re.findall(r"(?m)^\\s*sget(?:-wide|-object|-boolean|-byte|-char|-short)?\\s+[^,]+,\\s*(L[^;]+;)->", block):
+    for owner in re.findall(r"(?m)^\s*sget(?:-wide|-object|-boolean|-byte|-char|-short)?\s+[^,]+,\s*(L[^;]+;)->", block):
         init = (owner, "<clinit>()V")
         if init in method_map and init not in reachable_methods:
             reachable_methods.add(init)
