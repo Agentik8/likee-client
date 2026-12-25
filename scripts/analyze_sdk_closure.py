@@ -39,12 +39,12 @@ for p in java_files:
 
 # Resolve fully-qualified names, including obfuscated identifiers, against the
 # classes actually emitted by JADX. Dotted tokens inside each source form edges.
-known = sorted(sources, key=len, reverse=True)
 edges = {c:set() for c in sources}
+qualified_token = re.compile(r"(?<![\\w$])(?:[A-Za-z_$][\\w$]*\\.)+[A-Za-z_$][\\w$]*(?![\\w$])")
 for c,t in text_by_class.items():
-    # Match references using token boundaries; Java identifiers may be obfuscated.
-    for target in known:
-        if target != c and re.search(r"(?<![\w$])" + re.escape(target) + r"(?![\w$])", t):
+    # Tokenize references once; exact lookup avoids quadratic source-file scans.
+    for target in qualified_token.findall(t):
+        if target != c and target in sources:
             edges[c].add(target)
 
 found_roots = []
