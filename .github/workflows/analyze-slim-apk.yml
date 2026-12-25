@@ -9,6 +9,7 @@ on:
       - "scripts/prune_smali.py"
       - "scripts/report_apk_size.py"
       - "scripts/patch_viewer_manifest.py"
+      - "scripts/sanitize_resources.py"
       - "scripts/add_viewer_dex.py"
       - "src/app/likeeviewer/*.java"
       - "src/com/yy/iheima/startup/MainActivity.java"
@@ -44,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           apktool d -f -o /tmp/likee-decoded /tmp/likee.apk
+          python3 scripts/sanitize_resources.py /tmp/likee-decoded/res
       - name: Calculate SDK and playback dependency closure
         run: |
           set -euo pipefail
