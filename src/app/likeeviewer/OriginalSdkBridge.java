@@ -283,7 +283,7 @@ public final class OriginalSdkBridge {
                 Object value = field.get(object);
                 String url = findMediaUrl(value, "urls", 0,
                         new IdentityHashMap<Object, Boolean>(), new int[]{0});
-                if (isHttps(url)) return url;
+                if (isHttpMediaUrl(url)) return url;
             } catch (Throwable ignored) { }
         }
         for (Field field : fields) {
