@@ -90,3 +90,17 @@ No token bytes, cookies, or credential material are read or logged by this callb
 - Playback: not verified.
 
 The callback correction removes a known failure in the experimental bridge. It does not solve the service-token/bootstrap or package-identity questions by itself.
+
+
+## Exact public profile-post puller selected — 2026-12-25
+
+The focused Smali audit resolved the earlier tab-type ambiguity:
+
+- `UserPostVideosListFragment.initPuller()` calls `s0.g(dataSource.n(), 23)`, casts the result to `i0` (`UserVideoPuller`), and supplies the profile UID.
+- The `i0` constructor's normal profile-post path calls `sg.bigo.live.manager.video.x.W(..., (byte) 0, ..., 30, cursor, ...)`.
+- `UserLikeVideosListFragment` instead calls `s0.g(dataSource.n(), 24)`, selects `e0`, and uses `tabType=1`.
+- `g0` defaults to `tabType=2`, but is not the puller selected by `UserPostVideosListFragment`.
+
+The experimental bridge now matches the actual public-post path: `tabType=0`, count 30, target profile UID, and server cursor. Its callback handles `y(int)` as an error and `z(byte, ArrayList<VideoPost>, HashMap)` as success. For ordinary profile-post paging, `i0` consumes `is_end` and `next_postid`; the bridge uses those fields and does not apply the separate reserve-list mode.
+
+This is source-level alignment with the original profile UI. It is not yet a runtime proof that the cloned app can bind YYService, obtain an accepted service token, or receive a live MP4.
