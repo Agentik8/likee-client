@@ -7,8 +7,6 @@ renamed = 0
 
 def safe_component(value):
     value = value.replace("$", "_")
-    if value in ("do", "if"):
-        value = "_" + value
     return value
 
 # Rename resource files and folders while preserving resource type and extensions.
@@ -35,7 +33,6 @@ for base, _, files in os.walk(root):
             continue
         text = re.sub(r'name="([^"]*)"', lambda m: 'name="' + safe_component(m.group(1)) + '"', text)
         text = re.sub(r'(@(?:\+)?[A-Za-z0-9_]+)/\$([A-Za-z0-9_$]+)', r'\1/_\2', text)
-        text = re.sub(r'(@(?:\+)?[A-Za-z0-9_]+/)(do|if)(?=[\s"\)])', r'\1_\2', text)
         open(path, "w", encoding="utf-8").write(text)
 
 print("Sanitized resource path/name entries:", renamed)
