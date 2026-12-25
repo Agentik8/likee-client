@@ -28,7 +28,7 @@ jobs:
       - name: Decode manifest and DEX to Smali
         run: |
           set -euo pipefail
-          apktool d -f -r -o /tmp/likee-decoded /tmp/likee.apk
+          apktool d -f -o /tmp/likee-decoded /tmp/likee.apk
       - name: Calculate SDK and playback dependency closure
         run: |
           set -euo pipefail
