@@ -24,7 +24,8 @@ roots = [
 package_roots = {"sg.bigo.protox", "sg.bigo.titan.lbslinkd", "com.yy.sdk.module.userinfo", "com.yy.sdk.client", "sg.bigo.live.login", "sg.bigo.sdk.network.util"}
 smali_files = []
 for base, _, files in os.walk(decoded):
-    if not (os.path.basename(base) == "smali" or os.path.basename(base).startswith("smali_classes")):
+    rel_parts = os.path.relpath(base, decoded).split(os.sep)
+    if not any(part == "smali" or part.startswith("smali_classes") for part in rel_parts):
         continue
     for fn in files:
         if fn.endswith(".smali"):
@@ -48,8 +49,8 @@ for path in smali_files:
     sources[cls] = path
     texts[cls] = text
     byte_sizes[cls] = os.path.getsize(path)
-    parent = os.path.basename(os.path.dirname(path))
-    dex_dir[cls] = parent
+    rel_parts = os.path.relpath(path, decoded).split(os.sep)
+    dex_dir[cls] = next((part for part in rel_parts if part == "smali" or part.startswith("smali_classes")), "?")
 
 # Manifest-defined app entry points and components are important roots for a
 # slimmed original-package build. Relative component names are package-resolved.
