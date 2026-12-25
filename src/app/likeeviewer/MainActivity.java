@@ -100,6 +100,26 @@ public class MainActivity extends Activity {
                         .putExtra("profileUid", uid));
             }
         });
+        list.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            public boolean onItemLongClick(AdapterView<?> a, View v, final int i, long id) {
+                if (i >= items.size()) return true;
+                new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Видео Likee")
+                        .setItems(new String[] {"Воспроизвести", "Получить ссылку"}, new android.content.DialogInterface.OnClickListener() {
+                            public void onClick(android.content.DialogInterface dialog, int which) {
+                                Api.Video item = items.get(i);
+                                Intent action = new Intent(MainActivity.this, PlayerActivity.class)
+                                        .putExtra("url", item.videoUrl)
+                                        .putExtra("likeeId", item.likeeId)
+                                        .putExtra("postId", item.postId)
+                                        .putExtra("profileUid", uid);
+                                if (which == 1) action.putExtra("resolveOnly", true);
+                                startActivity(action);
+                            }
+                        }).show();
+                return true;
+            }
+        });
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         Session.restore(this);
