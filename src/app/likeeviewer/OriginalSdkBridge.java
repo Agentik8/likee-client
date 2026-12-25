@@ -143,7 +143,11 @@ public final class OriginalSdkBridge {
                         List<?> posts = (args != null && args.length > 1 && args[1] instanceof List)
                                 ? (List<?>) args[1] : java.util.Collections.emptyList();
                         if (handled.compareAndSet(false, true)) {
-                            Diag.add("Original profile RPC success callback: posts=" + posts.size());
+                            String status = (args != null && args.length > 0 && args[0] instanceof Number)
+                                    ? String.valueOf(((Number) args[0]).intValue()) : "unknown";
+                            Diag.add("Original profile RPC success callback: status=" + status
+                                    + ", posts=" + posts.size()
+                                    + ", extras=" + describeExtras(args));
                             String nextCursor = null;
                             for (Object post : posts) {
                                 if (post == null) continue;
@@ -159,6 +163,8 @@ public final class OriginalSdkBridge {
                                     } else {
                                         Diag.add("Original profile RPC matched post; media fields: "
                                                 + describeMediaFields(post));
+                                        Diag.add("Original profile RPC media structure: "
+                                                + describeMediaStructure(post));
                                         notifyResult(result, null,
                                                 "Original server response has no HTTPS video URL in VideoPost media fields");
                                     }
@@ -197,14 +203,18 @@ public final class OriginalSdkBridge {
                 }
             });
 
+            Diag.add("Original profile RPC dispatch: page=" + (page + 1)
+                    + ", thread=" + Thread.currentThread().getName()
+                    + ", cursor=" + (cursor == 0L ? "initial" : "continuation"));
             MAIN.postDelayed(new Runnable() {
                 @Override public void run() {
                     if (handled.compareAndSet(false, true)) {
-                        Diag.add("Original profile RPC callback timeout: page=" + (page + 1));
-                        notifyResult(result, null, "Original profile RPC callback timed out");
+                        Diag.add("Original profile RPC callback timeout: page=" + (page + 1)
+                                + ", waitedMs=30000");
+                        notifyResult(result, null, "Original profile RPC callback timed out after 30 seconds");
                     }
                 }
-            }, 15000L);
+            }, 30000L);
 
             Class<?> manager = Class.forName("sg.bigo.live.manager.video.x");
             Method request = manager.getMethod("W", boolean.class, uidClass, byte.class,
@@ -213,7 +223,8 @@ public final class OriginalSdkBridge {
             // UserPostVideosListFragment selects UserVideoPuller (i0): tabType=0, count=30.
             request.invoke(null, false, uidObject, (byte) 0, false, 30, cursor,
                     null, reserve, null, callback);
-            Diag.add("Original profile RPC requested: uid=" + uid + ", page=" + (page + 1));
+            Diag.add("Original profile RPC requested: uid=" + uid + ", page=" + (page + 1)
+                    + ", invokeReturned=true");
         } catch (Throwable e) {
             Throwable cause = e;
             if (e instanceof java.lang.reflect.InvocationTargetException
@@ -391,6 +402,88 @@ public final class OriginalSdkBridge {
             } catch (Throwable e) { out.append("inaccessible"); }
         }
         return out.length() == 0 ? "no visible media fields" : out.toString();
+    }
+
+    private static String describeExtras(Object[] args) {
+        if (args == null || args.length < 3 || !(args[2] instanceof Map)) return "none";
+        Map<?, ?> map = (Map<?, ?>) args[2];
+        return "keys=" + map.keySet();
+    }
+
+    // Describe runtime shape only; never log media contents, signed URLs or tokens.
+    private static String describeMediaStructure(Object post) {
+        StringBuilder out = new StringBuilder();
+        int[] budget = new int[]{0};
+        for (Field field : allFields(post.getClass())) {
+            if (!"h".equals(field.getName()) && !"n".equals(field.getName())
+                    && !"j".equals(field.getName())) continue;
+            if (Modifier.isStatic(field.getModifiers())) continue;
+            try {
+                field.setAccessible(true);
+                Object value = field.get(post);
+                if (out.length() > 0) out.append("; ");
+                out.append(field.getDeclaringClass().getSimpleName()).append(".")
+                        .append(field.getName()).append(":");
+                describeShape(value, out, 0, budget);
+            } catch (Throwable ignored) {
+                if (out.length() > 0) out.append("; ");
+                out.append(field.getName()).append(":inaccessible");
+            }
+        }
+        return out.length() == 0 ? "no h/n/j fields" : out.toString();
+    }
+
+    private static void describeShape(Object value, StringBuilder out, int depth, int[] budget) {
+        if (budget[0]++ > 80) { out.append("limit"); return; }
+        if (value == null) { out.append("null"); return; }
+        if (value instanceof String) {
+            String s = ((String) value).trim();
+            out.append("String(len=").append(s.length())
+                    .append(",scheme=").append(Uri.parse(s).getScheme())
+                    .append(",json=").append(s.startsWith("{") || s.startsWith("["))
+                    .append(")");
+            return;
+        }
+        if (value instanceof Number || value instanceof Boolean || value instanceof Character
+                || value.getClass().isEnum()) {
+            out.append(value.getClass().getSimpleName()); return;
+        }
+        if (depth >= 3) { out.append(value.getClass().getName()); return; }
+        if (value instanceof Collection) {
+            Collection<?> list = (Collection<?>) value;
+            out.append(value.getClass().getSimpleName()).append("(size=").append(list.size()).append(")[");
+            int n = 0;
+            for (Object item : list) {
+                if (n++ >= 3) { out.append("..."); break; }
+                if (n > 1) out.append(",");
+                describeShape(item, out, depth + 1, budget);
+            }
+            out.append("]"); return;
+        }
+        if (value instanceof Map) {
+            Map<?, ?> map = (Map<?, ?>) value;
+            out.append(value.getClass().getSimpleName()).append("(keys=").append(map.keySet()).append(")");
+            return;
+        }
+        out.append(value.getClass().getName()).append("{");
+        int n = 0;
+        for (Field nested : allFields(value.getClass())) {
+            if (Modifier.isStatic(nested.getModifiers())) continue;
+            if (n++ >= 8) { out.append("..."); break; }
+            if (n > 1) out.append(",");
+            out.append(nested.getName()).append("=");
+            try {
+                nested.setAccessible(true);
+                Object nestedValue = nested.get(value);
+                if (nestedValue instanceof String) {
+                    String s = ((String) nestedValue).trim();
+                    out.append("String(len=").append(s.length()).append(",scheme=")
+                            .append(Uri.parse(s).getScheme()).append(")");
+                } else if (nestedValue == null) out.append("null");
+                else out.append(nestedValue.getClass().getSimpleName());
+            } catch (Throwable ignored) { out.append("inaccessible"); }
+        }
+        out.append("}");
     }
 
     private static String readString(Object object, String fieldName) {
