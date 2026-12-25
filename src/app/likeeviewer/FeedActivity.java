@@ -81,6 +81,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         root.addView(message, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         setContentView(root);
         Session.restore(this);
+        OriginalSdkBridge.bind();
         // В гостевом режиме задаём ID установки, не затирая восстановленный токен авторизованной сессии.
         if (Session.uid(this) == null) Api.session(null, null, Session.device(this));
         load();
@@ -169,20 +170,30 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         if (surface == null || items.isEmpty() || !resumed) return;
         final Api.Video video = items.get(index);
         if (video.videoUrl.length() == 0) {
-            net.execute(new Runnable() {
-                public void run() {
-                    String error = null;
-                    try { Api.resolve(video); }
-                    catch (Exception e) { error = String.valueOf(e.getMessage()); }
-                    final String err = error;
-                    ui.post(new Runnable() {
-                        public void run() {
-                            if (isDestroyed() || items.get(index) != video) return;
-                            if (err == null) play(); else broken(err);
+            if (video.profileUid != null && video.profileUid.matches("\\d+")
+                    && video.postId != null && video.postId.matches("\\d+")) {
+                message.setText("Получение серверного MP4 через оригинальный Likee RPC…");
+                Diag.add("Feed playback: trying original profile RPC for post " + video.postId
+                        + ", profileUid=" + video.profileUid);
+                OriginalSdkBridge.resolveProfileVideo(video.profileUid, video.postId,
+                        new OriginalSdkBridge.VideoResult() {
+                    @Override public void onResult(String url, String rpcError) {
+                        if (isDestroyed() || items.isEmpty() || items.get(index) != video) return;
+                        if (url != null && url.length() > 0) {
+                            video.videoUrl = url;
+                            message.setText("");
+                            Diag.add("Feed playback: original RPC supplied server MP4");
+                            play();
+                            return;
                         }
-                    });
-                }
-            });
+                        Diag.add("Feed playback: original RPC did not return MP4: " + rpcError);
+                        resolveFeedFallback(video, rpcError);
+                    }
+                });
+            } else {
+                Diag.add("Feed playback: profile UID missing; cannot call original profile RPC");
+                resolveFeedFallback(video, "profile UID missing for this feed item");
+            }
             return;
         }
         final MediaPlayer p = new MediaPlayer();
@@ -213,6 +224,29 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         } catch (Exception e) {
             broken("Плеер: " + e);
         }
+    }
+
+    private void resolveFeedFallback(final Api.Video video, final String rpcError) {
+        message.setText("Оригинальный RPC не вернул MP4; проверяю резервные серверные источники…");
+        net.execute(new Runnable() {
+            public void run() {
+                String error = null;
+                try { Api.resolve(video); }
+                catch (Exception e) { error = String.valueOf(e.getMessage()); }
+                final String err = error;
+                ui.post(new Runnable() {
+                    public void run() {
+                        if (isDestroyed() || items.isEmpty() || items.get(index) != video) return;
+                        if (err == null && video.videoUrl != null && video.videoUrl.length() > 0) {
+                            message.setText("");
+                            play();
+                        } else {
+                            broken((rpcError == null ? "" : rpcError + "\\n") + (err == null ? "Server did not return an MP4 URL" : err));
+                        }
+                    }
+                });
+            }
+        });
     }
 
     private void broken(String error) {
