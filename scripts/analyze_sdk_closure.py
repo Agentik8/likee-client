@@ -11,7 +11,7 @@ roots = [
     "com.yy.sdk.service.YYService", "com.yy.sdk.service.z",
     "video.like.vbs", "video.like.cas", "video.like.guj",
     "video.like.t9j", "video.like.u9j", "video.like.b3j", "video.like.c3j",
-    "video.like.VideoPost", "sg.bigo.live.manager.video.x",
+    "video.like.VideoPost", "m.x.common.pdata.VideoPost", "sg.bigo.live.manager.video.x",
     "sg.bigo.protox", "sg.bigo.titan.lbslinkd",
 ]
 # Include service lifecycle, PCS request/response, video profile RPC, auth,
@@ -48,10 +48,12 @@ for c,t in text_by_class.items():
             edges[c].add(target)
 
 found_roots = []
+package_roots = {"sg.bigo.protox", "sg.bigo.titan.lbslinkd"}
 for root in roots:
-    exact = [c for c in sources if c == root]
-    prefix = [c for c in sources if c.startswith(root + ".")]
-    found_roots.extend(exact or prefix[:1])
+    if root in package_roots:
+        found_roots.extend(c for c in sources if c.startswith(root + "."))
+    else:
+        found_roots.extend(c for c in sources if c == root or c.startswith(root + "$"))
 
 # A fallback: JADX sometimes emits nested/renamed source classes but exact root
 # source is absent. Report that explicitly rather than silently pretending found.
