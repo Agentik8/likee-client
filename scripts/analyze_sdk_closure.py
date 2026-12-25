@@ -27,6 +27,12 @@ roots = [
     "sg.bigo.live.login.MailLoginViewManger", "sg.bigo.live.login.LoginHelperKt",
     "sg.bigo.live.login.LoginActivity", "sg.bigo.live.login.QuickLoginActivity",
     "com.yy.iheima.login.LoginByAllActivity",
+    "com.yy.iheima.login.CountrySelectionActivity", "com.yy.iheima.login.PinCodeVerifyActivity",
+    "com.yy.iheima.login.PinCodeVerifyActivityV2",
+    "com.yy.iheima.login.phoneverifychannel.AutoFillPinCodeProxyActivity",
+    "com.yy.iheima.login.security.view.SecurityVerifyActivity",
+    "com.yy.iheima.login.nonormal.NonormalDeviceVerifyChannelActivity",
+    "com.yy.iheima.login.nonormal.NonormalDeviceVerifyActivity",
     "sg.bigo.sdk.network.util.DFData", "sg.bigo.sdk.network.util.y",
     "sg.bigo.sdk.network.util.w", "sg.bigo.sdk.network.util.z",
 ]
