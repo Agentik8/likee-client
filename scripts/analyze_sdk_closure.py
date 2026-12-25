@@ -65,6 +65,8 @@ try:
                 if full.startswith("."): full = package + full
                 elif "." not in full: full = package + "." + full
                 manifest_roots.append(desc(full))
+                if tag in ("application", "service", "receiver", "provider"):
+                    startup_roots.append(desc(full))
                 manifest_rows.append((tag, full, node.attrib.get(android_ns + "process", "")))
 except Exception as e:
     manifest_rows.append(("ERROR", str(e), ""))
