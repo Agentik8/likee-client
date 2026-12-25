@@ -73,6 +73,7 @@ jobs:
           git config user.email "41898282+users.noreply.github.com"
           git add analysis/profile-puller-factory-smali-2026-12-25.md
           if ! git diff --cached --quiet; then
+            git commit -m "Trace original profile puller factory"
             git fetch origin experiment/original-apk-base
             git rebase origin/experiment/original-apk-base
             git push origin HEAD:experiment/original-apk-base
