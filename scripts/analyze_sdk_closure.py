@@ -23,8 +23,8 @@ for base, _, files in os.walk(srcroot):
             java_files.append(os.path.join(base, fn))
 
 def fqcn(path, text):
-    pkg = re.search(r"(?m)^package\\s+([\\w.]+)\\s*;", text)
-    cls = re.search(r"(?m)^\\s*(?:public\\s+|protected\\s+|private\\s+|abstract\\s+|final\\s+|static\\s+)*?(?:class|interface|enum|record)\\s+(\\w+)", text)
+    pkg = re.search(r"(?m)^package\s+([\w.]+)\s*;", text)
+    cls = re.search(r"(?m)^\s*(?:public\s+|protected\s+|private\s+|abstract\s+|final\s+|static\s+)*?(?:class|interface|enum|record)\s+(\w+)", text)
     if not pkg or not cls: return None
     return pkg.group(1) + "." + cls.group(1)
 
@@ -44,7 +44,7 @@ edges = {c:set() for c in sources}
 for c,t in text_by_class.items():
     # Match references using token boundaries; Java identifiers may be obfuscated.
     for target in known:
-        if target != c and re.search(r"(?<![\\w$])" + re.escape(target) + r"(?![\\w$])", t):
+        if target != c and re.search(r"(?<![\w$])" + re.escape(target) + r"(?![\w$])", t):
             edges[c].add(target)
 
 found_roots = []
@@ -70,7 +70,7 @@ assets = 0
 with zipfile.ZipFile(apk) as z:
     for i in z.infolist():
         n,s = i.filename,i.file_size
-        if re.fullmatch(r"classes(?:[0-9]+)?\\.dex", os.path.basename(n)):
+        if re.fullmatch(r"classes(?:[0-9]+)?\.dex", os.path.basename(n)):
             dex[n] += s
         if n.startswith("lib/") and n.endswith(".so"):
             parts=n.split("/")
@@ -80,12 +80,12 @@ with zipfile.ZipFile(apk) as z:
 libnames=set()
 for c in seen:
     t=text_by_class.get(c,"")
-    libnames.update(re.findall(r'loadLibrary\\s*\\(\\s*"([^"]+)"',t))
+    libnames.update(re.findall(r'loadLibrary\s*\(\s*"([^"]+)"',t))
 # Find likely JNI declarations and unresolved classes referenced through reflection.
 reflection=collections.Counter()
 for c in seen:
     t=text_by_class.get(c,"")
-    for s in re.findall(r'"([A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*){2,})"',t):
+    for s in re.findall(r'"([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,})"',t):
         if s not in sources and not s.startswith(("http.","https.")):
             reflection[s]+=1
 
@@ -132,4 +132,4 @@ out.append("- JADX source-reference graph misses reflection, JNI registration, X
 out.append("- DEX size is reported as a hard upper bound, not falsely apportioned to the closure.")
 out.append("- Roots must be supplemented with Application startup/auth/token flow and exercised on-device.")
 out.append("- A <=30 MiB APK cannot be claimed from this report alone; a selectively rebuilt APK and runtime test are required.")
-print("\\n".join(out))
+print("\n".join(out))
