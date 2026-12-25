@@ -3,6 +3,9 @@ package app.likeeviewer;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.widget.Toast;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,6 +19,7 @@ public class PlayerActivity extends Activity {
     private TextView statusView;
     private String shareUrl;
     private boolean apifyPromptShown;
+    private boolean resolveOnly;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -24,6 +28,7 @@ public class PlayerActivity extends Activity {
         video.likeeId = emptyIfNull(getIntent().getStringExtra("likeeId"));
         video.postId = emptyIfNull(getIntent().getStringExtra("postId"));
         shareUrl = getIntent().getStringExtra("shareUrl");
+        resolveOnly = getIntent().getBooleanExtra("resolveOnly", false);
         if (shareUrl != null && shareUrl.trim().length() == 0) shareUrl = null;
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
@@ -56,7 +61,7 @@ public class PlayerActivity extends Activity {
 
     private void resolve(final Api.Video video) {
         if (video.videoUrl != null && video.videoUrl.trim().length() > 0) {
-            startPlayback(video.videoUrl);
+            if (resolveOnly) showResolvedUrl(video.videoUrl); else startPlayback(video.videoUrl);
             return;
         }
         final String profileUid = getIntent().getStringExtra("profileUid");
@@ -68,16 +73,45 @@ public class PlayerActivity extends Activity {
                 @Override public void onResult(String url, String error) {
                     if (isDestroyed()) return;
                     if (url != null && url.length() > 0) {
-                        startPlayback(url);
+                        if (resolveOnly) showResolvedUrl(url); else startPlayback(url);
                     } else {
                         Diag.add("Original profile RPC did not return this post: " + error);
-                        resolveFallback(video, error);
+                        if (resolveOnly) fail(error); else resolveFallback(video, error);
                     }
                 }
             });
             return;
         }
-        resolveFallback(video, null);
+        if (resolveOnly) fail("Для этой публикации нет числового profile UID; получить ссылку через оригинальный RPC невозможно.");
+        else resolveFallback(video, null);
+    }
+
+    private void showResolvedUrl(final String url) {
+        if (isDestroyed()) return;
+        Diag.add("Server video URL extracted successfully; URL value and authorization parameters are not logged");
+        final EditText field = new EditText(this);
+        field.setText(url);
+        field.setTextIsSelectable(true);
+        field.setSingleLine(false);
+        field.setMinLines(3);
+        field.setMaxLines(6);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        new AlertDialog.Builder(this)
+                .setTitle("Серверная ссылка на видео")
+                .setMessage("Ссылка получена через оригинальный Likee RPC. Авторизационные параметры находятся внутри ссылки — не публикуйте её открыто.")
+                .setView(field)
+                .setPositiveButton("Копировать", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        clipboard.setPrimaryClip(ClipData.newPlainText("Likee video URL", url));
+                        Toast.makeText(PlayerActivity.this, "Ссылка скопирована", Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                })
+                .setNegativeButton("Закрыть", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) { finish(); }
+                })
+                .show();
     }
 
     private void resolveFallback(final Api.Video video, final String previousError) {
