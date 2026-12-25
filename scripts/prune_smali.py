@@ -30,6 +30,10 @@ for base, dirs, files in os.walk(decoded, topdown=False):
             child = os.path.join(base, dirname)
             try: os.rmdir(child)
             except OSError: pass
+for base, dirs, files in os.walk(decoded, topdown=False):
+    if os.path.basename(base) == "smali" or os.path.basename(base).startswith("smali_classes"):
+        if not os.listdir(base):
+            os.rmdir(base)
 
 # Retain the native libraries explicitly loaded by reachable methods and their
 # ELF DT_NEEDED dependencies. Remove unrelated editor/effect/camera payloads.
