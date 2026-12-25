@@ -43,7 +43,7 @@ jobs:
       - name: Decode manifest and DEX to Smali
         run: |
           set -euo pipefail
-          apktool d -f -r --force-manifest -o /tmp/likee-decoded /tmp/likee.apk
+          apktool d -f -o /tmp/likee-decoded /tmp/likee.apk
       - name: Calculate SDK and playback dependency closure
         run: |
           set -euo pipefail
@@ -62,7 +62,7 @@ jobs:
           set -euo pipefail
           python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
           python3 scripts/patch_viewer_manifest.py /tmp/likee-decoded/AndroidManifest.xml
-          apktool b /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
+          apktool b --use-aapt2 /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
           python3 scripts/add_viewer_dex.py /tmp/slim-likee-estimate.apk /tmp/viewer-dex
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 /tmp/slim-likee-estimate.apk /tmp/slim-aligned.apk
           keytool -genkeypair -keystore /tmp/slim-viewer.jks -storepass changeit -keypass changeit -alias viewer -dname "CN=Likee Viewer" -keyalg RSA -keysize 2048 -validity 10000
