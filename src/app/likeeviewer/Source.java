@@ -35,6 +35,7 @@ public class Source {
             try {
                 List<Api.Video> p = Api.videos(uid, last.containsKey(uid) ? last.get(uid) : "");
                 if (!p.isEmpty()) {
+                    for (Api.Video video : p) video.profileUid = uid;
                     last.put(uid, p.get(p.size() - 1).postId);
                     pages.add(p);
                 }
