@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
         root.addView(diag);
 
         status = new TextView(this);
-        status.setText("Публичные профили и лента Likee. Видео без серверного MP4 открываются во внешнем приложении.");
+        status.setText("Публичные профили и рекомендации Likee. Для видео без прямого MP4 используется оригинальный профильный RPC.");
         status.setOnLongClickListener(new View.OnLongClickListener() {
             public boolean onLongClick(View v) { Report.copy(MainActivity.this, status.getText().toString()); return true; }
         });
