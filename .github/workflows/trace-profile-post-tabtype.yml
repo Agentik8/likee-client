@@ -99,5 +99,7 @@ jobs:
           git add analysis/profile-post-tabtype-audit-2026-12-25.md
           if ! git diff --cached --quiet; then
             git commit -m "Trace original Likee profile post tab type"
-            git push origin experiment/original-apk-base
+            git fetch origin experiment/original-apk-base
+            git rebase origin/experiment/original-apk-base
+            git push origin HEAD:experiment/original-apk-base
           fi
