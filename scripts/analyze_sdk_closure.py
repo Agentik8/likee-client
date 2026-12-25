@@ -202,6 +202,8 @@ out.append("Startup manifest classes resolved to DEX (reported separately, not s
 out.append("Closure seed classes (explicit SDK roots only): %d" % len(seed))
 out.append("Transitive class-reference closure (coarse upper bound): %d" % len(seen))
 out.append("Coarse closure Smali text size: %s" % mib(sum(byte_sizes.get(c,0) for c in seen)))
+out.append("Parsed Smali methods: %d" % len(method_map))
+out.append("Seed methods: %d" % len(method_seeds))
 out.append("Method-level reachable methods: %d" % len(reachable_methods))
 out.append("Method-level reachable classes: %d" % len(method_classes))
 out.append("Method-level Smali text size (rough indicator, not DEX bytes): %s" % mib(sum(byte_sizes.get(c,0) for c in method_classes)))
