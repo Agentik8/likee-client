@@ -190,7 +190,7 @@ for method_key in reachable_methods:
     for value in string_values:
         candidate = value if value in available_libs else "lib" + value
         if candidate in available_libs: libnames.add(candidate)
-        for match in re.findall(r"(lib[^/\\\\s\"]+)\\.so", value):
+        for match in re.findall(r'(lib[^/\s"]+)\.so', value):
             if match in available_libs: libnames.add(match)
     asset_names.update(value for value in string_values if re.search(r"(?:libwbtable|\.so|\.dat)", value, re.I))
     for value in re.findall(r'"([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,})"', text):
