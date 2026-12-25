@@ -43,6 +43,10 @@ jobs:
             'sg/bigo/live/community/mediashare/puller/e0.java',
             'sg/bigo/live/manager/video/x.java',
             'sg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment.java',
+            'sg/bigo/live/community/mediashare/personalpage/UserVideosListFragment.java',
+            'sg/bigo/live/community/mediashare/puller/s0.java',
+            'sg/bigo/live/community/mediashare/puller/j.java',
+            'sg/bigo/live/community/mediashare/puller/i0.java',
           }
           out=['# Original Likee profile-post tab type audit','',
                'Reference APK: Likee 5.52.1; SHA-256 verified.','',
