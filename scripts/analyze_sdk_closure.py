@@ -20,6 +20,7 @@ roots = [
     "sg.bigo.sdk.exchangekey.SignUtil",
     "sg.bigo.protox.y", "sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y",
     "sg.bigo.titan.lbslinkd.protox.ProtoXImpl", "sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd",
+    "androidx.core.app.CoreComponentFactory",
     "com.yy.sdk.module.userinfo.SecurityPacketEncodeType",
     "com.yy.sdk.module.userinfo.IAppUserManager", "com.yy.sdk.client.IYYClient",
     "video.like.chb", "video.like.dhb", "video.like.yk3", "video.like.mnq",
