@@ -21,6 +21,8 @@ roots = [
     "sg.bigo.protox.y", "sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y",
     "sg.bigo.titan.lbslinkd.protox.ProtoXImpl", "sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd",
     "com.yy.sdk.module.userinfo.SecurityPacketEncodeType",
+    "com.yy.sdk.module.userinfo.IAppUserManager", "com.yy.sdk.client.IYYClient",
+    "video.like.chb", "video.like.dhb", "video.like.yk3", "video.like.mnq",
     "sg.bigo.live.login.MailLoginViewManger", "sg.bigo.live.login.LoginHelperKt",
     "sg.bigo.sdk.network.util.DFData", "sg.bigo.sdk.network.util.y",
     "sg.bigo.sdk.network.util.w", "sg.bigo.sdk.network.util.z",
