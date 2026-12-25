@@ -19,7 +19,7 @@ public class Api {
     static final String VIDEO_PAGE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148";
 
     public static class Video {
-        public String postId, caption, coverUrl, videoUrl, nickname, likeeId;
+        public String postId, caption, coverUrl, videoUrl, nickname, likeeId, profileUid;
         public long views, likes, comments;
     }
 
