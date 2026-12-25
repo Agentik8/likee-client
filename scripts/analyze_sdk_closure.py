@@ -33,9 +33,9 @@ for path in smali_files:
         text = open(path, encoding="utf-8", errors="replace").read()
     except OSError:
         continue
-    m = re.search(r"(?m)^\\.class\\s+.*?\\s+(L[^;]+;)", text)
+    m = re.search(r"(?m)^\.class\s+.*?\s+(L[^;]+;)", text)
     if not m:
-        m = re.search(r"(?m)^\\.class\\s+(L[^;]+;)", text)
+        m = re.search(r"(?m)^\.class\s+(L[^;]+;)", text)
     if not m:
         continue
     cls = m.group(1)
@@ -70,7 +70,7 @@ except Exception as e:
     manifest_rows.append(("ERROR", str(e), ""))
 
 edges = {c:set() for c in sources}
-descriptor_re = re.compile(r"L[^;\\s]+;")
+descriptor_re = re.compile(r"L[^;\s]+;")
 for cls, text in texts.items():
     for target in descriptor_re.findall(text):
         if target != cls and target in sources:
@@ -104,7 +104,7 @@ with zipfile.ZipFile(apk) as z:
     for info in z.infolist():
         n, size = info.filename, info.file_size
         base = os.path.basename(n)
-        if re.fullmatch(r"classes(?:[0-9]+)?\\.dex", base):
+        if re.fullmatch(r"classes(?:[0-9]+)?\.dex", base):
             dex_sizes[base] += size
         if n.startswith("lib/") and n.endswith(".so"):
             parts = n.split("/")
@@ -119,9 +119,9 @@ asset_names = set()
 reflection = collections.Counter()
 for cls in seen:
     text = texts.get(cls, "")
-    libnames.update(re.findall(r'loadLibrary\\s*\\(\\s*"([^"]+)"', text))
-    asset_names.update(re.findall(r'"([^"]*(?:libwbtable|\\.so|\\.dat)[^"]*)"', text, re.I))
-    for value in re.findall(r'"([A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*){2,})"', text):
+    libnames.update(re.findall(r'loadLibrary\s*\(\s*"([^"]+)"', text))
+    asset_names.update(re.findall(r'"([^"]*(?:libwbtable|\.so|\.dat)[^"]*)"', text, re.I))
+    for value in re.findall(r'"([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,})"', text):
         target = desc(value)
         if target not in sources and not value.startswith(("http.", "https.")):
             reflection[value] += 1
@@ -183,4 +183,4 @@ out.append("- Manifest roots are included; dynamic service registration, XML met
 out.append("- Smali text size is a rough relative measure, not an exact APK size prediction. DEX rebuild and compression change sizes.")
 out.append("- The Viewer must retain original package identity if the SDK service-token request binds its device ID to packageName; this needs runtime confirmation.")
 out.append("- <=30 MiB is only proven after a slim APK is rebuilt, signed, installed and tested for profile RPC + MP4 playback.")
-print("\\n".join(out))
+print("\n".join(out))
