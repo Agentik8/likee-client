@@ -10,6 +10,8 @@ on:
       - "scripts/report_apk_size.py"
       - "scripts/patch_viewer_manifest.py"
       - "scripts/add_viewer_dex.py"
+      - "src/app/likeeviewer/*.java"
+      - "src/com/yy/iheima/startup/MainActivity.java"
   workflow_dispatch:
 
 permissions:
@@ -50,7 +52,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/viewer-classes /tmp/viewer-dex
           ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
-          find src/app/likeeviewer -maxdepth 1 -name "*.java" ! -name "CacheActivity.java" ! -name "RootVideoCache.java" -print0 | xargs -0 javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_JAR" -d /tmp/viewer-classes
+          find src -name "*.java" ! -path "src/app/likeeviewer/CacheActivity.java" ! -path "src/app/likeeviewer/RootVideoCache.java" ! -path "src/sg/bigo/sdk/exchangekey/SignUtil.java" -print0 | xargs -0 javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_JAR" -d /tmp/viewer-classes
           jar cf /tmp/viewer.jar -C /tmp/viewer-classes .
           "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 23 --lib "$ANDROID_JAR" --output /tmp/viewer-dex /tmp/viewer.jar
       - name: Prune DEX and native libraries for a size estimate
