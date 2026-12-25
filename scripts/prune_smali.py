@@ -5,7 +5,7 @@ import os, re, shutil, subprocess, sys
 decoded, class_list, native_list = sys.argv[1:4]
 keep_classes = {x.strip() for x in open(class_list, encoding="utf-8") if x.strip()}
 keep_native = {x.strip() for x in open(native_list, encoding="utf-8") if x.strip()}
-class_re = re.compile(r"(?m)^\\.class\\s+.*?\\s+(L[^;]+;)")
+class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 if not class_re:
     raise SystemExit("class parser unavailable")
 
@@ -45,7 +45,7 @@ while queue:
             out = subprocess.check_output([readelf, "-d", path], stderr=subprocess.DEVNULL, text=True)
         except Exception:
             continue
-        for dep in re.findall(r"Shared library: \\[([^]]+)\\]", out):
+        for dep in re.findall(r"Shared library: \[([^]]+)\]", out):
             dep_name = dep[:-3] if dep.endswith(".so") else dep
             if dep_name in available and dep_name not in retained:
                 queue.append(dep_name)
