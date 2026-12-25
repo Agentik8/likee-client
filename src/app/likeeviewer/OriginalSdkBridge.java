@@ -249,19 +249,44 @@ public final class OriginalSdkBridge {
     }
 
     private static String readVideoUrl(Object object) {
-        String url = readString(object, "h");
-        if (isHttps(url)) return url;
-        Object urls = readFieldValue(object, "n");
-        url = findMediaUrl(urls, "urls", 0, new IdentityHashMap<Object, Boolean>(), new int[]{0});
-        if (isHttps(url)) return url;
-        url = readString(object, "j");
-        if (isHttps(url)) return url;
-        for (Field field : allFields(object.getClass())) {
-            String name = field.getName().toLowerCase(java.util.Locale.ROOT);
-            if (!mediaName(name) || name.equals("h") || name.equals("j") || name.equals("n")) continue;
+        // VideoPost inherits/shadows obfuscated media fields in some SDK builds.
+        // Never use a single-name lookup: it may return a null/Boolean field
+        // from the subclass while the populated String/List lives in a superclass.
+        List<Field> fields = allFields(object.getClass());
+        for (Field field : fields) {
+            if (!"h".equals(field.getName())) continue;
             try {
                 field.setAccessible(true);
-                url = findMediaUrl(field.get(object), name, 0, new IdentityHashMap<Object, Boolean>(), new int[]{0});
+                Object value = field.get(object);
+                if (value instanceof String && isHttps((String) value)) return (String) value;
+            } catch (Throwable ignored) { }
+        }
+        for (Field field : fields) {
+            if (!"n".equals(field.getName())) continue;
+            try {
+                field.setAccessible(true);
+                Object value = field.get(object);
+                String url = findMediaUrl(value, "urls", 0,
+                        new IdentityHashMap<Object, Boolean>(), new int[]{0});
+                if (isHttps(url)) return url;
+            } catch (Throwable ignored) { }
+        }
+        for (Field field : fields) {
+            if (!"j".equals(field.getName())) continue;
+            try {
+                field.setAccessible(true);
+                Object value = field.get(object);
+                if (value instanceof String && isHttps((String) value)) return (String) value;
+            } catch (Throwable ignored) { }
+        }
+        for (Field field : fields) {
+            String name = field.getName().toLowerCase(java.util.Locale.ROOT);
+            if (!mediaName(name) || name.equals("h") || name.equals("j") || name.equals("n")
+                    || Modifier.isStatic(field.getModifiers())) continue;
+            try {
+                field.setAccessible(true);
+                String url = findMediaUrl(field.get(object), name, 0,
+                        new IdentityHashMap<Object, Boolean>(), new int[]{0});
                 if (isHttps(url)) return url;
             } catch (Throwable ignored) { }
         }
@@ -346,13 +371,22 @@ public final class OriginalSdkBridge {
             if (!mediaName(name) && !name.equals("h") && !name.equals("j") && !name.equals("n")) continue;
             if (Modifier.isStatic(field.getModifiers())) continue;
             if (out.length() > 0) out.append(", ");
-            out.append(name).append("=");
+            out.append(field.getDeclaringClass().getSimpleName()).append(".").append(name).append("=");
             try {
                 field.setAccessible(true); Object value = field.get(object);
                 if (value == null) out.append("null");
-                else if (value instanceof String) out.append("String(len=").append(((String) value).length()).append(",https=").append(isHttps((String) value)).append(")");
-                else if (value instanceof Collection) out.append(value.getClass().getSimpleName()).append("(size=").append(((Collection<?>) value).size()).append(")");
-                else if (value instanceof Map) out.append(value.getClass().getSimpleName()).append("(size=").append(((Map<?, ?>) value).size()).append(")");
+                else if (value instanceof String) {
+                    String s = (String) value;
+                    out.append("String(len=").append(s.length()).append(",https=").append(isHttps(s))
+                            .append(",json=").append(s.trim().startsWith("{") || s.trim().startsWith("["))
+                            .append(")");
+                } else if (value instanceof Collection) {
+                    Collection<?> items = (Collection<?>) value;
+                    out.append(value.getClass().getSimpleName()).append("(size=").append(items.size());
+                    if (!items.isEmpty() && items.iterator().next() != null)
+                        out.append(",item=").append(items.iterator().next().getClass().getName());
+                    out.append(")");
+                } else if (value instanceof Map) out.append(value.getClass().getSimpleName()).append("(size=").append(((Map<?, ?>) value).size()).append(")");
                 else out.append(value.getClass().getName());
             } catch (Throwable e) { out.append("inaccessible"); }
         }
