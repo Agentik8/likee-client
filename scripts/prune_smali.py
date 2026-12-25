@@ -68,7 +68,50 @@ for base, _, files in os.walk(libroot):
             os.remove(os.path.join(base, fn))
             removed_libs += 1
 
+# Retain only data tables used by the SDK/signing path and small attribution
+# payloads. Editor shaders, SVGA animations, media samples and dexopt profiles
+# are not required for server MP4 playback.
+asset_root = os.path.join(decoded, "assets")
+keep_asset_basenames = {
+    "appmetrica_vital.dat", "appuser.dat", "df.dat", "dfv2.dat",
+    "network.dat", "uuid.dat", "yyuser.dat", "yyuser.dup.dat", "yyuser_v3.dat",
+}
+removed_assets = 0
+for base, dirs, files in os.walk(asset_root):
+    for fn in files:
+        rel = os.path.relpath(os.path.join(base, fn), asset_root).replace(os.sep, "/")
+        keep = (fn in keep_asset_basenames or fn.startswith("libwbtable")
+                or rel.startswith("com/appsflyer/internal/"))
+        if not keep:
+            os.remove(os.path.join(base, fn))
+            removed_assets += 1
+for base, dirs, files in os.walk(asset_root, topdown=False):
+    for dirname in dirs:
+        child = os.path.join(base, dirname)
+        try: os.rmdir(child)
+        except OSError: pass
+
+# Remove ServiceLoader descriptors whose provider classes were pruned from DEX.
+removed_service_entries = 0
+for base, dirs, files in os.walk(decoded):
+    if os.path.basename(base) != "services": continue
+    for fn in files:
+        path = os.path.join(base, fn)
+        try: lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+        except OSError: continue
+        kept = []
+        for line in lines:
+            value = line.split("#", 1)[0].strip()
+            if not value: kept.append(line); continue
+            descriptor = "L" + value.replace(".", "/") + ";"
+            if descriptor in keep_classes: kept.append(line)
+            else: removed_service_entries += 1
+        if kept: open(path, "w", encoding="utf-8").write("\\n".join(kept) + "\\n")
+        else: os.remove(path)
+
 print("Kept DEX classes:", len(keep_classes))
 print("Removed Smali classes:", removed_classes)
 print("Kept native libraries:", ", ".join(sorted(retained)))
 print("Removed native libraries:", removed_libs)
+print("Removed unrelated assets:", removed_assets)
+print("Removed ServiceLoader entries:", removed_service_entries)
