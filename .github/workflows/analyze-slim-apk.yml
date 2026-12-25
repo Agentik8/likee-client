@@ -1,0 +1,58 @@
+name: Analyze compact single-APK payload
+
+on:
+  push:
+    branches: [experiment/slim-single-apk]
+    paths:
+      - ".github/workflows/analyze-slim-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify reference APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
+          echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
+
+      - name: Inventory package payload and removable candidates
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile, collections, os
+          apk = "/tmp/likee.apk"
+          totals = collections.Counter()
+          rows = []
+          with zipfile.ZipFile(apk) as z:
+              for i in z.infolist():
+                  n, size = i.filename, i.file_size
+                  if n.endswith(".dex"): group = "DEX (SDK/app bytecode)"
+                  elif n.startswith("lib/"): group = "Native libraries"
+                  elif n.startswith("assets/"): group = "Assets"
+                  elif n.startswith("res/"): group = "Resources"
+                  elif n == "resources.arsc": group = "Resource table"
+                  elif n == "AndroidManifest.xml": group = "Manifest"
+                  else: group = "Other"
+                  totals[group] += size
+                  rows.append((size, i.compress_size, group, n))
+          with open("inventory.txt", "w") as f:
+              f.write("APK bytes: %d\n" % os.path.getsize(apk))
+              f.write("Uncompressed payload by category:\n")
+              for k,v in totals.most_common():
+                  f.write("%-28s %12d (%.2f MiB)\n" % (k,v,v/1048576))
+              f.write("\nLargest 150 entries (uncompressed / compressed / category / path):\n")
+              for size, comp, group, name in sorted(rows, reverse=True)[:150]:
+                  f.write("%12d %12d %-26s %s\n" % (size,comp,group,name))
+          print(open("inventory.txt").read())
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-apk-payload-inventory
+          path: inventory.txt
+          retention-days: 14
