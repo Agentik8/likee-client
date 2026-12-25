@@ -123,7 +123,9 @@ reflection = collections.Counter()
 for cls in seen:
     text = texts.get(cls, "")
     string_values = re.findall(r'"([^"]+)"', text)
-    libnames.update(value for value in string_values if value in available_libs)
+    for value in string_values:
+        candidate = value if value in available_libs else "lib" + value
+        if candidate in available_libs: libnames.add(candidate)
     asset_names.update(value for value in string_values if re.search(r"(?:libwbtable|\.so|\.dat)", value, re.I))
     for value in re.findall(r'"([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,})"', text):
         target = desc(value)
