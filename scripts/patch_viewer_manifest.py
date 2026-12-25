@@ -13,6 +13,7 @@ if app is None:
     raise SystemExit("Manifest has no application element")
 
 keep_login = {
+    "com.yy.iheima.startup.MainActivity",
     "sg.bigo.live.login.LoginActivity",
     "sg.bigo.live.login.QuickLoginActivity",
     "com.yy.iheima.login.LoginByAllActivity",
@@ -29,6 +30,11 @@ for node in list(app):
         name = node.attrib.get(ANDROID + "name", "")
         if name not in keep_login:
             app.remove(node)
+        elif name == "com.yy.iheima.startup.MainActivity":
+            for child in list(node):
+                if child.tag == "intent-filter":
+                    node.remove(child)
+            node.set(ANDROID + "exported", "false")
 
 app.set(ANDROID + "label", "Likee Viewer (неофиц.)")
 manifest.set(ANDROID + "versionCode", "7348")
