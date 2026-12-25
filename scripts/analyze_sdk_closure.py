@@ -88,7 +88,7 @@ for name in roots:
         matches = [c for c in sources if c == base or c.startswith(base[:-1] + "$")]
     seed.update(matches)
     root_resolution.append((name, matches))
-manifest_found = [c for c in manifest_roots if c in sources]
+manifest_found = [c for c in startup_roots if c in sources]
 seed.update(manifest_found)
 
 seen, queue = set(seed), collections.deque(seed)
@@ -181,7 +181,7 @@ out.extend("%4d %s" % (count, value) for value, count in reflection.most_common(
 out.append("")
 out.append("LIMITATIONS")
 out.append("- Smali descriptor edges capture ordinary type, field and invoke references, but not every reflective, JNI-registered or server-selected dependency.")
-out.append("- Manifest roots are included; dynamic service registration, XML metadata and SDK startup configuration still require manual review.")
+out.append("- Application/service/receiver/provider manifest roots are included; dynamic service registration, XML metadata and SDK startup configuration still require manual review.")
 out.append("- Smali text size is a rough relative measure, not an exact APK size prediction. DEX rebuild and compression change sizes.")
 out.append("- The Viewer must retain original package identity if the SDK service-token request binds its device ID to packageName; this needs runtime confirmation.")
 out.append("- <=30 MiB is only proven after a slim APK is rebuilt, signed, installed and tested for profile RPC + MP4 playback.")
