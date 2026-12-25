@@ -10,8 +10,8 @@ with zipfile.ZipFile(apk, "r") as z:
         if base == "classes.dex":
             existing.append(1)
         else:
-            m = re.fullmatch(r"classes([0-9]+)\\.dex", base)
-            if m: existing.append(int(m.group(1)))
+            if base.startswith("classes") and base.endswith(".dex") and base[7:-4].isdigit():
+                existing.append(int(base[7:-4]))
 next_index = max(existing or [1]) + 1
 dex_files = []
 for name in os.listdir(dex_dir):
