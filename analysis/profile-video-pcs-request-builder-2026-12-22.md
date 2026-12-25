@@ -61,3 +61,32 @@ No request has been sent from the standalone client. No response payload or play
 - `analysis/original-likee-AndroidManifest.xml`
 - `analysis/yyservice-pcs-next-static-trace-plan-2026-12-22.md`
 - Full-source extraction workflow: https://github.com/Agentik8/likee-client/actions/runs/50964351262
+
+
+## Callback contract recovered and Viewer bridge corrected — 2026-12-25
+
+The original profile callback type `video.like.b0d` is an interface with two methods, confirmed by the original APK's decompiled implementation in `sg/bigo/live/community/mediashare/puller/e0.java`:
+
+- `z(byte status, ArrayList<VideoPost> posts, HashMap<String,String> extras)` — successful page callback.
+- `y(int errorCode)` — error callback.
+
+The first experimental `OriginalSdkBridge` implementation searched callback method names for words such as `fail`, `error`, or `timeout`. It therefore did not recognize the actual obfuscated error method `y(int)`. A rejected RPC could leave the Viewer waiting for its own timeout instead of reporting the SDK's error immediately.
+
+The bridge on `experiment/original-apk-base` now dispatches the two actual method names explicitly:
+- `z(...)` reads the post list from argument 1, reports only the count, searches the requested post ID, and follows the last post ID as pagination cursor.
+- `y(int)` reports the numeric error code immediately.
+- Numeric post-ID extraction accepts any boxed `Number`, not only a primitive `long` field.
+
+No token bytes, cookies, or credential material are read or logged by this callback bridge. Only an HTTPS URL already present in the SDK's server response can be handed to the player.
+
+## Verification boundary
+
+- Callback method signatures: statically confirmed from the original APK.
+- Corrected bridge: committed on `experiment/original-apk-base`.
+- Android compile/package: CI run pending/completed status is tracked separately.
+- Runtime YYService binding: not tested on the user's device.
+- Accepted live PCS response: not captured.
+- Matching server MP4 URL: not obtained.
+- Playback: not verified.
+
+The callback correction removes a known failure in the experimental bridge. It does not solve the service-token/bootstrap or package-identity questions by itself.
