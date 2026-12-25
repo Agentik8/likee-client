@@ -23,6 +23,13 @@ for base, _, files in os.walk(decoded):
         if not m or m.group(1) not in keep_classes:
             os.remove(path)
             removed_classes += 1
+for base, dirs, files in os.walk(decoded, topdown=False):
+    rel = os.path.relpath(base, decoded).split(os.sep)
+    if any(p == "smali" or p.startswith("smali_classes") for p in rel):
+        for dirname in dirs:
+            child = os.path.join(base, dirname)
+            try: os.rmdir(child)
+            except OSError: pass
 
 # Retain the native libraries explicitly loaded by reachable methods and their
 # ELF DT_NEEDED dependencies. Remove unrelated editor/effect/camera payloads.
