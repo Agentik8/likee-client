@@ -116,13 +116,15 @@ with zipfile.ZipFile(apk) as z:
         if n.startswith("assets/"):
             assets += size
 
+available_libs = {os.path.basename(path)[:-3] for items in native_paths.values() for path, _ in items}
 libnames = set()
 asset_names = set()
 reflection = collections.Counter()
 for cls in seen:
     text = texts.get(cls, "")
-    libnames.update(re.findall(r'loadLibrary\s*\(\s*"([^"]+)"', text))
-    asset_names.update(re.findall(r'"([^"]*(?:libwbtable|\.so|\.dat)[^"]*)"', text, re.I))
+    string_values = re.findall(r'"([^"]+)"', text)
+    libnames.update(value for value in string_values if value in available_libs)
+    asset_names.update(value for value in string_values if re.search(r"(?:libwbtable|\\.so|\\.dat)", value, re.I))
     for value in re.findall(r'"([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){2,})"', text):
         target = desc(value)
         if target not in sources and not value.startswith(("http.", "https.")):
