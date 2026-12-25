@@ -190,6 +190,15 @@ public final class OriginalSdkBridge {
                 }
             });
 
+            MAIN.postDelayed(new Runnable() {
+                @Override public void run() {
+                    if (handled.compareAndSet(false, true)) {
+                        Diag.add("Original profile RPC callback timeout: page=" + (page + 1));
+                        notifyResult(result, null, "Original profile RPC callback timed out");
+                    }
+                }
+            }, 15000L);
+
             Class<?> manager = Class.forName("sg.bigo.live.manager.video.x");
             Method request = manager.getMethod("W", boolean.class, uidClass, byte.class,
                     boolean.class, int.class, long.class, String.class, String.class,
