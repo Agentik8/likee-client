@@ -106,7 +106,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void showProfileFallback(String reason) {
-        String detail = reason == null || reason.length() == 0 ? "" : "\\n\\nПричина: " + reason;
+        String detail = reason == null || reason.length() == 0 ? "" : "\n\nПричина: " + reason;
         new AlertDialog.Builder(this)
                 .setTitle("Не удалось получить серверный MP4")
                 .setMessage("Оригинальный профильный RPC не вернул прямую ссылку. Можно открыть ролик во внешнем приложении или вставить настоящую Share-ссылку." + detail)
@@ -199,7 +199,7 @@ public class PlayerActivity extends Activity {
         if (isFinishing() || isDestroyed()) return;
         new AlertDialog.Builder(this)
                 .setTitle("Открыть видео внешне")
-                .setMessage(message + "\\n\\nПередать ссылку системному приложению?")
+                .setMessage(message + "\n\nПередать ссылку системному приложению?")
                 .setPositiveButton("Открыть", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         openExternal(externalUrl != null && externalUrl.length() > 0 ? externalUrl : shareUrl);
