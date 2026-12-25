@@ -65,13 +65,6 @@ public class MainActivity extends Activity {
         });
         root.addView(account);
 
-        Button cache = new Button(this);
-        cache.setText("Видео из кэша Likee");
-        cache.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { startActivity(new Intent(MainActivity.this, CacheActivity.class)); }
-        });
-        root.addView(cache);
-
         Button diag = new Button(this);
         diag.setText("Диагностика");
         diag.setOnClickListener(new View.OnClickListener() {
@@ -80,7 +73,7 @@ public class MainActivity extends Activity {
         root.addView(diag);
 
         status = new TextView(this);
-        status.setText("Неофициальный просмотр публичных видео Likee. Введите имя автора.");
+        status.setText("Публичные профили и лента Likee. Видео без серверного MP4 открываются во внешнем приложении.");
         status.setOnLongClickListener(new View.OnLongClickListener() {
             public boolean onLongClick(View v) { Report.copy(MainActivity.this, status.getText().toString()); return true; }
         });
@@ -103,7 +96,6 @@ public class MainActivity extends Activity {
             public void onItemClick(AdapterView<?> a, View v, int i, long id) {
                 if (i < items.size()) startActivity(new Intent(MainActivity.this, PlayerActivity.class)
                         .putExtra("url", items.get(i).videoUrl).putExtra("likeeId", items.get(i).likeeId)
-                        .putExtra("postId", items.get(i).postId)
                         .putExtra("postId", items.get(i).postId));
             }
         });
