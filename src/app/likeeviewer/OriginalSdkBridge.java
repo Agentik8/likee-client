@@ -159,12 +159,25 @@ public final class OriginalSdkBridge {
                                 }
                             }
 
-                            if (!posts.isEmpty() && page < 9 && nextCursor != null
+                            // Match the original puller's pagination metadata. It prefers
+                            // otherVal.next_postid over the last post ID and stops at is_end=1.
+                            boolean isEnd = false;
+                            if (args != null && args.length > 2 && args[2] instanceof java.util.Map) {
+                                java.util.Map<?, ?> extras = (java.util.Map<?, ?>) args[2];
+                                Object serverCursor = extras.get("next_postid");
+                                if (serverCursor != null && String.valueOf(serverCursor).matches("\\d+")) {
+                                    nextCursor = String.valueOf(serverCursor);
+                                }
+                                isEnd = "1".equals(String.valueOf(extras.get("is_end")));
+                            }
+
+                            if (!isEnd && !posts.isEmpty() && page < 9 && nextCursor != null
                                     && !nextCursor.equals(String.valueOf(cursor))) {
                                 requestPage(uid, targetPostId, Long.parseLong(nextCursor), page + 1, result);
                             } else {
                                 notifyResult(result, null,
-                                        "Post not found in original profile response (pages=" + (page + 1) + ")");
+                                        "Post not found in original profile response (pages=" + (page + 1)
+                                                + (isEnd ? ", server end" : "") + ")");
                             }
                         }
                         return defaultValue(method.getReturnType());
@@ -178,8 +191,8 @@ public final class OriginalSdkBridge {
             Method request = manager.getMethod("W", boolean.class, uidClass, byte.class,
                     boolean.class, int.class, long.class, String.class, String.class,
                     String.class, callbackClass);
-            // tabType=0 is USER_POST_VIDEO; count=30; cursor is last_postId.
-            request.invoke(null, false, uidObject, (byte) 0, false, 30, cursor,
+            // The original UserVideosListFragment puller uses tabType=2 and count=30.
+            request.invoke(null, false, uidObject, (byte) 2, false, 30, cursor,
                     null, null, null, callback);
             Diag.add("Original profile RPC requested: uid=" + uid + ", page=" + (page + 1));
         } catch (Throwable e) {
