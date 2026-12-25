@@ -104,3 +104,6 @@ The focused Smali audit resolved the earlier tab-type ambiguity:
 The experimental bridge now matches the actual public-post path: `tabType=0`, count 30, target profile UID, and server cursor. Its callback handles `y(int)` as an error and `z(byte, ArrayList<VideoPost>, HashMap)` as success. For ordinary profile-post paging, `i0` consumes `is_end` and `next_postid`; the bridge uses those fields and does not apply the separate reserve-list mode.
 
 This is source-level alignment with the original profile UI. It is not yet a runtime proof that the cloned app can bind YYService, obtain an accepted service token, or receive a live MP4.
+
+
+The public-post `i0` callback also carries the response `reserve` value into the next request (the separate reserve-list cursor is only active when `f7694s == "1"`). The experimental bridge now preserves the ordinary `reserve` value between pages, alongside `next_postid`, and has a 15-second per-page callback timeout so an absent callback cannot leave the player waiting indefinitely.
