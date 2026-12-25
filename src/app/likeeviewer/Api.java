@@ -19,7 +19,7 @@ public class Api {
     static final String VIDEO_PAGE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148";
 
     public static class Video {
-        public String postId, caption, coverUrl, videoUrl, nickname, likeeId;
+        public String postId, caption, coverUrl, videoUrl, nickname, likeeId, ownerUid;
         public long views, likes, comments;
     }
 
@@ -396,7 +396,9 @@ public class Api {
         req.put("count", 30);
         req.put("lastPostId", lastPostId);
         req.put("tabType", 0);
-        return videoList("getUserVideo", req);
+        List<Video> result = videoList("getUserVideo", req);
+        for (Video video : result) video.ownerUid = uid;
+        return result;
     }
 
     /** Лента рекомендаций для гостя. */
@@ -444,6 +446,7 @@ public class Api {
             Video v = new Video();
             v.postId = text(j, "postId");
             v.likeeId = text(j, "likeeId");
+            v.ownerUid = firstText(j, "uid", "userId", "user_id", "authorUid", "author_uid");
             v.caption = text(j, "msgText");
             v.coverUrl = https(text(j, "coverUrl"));
             v.videoUrl = https(firstText(j, "videoUrl", "video_url", "videoWaterUrl", "video_water_url",
