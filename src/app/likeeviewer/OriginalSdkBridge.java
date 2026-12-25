@@ -4,11 +4,16 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 
+import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
+import java.util.Collection;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -152,8 +157,10 @@ public final class OriginalSdkBridge {
                                                 + targetPostId + (host == null ? "" : " from " + host));
                                         notifyResult(result, url, null);
                                     } else {
+                                        Diag.add("Original profile RPC matched post; media fields: "
+                                                + describeMediaFields(post));
                                         notifyResult(result, null,
-                                                "Original server response has no HTTPS video_url for this post");
+                                                "Original server response has no HTTPS video URL in VideoPost media fields");
                                     }
                                     return defaultValue(method.getReturnType());
                                 }
@@ -242,29 +249,120 @@ public final class OriginalSdkBridge {
     }
 
     private static String readVideoUrl(Object object) {
-        String url = readString(object, "h"); // VideoPost.video_url
-        if (url.length() > 0) return url;
-        try {
-            Object value = object.getClass().getField("n").get(object); // VideoPost.urls
-            if (value instanceof List) {
-                for (Object item : (List<?>) value) {
-                    if (item instanceof String && ((String) item).startsWith("https://")) return (String) item;
+        String url = readString(object, "h");
+        if (isHttps(url)) return url;
+        Object urls = readFieldValue(object, "n");
+        url = findMediaUrl(urls, "urls", 0, new IdentityHashMap<Object, Boolean>(), new int[]{0});
+        if (isHttps(url)) return url;
+        url = readString(object, "j");
+        if (isHttps(url)) return url;
+        for (Field field : allFields(object.getClass())) {
+            String name = field.getName().toLowerCase(java.util.Locale.ROOT);
+            if (!mediaName(name) || name.equals("h") || name.equals("j") || name.equals("n")) continue;
+            try {
+                field.setAccessible(true);
+                url = findMediaUrl(field.get(object), name, 0, new IdentityHashMap<Object, Boolean>(), new int[]{0});
+                if (isHttps(url)) return url;
+            } catch (Throwable ignored) { }
+        }
+        return "";
+    }
+
+    private static String findMediaUrl(Object value, String path, int depth,
+                                       IdentityHashMap<Object, Boolean> seen, int[] count) {
+        if (value == null || depth > 5 || count[0]++ > 500) return "";
+        if (value instanceof String) {
+            String candidate = (String) value;
+            return isHttps(candidate) && (path.startsWith("urls") || mediaName(path)) ? candidate : "";
+        }
+        Class<?> type = value.getClass();
+        if (type.isPrimitive() || value instanceof Number || value instanceof Boolean
+                || value instanceof Character || value instanceof Enum<?>) return "";
+        if (seen.put(value, Boolean.TRUE) != null) return "";
+        if (value instanceof Map) {
+            for (Map.Entry<?, ?> entry : ((Map<?, ?>) value).entrySet()) {
+                String key = String.valueOf(entry.getKey()).toLowerCase(java.util.Locale.ROOT);
+                if (mediaName(key) || path.startsWith("urls")) {
+                    String found = findMediaUrl(entry.getValue(), path + "." + key, depth + 1, seen, count);
+                    if (found.length() > 0) return found;
                 }
             }
-        } catch (Throwable ignored) {
+            return "";
         }
-        return readString(object, "j"); // VideoPost.video_water_url
+        if (value instanceof Iterable) {
+            for (Object item : (Iterable<?>) value) {
+                String found = findMediaUrl(item, path, depth + 1, seen, count);
+                if (found.length() > 0) return found;
+            }
+            return "";
+        }
+        if (type.isArray()) {
+            for (int i = 0; i < Array.getLength(value); i++) {
+                String found = findMediaUrl(Array.get(value, i), path, depth + 1, seen, count);
+                if (found.length() > 0) return found;
+            }
+            return "";
+        }
+        for (Field field : allFields(type)) {
+            if (Modifier.isStatic(field.getModifiers())) continue;
+            String name = field.getName().toLowerCase(java.util.Locale.ROOT);
+            if (!mediaName(name) && !path.startsWith("urls")) continue;
+            try {
+                field.setAccessible(true);
+                String found = findMediaUrl(field.get(value), path + "." + name, depth + 1, seen, count);
+                if (found.length() > 0) return found;
+            } catch (Throwable ignored) { }
+        }
+        return "";
+    }
+
+    private static boolean mediaName(String name) {
+        return name != null && (name.contains("video") || name.contains("media") || name.contains("url")
+                || name.contains("play") || name.contains("stream") || name.contains("source")
+                || name.contains("quality") || name.contains("download"));
+    }
+
+    private static List<Field> allFields(Class<?> type) {
+        java.util.ArrayList<Field> fields = new java.util.ArrayList<Field>();
+        for (Class<?> c = type; c != null && c != Object.class; c = c.getSuperclass()) {
+            try { for (Field field : c.getDeclaredFields()) fields.add(field); } catch (Throwable ignored) { }
+        }
+        return fields;
+    }
+
+    private static Object readFieldValue(Object object, String fieldName) {
+        if (object == null) return null;
+        for (Field field : allFields(object.getClass())) {
+            if (!fieldName.equals(field.getName())) continue;
+            try { field.setAccessible(true); return field.get(object); } catch (Throwable ignored) { return null; }
+        }
+        return null;
+    }
+
+    private static String describeMediaFields(Object object) {
+        StringBuilder out = new StringBuilder();
+        for (Field field : allFields(object.getClass())) {
+            String name = field.getName().toLowerCase(java.util.Locale.ROOT);
+            if (!mediaName(name) && !name.equals("h") && !name.equals("j") && !name.equals("n")) continue;
+            if (Modifier.isStatic(field.getModifiers())) continue;
+            if (out.length() > 0) out.append(", ");
+            out.append(name).append("=");
+            try {
+                field.setAccessible(true); Object value = field.get(object);
+                if (value == null) out.append("null");
+                else if (value instanceof String) out.append("String(len=").append(((String) value).length()).append(",https=").append(isHttps((String) value)).append(")");
+                else if (value instanceof Collection) out.append(value.getClass().getSimpleName()).append("(size=").append(((Collection<?>) value).size()).append(")");
+                else if (value instanceof Map) out.append(value.getClass().getSimpleName()).append("(size=").append(((Map<?, ?>) value).size()).append(")");
+                else out.append(value.getClass().getName());
+            } catch (Throwable e) { out.append("inaccessible"); }
+        }
+        return out.length() == 0 ? "no visible media fields" : out.toString();
     }
 
     private static String readString(Object object, String fieldName) {
-        try {
-            Object value = object.getClass().getField(fieldName).get(object);
-            return value == null ? "" : String.valueOf(value);
-        } catch (Throwable ignored) {
-            return "";
-        }
+        Object value = readFieldValue(object, fieldName);
+        return value == null ? "" : String.valueOf(value);
     }
-
     private static boolean isHttps(String value) {
         if (value == null || value.length() == 0) return false;
         Uri uri = Uri.parse(value);
