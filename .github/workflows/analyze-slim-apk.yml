@@ -30,7 +30,7 @@ jobs:
       - name: Decode manifest and DEX to Smali
         run: |
           set -euo pipefail
-          apktool d -f -o /tmp/likee-decoded /tmp/likee.apk
+          apktool d -f -r --force-manifest -o /tmp/likee-decoded /tmp/likee.apk
       - name: Calculate SDK and playback dependency closure
         run: |
           set -euo pipefail
@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
-          apktool b -r /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
+          apktool b /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
           python3 scripts/report_apk_size.py /tmp/slim-likee-estimate.apk | tee slim-size-estimate.txt
       - uses: actions/upload-artifact@v4
         with:
