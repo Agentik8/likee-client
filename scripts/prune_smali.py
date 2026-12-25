@@ -74,7 +74,7 @@ for base, _, files in os.walk(libroot):
 asset_root = os.path.join(decoded, "assets")
 keep_asset_basenames = {
     "appmetrica_vital.dat", "appuser.dat", "df.dat", "dfv2.dat",
-    "network.dat", "uuid.dat", "yyuser.dat", "yyuser.dup.dat", "yyuser_v3.dat",
+    "network.dat", "uuid.dat", "yyuser.dat", "yyuser.dup.dat", "yyuser_v3.dat", "yyuser_last.dat",
 }
 removed_assets = 0
 for base, dirs, files in os.walk(asset_root):
@@ -106,7 +106,7 @@ for base, dirs, files in os.walk(decoded):
             descriptor = "L" + value.replace(".", "/") + ";"
             if descriptor in keep_classes: kept.append(line)
             else: removed_service_entries += 1
-        if kept: open(path, "w", encoding="utf-8").write("\\n".join(kept) + "\\n")
+        if kept: open(path, "w", encoding="utf-8").write("\n".join(kept) + "\n")
         else: os.remove(path)
 
 print("Kept DEX classes:", len(keep_classes))
