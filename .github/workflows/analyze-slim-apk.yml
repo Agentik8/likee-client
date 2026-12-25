@@ -34,8 +34,19 @@ jobs:
           set -euo pipefail
           python3 scripts/analyze_sdk_closure.py /tmp/likee.apk /tmp/likee-decoded > dependency-report.txt
           cat dependency-report.txt
+      - name: Prune DEX and native libraries for a size estimate
+        run: |
+          set -euo pipefail
+          python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
+          apktool b /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
+          python3 scripts/report_apk_size.py /tmp/slim-likee-estimate.apk | tee slim-size-estimate.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: compact-apk-dependency-report
-          path: dependency-report.txt
+          name: compact-apk-dependency-and-size-report
+          path: |
+            dependency-report.txt
+            slim-size-estimate.txt
+            closure-classes.txt
+            native-libraries.txt
+            asset-references.txt
           retention-days: 30
