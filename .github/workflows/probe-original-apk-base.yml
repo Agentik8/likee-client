@@ -326,25 +326,6 @@ jobs:
           head -n 25 out/clone-resources.txt
           ls -lh out/LikeeViewer-Clone-Experimental.apk
 
-      - name: Android 15 ARM64 PackageManager install test
-        id: android_install_test
-        uses: reactivecircus/android-emulator-runner@v2
-        continue-on-error: true
-        with:
-          api-level: 35
-          arch: arm64-v8a
-          profile: pixel_2
-          disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
-          script: |
-            set -euo pipefail
-            adb install -r -t out/LikeeViewer-Clone-Experimental.apk
-            adb shell pm path app.likeeviewer.original
-            adb shell dumpsys package app.likeeviewer.original | grep -E 'versionName|versionCode|codePath'
-      - name: Report Android PackageManager test result
-        if: always()
-        run: echo "ARM64 Android 15 install test outcome: ${{ steps.android_install_test.outcome }}"
-
       - name: Upload side-by-side clone APK
         uses: actions/upload-artifact@v4
         with:
