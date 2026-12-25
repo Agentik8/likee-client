@@ -173,7 +173,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         if (video.videoUrl.length() == 0) {
             if (resolvingVideo == video) return;
             resolvingVideo = video;
-            if (video.ownerUid != null && video.ownerUid.matches("\\d+") && video.postId.matches("\\d+")) {
+            if (video.ownerUid != null && video.ownerUid.matches("\\d+") && video.postId != null && video.postId.matches("\\d+")) {
                 OriginalSdkBridge.resolveProfileVideo(video.ownerUid, video.postId, new OriginalSdkBridge.VideoResult() {
                     @Override public void onResult(final String url, final String error) {
                         ui.post(new Runnable() {
@@ -193,7 +193,8 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
                     }
                 });
             } else {
-                resolveFallback(video, "No numeric owner UID in feed item");
+                resolvingVideo = null;
+                resolveFallback(video, "У записи нет числового UID автора");
             }
             return;
         }
@@ -238,7 +239,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
                     public void run() {
                         if (isDestroyed() || items.isEmpty() || items.get(index) != video) return;
                         if (err == null) play();
-                        else broken((previousError == null ? "" : previousError + "\\n") + err);
+                        else broken((previousError == null ? "" : previousError + "\n") + err);
                     }
                 });
             }
