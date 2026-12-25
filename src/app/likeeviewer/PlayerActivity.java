@@ -17,12 +17,15 @@ public class PlayerActivity extends Activity {
     private String shareUrl;
     private String externalUrl;
     private String videoUrl;
+    private TextView status;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        OriginalSdkBridge.bind();
         videoUrl = clean(getIntent().getStringExtra("url"));
         String author = clean(getIntent().getStringExtra("likeeId"));
         String postId = clean(getIntent().getStringExtra("postId"));
+        String profileUid = clean(getIntent().getStringExtra("profileUid"));
         shareUrl = clean(getIntent().getStringExtra("shareUrl"));
         if (shareUrl.length() > 0) {
             externalUrl = shareUrl;
@@ -34,7 +37,11 @@ public class PlayerActivity extends Activity {
             return;
         }
         externalUrl = buildVideoPage(author, postId);
-        showProfileFallback();
+        if (profileUid.matches("\\d+") && postId.matches("\\d+")) {
+            resolveOriginal(profileUid, postId);
+        } else {
+            showProfileFallback("Для публикации не передан числовой UID автора.");
+        }
     }
 
     private static String clean(String s) { return s == null ? "" : s.trim(); }
@@ -45,6 +52,35 @@ public class PlayerActivity extends Activity {
             return "https://likee.video/@" + URLEncoder.encode(author.replaceFirst("^@", ""), "UTF-8")
                     + "/video/" + postId;
         } catch (Exception e) { return "https://likee.video/"; }
+    }
+
+    private void resolveOriginal(String uid, String postId) {
+        LinearLayout root = new LinearLayout(this);
+        root.setGravity(Gravity.CENTER);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF000000);
+        status = new TextView(this);
+        status.setTextColor(0xFFFFFFFF);
+        status.setText("Получение серверного MP4 через оригинальный Likee RPC…");
+        root.addView(status);
+        setContentView(root);
+        OriginalSdkBridge.resolveProfileVideo(uid, postId, new OriginalSdkBridge.VideoResult() {
+            @Override public void onResult(final String url, final String error) {
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        if (url != null && url.length() > 0) {
+                            videoUrl = url;
+                            Diag.add("Playback: original RPC supplied server MP4");
+                            play(url);
+                        } else {
+                            Diag.add("Original profile RPC did not return MP4: " + error);
+                            showProfileFallback(error);
+                        }
+                    }
+                });
+            }
+        });
     }
 
     private void play(String url) {
@@ -69,10 +105,11 @@ public class PlayerActivity extends Activity {
         view.start();
     }
 
-    private void showProfileFallback() {
+    private void showProfileFallback(String reason) {
+        String detail = reason == null || reason.length() == 0 ? "" : "\\n\\nПричина: " + reason;
         new AlertDialog.Builder(this)
-                .setTitle("Видео недоступно во встроенном плеере")
-                .setMessage("Likee отдаёт сведения о ролике, но не предоставляет прямой MP4. Повторные запросы к API не выполняются. Можно открыть ролик через установленное приложение Likee или браузер. Для попытки встроенного воспроизведения вставьте настоящую Share-ссылку.")
+                .setTitle("Не удалось получить серверный MP4")
+                .setMessage("Оригинальный профильный RPC не вернул прямую ссылку. Можно открыть ролик во внешнем приложении или вставить настоящую Share-ссылку." + detail)
                 .setPositiveButton("Открыть в приложении / браузере", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) { openExternal(externalUrl); }
                 })
@@ -91,7 +128,7 @@ public class PlayerActivity extends Activity {
     private void showShareActions() {
         new AlertDialog.Builder(this)
                 .setTitle("Share-ссылка Likee")
-                .setMessage("Можно сразу передать ссылку приложению Likee или браузеру. Либо явно запустить попытку извлечения серверного MP4 во встроенный плеер.")
+                .setMessage("Можно передать ссылку приложению Likee или браузеру, либо попробовать получить серверный MP4 во встроенном плеере.")
                 .setPositiveButton("Открыть внешне", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) { openExternal(shareUrl); }
                 })
@@ -175,10 +212,7 @@ public class PlayerActivity extends Activity {
     }
 
     private void openExternal(String url) {
-        if (url == null || url.length() == 0) {
-            finish();
-            return;
-        }
+        if (url == null || url.length() == 0) { finish(); return; }
         try {
             Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             startActivity(Intent.createChooser(view, "Открыть видео Likee"));
