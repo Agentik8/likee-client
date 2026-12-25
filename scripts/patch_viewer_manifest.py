@@ -56,15 +56,15 @@ def add_activity(name, exported="false", orientation="portrait", theme=None):
         attrs[ANDROID + "theme"] = theme
     return ET.SubElement(app, "activity", attrs)
 
-main = add_activity("app.likeeviewer.MainActivity", "true")
+main = add_activity("app.likeeviewer.MainActivity", "true", theme="@android:style/Theme.Material.Light.NoActionBar")
 flt = ET.SubElement(main, "intent-filter")
 ET.SubElement(flt, "action", {ANDROID + "name": "android.intent.action.MAIN"})
 ET.SubElement(flt, "category", {ANDROID + "name": "android.intent.category.LAUNCHER"})
 
 add_activity("app.likeeviewer.PlayerActivity", theme="@android:style/Theme.Material.NoActionBar.Fullscreen")
 add_activity("app.likeeviewer.FeedActivity", theme="@android:style/Theme.Material.NoActionBar.Fullscreen")
-add_activity("app.likeeviewer.DiagActivity")
-add_activity("app.likeeviewer.AccountActivity")
+add_activity("app.likeeviewer.DiagActivity", theme="@android:style/Theme.Material.Light.NoActionBar")
+add_activity("app.likeeviewer.AccountActivity", theme="@android:style/Theme.Material.Light.NoActionBar")
 
 tree.write(path, encoding="utf-8", xml_declaration=True)
 print("Manifest package retained:", manifest.attrib.get("package"))
