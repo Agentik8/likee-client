@@ -2,9 +2,12 @@ package app.likeeviewer;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -53,10 +56,14 @@ public class PlayerActivity extends Activity {
         MediaController controller = new MediaController(this);
         controller.setAnchorView(view);
         view.setMediaController(controller);
-        view.setOnPreparedListener(p -> p.setLooping(true));
-        view.setOnErrorListener((p, what, extra) -> {
-            showExternalDialog("Встроенный плеер не смог открыть серверное видео (" + what + "/" + extra + ").");
-            return true;
+        view.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+            public void onPrepared(MediaPlayer p) { p.setLooping(true); }
+        });
+        view.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+            public boolean onError(MediaPlayer p, int what, int extra) {
+                showExternalDialog("Встроенный плеер не смог открыть серверное видео (" + what + "/" + extra + ").");
+                return true;
+            }
         });
         view.setVideoURI(Uri.parse(url));
         view.start();
@@ -66,10 +73,18 @@ public class PlayerActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Видео недоступно во встроенном плеере")
                 .setMessage("Likee отдаёт сведения о ролике, но не предоставляет прямой MP4. Повторные запросы к API не выполняются. Можно открыть ролик через установленное приложение Likee или браузер. Для попытки встроенного воспроизведения вставьте настоящую Share-ссылку.")
-                .setPositiveButton("Открыть в приложении / браузере", (d, w) -> openExternal(externalUrl))
-                .setNeutralButton("Вставить Share-ссылку", (d, w) -> askShareUrl())
-                .setNegativeButton("Закрыть", (d, w) -> finish())
-                .setOnCancelListener(d -> finish())
+                .setPositiveButton("Открыть в приложении / браузере", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { openExternal(externalUrl); }
+                })
+                .setNeutralButton("Вставить Share-ссылку", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { askShareUrl(); }
+                })
+                .setNegativeButton("Закрыть", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { finish(); }
+                })
+                .setOnCancelListener(new DialogInterface.OnCancelListener() {
+                    public void onCancel(DialogInterface d) { finish(); }
+                })
                 .show();
     }
 
@@ -77,44 +92,63 @@ public class PlayerActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Share-ссылка Likee")
                 .setMessage("Можно сразу передать ссылку приложению Likee или браузеру. Либо явно запустить попытку извлечения серверного MP4 во встроенный плеер.")
-                .setPositiveButton("Открыть внешне", (d, w) -> openExternal(shareUrl))
-                .setNeutralButton("Попробовать внутри", (d, w) -> resolveShare())
-                .setNegativeButton("Отмена", (d, w) -> finish())
-                .setOnCancelListener(d -> finish())
+                .setPositiveButton("Открыть внешне", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { openExternal(shareUrl); }
+                })
+                .setNeutralButton("Попробовать внутри", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { resolveShare(); }
+                })
+                .setNegativeButton("Отмена", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { finish(); }
+                })
+                .setOnCancelListener(new DialogInterface.OnCancelListener() {
+                    public void onCancel(DialogInterface d) { finish(); }
+                })
                 .show();
     }
 
     private void askShareUrl() {
         final EditText field = new EditText(this);
         field.setSingleLine(true);
-        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         field.setHint("https://l.likee.video/v/...");
         new AlertDialog.Builder(this)
                 .setTitle("Вставьте Share-ссылку")
                 .setMessage("В Likee нажмите «Поделиться» → «Копировать ссылку».")
                 .setView(field)
-                .setPositiveButton("Продолжить", (d, w) -> {
-                    String value = field.getText().toString().trim();
-                    if (!value.matches("(?i)^https://(www\\.)?(l\\.)?likee\\.video/.*")) {
-                        showExternalDialog("Нужна настоящая HTTPS Share-ссылка Likee.");
-                        return;
+                .setPositiveButton("Продолжить", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        String value = field.getText().toString().trim();
+                        if (!value.matches("(?i)^https://(www\\.)?(l\\.)?likee\\.video/.*")) {
+                            showExternalDialog("Нужна настоящая HTTPS Share-ссылка Likee.");
+                            return;
+                        }
+                        shareUrl = value;
+                        externalUrl = value;
+                        showShareActions();
                     }
-                    shareUrl = value;
-                    showShareActions();
                 })
-                .setNegativeButton("Отмена", (d, w) -> finish())
+                .setNegativeButton("Отмена", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { finish(); }
+                })
                 .show();
     }
 
     private void resolveShare() {
         final String link = shareUrl;
         Toast.makeText(this, "Проверяю Share-страницу…", Toast.LENGTH_SHORT).show();
-        new Thread(() -> {
-            try {
-                final String resolved = Api.resolveShareUrl(link);
-                runOnUiThread(() -> play(resolved));
-            } catch (final Exception e) {
-                runOnUiThread(() -> showExternalDialog("Прямая MP4-ссылка не найдена. " + safeMessage(e)));
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    final String resolved = Api.resolveShareUrl(link);
+                    runOnUiThread(new Runnable() {
+                        public void run() { play(resolved); }
+                    });
+                } catch (final Exception e) {
+                    runOnUiThread(new Runnable() {
+                        public void run() { showExternalDialog("Прямая MP4-ссылка не найдена. " + safeMessage(e)); }
+                    });
+                }
             }
         }).start();
     }
@@ -129,8 +163,14 @@ public class PlayerActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Открыть видео внешне")
                 .setMessage(message + "\\n\\nПередать ссылку системному приложению?")
-                .setPositiveButton("Открыть", (d, w) -> openExternal(externalUrl != null && externalUrl.length() > 0 ? externalUrl : shareUrl))
-                .setNegativeButton("Закрыть", (d, w) -> finish())
+                .setPositiveButton("Открыть", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        openExternal(externalUrl != null && externalUrl.length() > 0 ? externalUrl : shareUrl);
+                    }
+                })
+                .setNegativeButton("Закрыть", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { finish(); }
+                })
                 .show();
     }
 
