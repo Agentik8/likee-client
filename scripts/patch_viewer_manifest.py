@@ -8,6 +8,11 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
 tree = ET.parse(path)
 manifest = tree.getroot()
+package = manifest.attrib.get("package", "")
+def normalize_name(name):
+    if name.startswith("."): return package + name
+    if "." not in name: return package + "." + name
+    return name
 app = manifest.find("application")
 if app is None:
     raise SystemExit("Manifest has no application element")
@@ -27,7 +32,7 @@ keep_login = {
 }
 for node in list(app):
     if node.tag in ("activity", "activity-alias"):
-        name = node.attrib.get(ANDROID + "name", "")
+        name = normalize_name(node.attrib.get(ANDROID + "name", ""))
         if name not in keep_login:
             app.remove(node)
         elif name == "com.yy.iheima.startup.MainActivity":
