@@ -1,0 +1,99 @@
+name: Trace original Likee profile-post tab type
+
+on:
+  push:
+    branches: [experiment/original-apk-base]
+    paths:
+      - ".github/workflows/trace-profile-post-tabtype.yml"
+      - "analysis/TRACE_PROFILE_POST_TABTYPE.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify original Likee APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
+          echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
+      - name: Decompile exact profile pullers and manager
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip -o /tmp/jadx.zip
+          unzip -q /tmp/jadx.zip -d /opt/jadx
+          chmod +x /opt/jadx/bin/jadx
+          /opt/jadx/bin/jadx --show-bad-code -j 2 -d /tmp/jadx /tmp/likee.apk || test -d /tmp/jadx/sources
+          mkdir -p /tmp/apktool
+          sudo apt-get install -y apktool
+          apktool d -f /tmp/likee.apk -o /tmp/apktool >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('/tmp/jadx/sources')
+          targets={
+            'sg/bigo/live/community/mediashare/puller/g0.java',
+            'sg/bigo/live/community/mediashare/puller/e0.java',
+            'sg/bigo/live/manager/video/x.java',
+            'sg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment.java',
+          }
+          out=['# Original Likee profile-post tab type audit','',
+               'Reference APK: Likee 5.52.1; SHA-256 verified.','',
+               'Goal: determine the exact tabType used for the public profile posts list, not the liked-videos list.','']
+          found=set()
+          for p in root.rglob('*.java'):
+            rel=p.relative_to(root).as_posix()
+            if rel in targets:
+              found.add(rel)
+              out += [f'## {rel}','~~~java',p.read_text(errors='replace')[:100000],'~~~','']
+          out += ['## All Java call sites of manager.video.x.W','']
+          for p in root.rglob('*.java'):
+            try: lines=p.read_text(errors='replace').splitlines()
+            except OSError: continue
+            hits=[i for i,line in enumerate(lines) if 'manager.video.x.W(' in line or 'video.x.W(' in line]
+            if hits:
+              out += [f'### {p.relative_to(root)}','~~~java']
+              keep=set()
+              for i in hits: keep.update(range(max(0,i-24),min(len(lines),i+32)))
+              last=-2
+              for i in sorted(keep):
+                if i>last+1: out.append('...')
+                out.append(lines[i]); last=i
+              out += ['~~~','']
+          out += ['## Smali call sites and profile-tab field initialization','']
+          needles=('Lsg/bigo/live/manager/video/x;->W(', 'Lsg/bigo/live/community/mediashare/puller/g0;')
+          for base in sorted(Path('/tmp/apktool').glob('smali*')):
+            for p in base.rglob('*.smali'):
+              try: lines=p.read_text(errors='replace').splitlines()
+              except OSError: continue
+              hits=[i for i,line in enumerate(lines) if any(n in line for n in needles)]
+              if hits and ('puller/g0' in str(p) or any('Lsg/bigo/live/manager/video/x;->W(' in lines[i] for i in hits)):
+                out += [f'### {base.name}/{p.relative_to(base)}','~~~smali']
+                keep=set()
+                for i in hits: keep.update(range(max(0,i-35),min(len(lines),i+45)))
+                last=-2
+                for i in sorted(keep):
+                  if i>last+1: out.append('...')
+                  out.append(lines[i]); last=i
+                out += ['~~~','']
+          out += ['## Export coverage','',f'Focused Java classes found: {len(found)}','']
+          Path('analysis/profile-post-tabtype-audit-2026-12-25.md').write_text('\n'.join(out)[:900000])
+          print('Focused classes:', sorted(found))
+          print('Report characters:',sum(len(x) for x in out))
+          PY
+      - name: Commit tab type audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add analysis/profile-post-tabtype-audit-2026-12-25.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Trace original Likee profile post tab type"
+            git push origin experiment/original-apk-base
+          fi
