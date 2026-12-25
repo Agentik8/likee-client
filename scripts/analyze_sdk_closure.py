@@ -109,7 +109,7 @@ while queue:
 # More selective method-level call graph. Root classes contribute all methods;
 # manifest startup components contribute only Android lifecycle entry points.
 method_map, method_calls, method_types = {}, {}, {}
-method_ref_re = re.compile(r"(L[^;]+;)->([^\\s(]+)(\\([^)]*\\)[^\\s,]+)")
+method_ref_re = re.compile(r"(L[^;]+;)->([^\s(]+)(\([^)]*\)[^\s,]+)")
 lifecycle_names = {"attachBaseContext", "onCreate", "onBind", "onStartCommand",
                    "onReceive", "onTaskRemoved", "query", "insert", "update",
                    "delete", "call", "onTerminate"}
@@ -123,7 +123,7 @@ for cls, text in texts.items():
         elif current_signature is not None:
             current_lines.append(line)
             if stripped == ".end method":
-                body = "\\n".join(current_lines)
+                body = "\n".join(current_lines)
                 key = (cls, current_signature)
                 method_map[key] = body
                 method_calls[key] = set((m.group(1), m.group(2) + m.group(3)) for m in method_ref_re.finditer(body))
