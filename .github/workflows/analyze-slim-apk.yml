@@ -16,26 +16,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
+      - name: Install APK analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool
       - name: Download and verify reference APK
         run: |
           set -euo pipefail
           curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
           echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
-      - name: Decompile DEX with JADX
+      - name: Decode manifest and DEX to Smali
         run: |
           set -euo pipefail
-          curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.2/jadx-1.5.2.zip -o /tmp/jadx.zip
-          unzip -q /tmp/jadx.zip -d /tmp/jadx
-          chmod +x /tmp/jadx/bin/jadx
-          /tmp/jadx/bin/jadx --no-res --no-imports --threads-count 2 -d /tmp/jadx-out /tmp/likee.apk
+          apktool d -f -r -o /tmp/likee-decoded /tmp/likee.apk
       - name: Calculate SDK and playback dependency closure
         run: |
           set -euo pipefail
-          python3 scripts/analyze_sdk_closure.py /tmp/likee.apk /tmp/jadx-out/sources > dependency-report.txt
+          python3 scripts/analyze_sdk_closure.py /tmp/likee.apk /tmp/likee-decoded > dependency-report.txt
           cat dependency-report.txt
       - uses: actions/upload-artifact@v4
         with:
