@@ -109,21 +109,26 @@ while queue:
 # More selective method-level call graph. Root classes contribute all methods;
 # manifest startup components contribute only Android lifecycle entry points.
 method_map, method_calls, method_types = {}, {}, {}
-method_header_re = re.compile(r"(?m)^\.method\s+([^\n]+)")
-method_block_re = re.compile(r"(?ms)^\.method[^\n]*\n.*?^\.end method\s*$")
-method_ref_re = re.compile(r"(L[^;]+;)->([^\s(]+)(\([^)]*\)[^\s,]+)")
+method_ref_re = re.compile(r"(L[^;]+;)->([^\\s(]+)(\\([^)]*\\)[^\\s,]+)")
 lifecycle_names = {"attachBaseContext", "onCreate", "onBind", "onStartCommand",
                    "onReceive", "onTaskRemoved", "query", "insert", "update",
                    "delete", "call", "onTerminate"}
 for cls, text in texts.items():
-    for block in method_block_re.findall(text):
-        header = method_header_re.search(block)
-        if not header: continue
-        signature = header.group(1).split()[-1]
-        key = (cls, signature)
-        method_map[key] = block
-        method_calls[key] = set((m.group(1), m.group(2) + m.group(3)) for m in method_ref_re.finditer(block))
-        method_types[key] = set(t for t in descriptor_re.findall(block) if t in sources)
+    current_signature, current_lines = None, []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(".method "):
+            current_signature = stripped.split()[-1]
+            current_lines = [line]
+        elif current_signature is not None:
+            current_lines.append(line)
+            if stripped == ".end method":
+                body = "\\n".join(current_lines)
+                key = (cls, current_signature)
+                method_map[key] = body
+                method_calls[key] = set((m.group(1), m.group(2) + m.group(3)) for m in method_ref_re.finditer(body))
+                method_types[key] = set(t for t in descriptor_re.findall(body) if t in sources)
+                current_signature, current_lines = None, []
 
 method_seeds = set()
 for cls in seed:
