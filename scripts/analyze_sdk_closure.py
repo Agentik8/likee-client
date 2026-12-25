@@ -145,9 +145,12 @@ while method_queue:
         if target in method_map and target not in reachable_methods:
             reachable_methods.add(target)
             method_queue.append(target)
-    # Static field reads can trigger a class initializer even without an invoke.
+    # Class initialization is triggered by static calls, object creation and static field reads.
     block = method_map.get(key, "")
-    for owner in re.findall(r"(?m)^\s*sget(?:-wide|-object|-boolean|-byte|-char|-short)?\s+[^,]+,\s*(L[^;]+;)->", block):
+    init_owners = set(re.findall(r"(?m)^\s*sget(?:-wide|-object|-boolean|-byte|-char|-short)?\s+[^,]+,\s*(L[^;]+;)->", block))
+    init_owners.update(re.findall(r"(?m)^\s*invoke-static(?:/range)?\s+\{[^}]*\},\s*(L[^;]+;)->", block))
+    init_owners.update(re.findall(r"(?m)^\s*new-instance\s+[^,]+,\s*(L[^;]+;)", block))
+    for owner in init_owners:
         init = (owner, "<clinit>()V")
         if init in method_map and init not in reachable_methods:
             reachable_methods.add(init)
