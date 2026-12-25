@@ -4,6 +4,8 @@ import os, re, shutil, subprocess, sys
 
 decoded, class_list, native_list = sys.argv[1:4]
 keep_classes = {x.strip() for x in open(class_list, encoding="utf-8") if x.strip()}
+# Replace the original launcher class with the tiny Viewer redirect class in the added DEX.
+keep_classes.discard("Lcom/yy/iheima/startup/MainActivity;")
 keep_native = {x.strip() for x in open(native_list, encoding="utf-8") if x.strip()}
 class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 if not class_re:
