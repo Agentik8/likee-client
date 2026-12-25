@@ -13,9 +13,11 @@ roots = [
     "video.like.vbs", "video.like.cas", "video.like.guj",
     "video.like.t9j", "video.like.u9j", "video.like.b3j", "video.like.c3j",
     "m.x.common.pdata.VideoPost", "sg.bigo.live.manager.video.x",
-    "sg.bigo.protox", "sg.bigo.titan.lbslinkd",
+    "sg.bigo.sdk.exchangekey.SignUtil", "sg.bigo.protox", "sg.bigo.titan.lbslinkd",
+    "com.yy.sdk.module.userinfo", "com.yy.sdk.client", "sg.bigo.live.login",
+    "sg.bigo.sdk.network.util",
 ]
-package_roots = {"sg.bigo.protox", "sg.bigo.titan.lbslinkd"}
+package_roots = {"sg.bigo.protox", "sg.bigo.titan.lbslinkd", "com.yy.sdk.module.userinfo", "com.yy.sdk.client", "sg.bigo.live.login", "sg.bigo.sdk.network.util"}
 smali_files = []
 for base, _, files in os.walk(decoded):
     if not (os.path.basename(base) == "smali" or os.path.basename(base).startswith("smali_classes")):
