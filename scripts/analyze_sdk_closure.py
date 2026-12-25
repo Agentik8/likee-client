@@ -23,6 +23,7 @@ roots = [
     "com.yy.sdk.module.userinfo.SecurityPacketEncodeType",
     "com.yy.sdk.module.userinfo.IAppUserManager", "com.yy.sdk.client.IYYClient",
     "video.like.chb", "video.like.dhb", "video.like.yk3", "video.like.mnq",
+    "video.like.b0d", "sg.bigo.live.uid.Uid",
     "sg.bigo.live.login.MailLoginViewManger", "sg.bigo.live.login.LoginHelperKt",
     "sg.bigo.live.login.LoginActivity", "sg.bigo.live.login.QuickLoginActivity",
     "com.yy.iheima.login.LoginByAllActivity",
