@@ -28,6 +28,7 @@ public class AccountActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         scroll.addView(root);
         setContentView(scroll);
+        OriginalSdkBridge.bind();
         Session.restore(this);
         render("");
     }
@@ -64,6 +65,19 @@ public class AccountActivity extends Activity {
 
     private void render(String message) {
         root.removeAllViews();
+        text("Оригинальный вход Likee", 18);
+        text("Для получения серверных MP4-ссылок авторизуйтесь через оригинальный SDK Likee. Выберите вход по email и одноразовому коду.", 13);
+        button("Войти через Likee по email и коду", new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    Intent login = new Intent().setClassName(getPackageName(), "sg.bigo.live.login.LoginActivity");
+                    startActivity(login);
+                } catch (Exception e) {
+                    Toast.makeText(AccountActivity.this, "Экран входа Likee недоступен: " + e.getClass().getSimpleName(), Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        text("API-сессия Viewer и сессия оригинального SDK хранятся отдельно.", 12);
         text("Resolver MP4 (InterAPI)", 18);
         text("Ключ хранится на устройстве в зашифрованном виде (Android Keystore) и передаётся только api.interapi.dev в заголовке X-API-Key. Ключ Likee не используется.", 13);
         interApiKeyField = field("InterAPI API key (пусто — удалить)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
