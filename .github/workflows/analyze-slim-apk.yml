@@ -31,7 +31,7 @@ jobs:
           curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.2/jadx-1.5.2.zip -o /tmp/jadx.zip
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
-          /tmp/jadx/bin/jadx --no-res --no-assets --no-imports --threads-count 2 -d /tmp/jadx-out /tmp/likee.apk
+          /tmp/jadx/bin/jadx --no-res --no-imports --threads-count 2 -d /tmp/jadx-out /tmp/likee.apk
       - name: Calculate SDK and playback dependency closure
         run: |
           set -euo pipefail
