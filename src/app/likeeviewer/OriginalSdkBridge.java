@@ -73,7 +73,7 @@ public final class OriginalSdkBridge {
 
     private static void awaitService(final String uid, final String postId, final VideoResult result, final int attempt) {
         if (isServiceBound()) {
-            requestPage(uid, postId, 0L, 0, result);
+            requestPage(uid, postId, 0L, 0, null, result);
             return;
         }
         if (attempt >= 20) {
@@ -99,7 +99,7 @@ public final class OriginalSdkBridge {
     }
 
     private static void requestPage(final String uid, final String targetPostId,
-                                    final long cursor, final int page,
+                                    final long cursor, final int page, final String reserve,
                                     final VideoResult result) {
         try {
             final Class<?> uidClass = Class.forName("sg.bigo.live.uid.Uid");
@@ -162,6 +162,7 @@ public final class OriginalSdkBridge {
                             // Match the original puller's pagination metadata. It prefers
                             // otherVal.next_postid over the last post ID and stops at is_end=1.
                             boolean isEnd = false;
+                            String nextReserve = null;
                             if (args != null && args.length > 2 && args[2] instanceof java.util.Map) {
                                 java.util.Map<?, ?> extras = (java.util.Map<?, ?>) args[2];
                                 Object serverCursor = extras.get("next_postid");
@@ -169,11 +170,13 @@ public final class OriginalSdkBridge {
                                     nextCursor = String.valueOf(serverCursor);
                                 }
                                 isEnd = "1".equals(String.valueOf(extras.get("is_end")));
+                                Object serverReserve = extras.get("reserve");
+                                if (serverReserve != null) nextReserve = String.valueOf(serverReserve);
                             }
 
                             if (!isEnd && !posts.isEmpty() && page < 9 && nextCursor != null
                                     && !nextCursor.equals(String.valueOf(cursor))) {
-                                requestPage(uid, targetPostId, Long.parseLong(nextCursor), page + 1, result);
+                                requestPage(uid, targetPostId, Long.parseLong(nextCursor), page + 1, nextReserve, result);
                             } else {
                                 notifyResult(result, null,
                                         "Post not found in original profile response (pages=" + (page + 1)
@@ -193,7 +196,7 @@ public final class OriginalSdkBridge {
                     String.class, callbackClass);
             // UserPostVideosListFragment selects UserVideoPuller (i0): tabType=0, count=30.
             request.invoke(null, false, uidObject, (byte) 0, false, 30, cursor,
-                    null, null, null, callback);
+                    null, reserve, null, callback);
             Diag.add("Original profile RPC requested: uid=" + uid + ", page=" + (page + 1));
         } catch (Throwable e) {
             Throwable cause = e;
