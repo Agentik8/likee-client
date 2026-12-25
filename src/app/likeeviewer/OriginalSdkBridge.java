@@ -191,8 +191,8 @@ public final class OriginalSdkBridge {
             Method request = manager.getMethod("W", boolean.class, uidClass, byte.class,
                     boolean.class, int.class, long.class, String.class, String.class,
                     String.class, callbackClass);
-            // The original UserVideosListFragment puller uses tabType=2 and count=30.
-            request.invoke(null, false, uidObject, (byte) 2, false, 30, cursor,
+            // UserPostVideosListFragment selects UserVideoPuller (i0): tabType=0, count=30.
+            request.invoke(null, false, uidObject, (byte) 0, false, 30, cursor,
                     null, null, null, callback);
             Diag.add("Original profile RPC requested: uid=" + uid + ", page=" + (page + 1));
         } catch (Throwable e) {
