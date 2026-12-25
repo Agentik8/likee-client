@@ -158,7 +158,7 @@ public final class OriginalSdkBridge {
                                     if (isHttpMediaUrl(url)) {
                                         String playableUrl = toHttps(url);
                                         String host = Uri.parse(playableUrl).getHost();
-                                        if (!isHttps(url)) {
+                                        if (!isHttpMediaUrl(url)) {
                                             Diag.add("Original profile RPC media URL uses HTTP; retrying same server URL over HTTPS");
                                         }
                                         Diag.add("Original profile RPC returned server video URL for post "
@@ -273,7 +273,7 @@ public final class OriginalSdkBridge {
             try {
                 field.setAccessible(true);
                 Object value = field.get(object);
-                if (value instanceof String && isHttps((String) value)) return (String) value;
+                if (value instanceof String && isHttpMediaUrl((String) value)) return (String) value;
             } catch (Throwable ignored) { }
         }
         for (Field field : fields) {
