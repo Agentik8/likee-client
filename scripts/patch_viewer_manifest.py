@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replace the original Likee launcher UI with the compact Viewer activities."""
 import sys
+import re
 import xml.etree.ElementTree as ET
 
 path = sys.argv[1]
@@ -67,6 +68,10 @@ add_activity("app.likeeviewer.DiagActivity", theme="@android:style/Theme.Materia
 add_activity("app.likeeviewer.AccountActivity", theme="@android:style/Theme.Material.Light.NoActionBar")
 
 tree.write(path, encoding="utf-8", xml_declaration=True)
+for element in manifest.iter():
+    for key, value in element.attrib.items():
+        if re.fullmatch(r"@[0-9]+", value):
+            print("NUMERIC_RESOURCE_REFERENCE", element.tag, key, value)
 print("Manifest package retained:", manifest.attrib.get("package"))
 print("Launcher set to app.likeeviewer.MainActivity")
 print("Retained original login activities:", len(keep_login))
