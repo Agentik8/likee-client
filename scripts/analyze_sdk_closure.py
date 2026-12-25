@@ -106,6 +106,53 @@ while queue:
             seen.add(nxt)
             queue.append(nxt)
 
+# More selective method-level call graph. Root classes contribute all methods;
+# manifest startup components contribute only Android lifecycle entry points.
+method_map, method_calls, method_types = {}, {}, {}
+method_header_re = re.compile(r"(?m)^\\.method\\s+([^\\n]+)")
+method_block_re = re.compile(r"(?ms)^\\.method[^\\n]*\\n.*?^\\.end method\\s*$")
+method_ref_re = re.compile(r"(L[^;]+;)->([^\\s(]+)(\\([^)]*\\)[^\\s,]+)")
+lifecycle_names = {"attachBaseContext", "onCreate", "onBind", "onStartCommand",
+                   "onReceive", "onTaskRemoved", "query", "insert", "update",
+                   "delete", "call", "onTerminate"}
+for cls, text in texts.items():
+    for block in method_block_re.findall(text):
+        header = method_header_re.search(block)
+        if not header: continue
+        signature = header.group(1).split()[-1]
+        key = (cls, signature)
+        method_map[key] = block
+        method_calls[key] = set((m.group(1), m.group(2) + m.group(3)) for m in method_ref_re.finditer(block))
+        method_types[key] = set(t for t in descriptor_re.findall(block) if t in sources)
+
+method_seeds = set()
+for cls in seed:
+    method_seeds.update(key for key in method_map if key[0] == cls)
+for cls in manifest_found:
+    for key in method_map:
+        if key[0] == cls and key[1].split("(", 1)[0] in lifecycle_names:
+            method_seeds.add(key)
+
+reachable_methods, method_queue = set(method_seeds), collections.deque(method_seeds)
+method_classes = set(seed) | set(manifest_found)
+while method_queue:
+    key = method_queue.popleft()
+    method_classes.add(key[0])
+    method_classes.update(method_types.get(key, ()))
+    for owner, signature in method_calls.get(key, ()):
+        target = (owner, signature)
+        if owner in sources: method_classes.add(owner)
+        if target in method_map and target not in reachable_methods:
+            reachable_methods.add(target)
+            method_queue.append(target)
+    # Static field reads can trigger a class initializer even without an invoke.
+    block = method_map.get(key, "")
+    for owner in re.findall(r"(?m)^\\s*sget(?:-wide|-object|-boolean|-byte|-char|-short)?\\s+[^,]+,\\s*(L[^;]+;)->", block):
+        init = (owner, "<clinit>()V")
+        if init in method_map and init not in reachable_methods:
+            reachable_methods.add(init)
+            method_queue.append(init)
+
 # APK payload inventory and native libraries by ABI.
 dex_sizes, native_sizes, native_paths = collections.Counter(), collections.Counter(), collections.defaultdict(list)
 assets = 0
@@ -127,7 +174,7 @@ available_libs = {os.path.basename(path)[:-3] for items in native_paths.values()
 libnames = set()
 asset_names = set()
 reflection = collections.Counter()
-for cls in seen:
+for cls in method_classes:
     text = texts.get(cls, "")
     string_values = re.findall(r'"([^"]+)"', text)
     for value in string_values:
@@ -145,8 +192,11 @@ out.append("LIKEE SDK / PROFILE-PCS DEX DEPENDENCY CANDIDATES")
 out.append("Smali classes parsed: %d" % len(sources))
 out.append("Startup manifest classes resolved to DEX (reported separately, not seeded): %d / %d" % (len(manifest_found), len(startup_roots)))
 out.append("Closure seed classes (explicit SDK roots only): %d" % len(seed))
-out.append("Transitive closure classes (all referenced classes from root class methods): %d" % len(seen))
-out.append("Closure Smali text size (rough indicator, not DEX bytes): %s" % mib(sum(byte_sizes.get(c,0) for c in seen)))
+out.append("Transitive class-reference closure (coarse upper bound): %d" % len(seen))
+out.append("Coarse closure Smali text size: %s" % mib(sum(byte_sizes.get(c,0) for c in seen)))
+out.append("Method-level reachable methods: %d" % len(reachable_methods))
+out.append("Method-level reachable classes: %d" % len(method_classes))
+out.append("Method-level Smali text size (rough indicator, not DEX bytes): %s" % mib(sum(byte_sizes.get(c,0) for c in method_classes)))
 out.append("")
 out.append("ROOT RESOLUTION")
 for name, matches in root_resolution:
@@ -156,19 +206,19 @@ out.append("MANIFEST COMPONENTS")
 for tag, name, process in manifest_rows:
     out.append("%-16s %-72s %s" % (tag, name, process))
 out.append("")
-out.append("CLOSURE CLASSES BY DEX")
-counts = collections.Counter(dex_dir.get(c, "?") for c in seen)
+out.append("METHOD-LEVEL CLASSES BY DEX")
+counts = collections.Counter(dex_dir.get(c, "?") for c in method_classes)
 for dex, count in counts.most_common():
     size = sum(byte_sizes.get(c,0) for c in seen if dex_dir.get(c) == dex)
     out.append("%-20s %6d classes  smali=%s" % (dex, count, mib(size)))
 out.append("")
-out.append("CLOSURE CLASSES BY PACKAGE")
-pkg_counts = collections.Counter(c[1:-1].rsplit("/",1)[0].replace("/",".") for c in seen)
+out.append("METHOD-LEVEL CLASSES BY PACKAGE")
+pkg_counts = collections.Counter(c[1:-1].rsplit("/",1)[0].replace("/",".") for c in method_classes)
 for pkg, count in pkg_counts.most_common(100):
     out.append("%5d %s" % (count, pkg))
 out.append("")
-out.append("ALL CLOSURE DESCRIPTORS")
-out.extend(sorted(seen))
+out.append("ALL METHOD-LEVEL CLASS DESCRIPTORS")
+out.extend(sorted(method_classes))
 out.append("")
 out.append("ORIGINAL APK DEX PAYLOAD")
 out.append("Total DEX: " + mib(sum(dex_sizes.values())))
@@ -191,7 +241,7 @@ out.append("REFLECTION CLASS-LIKE STRINGS (top 100)")
 out.extend("%4d %s" % (count, value) for value, count in reflection.most_common(100))
 out.append("")
 out.append("LIMITATIONS")
-out.append("- Smali descriptor edges capture ordinary type, field and invoke references, but not every reflective, JNI-registered or server-selected dependency.")
+out.append("- Method-level graph follows decoded invoke targets and types in reachable methods; reflection, JNI registration, native callbacks and server-selected modules remain possible hidden dependencies.")
 out.append("- Application/service/receiver/provider manifest roots are included; dynamic service registration, XML metadata and SDK startup configuration still require manual review.")
 out.append("- Smali text size is a rough relative measure, not an exact APK size prediction. DEX rebuild and compression change sizes.")
 out.append("- The Viewer must retain original package identity if the SDK service-token request binds its device ID to packageName; this needs runtime confirmation.")
