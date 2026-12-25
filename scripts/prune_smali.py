@@ -45,7 +45,14 @@ for base, _, files in os.walk(libroot):
     for fn in files:
         if fn.endswith(".so"):
             available.setdefault(fn[:-3], []).append(os.path.join(base, fn))
-queue = list(keep_native)
+core_native = {
+    "libbigo_mmkv", "libbigoxlog", "libc++_shared", "libencrypt",
+    "libexchangekey", "libipv6kit_android", "libnerv_android",
+    "libopenssl", "libreflection", "libsqlcipher", "libzstd-jni",
+    "libgoosesdk", "libbigonnv2", "libyycommonlib", "libsdkLog",
+    "libsharedcontext",
+}
+queue = [name for name in sorted(core_native) if name in available]
 retained = set()
 readelf = shutil.which("readelf")
 while queue:
@@ -60,7 +67,7 @@ while queue:
             continue
         for dep in re.findall(r"Shared library: \[([^]]+)\]", out):
             dep_name = dep[:-3] if dep.endswith(".so") else dep
-            if dep_name in available and dep_name not in retained:
+            if dep_name in available and dep_name in core_native and dep_name not in retained:
                 queue.append(dep_name)
 
 removed_libs = 0
@@ -113,7 +120,8 @@ for base, dirs, files in os.walk(decoded):
 
 print("Kept DEX classes:", len(keep_classes))
 print("Removed Smali classes:", removed_classes)
-print("Kept native libraries:", ", ".join(sorted(retained)))
+print("Kept native libraries (playback/auth allowlist):", ", ".join(sorted(retained)))
+print("Omitted detected native candidates:", ", ".join(sorted(keep_native - retained)))
 print("Removed native libraries:", removed_libs)
 print("Removed unrelated assets:", removed_assets)
 print("Removed ServiceLoader entries:", removed_service_entries)
