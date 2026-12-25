@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/analyze-slim-apk.yml"
       - "scripts/analyze_sdk_closure.py"
+      - "scripts/prune_smali.py"
+      - "scripts/report_apk_size.py"
   workflow_dispatch:
 
 permissions:
