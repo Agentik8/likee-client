@@ -47,7 +47,7 @@ for path in smali_files:
 
 # Manifest-defined app entry points and components are important roots for a
 # slimmed original-package build. Relative component names are package-resolved.
-manifest_roots, manifest_rows = [], []
+manifest_roots, manifest_rows, startup_roots = [], [], []
 manifest_path = os.path.join(decoded, "AndroidManifest.xml")
 try:
     tree = ET.parse(manifest_path)
@@ -130,7 +130,7 @@ def mib(n): return "%.2f MiB" % (n / 1048576)
 out = []
 out.append("LIKEE SDK / PROFILE-PCS DEX DEPENDENCY CANDIDATES")
 out.append("Smali classes parsed: %d" % len(sources))
-out.append("Manifest components resolved to DEX: %d / %d" % (len(manifest_found), len(manifest_roots)))
+out.append("Startup manifest classes resolved to DEX: %d / %d" % (len(manifest_found), len(startup_roots)))
 out.append("Closure seed classes (SDK roots + manifest): %d" % len(seed))
 out.append("Transitive closure classes: %d" % len(seen))
 out.append("Closure Smali text size (rough indicator, not DEX bytes): %s" % mib(sum(byte_sizes.get(c,0) for c in seen)))
