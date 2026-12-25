@@ -8,6 +8,7 @@ on:
       - "scripts/analyze_sdk_closure.py"
       - "scripts/prune_smali.py"
       - "scripts/report_apk_size.py"
+      - "scripts/patch_viewer_manifest.py"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
+          python3 scripts/patch_viewer_manifest.py /tmp/likee-decoded/AndroidManifest.xml
           apktool b /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
           python3 scripts/report_apk_size.py /tmp/slim-likee-estimate.apk | tee slim-size-estimate.txt
       - uses: actions/upload-artifact@v4
