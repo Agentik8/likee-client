@@ -158,7 +158,7 @@ public final class OriginalSdkBridge {
                                     if (isHttpMediaUrl(url)) {
                                         String playableUrl = toHttps(url);
                                         String host = Uri.parse(playableUrl).getHost();
-                                        if (!isHttpMediaUrl(url)) {
+                                        if (!isHttps(url)) {
                                             Diag.add("Original profile RPC media URL uses HTTP; retrying same server URL over HTTPS");
                                         }
                                         Diag.add("Original profile RPC returned server video URL for post "
