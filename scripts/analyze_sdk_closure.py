@@ -258,4 +258,7 @@ out.append("- Manifest component inventory is reported separately; application/s
 out.append("- Smali text size is a rough relative measure, not an exact APK size prediction. DEX rebuild and compression change sizes.")
 out.append("- The Viewer must retain original package identity if the SDK service-token request binds its device ID to packageName; this needs runtime confirmation.")
 out.append("- <=30 MiB is only proven after a slim APK is rebuilt, signed, installed and tested for profile RPC + MP4 playback.")
+open("closure-classes.txt", "w", encoding="utf-8").write("\n".join(sorted(method_classes)) + "\n")
+open("native-libraries.txt", "w", encoding="utf-8").write("\n".join(sorted(libnames)) + "\n")
+open("asset-references.txt", "w", encoding="utf-8").write("\n".join(sorted(asset_names)) + "\n")
 print("\n".join(out))
