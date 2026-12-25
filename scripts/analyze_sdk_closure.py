@@ -17,11 +17,15 @@ roots = [
     "video.like.q4m", "video.like.a5m", "video.like.jm0", "video.like.e5b",
     "video.like.s23", "video.like.ktd",
     "m.x.common.pdata.VideoPost", "sg.bigo.live.manager.video.x",
-    "sg.bigo.sdk.exchangekey.SignUtil", "sg.bigo.protox", "sg.bigo.titan.lbslinkd",
-    "com.yy.sdk.module.userinfo", "com.yy.sdk.client", "sg.bigo.live.login",
-    "sg.bigo.sdk.network.util",
+    "sg.bigo.sdk.exchangekey.SignUtil",
+    "sg.bigo.protox.y", "sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd.y",
+    "sg.bigo.titan.lbslinkd.protox.ProtoXImpl", "sg.bigo.titan.lbslinkd.protox.protoxwrapper.linkd",
+    "com.yy.sdk.module.userinfo.SecurityPacketEncodeType",
+    "sg.bigo.live.login.MailLoginViewManger", "sg.bigo.live.login.LoginHelperKt",
+    "sg.bigo.sdk.network.util.DFData", "sg.bigo.sdk.network.util.y",
+    "sg.bigo.sdk.network.util.w", "sg.bigo.sdk.network.util.z",
 ]
-package_roots = {"sg.bigo.protox", "sg.bigo.titan.lbslinkd", "com.yy.sdk.module.userinfo", "com.yy.sdk.client", "sg.bigo.live.login", "sg.bigo.sdk.network.util"}
+package_roots = set()
 smali_files = []
 for base, _, files in os.walk(decoded):
     rel_parts = os.path.relpath(base, decoded).split(os.sep)
@@ -88,15 +92,11 @@ for cls, text in texts.items():
 seed = set()
 root_resolution = []
 for name in roots:
-    if name in package_roots:
-        matches = [c for c in sources if c.startswith(desc(name)[:-1] + "/")]
-    else:
-        base = desc(name)
-        matches = [c for c in sources if c == base or c.startswith(base[:-1] + "$")]
+    base = desc(name)
+    matches = [c for c in sources if c == base or c.startswith(base[:-1] + "$")]
     seed.update(matches)
     root_resolution.append((name, matches))
 manifest_found = [c for c in startup_roots if c in sources]
-seed.update(manifest_found)
 
 seen, queue = set(seed), collections.deque(seed)
 while queue:
@@ -143,9 +143,9 @@ def mib(n): return "%.2f MiB" % (n / 1048576)
 out = []
 out.append("LIKEE SDK / PROFILE-PCS DEX DEPENDENCY CANDIDATES")
 out.append("Smali classes parsed: %d" % len(sources))
-out.append("Startup manifest classes resolved to DEX: %d / %d" % (len(manifest_found), len(startup_roots)))
-out.append("Closure seed classes (SDK roots + manifest): %d" % len(seed))
-out.append("Transitive closure classes: %d" % len(seen))
+out.append("Startup manifest classes resolved to DEX (reported separately, not seeded): %d / %d" % (len(manifest_found), len(startup_roots)))
+out.append("Closure seed classes (explicit SDK roots only): %d" % len(seed))
+out.append("Transitive closure classes (all referenced classes from root class methods): %d" % len(seen))
 out.append("Closure Smali text size (rough indicator, not DEX bytes): %s" % mib(sum(byte_sizes.get(c,0) for c in seen)))
 out.append("")
 out.append("ROOT RESOLUTION")
