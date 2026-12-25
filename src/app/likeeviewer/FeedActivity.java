@@ -33,6 +33,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
     private final Source source = new Source();
     private String lastError = "";
     private boolean longPressed;
+    private Api.Video resolvingVideo;
     private String pendingShareUrl;
     private final Runnable longPress = new Runnable() {
         public void run() { longPressed = true; Report.copy(FeedActivity.this, lastError); }
@@ -80,6 +81,7 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         });
         root.addView(message, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
         setContentView(root);
+        OriginalSdkBridge.bind();
         Session.restore(this);
         // В гостевом режиме задаём ID установки, не затирая восстановленный токен авторизованной сессии.
         if (Session.uid(this) == null) Api.session(null, null, Session.device(this));
@@ -169,20 +171,30 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         if (surface == null || items.isEmpty() || !resumed) return;
         final Api.Video video = items.get(index);
         if (video.videoUrl.length() == 0) {
-            net.execute(new Runnable() {
-                public void run() {
-                    String error = null;
-                    try { Api.resolve(video); }
-                    catch (Exception e) { error = String.valueOf(e.getMessage()); }
-                    final String err = error;
-                    ui.post(new Runnable() {
-                        public void run() {
-                            if (isDestroyed() || items.get(index) != video) return;
-                            if (err == null) play(); else broken(err);
-                        }
-                    });
-                }
-            });
+            if (resolvingVideo == video) return;
+            resolvingVideo = video;
+            if (video.ownerUid != null && video.ownerUid.matches("\\d+") && video.postId.matches("\\d+")) {
+                OriginalSdkBridge.resolveProfileVideo(video.ownerUid, video.postId, new OriginalSdkBridge.VideoResult() {
+                    @Override public void onResult(final String url, final String error) {
+                        ui.post(new Runnable() {
+                            @Override public void run() {
+                                if (resolvingVideo == video) resolvingVideo = null;
+                                if (isDestroyed() || items.isEmpty() || items.get(index) != video) return;
+                                if (url != null && url.length() > 0) {
+                                    video.videoUrl = url;
+                                    Diag.add("Feed playback: original RPC supplied server MP4");
+                                    play();
+                                } else {
+                                    Diag.add("Feed original RPC did not return MP4: " + error);
+                                    resolveFallback(video, error);
+                                }
+                            }
+                        });
+                    }
+                });
+            } else {
+                resolveFallback(video, "No numeric owner UID in feed item");
+            }
             return;
         }
         final MediaPlayer p = new MediaPlayer();
@@ -213,6 +225,24 @@ public class FeedActivity extends Activity implements TextureView.SurfaceTexture
         } catch (Exception e) {
             broken("Плеер: " + e);
         }
+    }
+
+    private void resolveFallback(final Api.Video video, final String previousError) {
+        net.execute(new Runnable() {
+            public void run() {
+                String error = null;
+                try { Api.resolve(video); }
+                catch (Exception e) { error = String.valueOf(e.getMessage()); }
+                final String err = error;
+                ui.post(new Runnable() {
+                    public void run() {
+                        if (isDestroyed() || items.isEmpty() || items.get(index) != video) return;
+                        if (err == null) play();
+                        else broken((previousError == null ? "" : previousError + "\\n") + err);
+                    }
+                });
+            }
+        });
     }
 
     private void broken(String error) {
