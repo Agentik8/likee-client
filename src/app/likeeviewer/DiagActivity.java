@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.*;
 import java.util.*;
 
-import sg.bigo.sdk.exchangekey.SignUtil;
 
 public class DiagActivity extends Activity {
     private TextView log;
@@ -14,15 +13,13 @@ public class DiagActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setTitle("Диагностика");
+        OriginalSdkBridge.bind();
         Session.restore(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         final Button check = new Button(this);
         check.setText("Проверить связь с Likee");
         root.addView(check);
-        final Button signer = new Button(this);
-        signer.setText("Проверить оригинальный механизм подписи");
-        root.addView(signer);
         log = new TextView(this);
         log.setPadding(16, 16, 16, 16);
         log.setOnLongClickListener(new View.OnLongClickListener() {
@@ -45,48 +42,13 @@ public class DiagActivity extends Activity {
                 }.start();
             }
         });
-        signer.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                signer.setEnabled(false);
-                log.setText("Проверяю загрузку оригинальной native-библиотеки…");
-                new Thread(new Runnable() {
-                    public void run() {
-                        testSigner();
-                        runOnUiThread(new Runnable() {
-                            public void run() { signer.setEnabled(true); show(); }
-                        });
-                    }
-                }).start();
-            }
-        });
+
     }
 
     private void show() {
         log.setText("Долгий тап по тексту — скопировать всё.\n\n" + Diag.text());
     }
 
-    private void testSigner() {
-        Diag.add("=== ОРИГИНАЛЬНЫЙ SIGN2: проверка JNI");
-        try {
-            SignUtil.initialize(getApplicationContext(), false);
-            int version = SignUtil.getSignVersion();
-            int declaredLength = SignUtil.getSignLen();
-            byte[] probe = "LikeeViewer native signer self-test".getBytes("UTF-8");
-            byte[] modern = SignUtil.sign(probe);
-            String modernHex = SignUtil.toHex(modern);
-            Diag.add("SIGN2 HEX: chars=" + modernHex.length() + "; lowercase_hex=true; sample_check=" + "000f10ff".equals(SignUtil.toHex(new byte[] {0, 15, 16, -1})));
-            Diag.add("SIGN2 JNI OK: sign_ver=" + version
-                    + "; declared_len=" + declaredLength
-                    + "; mode=false; returned_bytes=" + modern.length);
-            SignUtil.setOldSignMode(true);
-            byte[] legacy = SignUtil.sign(probe);
-            Diag.add("SIGN2 JNI OK: mode=true; returned_bytes=" + legacy.length
-                    + "; wire_hex_chars=" + SignUtil.toHex(legacy).length());
-            Diag.add("SIGN2: подтверждено только локальное преобразование raw bytes -> lowercase hex; серверный вектор и токен ещё не проверены");
-        } catch (Throwable e) {
-            Diag.add("SIGN2 JNI FAIL: " + e.getClass().getName() + ": " + e.getMessage());
-        }
-    }
 
     private void test() {
         String country = Locale.getDefault().getCountry();
