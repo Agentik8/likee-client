@@ -2768,6 +2768,1154 @@ public final class x {
             Iterator it = arrayList2.iterat
 ~~~
 
+## sg/bigo/live/community/mediashare/personalpage/UserVideosListFragment.java
+~~~java
+package sg.bigo.live.community.mediashare.personalpage;
+
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Property;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.fragment.app.FragmentActivity;
+import androidx.lifecycle.r;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import com.yy.iheima.CompatBaseFragment;
+import com.yy.iheima.startup.MainActivity;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+import m.x.common.pdata.VideoPost;
+import org.jetbrains.annotations.NotNull;
+import s.b.p.a.statistic.ProfileDataConstructStatistic;
+import sg.bigo.core.eventbus.LocalBus;
+import sg.bigo.core.eventbus.v;
+import sg.bigo.core.eventbus.y;
+import sg.bigo.core.task.AppExecutors;
+import sg.bigo.core.task.TaskType;
+import sg.bigo.live.aidl.RoomStruct;
+import sg.bigo.live.bigostat.info.shortvideo.BigoVideoDetail;
+import sg.bigo.live.bigostat.info.shortvideo.topic.BigoVideoTopicAction;
+import sg.bigo.live.community.mediashare.detail.model.VideoDetailDataSource;
+import sg.bigo.live.community.mediashare.personalpage.UserVideosListFragment;
+import sg.bigo.live.community.mediashare.personalpage.UserVideosPagerAdapter;
+import sg.bigo.live.community.mediashare.personalpage.d;
+import sg.bigo.live.community.mediashare.personalpage.list.UserVideosListAdapterV2;
+import sg.bigo.live.community.mediashare.personalpage.list.y;
+import sg.bigo.live.community.mediashare.puller.j;
+import sg.bigo.live.community.mediashare.puller.s0;
+import sg.bigo.live.config.ABSettingsConsumer;
+import sg.bigo.live.dynamicfeature.effectone.EffectOneAABDownloadManagerKt;
+import sg.bigo.live.listreveal.RevealLivePage;
+import sg.bigo.live.listreveal.RevealLiveScheduler;
+import sg.bigo.live.main.vm.a;
+import sg.bigo.live.manager.video.frescocontrol.WebpCoverRecyclerView;
+import sg.bigo.live.produce.publish.i0;
+import sg.bigo.live.uid.Uid;
+import sg.bigo.live.user.UserProfileActivity;
+import sg.bigo.live.utils.LoginStateObserver;
+import sg.bigo.live.widget.WrappedGridLayoutManager;
+import video.like.C2433R;
+import video.like.bb6;
+import video.like.bkr;
+import video.like.boh;
+import video.like.c8m;
+import video.like.cw3;
+import video.like.cwj;
+import video.like.den;
+import video.like.dxm;
+import video.like.eei;
+import video.like.fwj;
+import video.like.g6r;
+import video.like.gle;
+import video.like.gn0;
+import video.like.hnr;
+import video.like.hrp;
+import video.like.ilo;
+import video.like.j76;
+import video.like.jpl;
+import video.like.k70;
+import video.like.kd9;
+import video.like.l6k;
+import video.like.m7r;
+import video.like.n4b;
+import video.like.n7k;
+import video.like.nsg;
+import video.like.o4e;
+import video.like.o7r;
+import video.like.od9;
+import video.like.of;
+import video.like.oj1;
+import video.like.p0g;
+import video.like.pkp;
+import video.like.qkq;
+import video.like.r14;
+import video.like.u4b;
+import video.like.ueb;
+import video.like.ul2;
+import video.like.uzd;
+import video.like.ve;
+import video.like.veb;
+import video.like.wzd;
+import video.like.y0d;
+
+/* loaded from: classes7.dex */
+public abstract class UserVideosListFragment extends CompatBaseFragment<oj1> implements View.OnClickListener, VideoDetailDataSource.y, y.z, SwipeRefreshLayout.a, s0.b, LoginStateObserver.z {
+    protected static final String ARGS_KEY_TAB_TYPE = "args_key_tab_type";
+    protected static final String ARGS_KEY_UID = "args_key_uid";
+    protected static final String ARGS_KEY_VIDEO_CHOOSE = "args_key_video_choose";
+    protected static final String CAN_SHOW_PROMOTE_TIP = "can_show_promote_tip";
+    protected static final String KEY_IS_IN_PROFILE_TAB = "key_is_in_profile_tab";
+    protected static final String SHOW_RECOMMEND = "show_recommend";
+    protected static final String SHOW_SUPERFOLLOW_ENTRANCE = "show_superfollow_entrance";
+    private static final int SPACE_IN_PROFILE = 8;
+    private static final int SPACE_NOT_PROFILE = 1;
+    public static final String STATISTIC = "statistic";
+    protected static final String USE_PROMOTE_TIP_INSTEAD = "use_promote_tip_instead";
+    protected static final String VERSION = "version";
+    protected ul2 caseHelper;
+    protected ConstraintLayout mContainer;
+    private GridLayoutManager mLayoutManager;
+    protected ueb mListAdapter;
+    protected boolean mNewVersion;
+    private cwj mPageScrollStatHelper;
+    private fwj mPageStayStatHelper;
+    protected n4b mProfileHandle;
+    protected WebpCoverRecyclerView mRecyclerView;
+    private SwipeRefreshLayout mRefreshLayout;
+    protected boolean mResultReturn;
+    private RevealLiveScheduler mRevealLiveScheduler;
+    protected ProfileDataConstructStatistic mStatistic;
+    private sg.bigo.core.eventbus.v mStickyEventManager;
+    int mTabType;
+    protected boolean mUsePromoteTipInstead;
+    protected VideoDetailDataSource mUserVideoDataSource;
+    private qkq mVideoChooseViewModel;
+    protected j<VideoPost> mVideoPuller;
+    private hnr<VideoPost> mVisibleListItemFinder;
+    String searchId;
+    private final String TAG = getClass().getSimpleName();
+    protected boolean mCanShowPromoteTip = true;
+    protected boolean isInProfileTab = false;
+    private boolean hasJustWatchPostAnimated = false;
+    protected Uid mUid = Uid.invalidUid();
+    protected boolean isAllLoaded = false;
+    protected boolean allowPullUp = false;
+    private boolean isShown = false;
+    private boolean firstResume = true;
+    private final b mPullerChangedListener = new b();
+    private boolean isVideoChoose = false;
+    private LoginStateObserver mLoginObserver = null;
+    private boolean refreshWhenResume = false;
+    private final Runnable mMarkPageStayTask = new a();
+    private boolean mFirstLoad = true;
+
+    final class a implements Runnable {
+        a() {
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            UserVideosListFragment userVideosListFragment = UserVideosListFragment.this;
+            ueb uebVar = userVideosListFragment.mListAdapter;
+            if (uebVar == null || veb.z(uebVar).getItemCount() <= 0) {
+                return;
+            }
+            userVideosListFragment.mPageStayStatHelper.z();
+        }
+    }
+
+    private class b extends s0.a<VideoPost> {
+        b() {
+        }
+
+        @Override // sg.bigo.live.community.mediashare.puller.s0.a, sg.bigo.live.community.mediashare.puller.s0.u
+        public final void onVideoItemLoad(boolean z, List<VideoPost> list, boolean z2, boolean z3) {
+            super.onVideoItemLoad(z, list, z2, z3);
+            UserVideosListFragment userVideosListFragment = UserVideosListFragment.this;
+            if (userVideosListFragment.mVisibleListItemFinder != null) {
+                userVideosListFragment.mVisibleListItemFinder.y();
+            }
+        }
+
+        @Override // sg.bigo.live.community.mediashare.puller.s0.a
+        public final void z(int i, boolean z) {
+            UserVideosListFragment.this.onVideoItemsChangedCallBack(z, i);
+        }
+    }
+
+    final class u implements hnr.y<VideoPost> {
+        final /* synthetic */ RecyclerView.Adapter z;
+
+        u(RecyclerView.Adapter adapter) {
+            this.z = adapter;
+        }
+
+        @Override // video.like.hnr.y
+        public final VideoPost getItem(int i) {
+            Object mo652getItem = UserVideosListFragment.this.mListAdapter.mo652getItem(i);
+            if (mo652getItem instanceof y.d) {
+                return ((y.d) mo652getItem).y();
+            }
+            if (mo652getItem instanceof VideoPost) {
+                return (VideoPost) mo652getItem;
+            }
+            return null;
+        }
+
+        @Override // video.like.hnr.y
+        public final int getSize() {
+            return this.z.getItemCount();
+        }
+    }
+
+    final class v extends RecyclerView.m {
+        v() {
+        }
+
+        @Override // androidx.recyclerview.widget.RecyclerView.m
+        public final void u(@NotNull RecyclerView recyclerView, int i, int i2) {
+            UserVideosListFragment userVideosListFragment = UserVideosListFragment.this;
+            int i3 = userVideosListFragment.mTabType;
+            if (i3 == 0) {
+                l6k.h();
+                if (userVideosListFragment.allowPullUp && i2 <= 0 && userVideosListFragment.isTopShow()) {
+                    userVideosListFragment.onPullUpLoadMore();
+                }
+                userVideosListFragment.doJustWatchAnimationAndBroadcastIfNeed();
+            } else if (i3 == 1) {
+                l6k.b();
+            }
+            bb6.y(i2);
+            userVideosListFragment.mPageScrollStatHelper.w();
+            if (!userVideosListFragment.isAllLoaded && i2 >= 0 && userVideosListFragment.isBottomShow() && userVideosListFragment.mVideoPuller.u()) {
+                userVideosListFragment.onLoadMore();
+            }
+        }
+
+        @Override // androidx.recyclerview.widget.RecyclerView.m
+        public final void v(@NotNull RecyclerView recyclerView, int i) {
+            UserVideosListFragment userVideosListFragment = UserVideosListFragment.this;
+            userVideosListFragment.mVisibleListItemFinder.y();
+            if (i == 0) {
+                userVideosListFragment.mListAdapter.V(false);
+                int i2 = userVideosListFragment.mTabType;
+                if (i2 == 0) {
+                    l6k.g();
+                } else if (i2 == 1) {
+                    l6k.a();
+                }
+            } else {
+                userVideosListFragment.mListAdapter.V(true);
+            }
+            if (i != 0) {
+                userVideosListFragment.mPageStayStatHelper.y();
+                if (i == 1) {
+                    userVideosListFragment.mPageScrollStatHelper.u();
+                    return;
+                }
+                return;
+            }
+            userVideosListFragment.mPageStayStatHelper.z();
+            userVideosListFragment.mPageScrollStatHelper.a();
+            if (userVideosListFragment.mTabType == 0) {
+                l6k.g();
+            } else {
+                l6k.a();
+            }
+        }
+    }
+
+    final class w implements WebpCoverRecyclerView.z {
+        w() {
+        }
+
+        @Override // sg.bigo.live.manager.video.frescocontrol.WebpCoverRecyclerView.z
+        public final void y() {
+            if (UserVideosListFragment.this.mTabType == 0) {
+                l6k.f();
+            } else {
+                l6k.u();
+            }
+        }
+    }
+
+    final class x extends GridLayoutManager.y {
+        x() {
+        }
+
+        @Override // androidx.recyclerview.widget.GridLayoutManager.y
+        public final int getSpanSize(int i) {
+            ueb uebVar = UserVideosListFragment.this.mListAdapter;
+            if (uebVar instanceof d) {
+                switch (((d) uebVar).getItemViewType(i)) {
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                        return 3;
+                    default:
+                        return 1;
+                }
+            }
+            if (uebVar instanceof UserVideosListAdapterV2) {
+                Object m584getItem = ((UserVideosListAdapterV2) uebVar).m584getItem(i);
+                if ((m584getItem instanceof y.C0867y) || (m584getItem instanceof y.c) || (m584getItem instanceof y.u) || (m584getItem instanceof y.z) || (m584getItem instanceof y.w) || (m584getItem instanceof y.a)) {
+                    return 3;
+                }
+            }
+            return 1;
+        }
+    }
+
+    final class y implements Function0<Unit> {
+        final /* synthetic */ UserVideosListAdapterV2 z;
+
+        y(UserVideosListAdapterV2 userVideosListAdapterV2) {
+            this.z = userVideosListAdapterV2;
+        }
+
+        @Override // kotlin.jvm.functions.Function0
+        public final Unit invoke() {
+            this.z.z0(UserVideosListFragment.this.mVideoChooseViewModel);
+            return null;
+        }
+    }
+
+    final class z extends RecyclerView.c {
+        z() {
+        }
+
+        @Override // androidx.recyclerview.widget.RecyclerView.c
+        public final void onItemRangeRemoved(int i, int i2) {
+            super.onItemRangeRemoved(i, i2);
+            UserVideosListFragment.this.updateEmptyViewState();
+        }
+    }
+
+    private RecyclerView.Adapter asRecyclerAdapter() {
+        return (RecyclerView.Adapter) this.mListAdapter;
+    }
+
+    public static Bundle buildArguments(Uid uid, int i, String str, @Nullable ProfileDataConstructStatistic profileDataConstructStatistic, boolean z2, boolean z3) {
+        Bundle bundle = new Bundle(3);
+        bundle.putParcelable(ARGS_KEY_UID, uid);
+        bundle.putInt(ARGS_KEY_TAB_TYPE, i);
+        if (profileDataConstructStatistic != null) {
+            bundle.putParcelable(STATISTIC, profileDataConstructStatistic.clone());
+        }
+        bundle.putString(BigoVideoTopicAction.KEY_SEARCH_ID, str);
+        bundle.putBoolean(SHOW_SUPERFOLLOW_ENTRANCE, z2);
+        bundle.putBoolean("key_is_in_profile_tab", z3);
+        return bundle;
+    }
+
+    public static Bundle buildArgumentsV2(Uid uid, int i, String str, boolean z2, boolean z3, ProfileDataConstructStatistic profileDataConstructStatistic, boolean z4, boolean z5, boolean z6) {
+        Bundle bundle = new Bundle(3);
+        bundle.putParcelable(ARGS_KEY_UID, uid);
+        bundle.putInt(ARGS_KEY_TAB_TYPE, i);
+        bundle.putBoolean("version", true);
+        if (profileDataConstructStatistic != null) {
+            bundle.putParcelable(STATISTIC, profileDataConstructStatistic.clone());
+        }
+        bundle.putBoolean(USE_PROMOTE_TIP_INSTEAD, z2);
+        bundle.putBoolean(SHOW_RECOMMEND, z3);
+        bundle.putString(BigoVideoTopicAction.KEY_SEARCH_ID, str);
+        bundle.putBoolean(CAN_SHOW_PROMOTE_TIP, z4);
+        bundle.putBoolean(SHOW_SUPERFOLLOW_ENTRANCE, z5);
+        bundle.putBoolean("key_is_in_profile_tab", z6);
+        return bundle;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void doJustWatchAnimationAndBroadcastIfNeed() {
+        if (this.hasJustWatchPostAnimated || (getActivity() instanceof MainActivity)) {
+            return;
+        }
+        judgeJustWatchAnimationAndBroadcast();
+    }
+
+    private int getEmptyMarginTop() {
+        return getActivity() instanceof UserVideosActivity ? eei.c(gn0.w()) / 7 : eei.v(40);
+    }
+
+    private long getJustWatchedPostId() {
+        Intent intent;
+        Serializable serializableExtra;
+        FragmentActivity activity = getActivity();
+        if (activity == null || (intent = activity.getIntent()) == null || (serializableExtra = intent.getSerializableExtra("from_video_detail")) == null) {
+            return 0L;
+        }
+        return ((BigoVideoDetail) serializableExtra).post_id;
+    }
+
+    private void initDataSource() {
+        if (this.mUserVideoDataSource == null) {
+            this.mUserVideoDataSource = VideoDetailDataSource.o(VideoDetailDataSource.P(), 23);
+            j<VideoPost> initPuller = initPuller();
+            this.mVideoPuller = initPuller;
+            initPuller.x(this.mPullerChangedListener);
+        }
+        this.mUserVideoDataSource.c(this);
+    }
+
+    private ueb initListAdapterV2(FragmentActivity fragmentActivity, int i, int i2, long j) {
+        u4b v2 = dxm.v();
+        byte b2 = ((fragmentActivity instanceof UserProfileActivity) || (fragmentActivity instanceof MainActivity)) ? (byte) 2 : (byte) 1;
+        short s2 = (short) ((i - (i2 * 4)) * 0.44444445f);
+        final UserVideosListAdapterV2 userVideosListAdapterV2 = new UserVideosListAdapterV2(fragmentActivity, this.mTabType, this.mUid, this.mRevealLiveScheduler, this.mRecyclerView);
+        if (v2 != null) {
+            userVideosListAdapterV2.c0(y.a.class, v2.u());
+            userVideosListAdapterV2.c0(y.z.class, v2.b());
+        }
+        userVideosListAdapterV2.c0(y.C0867y.class, new r14(new Function0() { // from class: video.like.olq
+            @Override // kotlin.jvm.functions.Function0
+            public final Object invoke() {
+                Unit lambda$initListAdapterV2$1;
+                lambda$initListAdapterV2$1 = UserVideosListFragment.this.lambda$initListAdapterV2$1(userVideosListAdapterV2);
+                return lambda$initListAdapterV2$1;
+            }
+        }));
+        userVideosListAdapterV2.c0(y.c.class, new ilo(new Function0() { // from class: video.like.plq
+            @Override // kotlin.jvm.functions.Function0
+            public final Object invoke() {
+                Unit lambda$initListAdapterV2$2;
+                lambda$initListAdapterV2$2 = UserVideosListFragment.this.lambda$initListAdapterV2$2(userVideosListAdapterV2);
+                return lambda$initListAdapterV2$2;
+            }
+        }));
+        if (v2 != null) {
+            userVideosListAdapterV2.c0(y.w.class, v2.e(new Function0() { // from class: video.like.qlq
+                @Override // kotlin.jvm.functions.Function0
+                public final Object invoke() {
+                    Unit lambda$initListAdapterV2$3;
+                    lambda$initListAdapterV2$3 = UserVideosListFragment.this.lambda$initListAdapterV2$3(userVideosListAdapterV2);
+                    return lambda$initListAdapterV2$3;
+                }
+            }));
+        }
+        userVideosListAdapterV2.c0(y.u.class, new nsg(new Function0() { // from class: video.like.rlq
+            @Override // kotlin.jvm.functions.Function0
+            public final Object invoke() {
+                Unit lambda$initListAdapterV2$4;
+                lambda$initListAdapterV2$4 = UserVideosListFragment.this.lambda$initListAdapterV2$4(userVideosListAdapterV2);
+                return lambda$initListAdapterV2$4;
+            }
+        }));
+        userVideosListAdapterV2.c0(y.b.class, new jpl(this.isInProfileTab, s2));
+        userVideosListAdapterV2.c0(y.x.class, new j76(this.isInProfileTab, b2, s2));
+        userVideosListAdapterV2.c0(y.v.class, new gle(this.isInProfileTab, this.mRevealLiveScheduler, s2, new Function0() { // from class: video.like.slq
+            @Override // kotlin.jvm.functions.Function0
+            public final Object invoke() {
+                Unit lambda$initListAdapterV2$5;
+                lambda$initListAdapterV2$5 = UserVideosListFragment.this.lambda$initListAdapterV2$5();
+                return lambda$initListAdapterV2$5;
+            }
+        }));
+        userVideosListAdapterV2.c0(y.d.class, new g6r(fragmentActivity, new PorterDuffColorFilter(-1895825408, PorterDuff.Mode.SRC_ATOP), this.mTabType, this.mUid, this.mUserVideoDataSource.n(), this.searchId, this.isInProfileTab, j, this.isVideoChoose, this.mVideoChooseViewModel, b2, s2, userVideosListAdapterV2.isScrolling(), new y(userVideosListAdapterV2)));
+        return userVideosListAdapterV2;
+    }
+
+    private void initRecyclerView(@NonNull WebpCoverRecyclerView webpCoverRecyclerView, @NonNull RecyclerView.Adapter adapter) {
+        WrappedGridLayoutManager wrappedGridLayoutManager = new WrappedGridLayoutManager(getActivity(), 3);
+        this.mLayoutManager = wrappedGridLayoutManager;
+        wrappedGridLayoutManager.setOrientation(1);
+        this.mLayoutManager.I(new x());
+        webpCoverRecyclerView.setLayoutManager(this.mLayoutManager);
+        webpCoverRecyclerView.setOnCoverDetachListener(new w());
+        webpCoverRecyclerView.addOnScrollListener(new v());
+        if (this.isInProfileTab) {
+            webpCoverRecyclerView.addItemDecoration(new od9((byte) 3, (byte) eei.v(8), true, true));
+        } else {
+            webpCoverRecyclerView.addItemDecoration(new od9((byte) 3, (byte) eei.v(1), false));
+        }
+        webpCoverRecyclerView.setAdapter(adapter);
+        webpCoverRecyclerView.setHasFixedSize(true);
+        this.mVisibleListItemFinder = new hnr<>(webpCoverRecyclerView, new kd9(this.mLayoutManager), new u(adapter), 0.9f);
+    }
+
+    private void initRevealLive() {
+        RevealLiveScheduler revealLiveScheduler = new RevealLiveScheduler(RevealLivePage.PROFILE, this.mRecyclerView, getViewLifecycleOwner());
+        this.mRevealLiveScheduler = revealLiveScheduler;
+        revealLiveScheduler.H(new Function0() { // from class: video.like.tlq
+            @Override // kotlin.jvm.functions.Function0
+            public final Object invoke() {
+                Boolean lambda$initRevealLive$6;
+                lambda$initRevealLive$6 = UserVideosListFragment.this.lambda$initRevealLive$6();
+                return lambda$initRevealLive$6;
+            }
+        });
+        this.mRevealLiveScheduler.I(new ve(this));
+    }
+
+    private void judgeJustWatchAnimationAndBroadcast() {
+        GridLayoutManager gridLayoutManager = this.mLayoutManager;
+        if (gridLayoutManager == null || this.mRecyclerView == null || this.mListAdapter == null) {
+            return;
+        }
+        int findFirstVisibleItemPosition = gridLayoutManager.findFirstVisibleItemPosition();
+        int findLastVisibleItemPosition = this.mLayoutManager.findLastVisibleItemPosition();
+        if (this.mStatistic != null && findFirstVisibleItemPosition == 0 && findLastVisibleItemPosition > 0) {
+            this.mStatistic.reportUserProfileFirstVideoListProcessAction(m7r.z, m7r.y, m7r.f15999x, m7r.w, SystemClock.elapsedRealtime());
+            m7r.y = 0L;
+            m7r.f15999x = 0L;
+            m7r.w = 0L;
+        }
+        for (int i = findFirstVisibleItemPosition; i <= findLastVisibleItemPosition; i++) {
+            RecyclerView.d0 findViewHolderForAdapterPosition = this.mRecyclerView.findViewHolderForAdapterPosition(i);
+            if (findViewHolderForAdapterPosition instanceof d.c) {
+                d.c cVar = (d.c) findViewHolderForAdapterPosition;
+                Object mo652getItem = this.mListAdapter.mo652getItem(i);
+                if (!(mo652getItem instanceof VideoPost)) {
+                    continue;
+                } else if (((VideoPost) mo652getItem).z == getJustWatchedPostId()) {
+                    Rect rect = new Rect();
+                    findViewHolderForAdapterPosition.itemView.getGlobalVisibleRect(rect);
+                    Rect rect2 = new Rect();
+                    this.mRecyclerView.getGlobalVisibleRect(rect2);
+                    int i2 = c8m.u().heightPixels;
+                    if (rect.top >= rect2.top && rect.bottom <= i2) {
+                        ((LocalBus) sg.bigo.core.eventbus.z.y()).w(null, "video.like.action.JUST_WATCH_PROFILE_POST");
+                        ObjectAnimator duration = ObjectAnimator.ofPropertyValuesHolder(cVar.itemView, PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 1.0f, 1.15f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 1.0f, 1.15f, 1.0f)).setDuration(400L);
+                        cVar.E = duration;
+                        duration.start();
+                        this.hasJustWatchPostAnimated = true;
+                        return;
+                    }
+                } else {
+                    ObjectAnimator objectAnimator = cVar.E;
+                    if (objectAnimator != null) {
+                        objectAnimator.cancel();
+                        cVar.E = null;
+                    }
+                }
+            } else if (findViewHolderForAdapterPosition instanceof o7r) {
+                o7r o7rVar = (o7r) findViewHolderForAdapterPosition;
+                Object mo652getItem2 = this.mListAdapter.mo652getItem(i);
+                if (!(mo652getItem2 instanceof y.d)) {
+                    continue;
+                } else if (((y.d) mo652getItem2).y().z == getJustWatchedPostId()) {
+                    Rect rect3 = new Rect();
+                    findViewHolderForAdapterPosition.itemView.getGlobalVisibleRect(rect3);
+                    Rect rect4 = new Rect();
+                    this.mRecyclerView.getGlobalVisibleRect(rect4);
+                    int i3 = c8m.u().heightPixels;
+                    if (rect3.top >= rect4.top && rect3.bottom <= i3) {
+                        ((LocalBus) sg.bigo.core.eventbus.z.y()).w(null, "video.like.action.JUST_WATCH_PROFILE_POST");
+                        ObjectAnimator duration2 = ObjectAnimator.ofPropertyValuesHolder(o7rVar.itemView, PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 1.0f, 1.15f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 1.0f, 1.15f, 1.0f)).setDuration(400L);
+                        o7rVar.N = duration2;
+                        duration2.start();
+                        this.hasJustWatchPostAnimated = true;
+                        return;
+                    }
+                } else {
+                    ObjectAnimator objectAnimator2 = o7rVar.N;
+                    if (objectAnimator2 != null) {
+                        objectAnimator2.cancel();
+                        o7rVar.N = null;
+                    }
+                }
+            } else {
+                continue;
+            }
+        }
+        if (this.hasJustWatchPostAnimated || findFirstVisibleItemPosition != 0 || findLastVisibleItemPosition <= 0) {
+            return;
+        }
+        ((LocalBus) sg.bigo.core.eventbus.z.y()).w(null, "video.like.action.SHOULD_SHOW_JUST_WATCH_BTN");
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Unit lambda$initListAdapterV2$1(UserVideosListAdapterV2 userVideosListAdapterV2) {
+        hrp.z(this.TAG, "CreatorVerifyEntranceHolder onClicked");
+        sg.bigo.live.pref.z.A().D5.a(true);
+        userVideosListAdapterV2.getClass();
+        UserVideosListAdapterV2.y0(userVideosListAdapterV2, true, null, 2);
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Unit lambda$initListAdapterV2$2(UserVideosListAdapterV2 userVideosListAdapterV2) {
+        hrp.z(this.TAG, "SuperFollowSetHeadHolder onCloseClicked");
+        sg.bigo.live.pref.z.A().b4.a(false);
+        userVideosListAdapterV2.getClass();
+        UserVideosListAdapterV2.y0(userVideosListAdapterV2, true, null, 2);
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Unit lambda$initListAdapterV2$3(UserVideosListAdapterV2 userVideosListAdapterV2) {
+        hrp.z(this.TAG, "InspirationTopicGuideEntranceHolder onClicked");
+        userVideosListAdapterV2.x0().b(null);
+        UserVideosListAdapterV2.y0(userVideosListAdapterV2, true, null, 2);
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public Unit lambda$initListAdapterV2$4(UserVideosListAdapterV2 userVideosListAdapterV2) {
+        hrp.z(this.TAG, "MonetizationAdEntranceHolder onClicked");
+        sg.bigo.live.pref.z.A().c4.a(false);
+        userVideosListAdapterV2.getClass();
+        UserVideosListAdapterV2.y0(userVideosListAdapterV2, true, null, 2);
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ Unit lambda$initListAdapterV2$5() {
+        n4b n4bVar = this.mProfileHandle;
+        if (n4bVar == null) {
+            return null;
+        }
+        n4bVar.h0();
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ Boolean lambda$initRevealLive$6() {
+        ueb uebVar;
+        return Boolean.valueOf(isResumed() && this.mListAdapter.P() && ABSettingsConsumer.B1() && (uebVar = this.mListAdapter) != null && !uebVar.q());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ RoomStruct lambda$initRevealLive$7(int i) {
+        return this.mListAdapter.F(i);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ Unit lambda$onCreateView$0() {
+        n4b n4bVar = this.mProfileHandle;
+        if (n4bVar != null) {
+            n4bVar.h0();
+        }
+        return Unit.z;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onViewCreated$10(UserVideosPagerAdapter.TabType tabType) {
+        if (tabType.getValue() == this.mTabType) {
+            onRefresh();
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onViewCreated$11(UserVideosPagerAdapter.TabType tabType) {
+        if (tabType.getValue() == this.mTabType) {
+            this.mRecyclerView.scrollToPosition(0);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ Unit lambda$setupCaseHelper$8() {
+        onRefresh();
+        return Unit.z;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ Unit lambda$setupCaseHelper$9() {
+        byte b2;
+        int i;
+        if (getActivity() instanceof UserVideosActivity) {
+            b2 = 4;
+            i = 3;
+        } else {
+            b2 = 7;
+            i = 9;
+        }
+        sg.bigo.live.bigostat.info.shortvideo.y.C(Byte.valueOf(b2), "record_source");
+        boolean z2 = false;
+        sg.bigo.live.bigostat.info.shortvideo.y.C(0, "bottom_tab");
+        if (i0.z().checkPublishing()) {
+            pkp.z(C2433R.string.ef9, 0);
+            return Unit.z;
+        }
+        if (cw3.w()) {
+            Activity v2 = gn0.v();
+            if (k70.v() != null && k70.v().C() && !EffectOneAABDownloadManagerKt.z().u()) {
+                z2 = true;
+            }
+            y0d.O(i, 5, v2, z2);
+        } else {
+            y0d.D(getContext(), i, b2, null, null);
+        }
+        return Unit.z;
+    }
+
+    private void markPageStayDelay() {
+        this.mUIHandler.removeCallbacks(this.mMarkPageStayTask);
+        this.mUIHandler.postDelayed(this.mMarkPageStayTask, 100L);
+    }
+
+    private void onPresentStateChanged(boolean z2) {
+        this.isShown = z2;
+        if (z2) {
+            markPageStayDelay();
+        } else {
+            this.mPageStayStatHelper.y();
+        }
+    }
+
+    private void setVideoChoose(Bundle bundle) {
+        this.isVideoChoose = bundle.getBoolean(ARGS_KEY_VIDEO_CHOOSE);
+        FragmentActivity activity = getActivity();
+        if (!this.isVideoChoose || activity == null) {
+            return;
+        }
+        this.mVideoChooseViewModel = (qkq) r.y(activity, null).z(qkq.class);
+    }
+
+    public j<VideoPost> getPuller() {
+        return this.mVideoPuller;
+    }
+
+    protected void hideEmptyView() {
+        this.mRecyclerView.setVisibility(0);
+        ul2 ul2Var = this.caseHelper;
+        if (ul2Var != null) {
+            ul2Var.hide();
+        }
+    }
+
+    protected abstract void initArguments(Bundle bundle);
+
+    protected abstract void initOnCreateView(View view);
+
+    protected abstract j<VideoPost> initPuller();
+
+    protected boolean isBottomShow() {
+        return this.mLayoutManager.getChildCount() > 0 && this.mLayoutManager.getItemCount() - this.mLayoutManager.findLastVisibleItemPosition() < 10;
+    }
+
+    protected boolean isTopShow() {
+        return this.mLayoutManager.findFirstVisibleItemPosition() == 0;
+    }
+
+    protected ProfileDataConstructStatistic.RequestType loadState(boolean z2) {
+        return !z2 ? ProfileDataConstructStatistic.RequestType.LoadMore : this.mFirstLoad ? ProfileDataConstructStatistic.RequestType.FirstLoad : ProfileDataConstructStatistic.RequestType.Refresh;
+    }
+
+    public void onBusEvent(String str, @Nullable Bundle bundle) {
+        if (!this.isShown) {
+            if (this.mStickyEventManager == null) {
+                this.mStickyEventManager = new sg.bigo.core.eventbus.v();
+            }
+            sg.bigo.core.eventbus.v vVar = this.mStickyEventManager;
+            synchronized (vVar) {
+                vVar.z.add(new v.z(str, bundle));
+            }
+            return;
+        }
+        if ("video.like.action.NOTIFY_KANKAN_VIDEO_DELETED".equals(str)) {
+            if (bundle == null) {
+                return;
+            }
+            this.mVideoPuller.d0(bundle.getLong("key_video_id", 0L));
+            return;
+        }
+        if ("video.like.action.NOTIFY_KANKAN_VIDEO_PRIVATE_CHANGED".equals(str)) {
+            if (bundle == null) {
+                return;
+            }
+            this.mVideoPuller.i0(bundle.getLong("key_video_id", 0L));
+            return;
+        }
+        if ("action_set_top_video".equals(str) || "action_cancel_top_video".equals(str)) {
+            onRefresh();
+        } else if ("video.like.action.SYNC_USER_INFO".equals(str)) {
+            onRefresh();
+        }
+    }
+
+    @Override // android.view.View.OnClickListener
+    public void onClick(View view) {
+        if (view.getId() == C2433R.id.tv_simple_record_rightnow) {
+            boolean z2 = false;
+            if (i0.z().checkPublishing()) {
+                showToast(C2433R.string.ef9, 0);
+                return;
+            }
+            if (getActivity() instanceof UserVideosActivity) {
+                sg.bigo.live.bigostat.info.shortvideo.y.C((byte) 4, "record_source");
+                sg.bigo.live.bigostat.info.shortvideo.y.C(0, "bottom_tab");
+                if (i0.z().checkPublishing()) {
+                    pkp.z(C2433R.string.ef9, 0);
+                    return;
+                } else {
+                    y0d.D(getContext(), 3, (byte) 4, null, null);
+                    return;
+                }
+            }
+            sg.bigo.live.bigostat.info.shortvideo.y.C((byte) 7, "record_source");
+            sg.bigo.live.bigostat.info.shortvideo.y.C(0, "bottom_tab");
+            if (i0.z().checkPublishing()) {
+                pkp.z(C2433R.string.ef9, 0);
+                return;
+            }
+            if (!cw3.w()) {
+                y0d.D(getContext(), 9, (byte) 7, null, null);
+                return;
+            }
+            Activity v2 = gn0.v();
+            if (k70.v() != null && k70.v().C() && !EffectOneAABDownloadManagerKt.z().u()) {
+                z2 = true;
+            }
+            y0d.O(9, 5, v2, z2);
+        }
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Bundle arguments = getArguments();
+        if (arguments != null) {
+            this.mUid = (Uid) arguments.getParcelable(ARGS_KEY_UID);
+            this.mTabType = arguments.getInt(ARGS_KEY_TAB_TYPE);
+            this.searchId = arguments.getString(BigoVideoTopicAction.KEY_SEARCH_ID);
+            this.mNewVersion = arguments.getBoolean("version", false);
+            ProfileDataConstructStatistic profileDataConstructStatistic = (ProfileDataConstructStatistic) arguments.getParcelable(STATISTIC);
+            this.mStatistic = profileDataConstructStatistic;
+            if (profileDataConstructStatistic == null && bundle != null) {
+                this.mStatistic = (ProfileDataConstructStatistic) bundle.getParcelable(STATISTIC);
+            }
+            this.mUsePromoteTipInstead = arguments.getBoolean(USE_PROMOTE_TIP_INSTEAD);
+            setCanShowPromoteTip(Boolean.valueOf(arguments.getBoolean(CAN_SHOW_PROMOTE_TIP)));
+            this.isInProfileTab = arguments.getBoolean("key_is_in_profile_tab", false);
+            setVideoChoose(arguments);
+            initArguments(arguments);
+        }
+        initDataSource();
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+        View inflate = layoutInflater.inflate(C2433R.layout.abc, viewGroup, false);
+        this.mRefreshLayout = (SwipeRefreshLayout) inflate.findViewById(C2433R.id.refresh_layout);
+        this.mRecyclerView = (WebpCoverRecyclerView) inflate.findViewById(C2433R.id.recycler_view);
+        this.mContainer = (ConstraintLayout) inflate.findViewById(C2433R.id.normal_container);
+        this.mRefreshLayout.setEnabled(false);
+        this.mRefreshLayout.setOverScrollMode(2);
+        long justWatchedPostId = getJustWatchedPostId();
+        int e = getActivity() != null ? getActivity().getResources().getDisplayMetrics().widthPixels : eei.e(getContext());
+        initRevealLive();
+        int v2 = eei.v(1);
+        if (this.isInProfileTab) {
+            v2 = eei.v(8);
+        }
+        int i = v2;
+        FragmentActivity activity = getActivity();
+        if (!ABSettingsConsumer.M2() || activity == null) {
+            this.mListAdapter = new d(getActivity(), this.mTabType, this.mUid, this.mUserVideoDataSource.n(), (short) ((e - (i * 4)) * 0.44444445f), this.searchId, justWatchedPostId, this.isVideoChoose, this.mVideoChooseViewModel, this.mRevealLiveScheduler, this.isInProfileTab);
+        } else {
+            ueb uebVar = this.mListAdapter;
+            if (uebVar == null || uebVar.getUid().longValue() != this.mUid.longValue()) {
+                this.mListAdapter = initListAdapterV2(activity, e, i, justWatchedPostId);
+            }
+        }
+        this.mListAdapter.k(new n7k(this, 2));
+        veb.z(this.mListAdapter).registerAdapterDataObserver(new z());
+        this.mLoginObserver = new LoginStateObserver(this, this);
+        initRecyclerView(this.mRecyclerView, veb.z(this.mListAdapter));
+        setupCaseHelper();
+        initOnCreateView(inflate);
+        if (this.firstResume && (this instanceof UserPostVideosListFragment) && ABSettingsConsumer.L2()) {
+            m7r.y = SystemClock.elapsedRealtime();
+            onRefresh();
+        }
+        this.mPageStayStatHelper = new fwj(this.mRecyclerView, new o4e(this.mLayoutManager), this.mListAdapter.h(), "personal_list");
+        this.mPageScrollStatHelper = new cwj(this.mRecyclerView, new o4e(this.mLayoutManager), this.mListAdapter.h(), "personal_list");
+        return inflate;
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public void onDestroy() {
+        this.mVideoPuller.b0(this.mPullerChangedListener);
+        this.mVideoPuller.o0();
+        this.mUserVideoDataSource.Z(this);
+        VideoDetailDataSource.Y(this.mUserVideoDataSource.n());
+        ((LocalBus) sg.bigo.core.eventbus.z.y()).u(this);
+        LoginStateObserver loginStateObserver = this.mLoginObserver;
+        if (loginStateObserver != null) {
+            loginStateObserver.x();
+        }
+        super.onDestroy();
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public void onDestroyView() {
+        super.onDestroyView();
+        this.mUIHandler.removeCallbacks(this.mMarkPageStayTask);
+        SwipeRefreshLayout swipeRefreshLayout = this.mRefreshLayout;
+        if (swipeRefreshLayout != null) {
+            swipeRefreshLayout.setOnRefreshListener(null);
+        }
+        WebpCoverRecyclerView webpCoverRecyclerView = this.mRecyclerView;
+        if (webpCoverRecyclerView != null) {
+            webpCoverRecyclerView.clearOnScrollListeners();
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.detail.model.VideoDetailDataSource.y
+    public void onItemIndexChange(int i, int i2, int i3) {
+        WebpCoverRecyclerView webpCoverRecyclerView = this.mRecyclerView;
+        if (webpCoverRecyclerView != null) {
+            webpCoverRecyclerView.smoothScrollToPosition(i3);
+        }
+    }
+
+    protected void onLoadMore() {
+        if (this.mStatistic != null && !this.mVideoPuller.s()) {
+            this.mStatistic.reportListRequestStart(828189, ProfileDataConstructStatistic.RequestType.LoadMore, tabTypeOf());
+        }
+        this.mVideoPuller.Z(false, this);
+    }
+
+    public void onLoginStateChanged(int i) {
+        if (i == 2) {
+            this.refreshWhenResume = true;
+        }
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public void onPause() {
+        super.onPause();
+        onPresentStateChanged(false);
+    }
+
+    protected void onPullUpLoadMore() {
+    }
+
+    public void onRefresh() {
+        if (isAdded()) {
+            getContext();
+            if (!boh.z()) {
+                showEmptyView(2);
+                return;
+            }
+            if (this.mStatistic != null && !this.mVideoPuller.s()) {
+                this.mStatistic.reportListRequestStart(828189, loadState(true), tabTypeOf());
+            }
+            this.mVideoPuller.Z(true, this);
+        }
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public void onResume() {
+        sg.bigo.core.eventbus.v vVar;
+        super.onResume();
+        if (this.mUid.isMyself()) {
+            int i = this.mTabType;
+            if (i == 0) {
+                bkr.w().j("v02");
+            } else if (i == 6) {
+                bkr.w().j("v21");
+            } else if (i == 7) {
+                bkr.w().j("v23");
+            } else {
+                bkr.w().j("v04");
+            }
+        } else {
+            int i2 = this.mTabType;
+            if (i2 == 0) {
+                bkr.w().j("v03");
+            } else if (i2 == 6) {
+                bkr.w().j("v22");
+            } else {
+                bkr.w().j("v15");
+            }
+        }
+        onPresentStateChanged(true);
+        if (!this.firstResume && (vVar = this.mStickyEventManager) != null && !vVar.z.isEmpty()) {
+            sg.bigo.core.eventbus.v vVar2 = this.mStickyEventManager;
+            synchronized (vVar2) {
+                try {
+                    Iterator<v.z> it = vVar2.z.iterator();
+                    while (it.hasNext()) {
+                        v.z next = it.next();
+                        onBusEvent(next.z, next.y);
+                    }
+                    vVar2.z.clear();
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+        if (this.firstResume) {
+            this.firstResume = false;
+            if ((!(this instanceof UserPostVideosListFragment) && ABSettingsConsumer.L2()) || !ABSettingsConsumer.L2()) {
+                if (!ABSettingsConsumer.L2()) {
+                    m7r.y = SystemClock.elapsedRealtime();
+                }
+                onRefresh();
+            }
+        }
+        if (this.refreshWhenResume) {
+            this.refreshWhenResume = false;
+            onRefresh();
+        }
+    }
+
+    @Override // androidx.fragment.app.Fragment
+    public void onSaveInstanceState(@NonNull Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        bundle.putParcelable(STATISTIC, this.mStatistic);
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment, androidx.fragment.app.Fragment
+    public void onStop() {
+        super.onStop();
+        this.mPageStayStatHelper.y();
+    }
+
+    protected abstract void onVideoItemsChangedCallBack(boolean z2, int i);
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0.b
+    public void onVideoPullFailure(int i, boolean z2) {
+        ProfileDataConstructStatistic profileDataConstructStatistic = this.mStatistic;
+        if (profileDataConstructStatistic != null) {
+            profileDataConstructStatistic.reportListRequestFail(828189, i, loadState(z2), tabTypeOf());
+        }
+        if (isAdded()) {
+            showToast(C2433R.string.cyy, 0);
+            showEmptyView(i);
+        }
+    }
+
+    public void onVideoPullSuccess(boolean z2, int i) {
+        ProfileDataConstructStatistic profileDataConstructStatistic = this.mStatistic;
+        if (profileDataConstructStatistic != null) {
+            profileDataConstructStatistic.reportListRequestSuccess(828189, loadState(z2), tabTypeOf(), i);
+        }
+        if (isAdded()) {
+            this.mFirstLoad = false;
+            if (isUIAccessible()) {
+                n4b n4bVar = this.mProfileHandle;
+                if (n4bVar != null) {
+                    n4bVar.i0((z2 && this.mTabType == 0 && ABSettingsConsumer.L2()) ? -1 : this.mTabType);
+                } else if (getActivity() instanceof UserVideosActivity) {
+                    UserVideosActivity userVideosActivity = (UserVideosActivity) getActivity();
+                    int i2 = this.mTabType;
+                    userVideosActivity.getClass();
+                    AppExecutors.g().d(TaskType.BACKGROUND, 0L, new sg.bigo.live.community.mediashare.personalpage.a(userVideosActivity, i2));
+                }
+            }
+            j<VideoPost> jVar = this.mVideoPuller;
+            this.isAllLoaded = (jVar == null || jVar.u()) ? false : true;
+            String str = this.TAG;
+            StringBuilder sb = new StringBuilder("newIsAllLoaded:");
+            sb.append(this.isAllLoaded);
+            sb.append(", oldIsAllLoaded:");
+            of.y(sb, i == 0, str);
+            this.mResultReturn = true;
+            updateEmptyViewState();
+        }
+    }
+
+    public /* bridge */ /* synthetic */ void onVideoPullSuccess(boolean z2, int i, boolean z3) {
+    }
+
+    @Override // androidx.fragment.app.Fragment
+    public void onViewCreated(@NonNull View view, @Nullable Bundle bundle) {
+        super.onViewCreated(view, bundle);
+        FragmentActivity activity = getActivity();
+        if (activity instanceof MainActivity) {
+            p0g z2 = a.z.z(activity);
+            z2.V2().observe(getViewLifecycleOwner(), new uzd(this, 1));
+            z2.Vd().observe(getViewLifecycleOwner(), new wzd(this, 4));
+        }
+    }
+
+    @Override // com.yy.iheima.CompatBaseFragment
+    protected void onYYCreate() {
+        super.onYYCreate();
+        this.mRefreshLayout.setOnRefreshListener(this);
+        if (this.mUid.isMyself()) {
+            ((LocalBus) sg.bigo.core.eventbus.z.y()).x(this, "video.like.action.NOTIFY_KANKAN_VIDEO_DELETED", "video.like.action.NOTIFY_KANKAN_VIDEO_PUBLISH", "video.like.action.NOTIFY_KANKAN_ATLAS_PUBLISH", "video.like.action.NOTIFY_KANKAN_VIDEO_LIKE_CHANGED", "video.like.action.NOTIFY_KANKAN_VIDEO_PRIVATE_CHANGED", "action_set_top_video", "action_cancel_top_video", ".action.NOTIFY_USER_OWNER_COLLECTION_CHANGE", ".action.NOTIFY_COLLECTION_DELETE");
+        } else {
+            ((LocalBus) sg.bigo.core.eventbus.z.y()).x(this, "video.like.action.NOTIFY_ADD_FOLLOW", "video.like.action.NOTIFY_ADD_FOLLOW_REQUESTED", "video.like.action.NOTIFY_DELETE_FOLLOW", "video.like.action.SYNC_USER_INFO");
+        }
+    }
+
+    public void refreshWhenResume() {
+        this.refreshWhenResume = true;
+    }
+
+    public void setCanShowPromoteTip(Boolean bool) {
+        this.mCanShowPromoteTip = bool.booleanValue();
+    }
+
+    public void setProfileHandle(n4b n4bVar) {
+        this.mProfileHandle = n4bVar;
+    }
+
+    protected void setupCaseHelper() {
+        ul2.z zVar = new ul2.z(this.mContainer, getContext());
+        zVar.g(new Function0() { // from class: video.like.nlq
+            @Override // kotlin.jvm.functions.Function0
+            public final Object invoke() {
+                Unit lambda$setupCaseHelper$8;
+                lambda$setupCaseHelper$8 = UserVideosListFragment.this.lambda$setupCaseHelper$8();
+                return lambda$setupCaseHelper$8;
+            }
+        });
+        zVar.c(getEmptyMarginTop());
+        zVar.y(C2433R.color.ayj);
+        ul2 z2 = zVar.z();
+        this.caseHelper = z2;
+        z2.m(new den(this, 1));
+    }
+
+    public void showAccountDeletedView() {
+        ul2 ul2Var;
+        if (!isAdded() || (ul2Var = this.caseHelper) == null) {
+            return;
+        }
+        ul2Var.s(0);
+        this.caseHelper.r(0);
+        this.caseHelper.o(0);
+        showEmptyView(14);
+    }
+
+    public void showBlockEmptyView() {
+        ul2 ul2Var;
+        if (!isAdded() || (ul2Var = this.caseHelper) == null) {
+            return;
+        }
+        ul2Var.s(C2433R.string.p2);
+        this.caseHelper.r(0);
+        this.caseHelper.t(16);
+        this.caseHelper.o(0);
+        showEmptyView(14);
+    }
+
+    public void showEmptyView(int i) {
+        this.mRecyclerView.setVisibility(8);
+    }
+
+    protected ProfileDataConstructStatistic.TabType tabTypeOf() {
+        int i = this.mTabType;
+        return i == 1 ? ProfileDataConstructStatistic.TabType.Like : i == 6 ? ProfileDataConstructStatistic.TabType.SuperFollow : ProfileDataConstructStatistic.TabType.Video;
+    }
+
+    protected abstract void updateEmptyViewState();
+}
+
+~~~
+
 ## sg/bigo/live/community/mediashare/personalpage/UserLikeVideosListFragment.java
 ~~~java
 package sg.bigo.live.community.mediashare.personalpage;
@@ -3082,6 +4230,1037 @@ public final class g0 extends j<VideoPost> {
 
 ~~~
 
+## sg/bigo/live/community/mediashare/puller/i0.java
+~~~java
+package sg.bigo.live.community.mediashare.puller;
+
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import m.x.common.pdata.VideoPost;
+import sg.bigo.live.community.mediashare.puller.s0;
+import sg.bigo.live.config.ABSettingsConsumer;
+import sg.bigo.live.config.ABSettingsDelegate;
+import sg.bigo.live.uid.Uid;
+import video.like.b0d;
+import video.like.gh6;
+import video.like.gpn;
+import video.like.hrp;
+import video.like.khq;
+import video.like.ll2;
+import video.like.qdp;
+import video.like.u7e;
+import video.like.vy7;
+
+/* loaded from: classes7.dex */
+public final class i0 extends j<VideoPost> {
+    public static final /* synthetic */ int A = 0;
+    private long j;
+    private long k;
+    private int n;
+    private String q;
+
+    /* renamed from: r, reason: collision with root package name */
+    private String f7693r;
+
+    /* renamed from: s, reason: collision with root package name */
+    @Nullable
+    private String f7694s;
+
+    @Nullable
+    private VideoPost t;
+    private boolean l = false;
+
+    /* renamed from: m, reason: collision with root package name */
+    @NonNull
+    private Uid f7692m = Uid.invalidUid();
+    private final ArrayList o = new ArrayList();
+    private boolean p = false;
+
+    final class z implements b0d {
+        final /* synthetic */ long v;
+        final /* synthetic */ boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ s0.b f7695x;
+        final /* synthetic */ boolean y;
+        final /* synthetic */ boolean z;
+
+        z(boolean z, boolean z2, s0.b bVar, boolean z3, long j) {
+            this.z = z;
+            this.y = z2;
+            this.f7695x = bVar;
+            this.w = z3;
+            this.v = j;
+        }
+
+        @Override // video.like.b0d
+        public final void y(int i) {
+            i0.this.P(i, this.f7695x, this.y);
+        }
+
+        @Override // video.like.b0d
+        public final void z(byte b, ArrayList arrayList, HashMap hashMap) {
+            boolean z = !"1".equals(hashMap.get("is_end"));
+            i0 i0Var = i0.this;
+            i0Var.b = z;
+            String str = (String) hashMap.get("reserve");
+            boolean z2 = this.z;
+            if (z2 && "list_end".equals(str)) {
+                i0Var.p = true;
+            }
+            boolean z3 = this.y;
+            boolean z4 = !z3 && z2;
+            if (z4 && i0Var.p) {
+                arrayList.addAll(0, i0Var.o);
+            } else if (i0Var.f7694s != null) {
+                i0.E0(i0Var, arrayList);
+            }
+            if (z2) {
+                i0Var.f7693r = str;
+            } else {
+                i0Var.q = str;
+            }
+            String str2 = (String) hashMap.get("constructing_list");
+            if (str2 != null && str2.equals("1")) {
+                qdp.y(new h0());
+            }
+            boolean y = u7e.y(arrayList);
+            s0.b bVar = this.f7695x;
+            if (y) {
+                if (z3 && b == 0) {
+                    i0Var.p0(true, arrayList, false, false);
+                    khq.w().m(i0Var.f7692m, arrayList);
+                }
+                i0Var.U(0, bVar, z3);
+                return;
+            }
+            if (!this.w) {
+                Iterator it = arrayList.iterator();
+                while (it.hasNext()) {
+                    VideoPost videoPost = (VideoPost) it.next();
+                    if (videoPost.e0() && !videoPost.y.isMyself()) {
+                        int i = i0.A;
+                        hrp.u("i0", "filter anonymity post " + videoPost.z);
+                        it.remove();
+                    }
+                }
+            }
+            i0Var.q0(arrayList, z3);
+            String str3 = (String) hashMap.get("next_postid");
+            if (!u7e.y(arrayList)) {
+                if (z2) {
+                    i0Var.k = ((VideoPost) arrayList.get(0)).z;
+                    if (!TextUtils.isEmpty(str3)) {
+                        try {
+                            i0Var.k = Long.parseLong(str3);
+                        } catch (Exception unused) {
+                            int i2 = i0.A;
+                            hrp.x("i0", "parseNextPostId exception!");
+                        }
+                    }
+                    if (i0Var.t != null) {
+                        if (this.v == i0Var.t.z) {
+                            arrayList.add(i0Var.t);
+                        }
+                    }
+                } else {
+                    i0Var.j = ((VideoPost) ll2.z(1, arrayList)).z;
+                    if (!TextUtils.isEmpty(str3)) {
+                        try {
+                            i0Var.j = Long.parseLong(str3);
+                        } catch (Exception unused2) {
+                            int i3 = i0.A;
+                            hrp.x("i0", "parseNextPostId exception!");
+                        }
+                    }
+                }
+                Iterator it2 = arrayList.iterator();
+                while (it2.hasNext()) {
+                    VideoPost videoPost2 = (VideoPost) it2.next();
+                    if (videoPost2.D0()) {
+                        i0Var.o.add(videoPost2);
+                        i0Var.n++;
+                    }
+                }
+            }
+            i0Var.p0(z3, arrayList, false, z4);
+            if (z3 && b == 0) {
+                khq.w().m(i0Var.f7692m, arrayList);
+            }
+            i0Var.U(arrayList.size(), bVar, z3);
+        }
+    }
+
+    static void E0(i0 i0Var, ArrayList arrayList) {
+        i0Var.getClass();
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            VideoPost videoPost = (VideoPost) it.next();
+            if (videoPost != null) {
+                Iterator it2 = i0Var.o.iterator();
+                while (it2.hasNext()) {
+                    if (((VideoPost) it2.next()).z == videoPost.z) {
+                        it.remove();
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void A() {
+    }
+
+    @Nullable
+    public final String F0() {
+        return this.f7694s;
+    }
+
+    public final int G0() {
+        return this.n;
+    }
+
+    public final void H0(List<gpn> list) {
+        ArrayList arrayList = new ArrayList();
+        for (gpn gpnVar : list) {
+            VideoSimpleItem videoSimpleItem = new VideoSimpleItem();
+            videoSimpleItem.readFromProto(gpnVar, false);
+            arrayList.add(videoSimpleItem.toVideoPost());
+        }
+        q0(arrayList, true);
+        q(arrayList);
+    }
+
+    public final boolean I0() {
+        return this.p;
+    }
+
+    public final void J0() {
+        this.l = true;
+    }
+
+    public final void K0(@Nullable VideoPost videoPost, String str) {
+        this.f7694s = str;
+        this.t = videoPost;
+        if (videoPost != null) {
+            if ("1".equals(str)) {
+                this.k = videoPost.z;
+            } else {
+                this.j = videoPost.z;
+            }
+        }
+    }
+
+    public final void L0(@NonNull Uid uid) {
+        gh6.f(uid, "uid == null");
+        this.f7692m = uid;
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    protected final <R> void c(boolean z2, R r2, @Nullable s0.b bVar) {
+        d(z2, bVar);
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    protected final void d(boolean z2, @Nullable s0.b bVar) {
+        String str = null;
+        if (z2) {
+            if (this.f7694s == null) {
+                this.j = 0L;
+                this.k = 0L;
+                this.o.clear();
+                this.p = false;
+            }
+            this.n = 0;
+            this.q = null;
+            this.f7693r = null;
+        }
+        try {
+            boolean isMyself = this.f7692m.isMyself();
+            String profileRecommendStrategy = ABSettingsDelegate.INSTANCE.getProfileRecommendStrategy();
+            if (!isMyself && profileRecommendStrategy != null && profileRecommendStrategy.equals("1")) {
+                str = "ab_a";
+            }
+            String str2 = str;
+            vy7.z.getClass();
+            vy7.z.u();
+            boolean equals = "1".equals(this.f7694s);
+            long j = equals ? this.k : this.j;
+            String str3 = equals ? this.f7693r : this.q;
+            sg.bigo.live.manager.video.x.W(z2 && ABSettingsConsumer.L2(), this.f7692m, (byte) 0, this.l, equals ? 12 : 30, j, str2, str3, this.f7694s, new z(equals, z2, bVar, isMyself, j));
+        } catch (Exception unused) {
+            P(9, bVar, z2);
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.j, sg.bigo.live.community.mediashare.puller.s0
+    protected final void g0() {
+        super.g0();
+        this.j = 0L;
+        this.f7692m = Uid.invalidUid();
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void h0() {
+    }
+}
+
+~~~
+
+## sg/bigo/live/community/mediashare/puller/s0.java
+~~~java
+package sg.bigo.live.community.mediashare.puller;
+
+import android.util.SparseArray;
+import androidx.annotation.CallSuper;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
+import java.security.InvalidParameterException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import sg.bigo.live.community.mediashare.detail.flowtab.FeedbackRefreshManagerKt;
+import sg.bigo.live.community.mediashare.detail.recommend.RepostFeedPuller;
+import sg.bigo.live.community.mediashare.staggeredgridview.MediaShareFoundFragment;
+import sg.bigo.live.user.profile.favorite.video.FavouriteVideoPuller;
+import sg.bigo.live.user.profile.repost.RepostVideoPuller;
+import video.like.a2r;
+import video.like.g4e;
+import video.like.ofb;
+import video.like.qdp;
+import video.like.u7e;
+import video.like.vbs;
+import video.like.x0a;
+
+/* loaded from: classes7.dex */
+public abstract class s0<T> {
+    private static SparseArray<s0> g = new SparseArray<>();
+    public static final /* synthetic */ int h = 0;
+    protected boolean d;
+    protected a2r z;
+    protected int y = -1;
+
+    /* renamed from: x, reason: collision with root package name */
+    protected int f7712x = 0;
+    protected final ArrayList<T> w = new ArrayList<>();
+    private boolean v = false;
+    private boolean u = false;
+    protected boolean b = true;
+    final HashSet<b> c = new HashSet<>();
+    private ArrayList<u<T>> f = new ArrayList<>();
+
+    public static abstract class a<T> implements u<T> {
+        @Override // sg.bigo.live.community.mediashare.puller.s0.u
+        public void onVideoItemContentChange(@NonNull List<T> list) {
+            z(1, false);
+        }
+
+        @Override // sg.bigo.live.community.mediashare.puller.s0.u
+        public final void onVideoItemInsert(@NonNull T t, int i) {
+            z(1, false);
+        }
+
+        @Override // sg.bigo.live.community.mediashare.puller.s0.u
+        public final void onVideoItemInsertAtFirst(@NonNull List<T> list, int i) {
+        }
+
+        @Override // sg.bigo.live.community.mediashare.puller.s0.u
+        public void onVideoItemLoad(boolean z, List<T> list, boolean z2, boolean z3) {
+            z(list.size(), z);
+        }
+
+        @Override // sg.bigo.live.community.mediashare.puller.s0.u
+        public final void onVideoItemRemove(@NonNull T t) {
+            z(1, false);
+        }
+
+        public abstract void z(int i, boolean z);
+    }
+
+    public interface b {
+        void onVideoPullFailure(int i, boolean z);
+
+        void onVideoPullSuccess(boolean z, int i);
+
+        void onVideoPullSuccess(boolean z, int i, boolean z2);
+    }
+
+    public interface u<T> {
+        void onVideoItemContentChange(@NonNull List<T> list);
+
+        void onVideoItemInsert(@NonNull T t, int i);
+
+        void onVideoItemInsertAtFirst(@NonNull List<T> list, int i);
+
+        void onVideoItemLoad(boolean z, @NonNull List<T> list, boolean z2, boolean z3);
+
+        void onVideoItemRemove(@NonNull T t);
+
+        void onVideoItemsRemove(@NonNull List<T> list);
+
+        void onVideoItemsReplaced(int i, @NonNull T t, @NonNull T t2);
+    }
+
+    public interface v<T> extends u<T> {
+    }
+
+    final class w implements Runnable {
+        final /* synthetic */ ArrayList y;
+        final /* synthetic */ ArrayList z;
+
+        w(ArrayList arrayList, ArrayList arrayList2) {
+            this.z = arrayList;
+            this.y = arrayList2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            Iterator it = this.z.iterator();
+            while (it.hasNext()) {
+                u uVar = (u) it.next();
+                if (uVar != null) {
+                    uVar.onVideoItemContentChange(this.y);
+                }
+            }
+        }
+    }
+
+    final class x implements Runnable {
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ s0 f7713x;
+        final /* synthetic */ boolean y;
+        final /* synthetic */ int z;
+
+        x(int i, s0 s0Var, boolean z) {
+            this.f7713x = s0Var;
+            this.z = i;
+            this.y = z;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            synchronized (this.f7713x.c) {
+                try {
+                    Iterator<b> it = this.f7713x.c.iterator();
+                    while (it.hasNext()) {
+                        it.next().onVideoPullFailure(this.z, this.y);
+                    }
+                    this.f7713x.c.clear();
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+    }
+
+    final class y implements Runnable {
+        final /* synthetic */ boolean w;
+
+        /* renamed from: x, reason: collision with root package name */
+        final /* synthetic */ int f7714x;
+        final /* synthetic */ boolean y;
+        final /* synthetic */ b z;
+
+        y(b bVar, boolean z, int i, boolean z2) {
+            this.z = bVar;
+            this.y = z;
+            this.f7714x = i;
+            this.w = z2;
+        }
+
+        @Override // java.lang.Runnable
+        public final void run() {
+            this.z.onVideoPullSuccess(this.y, this.f7714x, this.w);
+        }
+    }
+
+    final class z implements Runnable {
+        final /* synthetic */ Object y;
+        final /* synthetic */ ArrayList z;
+
+        z(ArrayList arrayList, Object obj) {
+            this.z = arrayList;
+            this.y = obj;
+        }
+
+        /* JADX WARN: Multi-variable type inference failed */
+        @Override // java.lang.Runnable
+        public final void run() {
+            Iterator it = this.z.iterator();
+            while (it.hasNext()) {
+                u uVar = (u) it.next();
+                if (uVar != 0) {
+                    uVar.onVideoItemRemove(this.y);
+                }
+            }
+        }
+    }
+
+    s0() {
+    }
+
+    public static synchronized void a0(int i) {
+        synchronized (s0.class) {
+            g.remove(i);
+        }
+    }
+
+    public static synchronized s0 f(int i) {
+        s0 h2;
+        synchronized (s0.class) {
+            h2 = h(i);
+        }
+        return h2;
+    }
+
+    public static synchronized s0 g(int i, int i2) {
+        synchronized (s0.class) {
+            try {
+                SparseArray<s0> sparseArray = g;
+                s0 s0Var = sparseArray.get(i);
+                if (s0Var != null) {
+                    return s0Var;
+                }
+                if (i2 == 11) {
+                    s0Var = new m0(true);
+                    s0Var.v = true;
+                } else if (i2 == 34) {
+                    s0Var = new d0();
+                    s0Var.v = true;
+                } else if (i2 == 38) {
+                    s0Var = new HotSpotPolyPuller();
+                } else if (i2 == 42) {
+                    s0Var = new c0();
+                    s0Var.v = true;
+                } else if (i2 == 31) {
+                    s0Var = new sg.bigo.live.community.mediashare.puller.x();
+                } else if (i2 != 32) {
+                    switch (i2) {
+                        case 21:
+                            s0Var = new a0();
+                            s0Var.v = true;
+                            break;
+                        case 22:
+                            s0Var = new t();
+                            s0Var.v = true;
+                            break;
+                        case 23:
+                            s0Var = new i0();
+                            s0Var.v = true;
+                            break;
+                        case 24:
+                            s0Var = new e0();
+                            s0Var.v = true;
+                            break;
+                        case 25:
+                            s0Var = new b0();
+                            s0Var.v = true;
+                            break;
+                        case 26:
+                            s0Var = new sg.bigo.live.community.mediashare.puller.u();
+                            break;
+                        case 27:
+                            s0Var = new i();
+                            s0Var.v = true;
+                            break;
+                        case 28:
+                            s0Var = new i();
+                            s0Var.v = true;
+                            break;
+                        case 29:
+                            s0Var = new f(true);
+                            s0Var.v = true;
+                            break;
+                        default:
+                            switch (i2) {
+                                case 45:
+                                    s0Var = new g0();
+                                    break;
+                                case 46:
+                                    s0Var = new FavouriteVideoPuller();
+                                    break;
+                                case 47:
+                                    s0Var = new CollectionVideoPuller();
+                                    s0Var.v = true;
+                                    break;
+                                case 48:
+                                    s0Var = new PoiTopicPuller();
+                                    s0Var.v = true;
+                                    break;
+                                case 49:
+                                    ofb y2 = g4e.y();
+                                    if (y2 != null) {
+                                        s0Var = (s0) y2.z();
+                                        s0Var.v = true;
+                                        break;
+                                    }
+                                    break;
+                                case 50:
+                                    s0Var = new RepostVideoPuller();
+                                    break;
+                                case 51:
+                                    s0Var = new RepostFeedPuller();
+                                    break;
+                                default:
+                                    throw new IllegalStateException("Unknown puller type: " + i2);
+                            }
+                    }
+                } else {
+                    s0Var = new a1();
+                }
+                sparseArray.put(i, s0Var);
+                return s0Var;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    public static synchronized s0 h(int i) {
+        s0 rVar;
+        synchronized (s0.class) {
+            try {
+                if (i < 0 || i >= 20) {
+                    throw new InvalidParameterException("unknown unique type " + i);
+                }
+                SparseArray<s0> sparseArray = g;
+                s0 s0Var = sparseArray.get(i);
+                if (s0Var != null) {
+                    return s0Var;
+                }
+                if (i == 1 || i == 5) {
+                    rVar = new r();
+                } else if (i == 2) {
+                    rVar = new f(false);
+                } else if (i == 3) {
+                    rVar = new NearByPuller(0);
+                } else if (i == 4) {
+                    rVar = new NearByPuller(1);
+                } else if (i == 7) {
+                    rVar = new x0a(false);
+                } else if (i == 8) {
+                    rVar = new h();
+                } else if (i == 9) {
+                    rVar = new sg.bigo.live.community.mediashare.puller.v();
+                } else if (i == 10) {
+                    rVar = new sg.bigo.live.community.mediashare.puller.y();
+                } else if (i == 11) {
+                    rVar = new m0(false);
+                } else {
+                    if (i != 47) {
+                        throw new IllegalStateException("Unknown unique puller id: " + i);
+                    }
+                    rVar = new CollectionVideoPuller();
+                }
+                sparseArray.put(i, rVar);
+                return rVar;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    public static String l() {
+        long j = 0;
+        int i = 0;
+        while (true) {
+            try {
+                if (i >= g.size()) {
+                    break;
+                }
+                j += r3.valueAt(i).w.size();
+                i++;
+            } catch (Exception unused) {
+            }
+        }
+        return String.valueOf(j);
+    }
+
+    public abstract void A();
+
+    public final void B(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.o(l.longValue());
+            }
+        }
+    }
+
+    public final void C(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.p(l.longValue());
+            }
+        }
+    }
+
+    public final void D(int i, Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.q(i, l.longValue());
+            }
+        }
+    }
+
+    public void E(long j) {
+    }
+
+    public final void F(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.r(l.longValue());
+            }
+        }
+    }
+
+    public final void G(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.s(l.longValue());
+            }
+        }
+    }
+
+    public final void H(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.t(l.longValue());
+            }
+        }
+    }
+
+    public void I(long j) {
+    }
+
+    public void J(long j) {
+    }
+
+    public final void K(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.E(l.longValue());
+            }
+        }
+    }
+
+    public final void L(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.F(l.longValue());
+            }
+        }
+    }
+
+    public void M(long j) {
+    }
+
+    public final void N(Long l) {
+        if (this.z != null) {
+            synchronized (this.w) {
+                this.z.G(l.longValue());
+            }
+        }
+    }
+
+    protected final void O(@NonNull T t) {
+        ArrayList<u<T>> arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList(1);
+        arrayList2.add(t);
+        qdp.w(new w(new ArrayList(arrayList), arrayList2));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public final void P(int i, b bVar, boolean z2) {
+        this.u = false;
+        R(i, z2);
+        if (bVar == null) {
+            return;
+        }
+        qdp.w(new t0(i, bVar, z2));
+    }
+
+    protected final void Q(int i, @NonNull Object obj) {
+        ArrayList<u<T>> arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        qdp.w(new y0(i, obj, new ArrayList(arrayList)));
+    }
+
+    protected final void R(int i, boolean z2) {
+        qdp.w(new x(i, this, z2));
+    }
+
+    @CallSuper
+    protected void S(int i, boolean z2) {
+        qdp.w(new v0(i, this, z2));
+    }
+
+    protected final void T(@NonNull T t) {
+        ArrayList<u<T>> arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        qdp.w(new z(new ArrayList(arrayList), t));
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public final void U(int i, b bVar, boolean z2) {
+        this.u = false;
+        S(i, z2);
+        if (bVar == null) {
+            return;
+        }
+        qdp.w(new u0(i, bVar, z2));
+    }
+
+    protected final void V(b bVar, boolean z2, int i, boolean z3) {
+        this.u = false;
+        qdp.w(new w0(this, z2, i, z3));
+        if (bVar == null) {
+            return;
+        }
+        qdp.w(new y(bVar, z2, i, z3));
+    }
+
+    protected final void W(@NonNull List list, boolean z2, boolean z3) {
+        ArrayList<u<T>> arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        qdp.w(new x0(this, new ArrayList(arrayList), z2, list, z3));
+    }
+
+    public void X(boolean z2, @Nullable b bVar) {
+        Z(z2, bVar);
+    }
+
+    public <R> boolean Y(final boolean z2, final R r2, @Nullable final b bVar) {
+        if (!this.u) {
+            this.u = true;
+            vbs.d0(new Runnable() { // from class: sg.bigo.live.community.mediashare.puller.q0
+                @Override // java.lang.Runnable
+                public final void run() {
+                    s0.this.c(z2, r2, bVar);
+                }
+            });
+            return true;
+        }
+        if (bVar == null) {
+            return false;
+        }
+        synchronized (this.c) {
+            this.c.add(bVar);
+        }
+        return false;
+    }
+
+    public final boolean Z(final boolean z2, @Nullable final b bVar) {
+        if (!this.u) {
+            this.u = true;
+            vbs.d0(new Runnable() { // from class: sg.bigo.live.community.mediashare.puller.p0
+                @Override // java.lang.Runnable
+                public final void run() {
+                    s0.this.d(z2, bVar);
+                }
+            });
+            return true;
+        }
+        if (bVar == null) {
+            return false;
+        }
+        synchronized (this.c) {
+            this.c.add(bVar);
+        }
+        return false;
+    }
+
+    public final void a() {
+        this.f.clear();
+        this.c.clear();
+    }
+
+    public abstract void b(long j);
+
+    public final void b0(u uVar) {
+        this.f.remove(uVar);
+    }
+
+    protected abstract <R> void c(boolean z2, @Nullable R r2, @Nullable b bVar);
+
+    public final void c0(sg.bigo.live.community.mediashare.detail.model.y yVar) {
+        synchronized (this.c) {
+            this.c.remove(yVar);
+        }
+    }
+
+    protected abstract void d(boolean z2, @Nullable b bVar);
+
+    public abstract void d0(long j);
+
+    public final void e() {
+        g0();
+    }
+
+    public void e0(int i) {
+    }
+
+    public void f0(long j, VideoSimpleItem videoSimpleItem, int i) {
+    }
+
+    @CallSuper
+    protected void g0() {
+        this.w.clear();
+    }
+
+    public abstract void h0();
+
+    public List<Long> i() {
+        return null;
+    }
+
+    public abstract void i0(long j);
+
+    public final ArrayList j() {
+        return this.w;
+    }
+
+    public abstract void j0(int i, long j);
+
+    public final int k() {
+        return this.f7712x;
+    }
+
+    public abstract void k0(int i, long j, long j2, long j3);
+
+    public final void l0(a2r a2rVar) {
+        this.z = a2rVar;
+    }
+
+    public final int m() {
+        return this.w.size();
+    }
+
+    public abstract void m0(long j, long j2);
+
+    public ArrayList n() {
+        ArrayList arrayList;
+        synchronized (this.w) {
+            arrayList = new ArrayList(this.w);
+        }
+        return arrayList;
+    }
+
+    public abstract void n0(int i, long j);
+
+    public abstract void o(VideoSimpleItem videoSimpleItem);
+
+    public final boolean o0() {
+        if (!this.v || !u7e.y(this.f)) {
+            return false;
+        }
+        g0();
+        return true;
+    }
+
+    public abstract void p(VideoSimpleItem videoSimpleItem);
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0040 A[Catch: all -> 0x0011, TryCatch #0 {all -> 0x0011, blocks: (B:28:0x0006, B:11:0x0040, B:12:0x004b, B:25:0x0046, B:5:0x0013, B:7:0x0017, B:9:0x001f, B:26:0x0039), top: B:27:0x0006 }] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0046 A[Catch: all -> 0x0011, TryCatch #0 {all -> 0x0011, blocks: (B:28:0x0006, B:11:0x0040, B:12:0x004b, B:25:0x0046, B:5:0x0013, B:7:0x0017, B:9:0x001f, B:26:0x0039), top: B:27:0x0006 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void p0(boolean z2, List list, boolean z3, boolean z4) {
+        synchronized (this.w) {
+            if (!z2) {
+                try {
+                    if (FeedbackRefreshManagerKt.z().x()) {
+                    }
+                    if (z4) {
+                        this.w.addAll(list);
+                    } else {
+                        this.w.addAll(0, list);
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+            int i = this.y;
+            if (i < 0 || i >= this.w.size()) {
+                this.w.clear();
+            } else {
+                ArrayList arrayList = new ArrayList(this.w.subList(0, this.y + 1));
+                this.w.clear();
+                this.w.addAll(arrayList);
+            }
+            if (z4) {
+            }
+        }
+        if (this.y >= 0) {
+            W(this.w, z2, z3);
+        } else {
+            W(list, z2, z3);
+        }
+        this.y = -1;
+    }
+
+    protected final void q(ArrayList arrayList) {
+        synchronized (this.w) {
+            this.w.clear();
+            this.w.addAll(0, arrayList);
+        }
+        ArrayList<u<T>> arrayList2 = this.f;
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        qdp.w(new r0(new ArrayList(arrayList2), arrayList));
+    }
+
+    public final boolean r() {
+        return u7e.y(this.w);
+    }
+
+    public final boolean s() {
+        return this.u;
+    }
+
+    public abstract boolean t();
+
+    public boolean u() {
+        return this.b;
+    }
+
+    public abstract void v(long j);
+
+    public final void w(MediaShareFoundFragment mediaShareFoundFragment) {
+        synchronized (this.c) {
+            this.c.add(mediaShareFoundFragment);
+        }
+    }
+
+    public final void x(u uVar) {
+        ArrayList<u<T>> arrayList = this.f;
+        if (arrayList.contains(uVar)) {
+            return;
+        }
+        arrayList.add(uVar);
+    }
+}
+
+~~~
+
 ## sg/bigo/live/community/mediashare/puller/e0.java
 ~~~java
 package sg.bigo.live.community.mediashare.puller;
@@ -3233,6 +5412,150 @@ public final class e0 extends j<VideoPost> implements l.z<VideoPost> {
     public final void x0(@NotNull Uid uid) {
         gh6.f(uid, "uid can not be null");
         this.k = uid;
+    }
+}
+
+~~~
+
+## sg/bigo/live/community/mediashare/puller/j.java
+~~~java
+package sg.bigo.live.community.mediashare.puller;
+
+import androidx.annotation.CallSuper;
+import com.yy.sdk.module.videocommunity.data.VideoSimpleItem;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import m.x.common.pdata.VideoPost;
+
+/* loaded from: classes7.dex */
+public abstract class j<T extends VideoPost> extends s0<T> {
+    private final HashSet i = new HashSet();
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void b(long j) {
+        Iterator it = this.w.iterator();
+        while (it.hasNext()) {
+            VideoPost videoPost = (VideoPost) it.next();
+            if (videoPost != null && videoPost.z == j) {
+                it.remove();
+            }
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void d0(long j) {
+        Iterator it = this.w.iterator();
+        while (it.hasNext()) {
+            VideoPost videoPost = (VideoPost) it.next();
+            if (videoPost != null && videoPost.z == j) {
+                it.remove();
+                T(videoPost);
+            }
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    @CallSuper
+    protected void g0() {
+        super.g0();
+        this.i.clear();
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void i0(long j) {
+        Iterator it = this.w.iterator();
+        VideoPost videoPost = null;
+        while (it.hasNext()) {
+            VideoPost videoPost2 = (VideoPost) it.next();
+            if (videoPost2 != null && videoPost2.z == j) {
+                videoPost2.D = (byte) 0;
+                videoPost = videoPost2;
+            }
+        }
+        if (videoPost != null) {
+            O(videoPost);
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void j0(int i, long j) {
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void k0(int i, long j, long j2, long j3) {
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void m0(long j, long j2) {
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void n0(int i, long j) {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void o(VideoSimpleItem videoSimpleItem) {
+        VideoPost videoPost = (VideoPost) videoSimpleItem;
+        ArrayList<T> arrayList = this.w;
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            if (((VideoPost) it.next()).z == videoPost.z) {
+                return;
+            }
+        }
+        this.i.add(Long.valueOf(videoPost.z));
+        arrayList.add(0, videoPost);
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    public final void q0(List list, boolean z) {
+        synchronized (this.i) {
+            if (z) {
+                try {
+                    this.i.clear();
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                VideoPost videoPost = (VideoPost) it.next();
+                if (videoPost != null) {
+                    if (this.i.contains(Long.valueOf(videoPost.z))) {
+                        it.remove();
+                    } else {
+                        this.i.add(Long.valueOf(videoPost.z));
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    /* renamed from: r0, reason: merged with bridge method [inline-methods] */
+    public final void p(T t) {
+        ArrayList<T> arrayList = this.w;
+        Iterator it = arrayList.iterator();
+        while (it.hasNext()) {
+            if (((VideoPost) it.next()).z == t.z) {
+                return;
+            }
+        }
+        this.i.add(Long.valueOf(t.z));
+        arrayList.add(0, t);
+        Q(0, t);
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final boolean t() {
+        return false;
+    }
+
+    @Override // sg.bigo.live.community.mediashare.puller.s0
+    public final void v(long j) {
     }
 }
 
@@ -4270,4 +6593,4 @@ public final class e0 extends j<VideoPost> implements l.z<VideoPost> {
 
 ## Export coverage
 
-Focused Java classes found: 4
+Focused Java classes found: 8
