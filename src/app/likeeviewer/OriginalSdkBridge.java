@@ -121,41 +121,55 @@ public final class OriginalSdkBridge {
                     if ("equals".equals(name)) return proxy == (args == null ? null : args[0]);
                     if ("asBinder".equals(name)) return null;
 
-                    List<?> posts = findPostList(args);
-                    if (posts != null && handled.compareAndSet(false, true)) {
-                        String nextCursor = null;
-                        for (Object post : posts) {
-                            long id = readLong(post, "z");
-                            if (id > 0) nextCursor = String.valueOf(id);
-                            if (id > 0 && targetPostId.equals(String.valueOf(id))) {
-                                String url = readVideoUrl(post);
-                                if (isHttps(url)) {
-                                    String host = Uri.parse(url).getHost();
-                                    Diag.add("Original profile RPC returned MP4 candidate for post " + targetPostId
-                                            + (host == null ? "" : " from " + host));
-                                    notifyResult(result, url, null);
-                                } else {
-                                    notifyResult(result, null, "Original server response has no HTTPS video_url for this post");
-                                }
-                                return defaultValue(method.getReturnType());
-                            }
-                        }
-
-                        if (!posts.isEmpty() && page < 9 && nextCursor != null
-                                && !nextCursor.equals(String.valueOf(cursor))) {
-                            requestPage(uid, targetPostId, Long.parseLong(nextCursor), page + 1, result);
-                        } else {
-                            notifyResult(result, null, "Post not found in original profile response (pages=" + (page + 1) + ")");
+                    // The original b0d contract is: y(int errorCode), z(byte status,
+                    // ArrayList<VideoPost> posts, HashMap<String,String> extras).
+                    // Do not wait for a timeout when the SDK has already reported y(code).
+                    if ("y".equals(name)) {
+                        int code = (args != null && args.length > 0 && args[0] instanceof Number)
+                                ? ((Number) args[0]).intValue() : -1;
+                        if (handled.compareAndSet(false, true)) {
+                            Diag.add("Original profile RPC error callback: code=" + code);
+                            notifyResult(result, null, "Original profile RPC error code " + code);
                         }
                         return defaultValue(method.getReturnType());
                     }
 
-                    if (name.toLowerCase().contains("fail") || name.toLowerCase().contains("error")
-                            || name.toLowerCase().contains("timeout")) {
+                    if ("z".equals(name)) {
+                        List<?> posts = (args != null && args.length > 1 && args[1] instanceof List)
+                                ? (List<?>) args[1] : java.util.Collections.emptyList();
                         if (handled.compareAndSet(false, true)) {
-                            notifyResult(result, null, "Original profile RPC callback: " + name);
+                            Diag.add("Original profile RPC success callback: posts=" + posts.size());
+                            String nextCursor = null;
+                            for (Object post : posts) {
+                                if (post == null) continue;
+                                long id = readLong(post, "z");
+                                if (id > 0) nextCursor = String.valueOf(id);
+                                if (id > 0 && targetPostId.equals(String.valueOf(id))) {
+                                    String url = readVideoUrl(post);
+                                    if (isHttps(url)) {
+                                        String host = Uri.parse(url).getHost();
+                                        Diag.add("Original profile RPC returned server video URL for post "
+                                                + targetPostId + (host == null ? "" : " from " + host));
+                                        notifyResult(result, url, null);
+                                    } else {
+                                        notifyResult(result, null,
+                                                "Original server response has no HTTPS video_url for this post");
+                                    }
+                                    return defaultValue(method.getReturnType());
+                                }
+                            }
+
+                            if (!posts.isEmpty() && page < 9 && nextCursor != null
+                                    && !nextCursor.equals(String.valueOf(cursor))) {
+                                requestPage(uid, targetPostId, Long.parseLong(nextCursor), page + 1, result);
+                            } else {
+                                notifyResult(result, null,
+                                        "Post not found in original profile response (pages=" + (page + 1) + ")");
+                            }
                         }
+                        return defaultValue(method.getReturnType());
                     }
+
                     return defaultValue(method.getReturnType());
                 }
             });
@@ -195,7 +209,8 @@ public final class OriginalSdkBridge {
     private static long readLong(Object object, String fieldName) {
         try {
             Field field = object.getClass().getField(fieldName);
-            return field.getLong(object);
+            Object value = field.get(object);
+            return value instanceof Number ? ((Number) value).longValue() : 0L;
         } catch (Throwable ignored) {
             return 0L;
         }
