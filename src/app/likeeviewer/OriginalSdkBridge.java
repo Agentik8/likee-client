@@ -155,11 +155,15 @@ public final class OriginalSdkBridge {
                                 if (id > 0) nextCursor = String.valueOf(id);
                                 if (id > 0 && targetPostId.equals(String.valueOf(id))) {
                                     String url = readVideoUrl(post);
-                                    if (isHttps(url)) {
-                                        String host = Uri.parse(url).getHost();
+                                    if (isHttpMediaUrl(url)) {
+                                        String playableUrl = toHttps(url);
+                                        String host = Uri.parse(playableUrl).getHost();
+                                        if (!isHttps(url)) {
+                                            Diag.add("Original profile RPC media URL uses HTTP; retrying same server URL over HTTPS");
+                                        }
                                         Diag.add("Original profile RPC returned server video URL for post "
                                                 + targetPostId + (host == null ? "" : " from " + host));
-                                        notifyResult(result, url, null);
+                                        notifyResult(result, playableUrl, null);
                                     } else {
                                         Diag.add("Original profile RPC matched post; media fields: "
                                                 + describeMediaFields(post));
@@ -309,7 +313,7 @@ public final class OriginalSdkBridge {
         if (value == null || depth > 5 || count[0]++ > 500) return "";
         if (value instanceof String) {
             String candidate = (String) value;
-            return isHttps(candidate) && (path.startsWith("urls") || mediaName(path)) ? candidate : "";
+            return isHttpMediaUrl(candidate) && (path.startsWith("urls") || mediaName(path)) ? candidate : "";
         }
         Class<?> type = value.getClass();
         if (type.isPrimitive() || value instanceof Number || value instanceof Boolean
@@ -490,6 +494,21 @@ public final class OriginalSdkBridge {
         Object value = readFieldValue(object, fieldName);
         return value == null ? "" : String.valueOf(value);
     }
+    private static boolean isHttpMediaUrl(String value) {
+        if (value == null || value.length() == 0) return false;
+        Uri uri = Uri.parse(value);
+        String scheme = uri.getScheme();
+        return ("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme))
+                && uri.getHost() != null;
+    }
+
+    private static String toHttps(String value) {
+        if (!isHttpMediaUrl(value)) return "";
+        Uri uri = Uri.parse(value);
+        if ("https".equalsIgnoreCase(uri.getScheme())) return value;
+        return uri.buildUpon().scheme("https").build().toString();
+    }
+
     private static boolean isHttps(String value) {
         if (value == null || value.length() == 0) return false;
         Uri uri = Uri.parse(value);
