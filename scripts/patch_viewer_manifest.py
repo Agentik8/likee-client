@@ -71,7 +71,7 @@ tree.write(path, encoding="utf-8", xml_declaration=True)
 for element in manifest.iter():
     for key, value in element.attrib.items():
         if re.fullmatch(r"@[0-9]+", value):
-            print("NUMERIC_RESOURCE_REFERENCE", element.tag, key, value)
+            print("NUMERIC_RESOURCE_REFERENCE", element.tag, element.attrib.get(ANDROID + "name", ""), key, value, ET.tostring(element, encoding="unicode"))
 print("Manifest package retained:", manifest.attrib.get("package"))
 print("Launcher set to app.likeeviewer.MainActivity")
 print("Retained original login activities:", len(keep_login))
