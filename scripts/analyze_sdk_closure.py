@@ -174,8 +174,8 @@ available_libs = {os.path.basename(path)[:-3] for items in native_paths.values()
 libnames = set()
 asset_names = set()
 reflection = collections.Counter()
-for cls in method_classes:
-    text = texts.get(cls, "")
+for method_key in reachable_methods:
+    text = method_map.get(method_key, "")
     string_values = re.findall(r'"([^"]+)"', text)
     for value in string_values:
         candidate = value if value in available_libs else "lib" + value
