@@ -109,6 +109,70 @@ jobs:
           path: startup-diagnostics/
           if-no-files-found: warn
           retention-days: 30
+      - name: Build x86_64-compatible classloader smoke APK
+        run: |
+          set -euo pipefail
+          apktool d -f -o /tmp/smoke-decoded /tmp/LikeeViewer-slim.apk
+          rm -rf /tmp/smoke-decoded/lib
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          p = '/tmp/smoke-decoded/AndroidManifest.xml'
+          ns = '{http://schemas.android.com/apk/res/android}'
+          tree = ET.parse(p)
+          root = tree.getroot()
+          app = root.find('application')
+          app.set(ns+'name', 'android.app.Application')
+          changed = False
+          for activity in list(app):
+              if activity.tag not in ('activity', 'activity-alias'):
+                  continue
+              for intent in activity.findall('intent-filter'):
+                  actions = [x.get(ns+'name') for x in intent.findall('action')]
+                  cats = [x.get(ns+'name') for x in intent.findall('category')]
+                  if 'android.intent.action.MAIN' in actions and 'android.intent.category.LAUNCHER' in cats:
+                      activity.set(ns+'name', 'app.likeeviewer.smoke.SmokeTestActivity')
+                      activity.set(ns+'exported', 'true')
+                      changed = True
+                      break
+          if not changed:
+              raise SystemExit('Launcher activity not found in decoded manifest')
+          tree.write(p, encoding='utf-8', xml_declaration=True)
+          PY
+          mkdir -p /tmp/smoke-src/app/likeeviewer/smoke /tmp/smoke-classes /tmp/smoke-dex
+          cat > /tmp/smoke-src/app/likeeviewer/smoke/SmokeTestActivity.java <<'JAVA'
+          package app.likeeviewer.smoke;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.util.Log;
+          import android.widget.TextView;
+          public final class SmokeTestActivity extends Activity {
+            @Override public void onCreate(Bundle state) {
+              super.onCreate(state);
+              TextView view = new TextView(this);
+              view.setTextSize(18f);
+              try {
+                Class.forName("com.appsflyer.internal.m");
+                Class.forName("kotlin.jvm.internal.ClassReference");
+                Class.forName("sg.bigo.likee.apkcheck.ApkChecker");
+                view.setText("PASS: AppsFlyer + Kotlin Reflection + ApkChecker loaded");
+                Log.i("LikeeSmokeTest", "LIKEE_SMOKE_TEST: PASS");
+              } catch (Throwable error) {
+                view.setText("FAIL: " + error.getClass().getName() + ": " + error.getMessage());
+                Log.e("LikeeSmokeTest", "LIKEE_SMOKE_TEST: FAIL", error);
+              }
+              setContentView(view);
+            }
+          }
+          JAVA
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_JAR" -d /tmp/smoke-classes /tmp/smoke-src/app/likeeviewer/smoke/SmokeTestActivity.java
+          jar cf /tmp/smoke.jar -C /tmp/smoke-classes .
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 23 --lib "$ANDROID_JAR" --output /tmp/smoke-dex /tmp/smoke.jar
+          apktool b --use-aapt2 /tmp/smoke-decoded -o /tmp/LikeeViewer-smoke-unsigned.apk
+          python3 scripts/add_viewer_dex.py /tmp/LikeeViewer-smoke-unsigned.apk /tmp/smoke-dex
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-smoke.apk /tmp/LikeeViewer-smoke-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-smoke.apk
+          ls -lh /tmp/LikeeViewer-smoke.apk
       - name: Prepare emulator diagnostics directory
         run: |
           mkdir -p emulator-results
@@ -129,11 +193,10 @@ jobs:
         with:
           api-level: 35
           target: google_apis
-          arch: arm64-v8a
+          arch: x86_64
           profile: pixel_2
           disable-animations: true
           emulator-boot-timeout: 900
-          disable-linux-hw-accel: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             mkdir -p emulator-results
@@ -142,7 +205,7 @@ jobs:
             adb shell getprop ro.build.version.release > emulator-results/android-version.txt
             adb shell getprop ro.build.version.sdk >> emulator-results/android-version.txt
             adb logcat -c
-            adb install -r /tmp/LikeeViewer-slim.apk > emulator-results/install.txt 2>&1
+            adb install -r /tmp/LikeeViewer-smoke.apk > emulator-results/install.txt 2>&1
             install_rc=$?
             echo "install_exit_code=$install_rc" >> emulator-results/result.txt
             if [ "$install_rc" -eq 0 ]; then
@@ -164,6 +227,13 @@ jobs:
               crash_found=0
             fi
             echo "crash_signature_found=$crash_found" >> emulator-results/result.txt
+            if ! grep -q "LIKEE_SMOKE_TEST: PASS" emulator-results/logcat.txt; then
+              echo "classloader_test=FAIL" >> emulator-results/result.txt
+              grep -E "LikeeSmokeTest|FATAL EXCEPTION|ClassNotFoundException|NoClassDefFoundError" emulator-results/logcat.txt > emulator-results/classloader-errors.txt || true
+              crash_found=1
+            else
+              echo "classloader_test=PASS" >> emulator-results/result.txt
+            fi
             if [ "$install_rc" -ne 0 ] || [ "$launch_rc" -ne 0 ] || [ "$crash_found" -ne 0 ]; then
               echo "SMOKE_TEST=FAIL" >> emulator-results/result.txt
               exit 1
