@@ -37,41 +37,56 @@ for base, _, files in os.walk(decoded):
             match = class_re.search(text)
             if match:
                 keep_classes.add(match.group(1))
-# Promote the complete AppsFlyer namespace into the primary DEX. MyApplication
-# initializes ApkChecker from attachBaseContext, before any legacy secondary-DEX
-# loader can be installed. Keeping these classes in classes.dex avoids that race.
+# Promote AppsFlyer by the class descriptor, not by the source directory.
+# Some APK builds store obfuscated classes in non-canonical smali paths; the
+# descriptor is the identity Android/D8 actually resolves.
 primary_smali = os.path.join(decoded, "smali")
 os.makedirs(primary_smali, exist_ok=True)
 moved_appsflyer = 0
 removed_duplicate_appsflyer = 0
 appsflyer_sources = []
+primary_appsflyer = set()
+all_smali = []
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
     if not any(p == "smali" or p.startswith("smali_classes") for p in parts):
         continue
-    if os.path.abspath(base) == os.path.abspath(primary_smali):
-        continue
-    dex_root = os.path.join(decoded, parts[0])
     for fn in files:
-        if not fn.endswith(".smali"):
-            continue
-        source = os.path.join(base, fn)
-        rel = os.path.relpath(source, dex_root)
-        if rel.startswith("com" + os.sep + "appsflyer" + os.sep):
-            appsflyer_sources.append((source, rel))
-# Move only after os.walk has finished so traversal is not mutated mid-iteration.
-for source, rel in appsflyer_sources:
-    target = os.path.join(primary_smali, rel)
-    os.makedirs(os.path.dirname(target), exist_ok=True)
-    if os.path.exists(target):
-        # The primary DEX copy is authoritative for startup. Discard a secondary
-        # duplicate rather than aborting the entire APK build on differing SDK copies.
+        if fn.endswith(".smali"):
+            path = os.path.join(base, fn)
+            try:
+                content = open(path, encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            match = class_re.search(content)
+            if not match:
+                continue
+            descriptor = match.group(1)
+            all_smali.append((path, descriptor))
+            if descriptor.startswith("Lcom/appsflyer/"):
+                keep_classes.add(descriptor)
+                if os.path.abspath(base) == os.path.abspath(primary_smali):
+                    primary_appsflyer.add(descriptor)
+                else:
+                    appsflyer_sources.append((path, descriptor))
+# Process after traversal so moving files cannot mutate os.walk.
+for source, descriptor in appsflyer_sources:
+    if descriptor in primary_appsflyer:
         os.remove(source)
         removed_duplicate_appsflyer += 1
-    else:
-        shutil.move(source, target)
-        moved_appsflyer += 1
-print("AppsFlyer DEX promotion: moved=%d duplicate_secondary_removed=%d" % (moved_appsflyer, removed_duplicate_appsflyer))
+        continue
+    relative = descriptor[1:-1] + ".smali"
+    target = os.path.join(primary_smali, *relative.split("/"))
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    if os.path.exists(target):
+        # A non-canonical file may occupy the expected path. Smali permits the
+        # source filename to differ from its declared descriptor.
+        target = os.path.join(os.path.dirname(target), os.path.basename(target)[:-6] + "__promoted.smali")
+    shutil.move(source, target)
+    primary_appsflyer.add(descriptor)
+    moved_appsflyer += 1
+print("AppsFlyer DEX promotion: moved=%d duplicate_secondary_removed=%d primary_definitions=%d" %
+      (moved_appsflyer, removed_duplicate_appsflyer, len(primary_appsflyer)))
 if not class_re:
     raise SystemExit("class parser unavailable")
 
@@ -86,7 +101,7 @@ for base, _, files in os.walk(decoded):
         try: text = open(path, encoding="utf-8", errors="replace").read()
         except OSError: continue
         m = class_re.search(text)
-        in_runtime_namespace = is_runtime_package(path)
+        in_runtime_namespace = is_runtime_package(path) or (m and m.group(1).startswith("Lcom/appsflyer/"))
         if not in_runtime_namespace and (not m or m.group(1) not in keep_classes):
             os.remove(path)
             removed_classes += 1
@@ -192,9 +207,12 @@ required_runtime = {
     "Lcom/appsflyer/internal/m;",
 }
 present_runtime = set()
+primary_runtime = set()
 for base, _, files in os.walk(decoded):
-    if not any(p == "smali" or p.startswith("smali_classes") for p in os.path.relpath(base, decoded).split(os.sep)):
+    parts = os.path.relpath(base, decoded).split(os.sep)
+    if not any(p == "smali" or p.startswith("smali_classes") for p in parts):
         continue
+    is_primary = parts[0] == "smali"
     for fn in files:
         if not fn.endswith(".smali"):
             continue
@@ -202,24 +220,26 @@ for base, _, files in os.walk(decoded):
             content = open(os.path.join(base, fn), encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        rel_path = "/" + os.path.relpath(os.path.join(base, fn), decoded).replace(os.sep, "/")
-        if rel_path.endswith("/j$/util/concurrent/ConcurrentHashMap.smali"):
-            present_runtime.add("Lj$/util/concurrent/ConcurrentHashMap;")
-        elif rel_path.endswith("/j$/util/concurrent/l.smali"):
-            present_runtime.add("Lj$/util/concurrent/l;")
-        elif rel_path.endswith("/kotlin/collections/CollectionsKt.smali"):
-            present_runtime.add("Lkotlin/collections/CollectionsKt;")
-        elif rel_path.endswith("/sg/bigo/mobile/android/market/gp/GpErrorCode.smali"):
-            present_runtime.add("Lsg/bigo/mobile/android/market/gp/GpErrorCode;")
-        elif rel_path.endswith("/com/appsflyer/internal/m.smali"):
-            present_runtime.add("Lcom/appsflyer/internal/m;")
+        match = class_re.search(content)
+        if not match:
+            continue
+        descriptor = match.group(1)
+        if descriptor in required_runtime:
+            present_runtime.add(descriptor)
+            if is_primary:
+                primary_runtime.add(descriptor)
 missing_runtime = required_runtime - present_runtime
-if missing_runtime:
-    raise SystemExit("Missing required runtime classes after pruning: " + ", ".join(sorted(missing_runtime)))
+missing_primary = {"Lcom/appsflyer/internal/m;"} - primary_runtime
+if missing_runtime or missing_primary:
+    details = []
+    if missing_runtime: details.append("missing: " + ", ".join(sorted(missing_runtime)))
+    if missing_primary: details.append("not in classes.dex: " + ", ".join(sorted(missing_primary)))
+    raise SystemExit("Runtime class verification failed after pruning: " + "; ".join(details))
 
 print("Promoted AppsFlyer classes to primary DEX:", moved_appsflyer)
 print("Kept DEX classes:", len(keep_classes))
 print("Verified runtime classes:", ", ".join(sorted(present_runtime)))
+print("Verified primary DEX runtime classes:", ", ".join(sorted(primary_runtime)))
 print("Removed Smali classes:", removed_classes)
 print("Kept native libraries (playback/auth allowlist):", ", ".join(sorted(retained)))
 print("Omitted detected native candidates:", ", ".join(sorted(keep_native - retained)))
