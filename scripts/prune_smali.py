@@ -42,7 +42,7 @@ for base, _, files in os.walk(decoded):
         try: text = open(path, encoding="utf-8", errors="replace").read()
         except OSError: continue
         m = class_re.search(text)
-        if not m or m.group(1) not in keep_classes:
+        if not m or (m.group(1) not in keep_classes and not m.group(1).startswith("Lj$/")):
             os.remove(path)
             removed_classes += 1
 for base, dirs, files in os.walk(decoded, topdown=False):
@@ -138,7 +138,31 @@ for base, dirs, files in os.walk(decoded):
         if kept: open(path, "w", encoding="utf-8").write("\n".join(kept) + "\n")
         else: os.remove(path)
 
+# Fail the build rather than ship a DEX set with an incomplete desugared runtime.
+required_desugar = {
+    "Lj$/util/concurrent/ConcurrentHashMap;",
+    "Lj$/util/concurrent/l;",
+}
+present_desugar = set()
+for base, _, files in os.walk(decoded):
+    if not any(p == "smali" or p.startswith("smali_classes") for p in os.path.relpath(base, decoded).split(os.sep)):
+        continue
+    for fn in files:
+        if not fn.endswith(".smali"):
+            continue
+        try:
+            content = open(os.path.join(base, fn), encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        match = class_re.search(content)
+        if match and match.group(1) in required_desugar:
+            present_desugar.add(match.group(1))
+missing_desugar = required_desugar - present_desugar
+if missing_desugar:
+    raise SystemExit("Missing required desugared runtime classes after pruning: " + ", ".join(sorted(missing_desugar)))
+
 print("Kept DEX classes:", len(keep_classes))
+print("Verified desugared runtime classes:", ", ".join(sorted(present_desugar)))
 print("Removed Smali classes:", removed_classes)
 print("Kept native libraries (playback/auth allowlist):", ", ".join(sorted(retained)))
 print("Omitted detected native candidates:", ", ".join(sorted(keep_native - retained)))
