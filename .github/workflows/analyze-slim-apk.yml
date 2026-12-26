@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   inspect:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -35,8 +35,8 @@ jobs:
         run: sdkmanager "build-tools;35.0.0"
       - name: Install APK analysis tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y apktool
+          brew install apktool binutils
+          ln -sf "$(command -v greadelf)" "$(brew --prefix)/bin/readelf"
       - name: Download and verify reference APK
         run: |
           set -euo pipefail
