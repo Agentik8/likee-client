@@ -75,17 +75,16 @@ jobs:
       - name: Verify desugared classes survived final APK packaging
         run: |
           set -euo pipefail
-          apktool d -f -s -o /tmp/slim-verify /tmp/LikeeViewer-slim.apk
-          for cls in 'Lj$/util/concurrent/ConcurrentHashMap;' 'Lj$/util/concurrent/l;'; do
-            path="/tmp/slim-verify/smali"
+          apktool d -f -o /tmp/slim-verify /tmp/LikeeViewer-slim.apk
+          for rel in 'j$/util/concurrent/ConcurrentHashMap.smali' 'j$/util/concurrent/l.smali'; do
             found=0
             for dir in /tmp/slim-verify/smali /tmp/slim-verify/smali_classes*; do
               [ -d "$dir" ] || continue
-              if grep -R -l -F "$cls" "$dir" >/dev/null 2>&1; then found=1; break; fi
+              if [ -f "$dir/$rel" ]; then found=1; break; fi
             done
-            if [ "$found" -ne 1 ]; then echo "Missing required class after APK packaging: $cls"; exit 1; fi
+            if [ "$found" -ne 1 ]; then echo "Missing required class after APK packaging: $rel"; exit 1; fi
           done
-          echo "Verified ConcurrentHashMap and its obfuscated helper class in final APK."
+          echo "Verified ConcurrentHashMap and helper class in final APK."
       - uses: actions/upload-artifact@v4
         with:
           name: compact-apk-dependency-and-size-report
