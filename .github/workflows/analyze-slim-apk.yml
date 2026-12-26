@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   inspect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -90,19 +90,12 @@ jobs:
           mkdir -p /tmp/final-dex
           unzip -j /tmp/LikeeViewer-slim.apk 'classes*.dex' -d /tmp/final-dex >/dev/null
           descriptor="Lcom/appsflyer/internal/m;"
-          dex_found=0
-          for dex in /tmp/final-dex/classes*.dex; do
-            "$ANDROID_HOME/build-tools/35.0.0/dexdump" -f "$dex" > "/tmp/$(basename "$dex").dump"
-            if grep -Fq "$descriptor" "/tmp/$(basename "$dex").dump"; then
-              echo "AppsFlyer startup class is in $(basename "$dex")"
-              dex_found=1
-            fi
-          done
-          if [ "$dex_found" -ne 1 ]; then
-            echo "AppsFlyer class descriptor is not present in the actual packaged DEX files."
+          "$ANDROID_HOME/build-tools/35.0.0/dexdump" -f /tmp/final-dex/classes.dex > /tmp/primary-dex.dump
+          if ! grep -E "Class descriptor[[:space:]]*:[[:space:]]*'$descriptor'" /tmp/primary-dex.dump; then
+            echo "AppsFlyer startup class is not defined in primary classes.dex."
             exit 1
           fi
-          echo "Verified AppsFlyer descriptor in actual APK DEX, not only decoded Smali."
+          echo "Verified AppsFlyer class definition in primary classes.dex."
       - name: Prepare emulator diagnostics directory
         run: |
           mkdir -p emulator-results
