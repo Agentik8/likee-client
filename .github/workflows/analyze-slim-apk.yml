@@ -65,13 +65,14 @@ jobs:
           set -euo pipefail
           python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
           python3 scripts/patch_viewer_manifest.py /tmp/likee-decoded/AndroidManifest.xml
-          apktool b --use-aapt2 /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
+          apktool b /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
           python3 scripts/add_viewer_dex.py /tmp/slim-likee-estimate.apk /tmp/viewer-dex
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 /tmp/slim-likee-estimate.apk /tmp/slim-aligned.apk
           keytool -genkeypair -keystore /tmp/slim-viewer.jks -storepass changeit -keypass changeit -alias viewer -dname "CN=Likee Viewer" -keyalg RSA -keysize 2048 -validity 10000
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-slim.apk /tmp/slim-aligned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-slim.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging /tmp/LikeeViewer-slim.apk | head -n 8
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging /tmp/LikeeViewer-slim.apk > /tmp/likee-badging.txt
+          head -n 8 /tmp/likee-badging.txt
           python3 scripts/report_apk_size.py /tmp/LikeeViewer-slim.apk | tee slim-size-estimate.txt
       - name: Verify desugared classes survived final APK packaging
         run: |
