@@ -6,6 +6,10 @@ decoded, class_list, native_list = sys.argv[1:4]
 keep_classes = {x.strip() for x in open(class_list, encoding="utf-8") if x.strip()}
 # Replace the original launcher class with the tiny Viewer redirect class in the added DEX.
 keep_classes = {x for x in keep_classes if not x.startswith("Lcom/yy/iheima/startup/MainActivity")}
+# Core-library desugaring is a runtime support library, not an ordinary app feature.
+# Keep the complete j$ namespace so transformed JDK references (including
+# j$.util.concurrent.ConcurrentHashMap) remain resolvable after DEX pruning.
+# Keeping the namespace as a unit avoids cascading NoClassDefFoundError failures.
 keep_native = {x.strip() for x in open(native_list, encoding="utf-8") if x.strip()}
 class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 if not class_re:
