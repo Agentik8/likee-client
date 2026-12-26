@@ -31,12 +31,13 @@ for base, _, files in os.walk(decoded):
             text = open(path, encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        # Package paths are authoritative even if class directive formatting
-        # differs from the descriptor parser.
-        if is_runtime_package(path):
-            match = class_re.search(text)
-            if match:
-                keep_classes.add(match.group(1))
+        # Preserve runtime classes by declared DEX descriptor as well as
+        # source path; apktool may emit non-canonical paths for obfuscated types.
+        match = class_re.search(text)
+        if match and (is_runtime_package(path) or match.group(1).startswith((
+                "Lj$/", "Lkotlin/", "Lkotlinx/", "Lsg/bigo/mobile/android/market/gp/",
+                "Lcom/appsflyer/"))):
+            keep_classes.add(match.group(1))
 # Promote AppsFlyer by the class descriptor, not by the source directory.
 # Some APK builds store obfuscated classes in non-canonical smali paths; the
 # descriptor is the identity Android/D8 actually resolves.
