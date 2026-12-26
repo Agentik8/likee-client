@@ -106,10 +106,19 @@ jobs:
       - name: Prepare emulator diagnostics directory
         run: |
           mkdir -p emulator-results
-          echo "Emulator boot requested on macOS ARM64 host; API 35." > emulator-results/boot-status.txt
+          echo "Emulator boot requested on GitHub Linux runner; API 35." > emulator-results/boot-status.txt
+      - name: Upload built APK for manual retrieval
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-Android15-candidate
+          path: /tmp/LikeeViewer-slim.apk
+          if-no-files-found: warn
       - name: Boot Android 15 emulator and smoke-test APK
         id: android15_smoke
         continue-on-error: true
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -119,7 +128,6 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 900
           disable-linux-hw-accel: true
-          env: ANDROID_I_WANT_MY_TCG=yes
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             mkdir -p emulator-results
