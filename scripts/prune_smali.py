@@ -38,9 +38,11 @@ for base, _, files in os.walk(decoded):
                 "Lj$/", "Lkotlin/", "Lkotlinx/", "Lsg/bigo/mobile/android/market/gp/",
                 "Lcom/appsflyer/"))):
             keep_classes.add(match.group(1))
-# Promote AppsFlyer by the class descriptor, not by the source directory.
-# Some APK builds store obfuscated classes in non-canonical smali paths; the
-# descriptor is the identity Android/D8 actually resolves.
+# Promote startup-critical runtime classes by DEX descriptor, not source path.
+# Keep desugared j$ helpers together in classes.dex: these synthetic/obfuscated
+# classes can be referenced by Kotlin/SDK startup before secondary DEX loading.
+# AppsFlyer is also primary-DEX critical because ApkChecker initializes it from
+# Application.attachBaseContext.
 primary_smali = os.path.join(decoded, "smali")
 os.makedirs(primary_smali, exist_ok=True)
 moved_appsflyer = 0
@@ -88,6 +90,35 @@ for source, descriptor in appsflyer_sources:
     moved_appsflyer += 1
 print("AppsFlyer DEX promotion: moved=%d duplicate_secondary_removed=%d primary_definitions=%d" %
       (moved_appsflyer, removed_duplicate_appsflyer, len(primary_appsflyer)))
+
+# The same primary-DEX promotion is required for the desugared concurrent
+# collection implementation. In particular j$.util.concurrent.l is an
+# implementation helper referenced by the desugared ConcurrentHashMap.
+j_sources = []
+primary_j = set()
+for path, descriptor in all_smali:
+    if not descriptor.startswith("Lj$/"):
+        continue
+    if os.path.commonpath([os.path.abspath(path), os.path.abspath(primary_smali)]) == os.path.abspath(primary_smali):
+        primary_j.add(descriptor)
+    else:
+        j_sources.append((path, descriptor))
+moved_j = 0
+removed_duplicate_j = 0
+for source, descriptor in j_sources:
+    if descriptor in primary_j:
+        os.remove(source)
+        removed_duplicate_j += 1
+        continue
+    target = os.path.join(primary_smali, *descriptor[1:-1].split("/")) + ".smali"
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    if os.path.exists(target):
+        target = target[:-6] + "__promoted.smali"
+    shutil.move(source, target)
+    primary_j.add(descriptor)
+    moved_j += 1
+print("Desugared j$ DEX promotion: moved=%d duplicate_secondary_removed=%d primary_definitions=%d" %
+      (moved_j, removed_duplicate_j, len(primary_j)))
 if not class_re:
     raise SystemExit("class parser unavailable")
 
