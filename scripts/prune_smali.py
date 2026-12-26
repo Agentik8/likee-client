@@ -53,7 +53,8 @@ for base, _, files in os.walk(decoded):
         if not fn.endswith(".smali"):
             continue
         source = os.path.join(base, fn)
-        rel = os.path.relpath(source, base)
+        dex_root = os.path.join(decoded, parts[0])
+        rel = os.path.relpath(source, dex_root)
         if not rel.startswith("com" + os.sep + "appsflyer" + os.sep):
             continue
         target = os.path.join(primary_smali, rel)
