@@ -35,8 +35,8 @@ jobs:
         run: sdkmanager "build-tools;35.0.0"
       - name: Install APK analysis tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y apktool
+          brew update
+          brew install apktool
       - name: Download and verify reference APK
         run: |
           set -euo pipefail
