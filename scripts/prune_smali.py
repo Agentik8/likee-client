@@ -101,7 +101,8 @@ for base, _, files in os.walk(decoded):
         try: text = open(path, encoding="utf-8", errors="replace").read()
         except OSError: continue
         m = class_re.search(text)
-        in_runtime_namespace = is_runtime_package(path) or (m and m.group(1).startswith("Lcom/appsflyer/"))
+        descriptor = m.group(1) if m else ""
+        in_runtime_namespace = (is_runtime_package(path) or descriptor.startswith(("Lj$/", "Lkotlin/", "Lkotlinx/", "Lsg/bigo/mobile/android/market/gp/", "Lcom/appsflyer/")))
         if not in_runtime_namespace and (not m or m.group(1) not in keep_classes):
             os.remove(path)
             removed_classes += 1
