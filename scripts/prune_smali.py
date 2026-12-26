@@ -12,7 +12,13 @@ keep_classes = {x for x in keep_classes if not x.startswith("Lcom/yy/iheima/star
 # Keeping the namespace as a unit avoids cascading NoClassDefFoundError failures.
 keep_native = {x.strip() for x in open(native_list, encoding="utf-8") if x.strip()}
 class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
-# Preserve the full desugared-JDK namespace as a coherent runtime unit.
+# Preserve desugared JDK and Kotlin runtime packages as coherent runtime units.
+# App startup reaches Kotlin stdlib from BaseApplication.attachBaseContext before
+# the Viewer Activity; method-level closure alone can miss these indirect calls.
+def is_runtime_package(path):
+    normalized = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
+    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/"))
+
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
     if not any(p == "smali" or p.startswith("smali_classes") for p in parts):
@@ -25,10 +31,9 @@ for base, _, files in os.walk(decoded):
             text = open(path, encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        # Smali package paths are authoritative even if a class directive uses
-        # an unusual access-flag layout that the descriptor regex does not parse.
-        rel = os.path.relpath(path, base).replace(os.sep, "/")
-        if "/j$/" in "/" + os.path.relpath(path, decoded).replace(os.sep, "/"):
+        # Package paths are authoritative even if class directive formatting
+        # differs from the descriptor parser.
+        if is_runtime_package(path):
             match = class_re.search(text)
             if match:
                 keep_classes.add(match.group(1))
@@ -46,9 +51,8 @@ for base, _, files in os.walk(decoded):
         try: text = open(path, encoding="utf-8", errors="replace").read()
         except OSError: continue
         m = class_re.search(text)
-        rel_path = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
-        in_desugar_namespace = "/j$/" in rel_path
-        if not in_desugar_namespace and (not m or m.group(1) not in keep_classes):
+        in_runtime_namespace = is_runtime_package(path)
+        if not in_runtime_namespace and (not m or m.group(1) not in keep_classes):
             os.remove(path)
             removed_classes += 1
 for base, dirs, files in os.walk(decoded, topdown=False):
@@ -145,11 +149,12 @@ for base, dirs, files in os.walk(decoded):
         else: os.remove(path)
 
 # Fail the build rather than ship a DEX set with an incomplete desugared runtime.
-required_desugar = {
+required_runtime = {
     "Lj$/util/concurrent/ConcurrentHashMap;",
     "Lj$/util/concurrent/l;",
+    "Lkotlin/collections/CollectionsKt;",
 }
-present_desugar = set()
+present_runtime = set()
 for base, _, files in os.walk(decoded):
     if not any(p == "smali" or p.startswith("smali_classes") for p in os.path.relpath(base, decoded).split(os.sep)):
         continue
@@ -162,15 +167,17 @@ for base, _, files in os.walk(decoded):
             continue
         rel_path = "/" + os.path.relpath(os.path.join(base, fn), decoded).replace(os.sep, "/")
         if rel_path.endswith("/j$/util/concurrent/ConcurrentHashMap.smali"):
-            present_desugar.add("Lj$/util/concurrent/ConcurrentHashMap;")
+            present_runtime.add("Lj$/util/concurrent/ConcurrentHashMap;")
         elif rel_path.endswith("/j$/util/concurrent/l.smali"):
-            present_desugar.add("Lj$/util/concurrent/l;")
-missing_desugar = required_desugar - present_desugar
-if missing_desugar:
-    raise SystemExit("Missing required desugared runtime classes after pruning: " + ", ".join(sorted(missing_desugar)))
+            present_runtime.add("Lj$/util/concurrent/l;")
+        elif rel_path.endswith("/kotlin/collections/CollectionsKt.smali"):
+            present_runtime.add("Lkotlin/collections/CollectionsKt;")
+missing_runtime = required_runtime - present_runtime
+if missing_runtime:
+    raise SystemExit("Missing required runtime classes after pruning: " + ", ".join(sorted(missing_runtime)))
 
 print("Kept DEX classes:", len(keep_classes))
-print("Verified desugared runtime classes:", ", ".join(sorted(present_desugar)))
+print("Verified runtime classes:", ", ".join(sorted(present_runtime)))
 print("Removed Smali classes:", removed_classes)
 print("Kept native libraries (playback/auth allowlist):", ", ".join(sorted(retained)))
 print("Omitted detected native candidates:", ", ".join(sorted(keep_native - retained)))
