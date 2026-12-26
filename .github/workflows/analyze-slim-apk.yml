@@ -85,6 +85,65 @@ jobs:
             if [ "$found" -ne 1 ]; then echo "Missing required class after APK packaging: $rel"; exit 1; fi
           done
           echo "Verified desugared JDK, Kotlin, coroutines and Google Play market SDK and AppsFlyer startup classes in final APK."
+      - name: Boot Android 15 emulator and smoke-test APK
+        id: android15_smoke
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            mkdir -p emulator-results
+            set +e
+            adb wait-for-device
+            adb shell getprop ro.build.version.release > emulator-results/android-version.txt
+            adb shell getprop ro.build.version.sdk >> emulator-results/android-version.txt
+            adb logcat -c
+            adb install -r /tmp/LikeeViewer-slim.apk > emulator-results/install.txt 2>&1
+            install_rc=$?
+            echo "install_exit_code=$install_rc" >> emulator-results/result.txt
+            if [ "$install_rc" -eq 0 ]; then
+              adb shell monkey -p video.like -c android.intent.category.LAUNCHER 1 > emulator-results/launch.txt 2>&1
+              launch_rc=$?
+              echo "launch_exit_code=$launch_rc" >> emulator-results/result.txt
+              sleep 25
+            else
+              echo "launch_skipped=install_failed" >> emulator-results/result.txt
+              launch_rc=1
+            fi
+            adb logcat -d -v threadtime > emulator-results/logcat.txt
+            adb shell dumpsys activity activities > emulator-results/activities.txt 2>&1
+            adb shell pm list packages -3 > emulator-results/installed-packages.txt
+            adb shell pidof video.like > emulator-results/app-pid.txt 2>&1
+            if grep -E "FATAL EXCEPTION|Fatal signal|ANR in video\\.like|Process: video\\.like" emulator-results/logcat.txt > emulator-results/crash-signatures.txt; then
+              crash_found=1
+            else
+              crash_found=0
+            fi
+            echo "crash_signature_found=$crash_found" >> emulator-results/result.txt
+            if [ "$install_rc" -ne 0 ] || [ "$launch_rc" -ne 0 ] || [ "$crash_found" -ne 0 ]; then
+              echo "SMOKE_TEST=FAIL" >> emulator-results/result.txt
+              exit 1
+            fi
+            echo "SMOKE_TEST=PASS" >> emulator-results/result.txt
+      - name: Upload Android 15 emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-15-emulator-smoke-test
+          path: emulator-results/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Fail workflow if Android 15 smoke test failed
+        if: steps.android15_smoke.outcome != 'success'
+        run: |
+          echo "Android 15 emulator smoke test failed. Inspect the android-15-emulator-smoke-test artifact."
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: compact-apk-dependency-and-size-report
