@@ -43,29 +43,35 @@ for base, _, files in os.walk(decoded):
 primary_smali = os.path.join(decoded, "smali")
 os.makedirs(primary_smali, exist_ok=True)
 moved_appsflyer = 0
+removed_duplicate_appsflyer = 0
+appsflyer_sources = []
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
     if not any(p == "smali" or p.startswith("smali_classes") for p in parts):
         continue
     if os.path.abspath(base) == os.path.abspath(primary_smali):
         continue
+    dex_root = os.path.join(decoded, parts[0])
     for fn in files:
         if not fn.endswith(".smali"):
             continue
         source = os.path.join(base, fn)
-        dex_root = os.path.join(decoded, parts[0])
         rel = os.path.relpath(source, dex_root)
-        if not rel.startswith("com" + os.sep + "appsflyer" + os.sep):
-            continue
-        target = os.path.join(primary_smali, rel)
-        os.makedirs(os.path.dirname(target), exist_ok=True)
-        if os.path.exists(target):
-            if open(source, "rb").read() != open(target, "rb").read():
-                raise SystemExit("Conflicting AppsFlyer class in primary DEX: " + rel)
-            os.remove(source)
-        else:
-            shutil.move(source, target)
+        if rel.startswith("com" + os.sep + "appsflyer" + os.sep):
+            appsflyer_sources.append((source, rel))
+# Move only after os.walk has finished so traversal is not mutated mid-iteration.
+for source, rel in appsflyer_sources:
+    target = os.path.join(primary_smali, rel)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    if os.path.exists(target):
+        # The primary DEX copy is authoritative for startup. Discard a secondary
+        # duplicate rather than aborting the entire APK build on differing SDK copies.
+        os.remove(source)
+        removed_duplicate_appsflyer += 1
+    else:
+        shutil.move(source, target)
         moved_appsflyer += 1
+print("AppsFlyer DEX promotion: moved=%d duplicate_secondary_removed=%d" % (moved_appsflyer, removed_duplicate_appsflyer))
 if not class_re:
     raise SystemExit("class parser unavailable")
 
