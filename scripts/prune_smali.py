@@ -17,7 +17,7 @@ class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 # the Viewer Activity; method-level closure alone can miss these indirect calls.
 def is_runtime_package(path):
     normalized = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
-    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/"))
+    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/", "/com/appsflyer/internal/"))
 
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
@@ -154,6 +154,7 @@ required_runtime = {
     "Lj$/util/concurrent/l;",
     "Lkotlin/collections/CollectionsKt;",
     "Lsg/bigo/mobile/android/market/gp/GpErrorCode;",
+    "Lcom/appsflyer/internal/m;",
 }
 present_runtime = set()
 for base, _, files in os.walk(decoded):
@@ -175,6 +176,8 @@ for base, _, files in os.walk(decoded):
             present_runtime.add("Lkotlin/collections/CollectionsKt;")
         elif rel_path.endswith("/sg/bigo/mobile/android/market/gp/GpErrorCode.smali"):
             present_runtime.add("Lsg/bigo/mobile/android/market/gp/GpErrorCode;")
+        elif rel_path.endswith("/com/appsflyer/internal/m.smali"):
+            present_runtime.add("Lcom/appsflyer/internal/m;")
 missing_runtime = required_runtime - present_runtime
 if missing_runtime:
     raise SystemExit("Missing required runtime classes after pruning: " + ", ".join(sorted(missing_runtime)))
