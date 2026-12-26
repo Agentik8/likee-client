@@ -12,6 +12,22 @@ keep_classes = {x for x in keep_classes if not x.startswith("Lcom/yy/iheima/star
 # Keeping the namespace as a unit avoids cascading NoClassDefFoundError failures.
 keep_native = {x.strip() for x in open(native_list, encoding="utf-8") if x.strip()}
 class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
+# Preserve the full desugared-JDK namespace as a coherent runtime unit.
+for base, _, files in os.walk(decoded):
+    parts = os.path.relpath(base, decoded).split(os.sep)
+    if not any(p == "smali" or p.startswith("smali_classes") for p in parts):
+        continue
+    for fn in files:
+        if not fn.endswith(".smali"):
+            continue
+        path = os.path.join(base, fn)
+        try:
+            text = open(path, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        match = class_re.search(text)
+        if match and match.group(1).startswith("Lj$/"):
+            keep_classes.add(match.group(1))
 if not class_re:
     raise SystemExit("class parser unavailable")
 
