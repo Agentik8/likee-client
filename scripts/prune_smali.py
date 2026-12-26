@@ -17,7 +17,7 @@ class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 # the Viewer Activity; method-level closure alone can miss these indirect calls.
 def is_runtime_package(path):
     normalized = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
-    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/"))
+    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/"))
 
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
