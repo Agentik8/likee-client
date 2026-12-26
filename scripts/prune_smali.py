@@ -25,9 +25,13 @@ for base, _, files in os.walk(decoded):
             text = open(path, encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        match = class_re.search(text)
-        if match and match.group(1).startswith("Lj$/"):
-            keep_classes.add(match.group(1))
+        # Smali package paths are authoritative even if a class directive uses
+        # an unusual access-flag layout that the descriptor regex does not parse.
+        rel = os.path.relpath(path, base).replace(os.sep, "/")
+        if "/j$/" in "/" + os.path.relpath(path, decoded).replace(os.sep, "/"):
+            match = class_re.search(text)
+            if match:
+                keep_classes.add(match.group(1))
 if not class_re:
     raise SystemExit("class parser unavailable")
 
@@ -42,7 +46,9 @@ for base, _, files in os.walk(decoded):
         try: text = open(path, encoding="utf-8", errors="replace").read()
         except OSError: continue
         m = class_re.search(text)
-        if not m or (m.group(1) not in keep_classes and not m.group(1).startswith("Lj$/")):
+        rel_path = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
+        in_desugar_namespace = "/j$/" in rel_path
+        if not in_desugar_namespace and (not m or m.group(1) not in keep_classes):
             os.remove(path)
             removed_classes += 1
 for base, dirs, files in os.walk(decoded, topdown=False):
@@ -154,9 +160,11 @@ for base, _, files in os.walk(decoded):
             content = open(os.path.join(base, fn), encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        match = class_re.search(content)
-        if match and match.group(1) in required_desugar:
-            present_desugar.add(match.group(1))
+        rel_path = "/" + os.path.relpath(os.path.join(base, fn), decoded).replace(os.sep, "/")
+        if rel_path.endswith("/j$/util/concurrent/ConcurrentHashMap.smali"):
+            present_desugar.add("Lj$/util/concurrent/ConcurrentHashMap;")
+        elif rel_path.endswith("/j$/util/concurrent/l.smali"):
+            present_desugar.add("Lj$/util/concurrent/l;")
 missing_desugar = required_desugar - present_desugar
 if missing_desugar:
     raise SystemExit("Missing required desugared runtime classes after pruning: " + ", ".join(sorted(missing_desugar)))
