@@ -153,6 +153,7 @@ required_runtime = {
     "Lj$/util/concurrent/ConcurrentHashMap;",
     "Lj$/util/concurrent/l;",
     "Lkotlin/collections/CollectionsKt;",
+    "Lsg/bigo/mobile/android/market/gp/GpErrorCode;",
 }
 present_runtime = set()
 for base, _, files in os.walk(decoded):
@@ -172,6 +173,8 @@ for base, _, files in os.walk(decoded):
             present_runtime.add("Lj$/util/concurrent/l;")
         elif rel_path.endswith("/kotlin/collections/CollectionsKt.smali"):
             present_runtime.add("Lkotlin/collections/CollectionsKt;")
+        elif rel_path.endswith("/sg/bigo/mobile/android/market/gp/GpErrorCode.smali"):
+            present_runtime.add("Lsg/bigo/mobile/android/market/gp/GpErrorCode;")
 missing_runtime = required_runtime - present_runtime
 if missing_runtime:
     raise SystemExit("Missing required runtime classes after pruning: " + ", ".join(sorted(missing_runtime)))
