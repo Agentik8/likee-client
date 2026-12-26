@@ -122,20 +122,25 @@ jobs:
           root = tree.getroot()
           app = root.find('application')
           app.set(ns+'name', 'android.app.Application')
-          changed = False
-          for activity in list(app):
-              if activity.tag not in ('activity', 'activity-alias'):
+          launcher = None
+          for component in list(app):
+              if component.tag not in ('activity', 'activity-alias'):
                   continue
-              for intent in activity.findall('intent-filter'):
+              for intent in component.findall('intent-filter'):
                   actions = [x.get(ns+'name') for x in intent.findall('action')]
                   cats = [x.get(ns+'name') for x in intent.findall('category')]
                   if 'android.intent.action.MAIN' in actions and 'android.intent.category.LAUNCHER' in cats:
-                      activity.set(ns+'name', 'app.likeeviewer.smoke.SmokeTestActivity')
-                      activity.set(ns+'exported', 'true')
-                      changed = True
+                      launcher = component
                       break
-          if not changed:
+              if launcher is not None:
+                  break
+          if launcher is None:
               raise SystemExit('Launcher activity not found in decoded manifest')
+          for component in list(app):
+              if component.tag in ('activity', 'activity-alias', 'service', 'receiver', 'provider') and component is not launcher:
+                  app.remove(component)
+          launcher.set(ns+'name', 'app.likeeviewer.smoke.SmokeTestActivity')
+          launcher.set(ns+'exported', 'true')
           tree.write(p, encoding='utf-8', xml_declaration=True)
           PY
           mkdir -p /tmp/smoke-src/app/likeeviewer/smoke /tmp/smoke-classes /tmp/smoke-dex
