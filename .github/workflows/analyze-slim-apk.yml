@@ -76,7 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           apktool d -f -o /tmp/slim-verify /tmp/LikeeViewer-slim.apk
-          for rel in 'j$/util/concurrent/ConcurrentHashMap.smali' 'j$/util/concurrent/l.smali' 'kotlin/collections/CollectionsKt.smali' 'kotlinx/coroutines/CoroutineContextKt.smali' 'sg/bigo/mobile/android/market/gp/GpErrorCode.smali'; do
+          for rel in 'j$/util/concurrent/ConcurrentHashMap.smali' 'j$/util/concurrent/l.smali' 'kotlin/collections/CollectionsKt.smali' 'kotlinx/coroutines/CoroutineContextKt.smali' 'sg/bigo/mobile/android/market/gp/GpErrorCode.smali' 'com/appsflyer/internal/m.smali'; do
             found=0
             for dir in /tmp/slim-verify/smali /tmp/slim-verify/smali_classes*; do
               [ -d "$dir" ] || continue
@@ -84,7 +84,7 @@ jobs:
             done
             if [ "$found" -ne 1 ]; then echo "Missing required class after APK packaging: $rel"; exit 1; fi
           done
-          echo "Verified desugared JDK, Kotlin, coroutines and Google Play market SDK startup classes in final APK."
+          echo "Verified desugared JDK, Kotlin, coroutines and Google Play market SDK and AppsFlyer startup classes in final APK."
       - uses: actions/upload-artifact@v4
         with:
           name: compact-apk-dependency-and-size-report
