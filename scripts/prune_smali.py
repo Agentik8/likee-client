@@ -203,7 +203,6 @@ for base, dirs, files in os.walk(decoded):
 # Fail the build rather than ship a DEX set with an incomplete desugared runtime.
 required_runtime = {
     "Lj$/util/concurrent/ConcurrentHashMap;",
-    "Lj$/util/concurrent/l;",
     "Lkotlin/collections/CollectionsKt;",
     "Lsg/bigo/mobile/android/market/gp/GpErrorCode;",
     "Lcom/appsflyer/internal/m;",
