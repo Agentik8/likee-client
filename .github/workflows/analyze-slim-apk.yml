@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   inspect:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -35,8 +35,8 @@ jobs:
         run: sdkmanager "build-tools;35.0.0"
       - name: Install APK analysis tools
         run: |
-          brew install apktool binutils
-          ln -sf "$(command -v greadelf)" "$(brew --prefix)/bin/readelf"
+          sudo apt-get update
+          sudo apt-get install -y apktool binutils
       - name: Download and verify reference APK
         run: |
           set -euo pipefail
@@ -131,7 +131,7 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 900
           disable-linux-hw-accel: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -accel off
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             mkdir -p emulator-results
             set +e
