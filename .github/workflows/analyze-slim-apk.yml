@@ -85,6 +85,21 @@ jobs:
             if [ "$found" -ne 1 ]; then echo "Missing required class after APK packaging: $rel"; exit 1; fi
           done
           echo "Verified desugared JDK, Kotlin, coroutines and Google Play market SDK and AppsFlyer startup classes in final APK."
+          mkdir -p /tmp/final-dex
+          unzip -j /tmp/LikeeViewer-slim.apk 'classes*.dex' -d /tmp/final-dex >/dev/null
+          descriptor="Lcom/appsflyer/internal/m;"
+          dex_found=0
+          for dex in /tmp/final-dex/classes*.dex; do
+            if "$ANDROID_HOME/build-tools/35.0.0/dexdump" -l plain "$dex" | grep -Fq "Class descriptor  : '$descriptor'"; then
+              echo "AppsFlyer startup class is in $(basename "$dex")"
+              dex_found=1
+            fi
+          done
+          if [ "$dex_found" -ne 1 ]; then
+            echo "AppsFlyer class descriptor is not present in the actual packaged DEX files."
+            exit 1
+          fi
+          echo "Verified AppsFlyer descriptor in actual APK DEX, not only decoded Smali."
       - name: Boot Android 15 emulator and smoke-test APK
         id: android15_smoke
         continue-on-error: true
