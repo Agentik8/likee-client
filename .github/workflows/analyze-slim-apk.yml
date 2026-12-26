@@ -90,7 +90,7 @@ jobs:
           descriptor="Lcom/appsflyer/internal/m;"
           dex_found=0
           for dex in /tmp/final-dex/classes*.dex; do
-            if "$ANDROID_HOME/build-tools/35.0.0/dexdump" -l plain "$dex" | grep -Fq "Class descriptor  : '$descriptor'"; then
+            if "$ANDROID_HOME/build-tools/35.0.0/dexdump" -f "$dex" | grep -Fq "Class descriptor  : '$descriptor'"; then
               echo "AppsFlyer startup class is in $(basename "$dex")"
               dex_found=1
             fi
