@@ -95,10 +95,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p startup-diagnostics
-          find /tmp/slim-verify -path '*/sg/bigo/likee/apkcheck/ApkChecker.smali' -exec cp {} startup-diagnostics/ApkChecker.smali +
-          find /tmp/slim-verify -path '*/com/yy/iheima/MyApplication.smali' -exec cp {} startup-diagnostics/MyApplication.smali +
-          find /tmp/slim-verify -path '*/kotlin/jvm/internal/ClassReference.smali' -exec cp {} startup-diagnostics/ClassReference.smali +
-          find /tmp/slim-verify -path '*/com/appsflyer/internal/m.smali' -exec cp {} startup-diagnostics/AppsFlyerInternalM.smali +
+          find /tmp/slim-verify -path '*/sg/bigo/likee/apkcheck/ApkChecker.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/com/yy/iheima/MyApplication.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/kotlin/jvm/internal/ClassReference.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/com/appsflyer/internal/m.smali' -exec cp -t startup-diagnostics {} +
           test -s startup-diagnostics/ApkChecker.smali
           test -s startup-diagnostics/MyApplication.smali
       - name: Upload startup classloader diagnostics
