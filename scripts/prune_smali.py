@@ -17,7 +17,7 @@ class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 # the Viewer Activity; method-level closure alone can miss these indirect calls.
 def is_runtime_package(path):
     normalized = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
-    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/", "/com/appsflyer/internal/"))
+    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/", "/com/appsflyer/"))
 
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
@@ -37,6 +37,34 @@ for base, _, files in os.walk(decoded):
             match = class_re.search(text)
             if match:
                 keep_classes.add(match.group(1))
+# Promote the complete AppsFlyer namespace into the primary DEX. MyApplication
+# initializes ApkChecker from attachBaseContext, before any legacy secondary-DEX
+# loader can be installed. Keeping these classes in classes.dex avoids that race.
+primary_smali = os.path.join(decoded, "smali")
+os.makedirs(primary_smali, exist_ok=True)
+moved_appsflyer = 0
+for base, _, files in os.walk(decoded):
+    parts = os.path.relpath(base, decoded).split(os.sep)
+    if not any(p == "smali" or p.startswith("smali_classes") for p in parts):
+        continue
+    if os.path.abspath(base) == os.path.abspath(primary_smali):
+        continue
+    for fn in files:
+        if not fn.endswith(".smali"):
+            continue
+        source = os.path.join(base, fn)
+        rel = os.path.relpath(source, base)
+        if not rel.startswith("com" + os.sep + "appsflyer" + os.sep):
+            continue
+        target = os.path.join(primary_smali, rel)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        if os.path.exists(target):
+            if open(source, "rb").read() != open(target, "rb").read():
+                raise SystemExit("Conflicting AppsFlyer class in primary DEX: " + rel)
+            os.remove(source)
+        else:
+            shutil.move(source, target)
+        moved_appsflyer += 1
 if not class_re:
     raise SystemExit("class parser unavailable")
 
@@ -182,6 +210,7 @@ missing_runtime = required_runtime - present_runtime
 if missing_runtime:
     raise SystemExit("Missing required runtime classes after pruning: " + ", ".join(sorted(missing_runtime)))
 
+print("Promoted AppsFlyer classes to primary DEX:", moved_appsflyer)
 print("Kept DEX classes:", len(keep_classes))
 print("Verified runtime classes:", ", ".join(sorted(present_runtime)))
 print("Removed Smali classes:", removed_classes)
