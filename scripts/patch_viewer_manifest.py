@@ -32,6 +32,7 @@ keep_login = {
     "com.yy.iheima.login.phoneverifychannel.AutoFillPinCodeProxyActivity",
     "com.yy.iheima.login.nonormal.NonormalDeviceVerifyChannelActivity",
     "com.yy.iheima.login.nonormal.NonormalDeviceVerifyActivity",
+    "sg.bigo.live.dynamicfeature.abnormal.AbnormalApkActivity",
 }
 for node in list(app):
     if node.tag in ("activity", "activity-alias"):
