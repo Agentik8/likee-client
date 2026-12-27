@@ -1,1 +1,309 @@
+name: Analyze compact single-APK payload
 
+on:
+  push:
+    branches: [experiment/slim-single-apk]
+    paths:
+      - ".github/workflows/analyze-slim-apk.yml"
+      - "scripts/analyze_sdk_closure.py"
+      - "scripts/prune_smali.py"
+      - "scripts/report_apk_size.py"
+      - "scripts/patch_viewer_manifest.py"
+      - "scripts/sanitize_resources.py"
+      - "scripts/add_viewer_dex.py"
+      - "src/app/likeeviewer/*.java"
+      - "src/com/yy/iheima/startup/MainActivity.java"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35"
+      - name: Install Android build-tools package
+        run: sdkmanager "build-tools;35.0.0"
+      - name: Install APK analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils
+          curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /usr/local/bin/apktool.jar
+          printf '#!/usr/bin/env bash\nexec java -jar /usr/local/bin/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
+          sudo chmod +x /usr/local/bin/apktool
+      - name: Download and verify reference APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
+          echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
+      - name: Decode manifest and DEX to Smali
+        run: |
+          set -euo pipefail
+          apktool d -f -o /tmp/likee-decoded /tmp/likee.apk
+          python3 scripts/sanitize_resources.py /tmp/likee-decoded/res
+      - name: Calculate SDK and playback dependency closure
+        run: |
+          set -euo pipefail
+          python3 scripts/analyze_sdk_closure.py /tmp/likee.apk /tmp/likee-decoded > dependency-report.txt
+          cat dependency-report.txt
+      - name: Compile Viewer sources into DEX
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/viewer-classes /tmp/viewer-dex
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          find src -name "*.java" ! -path "src/app/likeeviewer/CacheActivity.java" ! -path "src/app/likeeviewer/RootVideoCache.java" ! -path "src/sg/bigo/sdk/exchangekey/SignUtil.java" -print0 | xargs -0 javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_JAR" -d /tmp/viewer-classes
+          jar cf /tmp/viewer.jar -C /tmp/viewer-classes .
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 23 --lib "$ANDROID_JAR" --output /tmp/viewer-dex /tmp/viewer.jar
+      - name: Prune DEX and native libraries for a size estimate
+        run: |
+          set -euo pipefail
+          python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
+          python3 scripts/patch_viewer_manifest.py /tmp/likee-decoded/AndroidManifest.xml
+          apktool b --use-aapt2 /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
+          python3 scripts/add_viewer_dex.py /tmp/slim-likee-estimate.apk /tmp/viewer-dex
+          keytool -genkeypair -keystore /tmp/slim-viewer.jks -storepass changeit -keypass changeit -alias viewer -dname "CN=Likee Viewer" -keyalg RSA -keysize 2048 -validity 10000
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-slim.apk /tmp/slim-likee-estimate.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-slim.apk
+          python3 scripts/report_apk_size.py /tmp/LikeeViewer-slim.apk | tee slim-size-estimate.txt
+      - name: Verify desugared classes survived final APK packaging
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dex-verify
+          unzip -oq /tmp/LikeeViewer-slim.apk 'classes*.dex' -d /tmp/dex-verify
+          for dex in /tmp/dex-verify/classes*.dex; do
+            "$ANDROID_HOME/build-tools/35.0.0/dexdump" -f "$dex"
+          done > /tmp/final-dex-definitions.txt
+          grep -F 'Lcom/appsflyer/internal/m;' /tmp/final-dex-definitions.txt
+          apktool d -f -o /tmp/slim-verify /tmp/LikeeViewer-slim.apk
+          for rel in 'j$/util/concurrent/ConcurrentHashMap.smali' 'kotlin/collections/CollectionsKt.smali' 'kotlinx/coroutines/CoroutineContextKt.smali' 'sg/bigo/mobile/android/market/gp/GpErrorCode.smali'; do
+            found=0
+            for dir in /tmp/slim-verify/smali /tmp/slim-verify/smali_classes*; do
+              [ -d "$dir" ] || continue
+              if [ -f "$dir/$rel" ]; then found=1; break; fi
+            done
+            if [ "$found" -ne 1 ]; then echo "Missing required class after APK packaging: $rel"; exit 1; fi
+          done
+          if [ ! -f /tmp/slim-verify/smali/com/appsflyer/internal/m.smali ]; then
+            echo "AppsFlyer startup class is not defined in primary classes.dex."
+            exit 1
+          fi
+          echo "Verified desugared JDK, Kotlin, coroutines, Google Play market SDK and AppsFlyer startup class in primary classes.dex."
+      - name: Capture startup classloader diagnostics
+        run: |
+          set -euo pipefail
+          mkdir -p startup-diagnostics
+          find /tmp/slim-verify -path '*/sg/bigo/likee/apkcheck/ApkChecker.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/com/yy/iheima/MyApplication.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/kotlin/jvm/internal/ClassReference.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/com/appsflyer/internal/m.smali' -exec cp -t startup-diagnostics {} +
+          test -s startup-diagnostics/ApkChecker.smali
+          test -s startup-diagnostics/MyApplication.smali
+      - name: Upload startup classloader diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: likee-startup-smali-diagnostics
+          path: startup-diagnostics/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Build x86_64-compatible classloader smoke APK
+        run: |
+          set -euo pipefail
+          apktool d -f -o /tmp/smoke-decoded /tmp/LikeeViewer-slim.apk
+          rm -rf /tmp/smoke-decoded/lib
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          p = '/tmp/smoke-decoded/AndroidManifest.xml'
+          ns = '{http://schemas.android.com/apk/res/android}'
+          tree = ET.parse(p)
+          root = tree.getroot()
+          app = root.find('application')
+          app.set(ns+'name', 'android.app.Application')
+          launcher = None
+          for component in list(app):
+              if component.tag not in ('activity', 'activity-alias'):
+                  continue
+              for intent in component.findall('intent-filter'):
+                  actions = [x.get(ns+'name') for x in intent.findall('action')]
+                  cats = [x.get(ns+'name') for x in intent.findall('category')]
+                  if 'android.intent.action.MAIN' in actions and 'android.intent.category.LAUNCHER' in cats:
+                      launcher = component
+                      break
+              if launcher is not None:
+                  break
+          if launcher is None:
+              raise SystemExit('Launcher activity not found in decoded manifest')
+          for component in list(app):
+              if component.tag in ('activity', 'activity-alias', 'service', 'receiver', 'provider') and component is not launcher:
+                  app.remove(component)
+          launcher.set(ns+'name', 'app.likeeviewer.smoke.SmokeTestActivity')
+          launcher.set(ns+'exported', 'true')
+          tree.write(p, encoding='utf-8', xml_declaration=True)
+          PY
+          mkdir -p /tmp/smoke-decoded/smali/app/likeeviewer/smoke
+          cat > /tmp/smoke-decoded/smali/app/likeeviewer/smoke/SmokeTestActivity.smali <<'SMALI'
+          .class public Lapp/likeeviewer/smoke/SmokeTestActivity;
+          .super Landroid/app/Activity;
+
+          .method public constructor <init>()V
+              .locals 0
+              invoke-direct {p0}, Landroid/app/Activity;-><init>()V
+              return-void
+          .end method
+
+          .method protected onCreate(Landroid/os/Bundle;)V
+              .locals 7
+              invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+              :try_start_0
+              const-string v0, "/data/local/tmp/LikeeViewer-slim.apk"
+              invoke-virtual {p0}, Landroid/content/Context;->getCodeCacheDir()Ljava/io/File;
+              move-result-object v1
+              invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+              const/4 v2, 0x0
+              invoke-static {}, Ljava/lang/ClassLoader;->getSystemClassLoader()Ljava/lang/ClassLoader;
+              move-result-object v3
+              new-instance v4, Ldalvik/system/DexClassLoader;
+              invoke-direct {v4, v0, v1, v2, v3}, Ldalvik/system/DexClassLoader;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V
+              const-string v0, "com.appsflyer.internal.m"
+              const/4 v1, 0x1
+              invoke-static {v0, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+              const-string v0, "kotlin.jvm.internal.ClassReference"
+              invoke-static {v0, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+              const-string v0, "sg.bigo.likee.apkcheck.ApkChecker"
+              invoke-static {v0, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+              const-string v0, "LikeeSmokeTest"
+              const-string v1, "LIKEE_SMOKE_TEST: PASS"
+              invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+              const-string v0, "PASS: AppsFlyer + Kotlin Reflection + ApkChecker loaded"
+              :try_end_0
+              goto :display
+              .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+              :catch_0
+              move-exception v1
+              const-string v0, "LikeeSmokeTest"
+              const-string v2, "LIKEE_SMOKE_TEST: FAIL"
+              invoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+              const-string v0, "FAIL: classloader initialization"
+              :display
+              new-instance v1, Landroid/widget/TextView;
+              invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+              invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+              invoke-virtual {p0, v1}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
+              return-void
+          .end method
+          SMALI
+          apktool b --use-aapt2 /tmp/smoke-decoded -o /tmp/LikeeViewer-smoke-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-smoke.apk /tmp/LikeeViewer-smoke-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-smoke.apk
+          ls -lh /tmp/LikeeViewer-smoke.apk
+      - name: Prepare emulator diagnostics directory
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-results
+          echo "Emulator boot requested on GitHub Linux runner; API 35; x86_64/KVM." > emulator-results/boot-status.txt
+          if [ -e /dev/kvm ]; then
+            sudo chmod 666 /dev/kvm
+            ls -l /dev/kvm | tee emulator-results/kvm-device.txt
+          else
+            echo "/dev/kvm unavailable; emulator will fall back to software acceleration." | tee emulator-results/kvm-device.txt
+          fi
+          cat > /tmp/likee-emulator-smoke.sh <<'SH'
+          #!/usr/bin/env bash
+          set +e
+          mkdir -p emulator-results
+          adb wait-for-device
+          adb shell getprop ro.build.version.release > emulator-results/android-version.txt
+          adb shell getprop ro.build.version.sdk >> emulator-results/android-version.txt
+          adb logcat -c
+          adb push /tmp/LikeeViewer-slim.apk /data/local/tmp/LikeeViewer-slim.apk > emulator-results/push-candidate.txt 2>&1
+          adb shell chmod 644 /data/local/tmp/LikeeViewer-slim.apk
+          adb install -r /tmp/LikeeViewer-smoke.apk > emulator-results/install.txt 2>&1
+          install_rc=$?
+          echo "install_exit_code=$install_rc" >> emulator-results/result.txt
+          if [ "$install_rc" -eq 0 ]; then
+            adb shell monkey -p video.like -c android.intent.category.LAUNCHER 1 > emulator-results/launch.txt 2>&1
+            launch_rc=$?
+            echo "launch_exit_code=$launch_rc" >> emulator-results/result.txt
+            sleep 20
+          else
+            echo "launch_skipped=install_failed" >> emulator-results/result.txt
+            launch_rc=1
+          fi
+          adb logcat -d -v threadtime > emulator-results/logcat.txt
+          adb shell dumpsys activity activities > emulator-results/activities.txt 2>&1
+          adb shell pm list packages -3 > emulator-results/installed-packages.txt
+          adb shell pidof video.like > emulator-results/app-pid.txt 2>&1
+          if grep -E "FATAL EXCEPTION|Fatal signal|ANR in video\\.like|Process: video\\.like" emulator-results/logcat.txt > emulator-results/crash-signatures.txt; then
+            crash_found=1
+          else
+            crash_found=0
+          fi
+          echo "crash_signature_found=$crash_found" >> emulator-results/result.txt
+          if ! grep -q "LIKEE_SMOKE_TEST: PASS" emulator-results/logcat.txt; then
+            echo "classloader_test=FAIL" >> emulator-results/result.txt
+            grep -E "LikeeSmokeTest|FATAL EXCEPTION|ClassNotFoundException|NoClassDefFoundError" emulator-results/logcat.txt > emulator-results/classloader-errors.txt || true
+            crash_found=1
+          else
+            echo "classloader_test=PASS" >> emulator-results/result.txt
+          fi
+          if [ "$install_rc" -ne 0 ] || [ "$launch_rc" -ne 0 ] || [ "$crash_found" -ne 0 ]; then
+            echo "SMOKE_TEST=FAIL" >> emulator-results/result.txt
+            exit 1
+          fi
+          echo "SMOKE_TEST=PASS" >> emulator-results/result.txt
+          SH
+          chmod +x /tmp/likee-emulator-smoke.sh
+      - name: Upload built APK for manual retrieval
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-Android15-candidate
+          path: /tmp/LikeeViewer-slim.apk
+          if-no-files-found: warn
+      - name: Boot Android 15 emulator and smoke-test APK
+        id: android15_smoke
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-boot-timeout: 900
+          disable-linux-hw-accel: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash /tmp/likee-emulator-smoke.sh
+      - name: Upload Android 15 emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-15-emulator-smoke-test
+          path: emulator-results/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Fail workflow if Android 15 smoke test failed
+        if: steps.android15_smoke.outcome != 'success'
+        run: |
+          echo "Android 15 emulator smoke test failed. Inspect the android-15-emulator-smoke-test artifact."
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-apk-dependency-and-size-report
+          path: |
+            dependency-report.txt
+            slim-size-estimate.txt
+            /tmp/LikeeViewer-slim.apk
+            closure-classes.txt
+            native-libraries.txt
+            asset-references.txt
+          retention-days: 30
