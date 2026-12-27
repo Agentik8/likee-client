@@ -201,6 +201,10 @@ core_native = {
     "libbigo_mmkv", "libbigoxlog", "libc++_shared", "libencrypt",
     "libexchangekey", "libipv6kit_android", "libnerv_android",
     "libopenssl", "libreflection", "libsqlcipher", "libzstd-jni",
+    # ApkChecker's JNI-backed loaded-state gate is evaluated from
+    # MyApplication.attachBaseContext; omitting this library forces the
+    # abnormal-APK path and can terminate startup.
+    "libapkcheck",
     "libgoosesdk", "libbigonnv2", "libyycommonlib", "libsdkLog",
     "libsharedcontext",
 }
