@@ -104,7 +104,23 @@ jobs:
             echo "AppsFlyer startup class is not defined in primary classes.dex."
             exit 1
           fi
-          echo "Verified desugared JDK, Kotlin, coroutines, Google Play market SDK and AppsFlyer startup class in primary classes.dex."
+          if ! grep -F 'sg.bigo.live.dynamicfeature.abnormal.AbnormalApkActivity' /tmp/slim-verify/AndroidManifest.xml >/dev/null; then
+            echo "AbnormalApkActivity is missing from final AndroidManifest.xml."
+            exit 1
+          fi
+          found_abnormal=0
+          for dir in /tmp/slim-verify/smali /tmp/slim-verify/smali_classes*; do
+            [ -d "$dir" ] || continue
+            if find "$dir" -name '*.smali' -type f -exec grep -l '^\.class .*Lsg/bigo/live/dynamicfeature/abnormal/AbnormalApkActivity;' {} + | grep -q .; then
+              found_abnormal=1
+              break
+            fi
+          done
+          if [ "$found_abnormal" -ne 1 ]; then
+            echo "AbnormalApkActivity class was pruned from final DEX."
+            exit 1
+          fi
+          echo "Verified desugared runtime, AppsFlyer and AbnormalApkActivity in final APK."
       - name: Capture startup classloader diagnostics
         run: |
           set -euo pipefail
@@ -113,7 +129,9 @@ jobs:
           find /tmp/slim-verify -path '*/com/yy/iheima/MyApplication.smali' -exec cp -t startup-diagnostics {} +
           find /tmp/slim-verify -path '*/kotlin/jvm/internal/ClassReference.smali' -exec cp -t startup-diagnostics {} +
           find /tmp/slim-verify -path '*/com/appsflyer/internal/m.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/sg/bigo/live/dynamicfeature/abnormal/AbnormalApkActivity.smali' -exec cp -t startup-diagnostics {} +
           test -s startup-diagnostics/ApkChecker.smali
+          test -s startup-diagnostics/AbnormalApkActivity.smali
           test -s startup-diagnostics/MyApplication.smali
       - name: Upload startup classloader diagnostics
         if: always()
@@ -182,10 +200,12 @@ jobs:
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "com.yy.iheima.MyApplication"
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+              const-string v0, "sg.bigo.live.dynamicfeature.abnormal.AbnormalApkActivity"
+              invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "LikeeSmokeTest"
               const-string v1, "LIKEE_SMOKE_TEST: PASS"
               invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-              const-string v0, "PASS: AppsFlyer + Kotlin Reflection + ApkChecker + Application loaded"
+              const-string v0, "PASS: AppsFlyer + Kotlin Reflection + ApkChecker + Application + AbnormalApkActivity loaded"
               :try_end_0
               goto :display
               .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
