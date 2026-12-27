@@ -86,6 +86,7 @@ hierarchy_queue = list(keep_classes | {
                               "Lsg/bigo/mobile/android/market/gp/"))
 })
 hierarchy_seen = set()
+missing_hierarchy = set()
 while hierarchy_queue:
     descriptor = hierarchy_queue.pop()
     if descriptor in hierarchy_seen:
@@ -103,8 +104,12 @@ while hierarchy_queue:
             keep_classes.add(dependency)
         if dependency in descriptor_to_path and dependency not in hierarchy_seen:
             hierarchy_queue.append(dependency)
+        elif dependency not in descriptor_to_path:
+            missing_hierarchy.add(dependency)
 print("Preserved superclass/interface hierarchy:", len(hierarchy_seen), "classes examined;",
       len(keep_classes), "classes in keep set")
+if missing_hierarchy:
+    print("Unresolved declared hierarchy descriptors:", ", ".join(sorted(missing_hierarchy)[:100]))
 
 # Process after traversal so moving files cannot mutate os.walk.
 for source, descriptor in appsflyer_sources:
