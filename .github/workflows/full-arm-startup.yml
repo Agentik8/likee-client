@@ -1,0 +1,137 @@
+name: Full Likee application startup on ARM64 Android 15
+
+on:
+  push:
+    branches: [experiment/slim-single-apk]
+    paths:
+      - ".github/workflows/full-arm-startup.yml"
+      - "scripts/**"
+      - "src/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-startup:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/slim-single-apk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35"
+      - name: Install Android tools
+        run: |
+          sdkmanager "build-tools;35.0.0"
+          sudo apt-get update
+          sudo apt-get install -y binutils
+          curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /usr/local/bin/apktool.jar
+          printf '#!/usr/bin/env bash\nexec java -jar /usr/local/bin/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
+          sudo chmod +x /usr/local/bin/apktool
+      - name: Download reference APK and decode
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "https://github.com/Agentik8/likee-client/releases/download/apk/_5.52.1.apk" -o /tmp/likee.apk
+          echo "ecbfa6d11408f69537dbc83c8b11831c38775dd392919c1351809c0c7c00ffe7  /tmp/likee.apk" | sha256sum -c -
+          apktool d -f -o /tmp/likee-decoded /tmp/likee.apk
+          python3 scripts/sanitize_resources.py /tmp/likee-decoded/res
+      - name: Calculate dependency closure and compile Viewer
+        run: |
+          set -euo pipefail
+          python3 scripts/analyze_sdk_closure.py /tmp/likee.apk /tmp/likee-decoded > dependency-report.txt
+          mkdir -p /tmp/viewer-classes /tmp/viewer-dex
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          find src -name "*.java" ! -path "src/app/likeeviewer/CacheActivity.java" ! -path "src/app/likeeviewer/RootVideoCache.java" ! -path "src/sg/bigo/sdk/exchangekey/SignUtil.java" -print0 | xargs -0 javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_JAR" -d /tmp/viewer-classes
+          jar cf /tmp/viewer.jar -C /tmp/viewer-classes .
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 23 --lib "$ANDROID_JAR" --output /tmp/viewer-dex /tmp/viewer.jar
+      - name: Build signed candidate APK
+        run: |
+          set -euo pipefail
+          python3 scripts/prune_smali.py /tmp/likee-decoded closure-classes.txt native-libraries.txt
+          python3 scripts/patch_viewer_manifest.py /tmp/likee-decoded/AndroidManifest.xml
+          apktool b --use-aapt2 /tmp/likee-decoded -o /tmp/slim-likee.apk
+          python3 scripts/add_viewer_dex.py /tmp/slim-likee.apk /tmp/viewer-dex
+          python3 scripts/normalize_dex_names.py /tmp/slim-likee.apk
+          keytool -genkeypair -keystore /tmp/slim-viewer.jks -storepass changeit -keypass changeit -alias viewer -dname "CN=Likee Viewer" -keyalg RSA -keysize 2048 -validity 10000
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-full.apk /tmp/slim-likee.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-full.apk
+          mkdir -p candidate
+          cp /tmp/LikeeViewer-full.apk candidate/
+          unzip -l /tmp/LikeeViewer-full.apk | grep -E 'lib/(armeabi-v7a|arm64-v8a)/'
+      - name: Boot ARM64 Android 15 and run original Application
+        id: full_startup
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: arm64-v8a
+          profile: pixel_2
+          disable-animations: true
+          emulator-boot-timeout: 1200
+          disable-linux-hw-accel: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set +e
+            mkdir -p full-startup-results
+            adb wait-for-device
+            adb shell getprop ro.build.version.release > full-startup-results/android-version.txt
+            adb shell getprop ro.build.version.sdk >> full-startup-results/android-version.txt
+            adb shell getprop ro.product.cpu.abilist > full-startup-results/device-abis.txt
+            adb shell getprop ro.zygote > full-startup-results/zygote.txt
+            adb logcat -c
+            adb install -r /tmp/LikeeViewer-full.apk > full-startup-results/install.txt 2>&1
+            irc=$?
+            echo "install_exit_code=$irc" > full-startup-results/result.txt
+            if [ "$irc" -eq 0 ]; then
+              adb shell monkey -p video.like -c android.intent.category.LAUNCHER 1 > full-startup-results/launch.txt 2>&1
+              lrc=$?
+              echo "launch_exit_code=$lrc" >> full-startup-results/result.txt
+              sleep 90
+              adb shell pidof video.like > full-startup-results/app-pid.txt 2>&1
+              adb shell dumpsys activity activities > full-startup-results/activities.txt 2>&1
+              adb shell dumpsys activity processes > full-startup-results/processes.txt 2>&1
+              adb shell screencap -p /sdcard/likee-startup.png
+              adb pull /sdcard/likee-startup.png full-startup-results/screen.png
+            else
+              echo "launch_exit_code=not_run" >> full-startup-results/result.txt
+            fi
+            adb logcat -d -v threadtime > full-startup-results/logcat.txt
+            if grep -E "FATAL EXCEPTION|Fatal signal|ANR in video\\.like|Process: video\\.like" full-startup-results/logcat.txt > full-startup-results/crashes.txt; then
+              crash=1
+            else
+              crash=0
+            fi
+            echo "crash_signature_found=$crash" >> full-startup-results/result.txt
+            if [ "$irc" -eq 0 ] && [ -s full-startup-results/app-pid.txt ] && [ "$crash" -eq 0 ]; then
+              echo "FULL_APPLICATION_STARTUP=PASS" >> full-startup-results/result.txt
+            else
+              echo "FULL_APPLICATION_STARTUP=FAIL" >> full-startup-results/result.txt
+              exit 1
+            fi
+      - name: Upload full startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: likee-full-arm64-startup-diagnostics
+          path: full-startup-results/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Upload candidate APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-full-startup-candidate
+          path: candidate/LikeeViewer-full.apk
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fail if original application did not remain alive
+        if: steps.full_startup.outcome != 'success'
+        run: exit 1
