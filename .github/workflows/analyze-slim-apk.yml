@@ -178,10 +178,14 @@ jobs:
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "sg.bigo.likee.apkcheck.ApkChecker"
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+              const-string v0, "com.yy.iheima.BaseApplication"
+              invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+              const-string v0, "com.yy.iheima.MyApplication"
+              invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "LikeeSmokeTest"
               const-string v1, "LIKEE_SMOKE_TEST: PASS"
               invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-              const-string v0, "PASS: AppsFlyer + Kotlin Reflection + ApkChecker loaded"
+              const-string v0, "PASS: AppsFlyer + Kotlin Reflection + ApkChecker + Application loaded"
               :try_end_0
               goto :display
               .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
