@@ -206,6 +206,11 @@ jobs:
               :try_start_0
               const-string v0, "com.appsflyer.internal.m"
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+              const-string v0, "com.tencent.mmkv.MMKV"
+              const/4 v1, 0x0
+              invoke-virtual {p0}, Lapp/likeeviewer/smoke/SmokeTestActivity;->getClassLoader()Ljava/lang/ClassLoader;
+              move-result-object v2
+              invoke-static {v0, v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
               const-string v0, "kotlin.jvm.internal.ClassReference"
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "sg.bigo.likee.apkcheck.ApkChecker"
@@ -219,7 +224,7 @@ jobs:
               const-string v0, "LikeeSmokeTest"
               const-string v1, "LIKEE_SMOKE_TEST: PASS"
               invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-              const-string v0, "PASS: AppsFlyer + Kotlin Reflection + ApkChecker + Application + AbnormalApkActivity loaded"
+              const-string v0, "PASS: MMKV + AppsFlyer + Kotlin Reflection + ApkChecker + Application + AbnormalApkActivity loaded"
               :try_end_0
               goto :display
               .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
