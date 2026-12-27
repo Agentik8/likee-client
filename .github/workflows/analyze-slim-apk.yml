@@ -11,6 +11,7 @@ on:
       - "scripts/patch_viewer_manifest.py"
       - "scripts/sanitize_resources.py"
       - "scripts/add_viewer_dex.py"
+      - "scripts/normalize_dex_names.py"
       - "src/app/likeeviewer/*.java"
       - "src/com/yy/iheima/startup/MainActivity.java"
   workflow_dispatch:
@@ -70,6 +71,7 @@ jobs:
           python3 scripts/patch_viewer_manifest.py /tmp/likee-decoded/AndroidManifest.xml
           apktool b --use-aapt2 /tmp/likee-decoded -o /tmp/slim-likee-estimate.apk
           python3 scripts/add_viewer_dex.py /tmp/slim-likee-estimate.apk /tmp/viewer-dex
+          python3 scripts/normalize_dex_names.py /tmp/slim-likee-estimate.apk
           keytool -genkeypair -keystore /tmp/slim-viewer.jks -storepass changeit -keypass changeit -alias viewer -dname "CN=Likee Viewer" -keyalg RSA -keysize 2048 -validity 10000
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-slim.apk /tmp/slim-likee-estimate.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-slim.apk
@@ -161,26 +163,15 @@ jobs:
           .end method
 
           .method protected onCreate(Landroid/os/Bundle;)V
-              .locals 7
+              .locals 5
               invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
               :try_start_0
-              const-string v0, "/data/local/tmp/LikeeViewer-slim.apk"
-              invoke-virtual {p0}, Landroid/content/Context;->getCodeCacheDir()Ljava/io/File;
-              move-result-object v1
-              invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
-              move-result-object v1
-              const/4 v2, 0x0
-              invoke-static {}, Ljava/lang/ClassLoader;->getSystemClassLoader()Ljava/lang/ClassLoader;
-              move-result-object v3
-              new-instance v4, Ldalvik/system/DexClassLoader;
-              invoke-direct {v4, v0, v1, v2, v3}, Ldalvik/system/DexClassLoader;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;)V
               const-string v0, "com.appsflyer.internal.m"
-              const/4 v1, 0x1
-              invoke-static {v0, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+              invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "kotlin.jvm.internal.ClassReference"
-              invoke-static {v0, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+              invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "sg.bigo.likee.apkcheck.ApkChecker"
-              invoke-static {v0, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+              invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
               const-string v0, "LikeeSmokeTest"
               const-string v1, "LIKEE_SMOKE_TEST: PASS"
               invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
@@ -203,6 +194,7 @@ jobs:
           .end method
           SMALI
           apktool b --use-aapt2 /tmp/smoke-decoded -o /tmp/LikeeViewer-smoke-unsigned.apk
+          python3 scripts/normalize_dex_names.py /tmp/LikeeViewer-smoke-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-smoke.apk /tmp/LikeeViewer-smoke-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-smoke.apk
           ls -lh /tmp/LikeeViewer-smoke.apk
@@ -225,10 +217,6 @@ jobs:
           adb shell getprop ro.build.version.release > emulator-results/android-version.txt
           adb shell getprop ro.build.version.sdk >> emulator-results/android-version.txt
           adb logcat -c
-          adb push /tmp/LikeeViewer-slim.apk /data/local/tmp/LikeeViewer-slim.apk > emulator-results/push-candidate.txt 2>&1
-          adb shell chmod 755 /data/local/tmp
-          adb shell chmod 644 /data/local/tmp/LikeeViewer-slim.apk
-          adb shell ls -ld /data/local/tmp /data/local/tmp/LikeeViewer-slim.apk > emulator-results/candidate-file-permissions.txt 2>&1
           adb install -r /tmp/LikeeViewer-smoke.apk > emulator-results/install.txt 2>&1
           install_rc=$?
           echo "install_exit_code=$install_rc" >> emulator-results/result.txt
