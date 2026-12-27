@@ -11,7 +11,7 @@ keep_classes = {x for x in keep_classes if not x.startswith("Lcom/yy/iheima/star
 # j$.util.concurrent.ConcurrentHashMap) remain resolvable after DEX pruning.
 # Keeping the namespace as a unit avoids cascading NoClassDefFoundError failures.
 keep_native = {x.strip() for x in open(native_list, encoding="utf-8") if x.strip()}
-class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
+class_re = re.compile(r"(?m)^\\.class\\s+(?:[^\\n]*?\\s+)?(L[^;]+;)")
 # Preserve desugared JDK and Kotlin runtime packages as coherent runtime units.
 # App startup reaches Kotlin stdlib from BaseApplication.attachBaseContext before
 # the Viewer Activity; method-level closure alone can miss these indirect calls.
