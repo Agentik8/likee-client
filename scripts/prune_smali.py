@@ -72,6 +72,40 @@ for base, _, files in os.walk(decoded):
                     primary_appsflyer.add(descriptor)
                 else:
                     appsflyer_sources.append((path, descriptor))
+
+# A preserved runtime class is not loadable if one of its declared interfaces
+# or superclasses was pruned. Keep this hierarchy recursively for every class
+# in the retained dependency closure and for whole runtime namespaces.
+descriptor_to_path = {}
+for path, descriptor in all_smali:
+    descriptor_to_path.setdefault(descriptor, path)
+hierarchy_re = re.compile(r"(?m)^\\.(?:super|implements)\\s+(L[^;]+;)")
+hierarchy_queue = list(keep_classes | {
+    descriptor for _, descriptor in all_smali
+    if descriptor.startswith(("Lcom/appsflyer/", "Lj$/", "Lkotlin/", "Lkotlinx/",
+                              "Lsg/bigo/mobile/android/market/gp/"))
+})
+hierarchy_seen = set()
+while hierarchy_queue:
+    descriptor = hierarchy_queue.pop()
+    if descriptor in hierarchy_seen:
+        continue
+    hierarchy_seen.add(descriptor)
+    path = descriptor_to_path.get(descriptor)
+    if not path:
+        continue
+    try:
+        content = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        continue
+    for dependency in hierarchy_re.findall(content):
+        if dependency not in keep_classes:
+            keep_classes.add(dependency)
+        if dependency in descriptor_to_path and dependency not in hierarchy_seen:
+            hierarchy_queue.append(dependency)
+print("Preserved superclass/interface hierarchy:", len(hierarchy_seen), "classes examined;",
+      len(keep_classes), "classes in keep set")
+
 # Process after traversal so moving files cannot mutate os.walk.
 for source, descriptor in appsflyer_sources:
     if descriptor in primary_appsflyer:
