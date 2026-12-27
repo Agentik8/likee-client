@@ -91,6 +91,7 @@ jobs:
             "$ANDROID_HOME/build-tools/35.0.0/dexdump" -f "$dex"
           done > /tmp/final-dex-definitions.txt
           grep -F 'Lcom/appsflyer/internal/m;' /tmp/final-dex-definitions.txt
+          grep -F 'Lvideo/like/lc9;' /tmp/final-dex-definitions.txt
           apktool d -f -o /tmp/slim-verify /tmp/LikeeViewer-slim.apk
           for rel in 'j$/util/concurrent/ConcurrentHashMap.smali' 'kotlin/collections/CollectionsKt.smali' 'kotlinx/coroutines/CoroutineContextKt.smali' 'sg/bigo/mobile/android/market/gp/GpErrorCode.smali'; do
             found=0
@@ -206,6 +207,11 @@ jobs:
               :try_start_0
               const-string v0, "com.appsflyer.internal.m"
               invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+              const-string v0, "video.like.lc9"
+              const/4 v1, 0x0
+              invoke-virtual {p0}, Lapp/likeeviewer/smoke/SmokeTestActivity;->getClassLoader()Ljava/lang/ClassLoader;
+              move-result-object v2
+              invoke-static {v0, v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
               const-string v0, "com.tencent.mmkv.MMKV"
               const/4 v1, 0x0
               invoke-virtual {p0}, Lapp/likeeviewer/smoke/SmokeTestActivity;->getClassLoader()Ljava/lang/ClassLoader;
