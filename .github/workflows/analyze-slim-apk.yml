@@ -120,11 +120,19 @@ jobs:
             echo "AbnormalApkActivity class was pruned from final DEX."
             exit 1
           fi
+          if [ ! -f /tmp/slim-verify/smali/com/tencent/mmkv/MMKV.smali ]; then
+            echo "MMKV startup class is missing from primary classes.dex."
+            exit 1
+          fi
+          if ! find /tmp/slim-verify/lib -name 'libbigo_mmkv.so' -type f | grep -q .; then
+            echo "MMKV JNI library libbigo_mmkv.so is missing."
+            exit 1
+          fi
           if ! find /tmp/slim-verify/lib -name 'libapkcheck.so' -type f | grep -q .; then
             echo "libapkcheck.so is missing; MyApplication may enter the abnormal-APK termination path."
             exit 1
           fi
-          echo "Verified desugared runtime, AppsFlyer, AbnormalApkActivity and ApkChecker JNI library in final APK."
+          echo "Verified desugared runtime, AppsFlyer, MMKV primary DEX/JNI, AbnormalApkActivity and ApkChecker JNI library in final APK."
       - name: Capture startup classloader diagnostics
         run: |
           set -euo pipefail
@@ -133,6 +141,7 @@ jobs:
           find /tmp/slim-verify -path '*/com/yy/iheima/MyApplication.smali' -exec cp -t startup-diagnostics {} +
           find /tmp/slim-verify -path '*/kotlin/jvm/internal/ClassReference.smali' -exec cp -t startup-diagnostics {} +
           find /tmp/slim-verify -path '*/com/appsflyer/internal/m.smali' -exec cp -t startup-diagnostics {} +
+          find /tmp/slim-verify -path '*/com/tencent/mmkv/*.smali' -exec cp -t startup-diagnostics {} +
           find /tmp/slim-verify -path '*/sg/bigo/live/dynamicfeature/abnormal/AbnormalApkActivity.smali' -exec cp -t startup-diagnostics {} +
           find /tmp/slim-verify -path '*/sg/bigo/likee/apkcheck/ApkChecker$isLoaded$2.smali' -exec cp -t startup-diagnostics {} +
           test -s startup-diagnostics/ApkChecker.smali
