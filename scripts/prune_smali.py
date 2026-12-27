@@ -17,7 +17,7 @@ class_re = re.compile(r"(?m)^\.class\s+.*?\s+(L[^;]+;)")
 # the Viewer Activity; method-level closure alone can miss these indirect calls.
 def is_runtime_package(path):
     normalized = "/" + os.path.relpath(path, decoded).replace(os.sep, "/")
-    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/", "/com/appsflyer/"))
+    return any(segment in normalized for segment in ("/j$/", "/kotlin/", "/kotlinx/", "/sg/bigo/mobile/android/market/gp/", "/com/appsflyer/", "/com/tencent/mmkv/"))
 
 for base, _, files in os.walk(decoded):
     parts = os.path.relpath(base, decoded).split(os.sep)
@@ -36,7 +36,7 @@ for base, _, files in os.walk(decoded):
         match = class_re.search(text)
         if match and (is_runtime_package(path) or match.group(1).startswith((
                 "Lj$/", "Lkotlin/", "Lkotlinx/", "Lsg/bigo/mobile/android/market/gp/",
-                "Lcom/appsflyer/"))):
+                "Lcom/appsflyer/", "Lcom/tencent/mmkv/"))):
             keep_classes.add(match.group(1))
 # Promote startup-critical runtime classes by DEX descriptor, not source path.
 # Keep desugared j$ helpers together in classes.dex: these synthetic/obfuscated
@@ -82,7 +82,7 @@ for path, descriptor in all_smali:
 hierarchy_re = re.compile(r"(?m)^\.(?:super|implements)\s+(L[^;]+;)")
 hierarchy_queue = list(keep_classes | {
     descriptor for _, descriptor in all_smali
-    if descriptor.startswith(("Lcom/appsflyer/", "Lj$/", "Lkotlin/", "Lkotlinx/",
+    if descriptor.startswith(("Lcom/appsflyer/", "Lcom/tencent/mmkv/", "Lj$/", "Lkotlin/", "Lkotlinx/",
                               "Lsg/bigo/mobile/android/market/gp/"))
 })
 hierarchy_seen = set()
@@ -158,6 +158,37 @@ for source, descriptor in j_sources:
     moved_j += 1
 print("Desugared j$ DEX promotion: moved=%d duplicate_secondary_removed=%d primary_definitions=%d" %
       (moved_j, removed_duplicate_j, len(primary_j)))
+
+# MMKV is initialized by MyApplication.attachBaseContext before normal app
+# startup. Preserve the complete MMKV Java namespace and promote it to the
+# primary DEX so it is available before any secondary-DEX installation.
+mmkv_sources = []
+primary_mmkv = set()
+for path, descriptor in all_smali:
+    if not descriptor.startswith("Lcom/tencent/mmkv/"):
+        continue
+    if os.path.commonpath([os.path.abspath(path), os.path.abspath(primary_smali)]) == os.path.abspath(primary_smali):
+        primary_mmkv.add(descriptor)
+    else:
+        mmkv_sources.append((path, descriptor))
+moved_mmkv = 0
+removed_duplicate_mmkv = 0
+for source, descriptor in mmkv_sources:
+    if descriptor in primary_mmkv:
+        os.remove(source)
+        removed_duplicate_mmkv += 1
+        continue
+    target = os.path.join(primary_smali, *descriptor[1:-1].split("/")) + ".smali"
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    if os.path.exists(target):
+        target = target[:-6] + "__promoted.smali"
+    shutil.move(source, target)
+    primary_mmkv.add(descriptor)
+    moved_mmkv += 1
+if "Lcom/tencent/mmkv/MMKV;" not in primary_mmkv:
+    raise SystemExit("MMKV startup class missing from primary DEX after pruning")
+print("MMKV DEX promotion: moved=%d duplicate_secondary_removed=%d primary_definitions=%d" %
+      (moved_mmkv, removed_duplicate_mmkv, len(primary_mmkv)))
 if not class_re:
     raise SystemExit("class parser unavailable")
 
@@ -173,7 +204,7 @@ for base, _, files in os.walk(decoded):
         except OSError: continue
         m = class_re.search(text)
         descriptor = m.group(1) if m else ""
-        in_runtime_namespace = (is_runtime_package(path) or descriptor.startswith(("Lj$/", "Lkotlin/", "Lkotlinx/", "Lsg/bigo/mobile/android/market/gp/", "Lcom/appsflyer/")))
+        in_runtime_namespace = (is_runtime_package(path) or descriptor.startswith(("Lj$/", "Lkotlin/", "Lkotlinx/", "Lsg/bigo/mobile/android/market/gp/", "Lcom/appsflyer/", "Lcom/tencent/mmkv/")))
         if not in_runtime_namespace and (not m or m.group(1) not in keep_classes):
             os.remove(path)
             removed_classes += 1
@@ -312,6 +343,7 @@ if missing_runtime or missing_primary:
     raise SystemExit("Runtime class verification failed after pruning: " + "; ".join(details))
 
 print("Promoted AppsFlyer classes to primary DEX:", moved_appsflyer)
+print("Promoted MMKV classes to primary DEX:", moved_mmkv)
 print("Kept DEX classes:", len(keep_classes))
 print("Verified runtime classes:", ", ".join(sorted(present_runtime)))
 print("Verified primary DEX runtime classes:", ", ".join(sorted(primary_runtime)))
