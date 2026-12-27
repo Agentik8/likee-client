@@ -37,6 +37,8 @@ roots = [
     "com.yy.iheima.login.nonormal.NonormalDeviceVerifyActivity",
     "sg.bigo.sdk.network.util.DFData", "sg.bigo.sdk.network.util.y",
     "sg.bigo.sdk.network.util.w", "sg.bigo.sdk.network.util.z",
+    # MyApplication.attachBaseContext may launch this integrity diagnostic.
+    "sg.bigo.live.dynamicfeature.abnormal.AbnormalApkActivity",
 ]
 package_roots = set()
 smali_files = []
