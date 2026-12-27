@@ -39,6 +39,10 @@ roots = [
     "sg.bigo.sdk.network.util.w", "sg.bigo.sdk.network.util.z",
     # MyApplication.attachBaseContext may launch this integrity diagnostic.
     "sg.bigo.live.dynamicfeature.abnormal.AbnormalApkActivity",
+    # GpDelegate is called during MyApplication.attachBaseContext; include its
+    # obfuscated video.like dependencies (for example video.like.lc9) in the
+    # startup closure rather than preserving only the named SDK package.
+    "sg.bigo.mobile.android.market.gp.GpDelegate",
 ]
 package_roots = set()
 smali_files = []
