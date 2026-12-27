@@ -5,6 +5,7 @@ on:
     branches: [experiment/slim-single-apk]
     paths:
       - ".github/workflows/analyze-slim-apk.yml"
+      - ".github/workflows/full-arm-startup.yml"
       - "scripts/analyze_sdk_closure.py"
       - "scripts/prune_smali.py"
       - "scripts/report_apk_size.py"
