@@ -195,9 +195,23 @@ jobs:
           SMALI
           apktool b --use-aapt2 /tmp/smoke-decoded -o /tmp/LikeeViewer-smoke-unsigned.apk
           python3 scripts/normalize_dex_names.py /tmp/LikeeViewer-smoke-unsigned.apk
+          mkdir -p /tmp/smoke-dex-check
+          unzip -oq /tmp/LikeeViewer-smoke-unsigned.apk 'classes*.dex' -d /tmp/smoke-dex-check
+          for dex in /tmp/smoke-dex-check/classes*.dex; do
+            "$ANDROID_HOME/build-tools/35.0.0/dexdump" -f "$dex"
+          done > /tmp/smoke-dex-definitions.txt
+          grep -F 'Lcom/appsflyer/internal/m;' /tmp/smoke-dex-definitions.txt
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-smoke.apk /tmp/LikeeViewer-smoke-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-smoke.apk
           ls -lh /tmp/LikeeViewer-smoke.apk
+      - name: Upload smoke APK before emulator install
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-smoke-APK-diagnostic
+          path: /tmp/LikeeViewer-smoke.apk
+          if-no-files-found: warn
+          retention-days: 7
       - name: Prepare emulator diagnostics directory
         run: |
           set -euo pipefail
