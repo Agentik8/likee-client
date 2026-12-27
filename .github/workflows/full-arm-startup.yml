@@ -1,4 +1,4 @@
-name: Full Likee application startup on Android 15 ARM64 image
+name: Full Likee application startup on Android 15 ARM64
 
 on:
   push:
@@ -13,9 +13,9 @@ permissions:
   contents: read
 
 jobs:
-  full-startup:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +30,7 @@ jobs:
       - name: Install Android tools
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;arm64-v8a"
+          sdkmanager "build-tools;35.0.0"
           sudo apt-get update
           sudo apt-get install -y binutils
           curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /usr/local/bin/apktool.jar
@@ -63,9 +63,39 @@ jobs:
           keytool -genkeypair -keystore /tmp/slim-viewer.jks -storepass changeit -keypass changeit -alias viewer -dname "CN=Likee Viewer" -keyalg RSA -keysize 2048 -validity 10000
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks /tmp/slim-viewer.jks --ks-key-alias viewer --ks-pass pass:changeit --key-pass pass:changeit --out /tmp/LikeeViewer-full.apk /tmp/slim-likee.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose /tmp/LikeeViewer-full.apk
-          sha256sum /tmp/LikeeViewer-full.apk > /tmp/LikeeViewer-full.apk.sha256
+          mkdir -p candidate
+          cp /tmp/LikeeViewer-full.apk candidate/
+          sha256sum candidate/LikeeViewer-full.apk > candidate/SHA256SUMS
           unzip -l /tmp/LikeeViewer-full.apk | grep -E 'lib/(armeabi-v7a|arm64-v8a)/'
-      - name: Boot Android 15 ARM64 image and run original Application
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LikeeViewer-full-startup-candidate
+          path: candidate/
+          retention-days: 7
+
+  full-startup:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: LikeeViewer-full-startup-candidate
+          path: candidate
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35"
+      - name: Install Android ARM64 emulator image
+        run: |
+          set -euo pipefail
+          uname -m
+          sdkmanager "platform-tools" "platforms;android-35" "emulator" "system-images;android-35;google_apis;arm64-v8a"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+      - name: Boot ARM64 Android 15 and run original Application
         id: full_startup
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
@@ -75,8 +105,8 @@ jobs:
           arch: arm64-v8a
           profile: pixel_2
           disable-animations: true
-          emulator-boot-timeout: 1800
-          disable-linux-hw-accel: true
+          emulator-boot-timeout: 900
+          disable-linux-hw-accel: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             set +e
@@ -139,14 +169,6 @@ jobs:
           path: full-startup-results/
           if-no-files-found: warn
           retention-days: 30
-      - name: Upload candidate APK
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: LikeeViewer-full-startup-candidate
-          path: /tmp/LikeeViewer-full.apk*
-          if-no-files-found: warn
-          retention-days: 7
       - name: Fail if original application did not remain alive
         if: steps.full_startup.outcome != 'success'
         run: exit 1
