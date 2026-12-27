@@ -168,6 +168,7 @@ jobs:
               invoke-virtual {p0}, Landroid/content/Context;->getCodeCacheDir()Ljava/io/File;
               move-result-object v1
               invoke-virtual {v1}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+              move-result-object v1
               const/4 v2, 0x0
               invoke-static {}, Ljava/lang/ClassLoader;->getSystemClassLoader()Ljava/lang/ClassLoader;
               move-result-object v3
