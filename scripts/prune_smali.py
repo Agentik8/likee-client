@@ -79,7 +79,7 @@ for base, _, files in os.walk(decoded):
 descriptor_to_path = {}
 for path, descriptor in all_smali:
     descriptor_to_path.setdefault(descriptor, path)
-hierarchy_re = re.compile(r"(?m)^\\.(?:super|implements)\\s+(L[^;]+;)")
+hierarchy_re = re.compile(r"(?m)^\.(?:super|implements)\s+(L[^;]+;)")
 hierarchy_queue = list(keep_classes | {
     descriptor for _, descriptor in all_smali
     if descriptor.startswith(("Lcom/appsflyer/", "Lj$/", "Lkotlin/", "Lkotlinx/",
