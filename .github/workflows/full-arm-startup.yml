@@ -75,7 +75,7 @@ jobs:
 
   full-startup:
     needs: build
-    runs-on: ubuntu-24.04-arm
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/download-artifact@v4
@@ -107,7 +107,7 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 1800
           disable-linux-hw-accel: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -accel off -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             set +e
             mkdir -p full-startup-results
