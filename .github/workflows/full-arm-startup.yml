@@ -75,7 +75,7 @@ jobs:
 
   full-startup:
     needs: build
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/download-artifact@v4
